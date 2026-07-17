@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "index.qmd"
+    - "pkb/**"
+    - "escursionismo/**"
+
+website:
+  title: "Massimo Varesio"
+  description: "My Digital Garden & PKB"
+  
+  navbar:
+    background: dark
+    search: true
+    left:
+      - text: "🌱 Garden"
+        file: index.qmd
+      - text: "🧠 PKB"
+        file: pkb/index.qmd
+      - text: "🥾 Escursionismo"
+        file: escursionismo/index.qmd
+
+format:
+  html:
+    theme:
+      dark: [cosmo, custom.scss]
+    toc: true
+    toc-title: "In questa nota"
+    number-sections: false
+    code-fold: true
+    html-math-method: katex
