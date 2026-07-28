@@ -1,0 +1,15 @@
+---
+title: "🌱 Il mio Giardino Digitale"
+---
+
+Benvenuto nel mio spazio di pensiero. Questo Digital Garden è un ambiente dinamico in cui colleziono note atomiche, riflessioni e progetti in divenire.
+
+Non è un blog con un ordine cronologico rigido, ma una rete ipertestuale di concetti che crescono e si connettono nel tempo.
+
+## 🧭 Mappa di Navigazione
+
+* **[🧠 Base di Conoscenza (PKB)](pkb/index.qmd)**  
+  Il nucleo centrale: un’unica trama organica tra Informatica/IA, Scienze Cognitive ed Etologia.
+
+* **[🥾 Escursionismo & Montagna](escursionismo/index.qmd)**  
+  Relazioni di salita, itinerari, tracce ed esperienze in alta quota.

@@ -11,7 +11,7 @@ website:
   description: "My Digital Garden & PKB"
   
   navbar:
-    background: dark
+    background: primary
     search: true
     left:
       - text: "🌱 Garden"
@@ -24,7 +24,8 @@ website:
 format:
   html:
     theme:
-      dark: [cosmo, custom.scss]
+      light: [cosmo, custom.scss]
+      dark: [darkly, custom.scss]
     toc: true
     toc-title: "In questa nota"
     number-sections: false
