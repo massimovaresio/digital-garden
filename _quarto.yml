@@ -8,30 +8,30 @@ project:
 
 website:
   title: "Massimo Varesio"
-  description: "My Digital Garden & PKB"
+  description: "Personal Knowledge Base & Digital Garden"
   
   navbar:
     sticky: true
     collapse-below: md
     search: true
     left:
+      - icon: github
+        href: https://github.com/massimovaresio
+        aria-label: "Profilo GitHub"
+    right:
       - text: "Home"
-        href: index.qmd
+        href: index.qmd 
       - text: "PKB"
         href: pkb/index.qmd
       - text: "Escursionismo"
-        href: escursionismo/index.qmd
-    right:
-      - text: "Massimo Varesio"
-        href: index.qmd
+        href: escursionismo/index.qmd 
 
 format:
   html:
     theme:
-      light: cosmo
+      light: flatly
       dark: darkly
     dark-mode: true
-    css: custom.scss
     toc: true
     toc-title: "In questa nota"
     number-sections: false

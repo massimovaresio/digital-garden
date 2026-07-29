@@ -1,6 +1,3 @@
 ---
-title: "📍 Itinerari & Relazioni"
-format:
-  html:
-    theme: escursionismo.scss
+title: "Itinerari"
 ---

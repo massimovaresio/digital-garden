@@ -1,5 +1,5 @@
 ---
-title: "🧠 Personal Knowledge Base"
+title: "Personal Knowledge Base"
 description: "Mappa di contenuto (MOC) e nodo centrale di convergenza interdisciplinare."
 ---
 
@@ -11,22 +11,22 @@ Tutte le note qui contenute seguono la filosofia delle *note atomiche* (un conce
 
 ---
 
-## 🗺️ Le Macroaree
+## Le Macro-aree
 
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4}
-### 💻 Informatica & IA
+### Informatica e IA
 Sistemi complessi, intelligenza artificiale, algoritmi e cybersicurezza.
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-### 🧠 Scienze Cognitive & Mente
+### Scienze cognitive e della mente
 Neuroscienze, modelli della percezione, cognitive injection e filosofia della mente.
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-### 🐝 Etologia & Sistemi Complessi
+### Etologia e sistemi complessi
 Comportamento animale, intelligenza di sciame e dinamiche evolutive.
 :::
 
@@ -34,13 +34,13 @@ Comportamento animale, intelligenza di sciame e dinamiche evolutive.
 
 ---
 
-## 🔀 Punti di Convergenza & Cross-Links
+## Punti di convergenza e cross-links
 
 Il vero valore di questo giardino risiede nei ponti interdisciplinari. Alcuni filoni di ricerca trasversali che guideranno la creazione delle note:
 
-- **Neuro-IA & Bionica:** Come le strutture biologiche e neurali ispirano nuovi modelli di apprendimento automatico.
-- **Etologia Computazionale:** Modellizzazione matematica, algoritmi di sciame e tracciamento dei comportamenti animali.
-- **Cognizione & Sicurezza:** Informazione, modelli mentali e vulnerabilità nei sistemi complessi.
+- **Neuro-IA e bioinformatica:** come le strutture biologiche e neurali ispirano nuovi modelli di apprendimento automatico.
+- **Etologia computazionale:** modellizzazione matematica, algoritmi di sciame e tracciamento dei comportamenti animali.
+- **Cognizione e sicurezza:** informazione, modelli mentali e vulnerabilità nei sistemi complessi.
 
 ---
 

@@ -1,13 +1,10 @@
 ---
-title: "🥾 Escursionismo e Montagna"
-format:
-  html:
-    theme: escursionismo.scss
+title: "Escursionismo e montagna"
 ---
 
 Benvenuto nel mio diario d'alta quota. In questa sezione raccolgo il mio curriculum escursionistico, le relazioni delle salite, i dettagli tecnici sui percorsi e le tracce GPX.
 
-## 🏔️ Sezioni e Itinerari
+## Itinerari e percorsi
 
-* **[📍 Itinerari e Relazioni](itinerari.qmd)**  
+* **[Itinerari](itinerari.qmd)**  
   Schede dettagliate sui percorsi, dislivelli e relazioni di salita.
