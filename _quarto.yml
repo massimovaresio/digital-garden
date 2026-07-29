@@ -11,21 +11,27 @@ website:
   description: "My Digital Garden & PKB"
   
   navbar:
-    background: primary
+    sticky: true
+    collapse-below: md
     search: true
     left:
-      - text: "🌱 Garden"
-        file: index.qmd
-      - text: "🧠 PKB"
-        file: pkb/index.qmd
-      - text: "🥾 Escursionismo"
-        file: escursionismo/index.qmd
+      - text: "Home"
+        href: index.qmd
+      - text: "PKB"
+        href: pkb/index.qmd
+      - text: "Escursionismo"
+        href: escursionismo/index.qmd
+    right:
+      - text: "Massimo Varesio"
+        href: index.qmd
 
 format:
   html:
     theme:
-      light: [cosmo, custom.scss]
-      dark: [darkly, custom.scss]
+      light: cosmo
+      dark: darkly
+    dark-mode: true
+    css: custom.scss
     toc: true
     toc-title: "In questa nota"
     number-sections: false

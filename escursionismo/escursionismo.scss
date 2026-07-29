@@ -1,83 +1,77 @@
 /*-- scss:defaults --*/
 
-/* 1. Palette Cromatica: Verde Bosco Profondo & Accenti Salvia */
-$body-bg: #0f1c13 !default;             /* Sfondo verde pino scuro profondo */
-$body-color: #e6f4ea !default;          /* Testo principale morbido ad alto contrasto */
-$link-color: #48bb78 !default;          /* Verde salvia brillante per i collegamenti */
-$link-hover-color: #81e6d9 !default;    /* Turchese chiaro al passaggio del mouse */
-$navbar-bg: #0a140d !default;           /* Sfondo navbar scuro di fondo */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap');
 
-/* Tipografia di sistema e spaziature (Stile Hamatti.org) */
-$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !default;
-$headings-font-weight: 700 !default;
-$line-height-base: 1.75 !default;
+/* Palette Verde Bosco Luminosa */
+$escursione-bg: #15261a;             /* Verde bosco schiarito */
+$escursione-bg-nav: #0e1a12;         /* Navbar leggermente più scura dello sfondo */
+$escursione-text: #e8f5e9;           /* Testo principale chiaro e riposante */
+$escursione-accent: #66bb6a;         /* Verde foglia luminoso per accenti e titoli */
+$escursione-hover: #a5d6a7;          /* Verde salvia chiaro per l'hover */
 
 /*-- scss:rules --*/
 
-/* 2. Regole di Sovrascrittura Globale (Override per Quarto) */
 html, body {
-  background-color: #0f1c13 !important;
-  color: #e6f4ea !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: $escursione-bg !important;
+  color: $escursione-text !important;
+  font-family: 'Roboto', sans-serif;
   line-height: 1.75;
-  letter-spacing: 0.01em;
 }
 
-/* Titoli puliti, spaziosi e ad alto contrasto */
-h1, h2, h3, h4, .title {
-  color: #f0fff4 !important;
+#quarto-content {
+  background-color: $escursione-bg !important;
+}
+
+/* Titoli in Roboto Slab con verde luminoso */
+h1, h2, h3, h4, h5, h6, .title, .quarto-title {
+  font-family: 'Roboto Slab', serif !important;
+  color: $escursione-accent !important;
   font-weight: 700;
-  letter-spacing: -0.02em;
   margin-top: 1.8em;
   margin-bottom: 0.8em;
 }
 
-/* Link minimalisti */
+/* Link minimalisti verde salvia */
 a {
-  color: #48bb78 !important;
+  color: $escursione-accent !important;
   text-decoration: none;
   transition: color 0.2s ease-in-out;
 
   &:hover {
-    color: #81e6d9 !important;
+    color: $escursione-hover !important;
     text-decoration: underline;
   }
 }
 
-/* Navbar personalizzata per l'ambiente montano */
+/* Navbar bloccata e dedicata all'ambiente montano */
 .navbar {
-  background-color: #0a140d !important;
-  border-bottom: 1px solid #1c3323 !important;
+  background-color: rgba(14, 26, 18, 0.95) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(102, 187, 106, 0.25) !important;
 
   .navbar-brand, .nav-link {
-    color: #e6f4ea !important;
+    color: $escursione-text !important;
     &:hover {
-      color: #81e6d9 !important;
+      color: $escursione-hover !important;
     }
   }
 }
 
-/* Callout, Citazioni e Note Tecniche */
+/* Callout e Note Tecniche di Montagna */
 blockquote {
-  border-left: 3px solid #48bb78 !important;
-  background-color: rgba(72, 187, 120, 0.08) !important;
-  color: #cbd5e0 !important;
+  border-left: 3px solid $escursione-accent !important;
+  background-color: rgba(102, 187, 106, 0.08) !important;
+  color: $escursione-text !important;
   padding: 0.8rem 1.2rem;
   margin: 1.5rem 0;
-  border-radius: 0 4px 4px 0;
 }
 
-/* Tabelle per dati tecnici escursionistici (Dislivelli, Difficoltà, Tempi) */
+/* Tabelle per dati tecnici escursionistici */
 .table {
-  color: #e6f4ea !important;
+  color: $escursione-text !important;
   background-color: transparent !important;
   
   th, td {
-    border-color: #1c3323 !important;
+    border-color: rgba(102, 187, 106, 0.2) !important;
   }
-}
-
-/* Nasconde eventuale toggle del tema se generato da Quarto */
-.quarto-color-scheme-toggle {
-  display: none !important;
 }
