@@ -1,0 +1,10 @@
+---
+title: "Risorse grezze"
+description: "Archivio privato di link, spunti e articoli da trasformare in note atomiche."
+---
+
+## IA e informatica
+* [ ] [Titolo Risorsa / Articolo](https://link-risorsa.com) — *Breve appunto su perché è interessante o quale concetto estrarre.*
+* [ ] ...
+
+## Etologia e scienze naturali
