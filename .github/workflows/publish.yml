@@ -2,13 +2,17 @@ name: Render and Publish
 
 on:
   push:
-    branches: main
+    branches: main # Verifica che il tuo ramo sia 'main'
+
+# Concede i permessi necessari per leggere il codice e pubblicare su GitHub Pages
+permissions:
+  contents: write
+  pages: write
+  id-token: write
 
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
