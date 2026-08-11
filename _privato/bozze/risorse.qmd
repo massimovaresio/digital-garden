@@ -4,7 +4,19 @@ description: "Archivio privato di link, spunti e articoli da trasformare in note
 ---
 
 ## IA e informatica
-* [ ] [Titolo Risorsa / Articolo](https://link-risorsa.com) — *Breve appunto su perché è interessante o quale concetto estrarre.*
-* [ ] ...
+
+* https://www.geopop.it/come-rimuovere-i-metadati-dalle-foto-compresa-la-posizione-gps-per-proteggere-la-privacy/
+
+* https://sites.google.com/view/guida-sicurezza-del-telefono/sicurezza-smartphone/come-vedere-se-il-telefono-%C3%A8-sotto-controllo
+
+* https://www.analisidifesa.it/2026/08/come-vedere-se-il-telefono-e-sotto-controllo/
 
 ## Etologia e scienze naturali
+
+* https://www.mondosanita.it/news/salute/107456/la-morte-e-davvero-la-fine-il-problema-che-la-fisica-non-riesce-a-chiudere.html - articolo sul significato fisico e quantistico della morte
+
+* https://www.studenti.it/perche-pensare-tanto-manca-tempo-sul-clima-e-sbagliato-la-lezione-dalle-estinzioni.html
+
+## Neuroscienze
+
+https://www.policlinico.mi.it/news/2025-05-02/4742/contenuti-digitali-di-bassa-qualita-in-che-modo-impattano-sulle-nostre-capacita-cognitive

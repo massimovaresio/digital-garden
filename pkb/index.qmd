@@ -21,7 +21,7 @@ Sistemi complessi, intelligenza artificiale, algoritmi e cybersicurezza.
 :::
 
 ::: {.g-col-12 .g-col-md-4}
-### Scienze cognitive e della mente
+### [Scienze cognitive e della mente](neuroscienze/index.qmd)
 Neuroscienze, modelli della percezione, cognitive injection e filosofia della mente.
 :::
 
