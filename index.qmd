@@ -2,14 +2,23 @@
 title: "Il mio giardino digitale"
 ---
 
-Benvenuto nel mio spazio di pensiero. Questo Digital Garden è un ambiente dinamico in cui colleziono note atomiche, riflessioni e progetti in divenire.
+Benvenuto nel mio spazio di pensiero. Questo **Digital Garden** è un ambiente dinamico in cui colleziono note atomiche, riflessioni e progetti in divenire.
 
-Non è un blog con un ordine cronologico rigido, ma una rete ipertestuale di concetti che crescono e si connettono nel tempo.
+Non è un blog, non è un diario e tantomeno una testata giornalistica: è una rete ipertestuale di concetti che crescono e si interconnettono nel tempo.
+
+Questo è semplicemente il mio spazio personale, uno strumento per riordinare le idee, rielaborare ciò che studio e assimilare davvero le informazioni mettendo le mani in pasta.
+
+:::{.callout-warning}
+## Disclaimer per il lettore
+Qui non troverai articoli accademici, paper scientifici o verità incise sulla pietra, ma solo i miei appunti, le mie ricerche e qualche riflessione condivisa. Se in questa giungla di appunti riesci a trovare qualcosa di utile per te, ne sono davvero felice. Ma per favore, segui la **regola d'oro**: io mi impegnerò a citare le fonti, ma tu verifica sempre in autonomia prima di usare o divulgare questi contenuti. Declino formalmente ogni responsabilità per figuracce in pubblico, esami falliti o brutti voti a scuola!
+:::
+
+---
 
 ## 🧭 Mappa di navigazione
 
-* **[Base di conoscenza (PKB)](pkb/index.qmd)**  
-  Il nucleo centrale: un’unica trama organica tra informatica/IA, scienze cognitive ed etologia.
+* **[Personal knowledge base (PKB)](/public/pkb/index.qmd)**  
+  Il nucleo centrale: un’unica trama organica di contenuti tra informatica/IA, scienze cognitive, scienze naturali ed etologia.
 
-* **[Escursionismo e montagna](escursionismo/index.qmd)**  
-  Relazioni di salita, itinerari, tracce ed esperienze in alta quota.
+* **[Escursionismo e montagna](/public/escursionismo/index.qmd)**  
+  Itinerari, tracce ed esperienze in alta quota.

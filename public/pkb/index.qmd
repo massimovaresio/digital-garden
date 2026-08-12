@@ -1,0 +1,40 @@
+---
+title: "Personal Knowledge Base"
+---
+
+Benvenuto nella mia **Personal Knowledge Base (PKB)**. 📖
+
+A differenza di un archivio statico, questo spazio è concepito come una **Map of Content (MOC)** dinamica: un punto d'incontro ipertestuale in cui la teoria dell'informazione, la natura e le scienze della mente dialogano tra loro.
+
+Tutte le note qui contenute seguono la filosofia delle *note atomiche* (un concetto chiave per singola pagina) e sono in continua evoluzione e contaminazione reciproca.
+
+---
+
+## Le macro-aree di interesse
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+### Informatica e IA
+Sistemi complessi, intelligenza artificiale, algoritmi e cybersicurezza.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### [Scienze cognitive e della mente](neuroscienze/index.qmd)
+Neuroscienze, modelli della percezione, cognitive injection e filosofia della mente.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Scienze naturali ed etologia
+Comportamento animale, intelligenza di sciame e dinamiche evolutive.
+:::
+
+:::
+
+---
+
+Il vero valore che ricerco con la scrittura di questo giardino digitale risiede nel trovare punti di convergenza e ponti interdisciplinari.
+
+:::{.callout-note}
+Questo spazio è in continua evoluzione e riflette un processo di apprendimento costante. Trattandosi di un cantiere aperto, potresti imbatterti in alcune note ancora incomplete o in fase di prima stesura: sono idee in lavorazione che integrerò e consoliderò progressivamente nel tempo.
+:::

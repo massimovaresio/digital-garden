@@ -2,9 +2,11 @@ project:
   type: website
   output-dir: _site
   render:
-    - "index.qmd"
-    - "pkb/**"
-    - "escursionismo/**"
+    - index.qmd
+    - public/pkb/
+    - public/escursionismo/
+  resources:
+    - public/assets/    
 
 website:
   title: "Massimo Varesio"
@@ -22,9 +24,19 @@ website:
       - text: "Home"
         href: index.qmd 
       - text: "PKB"
-        href: pkb/index.qmd
+        href: public/pkb/index.qmd
       - text: "Escursionismo"
-        href: escursionismo/index.qmd 
+        href: public/escursionismo/index.qmd
+
+  # footer globale
+  page-footer:
+    left: "© 2026 Massimo Varesio"
+    center: |
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">
+        <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;">
+      </a>
+    right: "Rilasciato sotto licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it)"
+    border: true      
 
 format:
   html:
@@ -35,5 +47,7 @@ format:
     toc: true
     toc-title: "In questa nota"
     number-sections: false
-    code-fold: true
-    html-math-method: katex
+    code-fold: true          # Nasconde il codice lungo lasciando un bottone per espanderlo
+    code-copy: true          # Aggiunge il pulsante "Copia" su ogni blocco di codice
+    lightbox: true           # Ingrandimento interattivo delle immagini/schemi
+    html-math-method: katex  # Rendering matematico/scientifico veloce

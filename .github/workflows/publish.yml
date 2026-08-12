@@ -2,7 +2,7 @@ name: Render and Publish
 
 on:
   push:
-    branches: main # Verifica che il tuo ramo sia 'main'
+    branches: main # Verifica che il tuo ramo sia 'main' e attiva il server Github Actions
 
 # Concede i permessi necessari per leggere il codice e pubblicare su GitHub Pages
 permissions:
@@ -15,13 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4 # Scarica il codice dal ramo main
 
       - name: Set up Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
+        uses: quarto-dev/quarto-actions/setup@v2 # Installa l'ultima versione di Quarto sul server
 
       - name: Render and Publish to GitHub Pages
-        uses: quarto-dev/quarto-actions/publish@v2
+        uses: quarto-dev/quarto-actions/publish@v2 # Esegue 'quarto publish gh-pages'
         with:
           target: gh-pages
         env:

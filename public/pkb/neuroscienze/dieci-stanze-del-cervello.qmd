@@ -1,8 +1,9 @@
 ---
 title: "Le dieci stanze del cervello"
-description: "Sintesi e riflessioni sui 10 sistemi funzionali del cervello umano, dal saggio di Marc Dingman"
+description: "Sintesi e riflessioni sui 10 sistemi funzionali del cervello umano, dal saggio di Marc Dingman."
 date: 2026-08-11
 categories: [libri, saggi, neuroscienze]
+image: /public/assets/images/dieci-stanze-cervello.png
 ---
 
 :::{.callout-note}
@@ -18,14 +19,14 @@ In questo trattato esploreremo la geografia del cervello, la sua chimica, il con
 
 ## 1. La mappatura delle funzioni cerebrali
 
+![Mappa anatomica sintetica delle strutture cerebrali](/public/assets/images/dieci-stanze-cervello.png){#fig-stanze-cervello fig-align="center" width="85%"}
+
 A livello macroscopico, la corteccia cerebrale è suddivisa in due emisferi e quattro lobi principali, ognuno specializzato ma costantemente interconnesso con gli altri:
 
 * **Lobo frontale:** sede delle funzioni esecutive (pianificazione, decision-making, controllo degli impulsi), della corteccia motoria primaria e dell'area di Broca (produzione del linguaggio).
 * **Lobo parietale:** contiene la corteccia somatosensoriale, responsabile dell'elaborazione di tatto, temperatura, dolore e dell'integrazione spaziale del corpo.
 * **Lobo occipitale:** situato nella parte posteriore, è dedicato all'elaborazione primaria e secondaria degli stimoli visivi.
 * **Lobo temporale:** gestisce l'elaborazione uditiva, la comprensione del linguaggio (area di Wernicke) e ospita al suo interno strutture chiave per la memoria a lungo termine.
-
----
 
 ## 2. La rete elettrochimica: sinapsi e neurotrasmettitori
 
@@ -35,8 +36,6 @@ La comunicazione all'interno del cervello avviene tramite un linguaggio **elettr
 2. **La fessura sinaptica:** l'impulso elettrico non può "saltare" direttamente al neurone successivo. Raggiunta la fine dell'assone, provoca il rilascio di messaggeri chimici (i **neurotrasmettitori**) nella fessura sinaptica (uno spazio di pochi nanometri).
 3. **I recettori:** i neurotrasmettitori si legano a recettori specifici sulla membrana del neurone postsinaptico (meccanismo chiave-serratura), generando un segnale che può essere **eccitatorio** (aumenta le probabilità di un nuovo potenziale d'azione) o **inibitorio** (riduce tali probabilità).
 
----
-
 ## 3. Centri sottocorticali e sistema limbico
 
 Oltre alla corteccia, le funzioni vitali ed emotive dipendono da strutture profonde:
@@ -45,8 +44,6 @@ Oltre alla corteccia, le funzioni vitali ed emotive dipendono da strutture profo
 * **Ippocampo:** struttura a forma di cavalluccio marino essenziale per la consolidazione dei ricordi dichiarativi a breve termine in memoria a lungo termine e per la navigazione spaziale.
 * **Amigdala:** il centro di rilevamento delle minacce e di elaborazione della paura. Valuta rapidamente la rilevanza emotiva degli stimoli e attiva le risposte di sopravvivenza.
 * **Nucleo accumbens:** hub del sistema di ricompensa e motivazione. Traduce lo stimolo motivazionale (dopaminergico) in azione motoria.
-
----
 
 ## 4. La chimica del cervello: i principali messaggeri
 
@@ -63,8 +60,6 @@ Come evidenzia Dingman, ridurre un neurotrasmettitore a una singola etichetta em
 | **Glutammato** | Eccitazione neuronale | Facilita la trasmissione e la plasticità sinaptica. |
 | **Endorfine** | Analgesia, Piacere reale | Modulazione del dolore e piacere edonico (*Liking*). |
 
----
-
 ## 5. La plasticità cerebrale: l'architettura dinamica del cervello
 
 Un concetto cardine per comprendere il cervello è la **neuroplasticità**: la capacità del sistema nervoso di modificare la propria struttura e il proprio funzionamento in risposta all'esperienza, all'apprendimento, all'ambiente o a un danno traumatico. 
@@ -78,8 +73,6 @@ Il cervello non è un hardware rigido, ma una rete in costante rimodellamento. A
 :::
 
 La plasticità dimostra che l'architettura cerebrale è dinamica: ogni nuova abilità appresa, ogni abitudine cambiata o informazione memorizzata altera fisicamente la mappa delle connessioni sinaptiche.
-
----
 
 ## 6. Il funzionamento delle 10 "stanze" del cervello
 
@@ -123,8 +116,6 @@ La visione è un processo di ricostruzione attiva. La luce colpisce i fotorecett
 
 * **via ventrale (il "cosa"):** Corre verso il lobo temporale per identificare gli oggetti e i volti.
 * **via dorsale (il "dove/come"):** Corre verso il lobo parietale per analizzare la posizione, il movimento e lo spazio tridimensionale, permettendo l'interazione motoria con l'oggetto.
-
----
 
 ## 7. Considerazioni personali
 

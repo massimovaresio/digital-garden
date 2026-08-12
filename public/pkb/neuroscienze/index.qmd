@@ -1,0 +1,17 @@
+---
+title: "Neuroscienze"
+listing:
+  contents: "*.qmd"     # Legge solo le note presenti in questa specifica cartella
+  type: default         # Layout stile blog/journal (con data, titolo, estratto e tag)
+  sort: "date desc"
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  fields: [image,date, title, description, categories, reading-time]
+---
+
+Benvenuto nel dominio delle **Neuroscienze**. 🧠
+
+In questa sezione raccolgo le note atomiche, le schede di lettura e le riflessioni sui meccanismi neurobiologici della mente, con un occhio sempre rivolto ai parallelismi con l'informatica, l'intelligenza artificiale e le scienze naturali.
+
+---
