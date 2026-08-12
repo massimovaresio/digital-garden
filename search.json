@@ -1,114 +1,107 @@
 [
   {
-    "objectID": "pkb/neuroscienze/index.html",
-    "href": "pkb/neuroscienze/index.html",
-    "title": "Neuroscienze e scienze della mente",
+    "objectID": "public/escursionismo/index.html",
+    "href": "public/escursionismo/index.html",
+    "title": "Escursionismo e montagna",
     "section": "",
-    "text": "Benvenuto nel dominio delle Neuroscienze. In questa sezione raccolgo le note atomiche, le schede di lettura e le riflessioni sui meccanismi neurobiologici della mente, con un occhio sempre rivolto ai paralleli con l’Intelligenza Artificiale e il comportamento.\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nLe dieci stanze del cervello\n\n\n\nlibri\n\nsaggi\n\nneuroscienze\n\n\n\nSintesi e riflessioni sui 10 sistemi funzionali del cervello umano, dal saggio di Marc Dingman\n\n\n\n\n\nAug 11, 2026\n\n9 min\n\n\n\n\nNo matching items"
+    "text": "Benvenuto nel mio diario d’alta quota. 🏔\nIn questa sezione raccolgo il mio curriculum escursionistico e, per alcuni itinerari, anche qualche dettaglio tecnico sui percorsi e le tracce GPX."
   },
   {
-    "objectID": "pkb/index.html",
-    "href": "pkb/index.html",
-    "title": "Personal Knowledge Base",
+    "objectID": "public/escursionismo/index.html#curriculum-escursionistico",
+    "href": "public/escursionismo/index.html#curriculum-escursionistico",
+    "title": "Escursionismo e montagna",
+    "section": "Curriculum escursionistico",
+    "text": "Curriculum escursionistico\nTabella."
+  },
+  {
+    "objectID": "public/pkb/neuroscienze/index.html",
+    "href": "public/pkb/neuroscienze/index.html",
+    "title": "Neuroscienze",
     "section": "",
-    "text": "Benvenuto nella mia Personal Knowledge Base (PKB).\nA differenza di un archivio statico, questo spazio è concepito come una Map of Content (MOC) dinamica: un punto d’incontro ipertestuale in cui la teoria dell’informazione, la biologia e le scienze della mente dialogano tra loro.\nTutte le note qui contenute seguono la filosofia delle note atomiche (un concetto chiave per singola pagina) e sono in continua evoluzione e contaminazione reciproca."
-  },
-  {
-    "objectID": "pkb/index.html#le-macro-aree",
-    "href": "pkb/index.html#le-macro-aree",
-    "title": "Personal Knowledge Base",
-    "section": "Le Macro-aree",
-    "text": "Le Macro-aree\n\n\nInformatica e IA\nSistemi complessi, intelligenza artificiale, algoritmi e cybersicurezza.\n\n\nScienze cognitive e della mente\nNeuroscienze, modelli della percezione, cognitive injection e filosofia della mente.\n\n\nEtologia e sistemi complessi\nComportamento animale, intelligenza di sciame e dinamiche evolutive."
-  },
-  {
-    "objectID": "pkb/index.html#punti-di-convergenza-e-cross-links",
-    "href": "pkb/index.html#punti-di-convergenza-e-cross-links",
-    "title": "Personal Knowledge Base",
-    "section": "Punti di convergenza e cross-links",
-    "text": "Punti di convergenza e cross-links\nIl vero valore di questo giardino risiede nei ponti interdisciplinari. Alcuni filoni di ricerca trasversali che guideranno la creazione delle note:\n\nNeuro-IA e bioinformatica: come le strutture biologiche e neurali ispirano nuovi modelli di apprendimento automatico.\nEtologia computazionale: modellizzazione matematica, algoritmi di sciame e tracciamento dei comportamenti animali.\nCognizione e sicurezza: informazione, modelli mentali e vulnerabilità nei sistemi complessi.\n\n\nNota: Questo spazio è in continuo sviluppo. Le note contrassegnate con 🌱 sono allo stato di germoglio, quelle con 🌿 sono strutturate, mentre quelle con 🌳 sono consolidate."
+    "text": "Benvenuto nel dominio delle Neuroscienze. 🧠\nIn questa sezione raccolgo le note atomiche, le schede di lettura e le riflessioni sui meccanismi neurobiologici della mente, con un occhio sempre rivolto ai parallelismi con l’informatica, l’intelligenza artificiale e le scienze naturali.\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nLe dieci stanze del cervello\n\n\n\nlibri\n\nsaggi\n\nneuroscienze\n\n\n\nSintesi e riflessioni sui 10 sistemi funzionali del cervello umano, dal saggio di Marc Dingman.\n\n\n\n\n\nAug 11, 2026\n\n9 min\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Il mio giardino digitale",
     "section": "",
-    "text": "Benvenuto nel mio spazio di pensiero. Questo Digital Garden è un ambiente dinamico in cui colleziono note atomiche, riflessioni e progetti in divenire.\nNon è un blog con un ordine cronologico rigido, ma una rete ipertestuale di concetti che crescono e si connettono nel tempo."
+    "text": "Benvenuto nel mio spazio di pensiero. Questo Digital Garden è un ambiente dinamico in cui colleziono note atomiche, riflessioni e progetti in divenire.\nNon è un blog, non è un diario e tantomeno una testata giornalistica: è una rete ipertestuale di concetti che crescono e si interconnettono nel tempo.\nQuesto è semplicemente il mio spazio personale, uno strumento per riordinare le idee, rielaborare ciò che studio e assimilare davvero le informazioni mettendo le mani in pasta."
   },
   {
     "objectID": "index.html#mappa-di-navigazione",
     "href": "index.html#mappa-di-navigazione",
     "title": "Il mio giardino digitale",
     "section": "🧭 Mappa di navigazione",
-    "text": "🧭 Mappa di navigazione\n\nBase di conoscenza (PKB)\nIl nucleo centrale: un’unica trama organica tra informatica/IA, scienze cognitive ed etologia.\nEscursionismo e montagna\nRelazioni di salita, itinerari, tracce ed esperienze in alta quota."
+    "text": "🧭 Mappa di navigazione\n\nPersonal knowledge base (PKB)\nIl nucleo centrale: un’unica trama organica di contenuti tra informatica/IA, scienze cognitive, scienze naturali ed etologia.\nEscursionismo e montagna\nItinerari, tracce ed esperienze in alta quota."
   },
   {
-    "objectID": "pkb/neuroscienze/dieci-stanze-del-cervello.html",
-    "href": "pkb/neuroscienze/dieci-stanze-del-cervello.html",
+    "objectID": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html",
+    "href": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html",
     "title": "Le dieci stanze del cervello",
     "section": "",
     "text": "NoteNota di lettura\n\n\n\nQuesta relazione raccoglie gli appunti e le schematizzazioni tratte dalla lettura del saggio “Le dieci stanze del cervello” di Marc Dingman, integrati con nozioni di anatomia e fisiologia del sistema nervoso.\nIl cervello umano è spesso paragonato a una macchina o a un computer. Tuttavia, nel suo libro “Le dieci stanze del cervello”, il neuroscienziato Marc Dingman adotta una metafora più intima e architetturale: la mente come una casa complessa articolata in diverse “stanze”, ognuna gestita da specifici circuiti ed esperienziale.\nIn questo trattato esploreremo la geografia del cervello, la sua chimica, il concetto chiave di plasticità neurale e i meccanismi biologici attraverso cui operano le dieci funzioni fondamentali analizzate da Dingman."
   },
   {
-    "objectID": "pkb/neuroscienze/dieci-stanze-del-cervello.html#la-mappatura-delle-funzioni-cerebrali",
-    "href": "pkb/neuroscienze/dieci-stanze-del-cervello.html#la-mappatura-delle-funzioni-cerebrali",
+    "objectID": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#la-mappatura-delle-funzioni-cerebrali",
+    "href": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#la-mappatura-delle-funzioni-cerebrali",
     "title": "Le dieci stanze del cervello",
     "section": "1. La mappatura delle funzioni cerebrali",
-    "text": "1. La mappatura delle funzioni cerebrali\nA livello macroscopico, la corteccia cerebrale è suddivisa in due emisferi e quattro lobi principali, ognuno specializzato ma costantemente interconnesso con gli altri:\n\nLobo frontale: sede delle funzioni esecutive (pianificazione, decision-making, controllo degli impulsi), della corteccia motoria primaria e dell’area di Broca (produzione del linguaggio).\nLobo parietale: contiene la corteccia somatosensoriale, responsabile dell’elaborazione di tatto, temperatura, dolore e dell’integrazione spaziale del corpo.\nLobo occipitale: situato nella parte posteriore, è dedicato all’elaborazione primaria e secondaria degli stimoli visivi.\nLobo temporale: gestisce l’elaborazione uditiva, la comprensione del linguaggio (area di Wernicke) e ospita al suo interno strutture chiave per la memoria a lungo termine."
+    "text": "1. La mappatura delle funzioni cerebrali\n\n\n\n\n\n\nFigure 1: Mappa anatomica sintetica delle strutture cerebrali\n\n\n\nA livello macroscopico, la corteccia cerebrale è suddivisa in due emisferi e quattro lobi principali, ognuno specializzato ma costantemente interconnesso con gli altri:\n\nLobo frontale: sede delle funzioni esecutive (pianificazione, decision-making, controllo degli impulsi), della corteccia motoria primaria e dell’area di Broca (produzione del linguaggio).\nLobo parietale: contiene la corteccia somatosensoriale, responsabile dell’elaborazione di tatto, temperatura, dolore e dell’integrazione spaziale del corpo.\nLobo occipitale: situato nella parte posteriore, è dedicato all’elaborazione primaria e secondaria degli stimoli visivi.\nLobo temporale: gestisce l’elaborazione uditiva, la comprensione del linguaggio (area di Wernicke) e ospita al suo interno strutture chiave per la memoria a lungo termine."
   },
   {
-    "objectID": "pkb/neuroscienze/dieci-stanze-del-cervello.html#la-rete-elettrochimica-sinapsi-e-neurotrasmettitori",
-    "href": "pkb/neuroscienze/dieci-stanze-del-cervello.html#la-rete-elettrochimica-sinapsi-e-neurotrasmettitori",
+    "objectID": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#la-rete-elettrochimica-sinapsi-e-neurotrasmettitori",
+    "href": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#la-rete-elettrochimica-sinapsi-e-neurotrasmettitori",
     "title": "Le dieci stanze del cervello",
     "section": "2. La rete elettrochimica: sinapsi e neurotrasmettitori",
     "text": "2. La rete elettrochimica: sinapsi e neurotrasmettitori\nLa comunicazione all’interno del cervello avviene tramite un linguaggio elettrochimico.\n\nL’impulso elettrico: il neurone riceve segnali attraverso i dendriti. Quando la somma dei segnali supera una determinata soglia, si genera un potenziale d’azione che viaggia lungo l’assone fino al terminale presinaptico.\nLa fessura sinaptica: l’impulso elettrico non può “saltare” direttamente al neurone successivo. Raggiunta la fine dell’assone, provoca il rilascio di messaggeri chimici (i neurotrasmettitori) nella fessura sinaptica (uno spazio di pochi nanometri).\nI recettori: i neurotrasmettitori si legano a recettori specifici sulla membrana del neurone postsinaptico (meccanismo chiave-serratura), generando un segnale che può essere eccitatorio (aumenta le probabilità di un nuovo potenziale d’azione) o inibitorio (riduce tali probabilità)."
   },
   {
-    "objectID": "pkb/neuroscienze/dieci-stanze-del-cervello.html#centri-sottocorticali-e-sistema-limbico",
-    "href": "pkb/neuroscienze/dieci-stanze-del-cervello.html#centri-sottocorticali-e-sistema-limbico",
+    "objectID": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#centri-sottocorticali-e-sistema-limbico",
+    "href": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#centri-sottocorticali-e-sistema-limbico",
     "title": "Le dieci stanze del cervello",
     "section": "3. Centri sottocorticali e sistema limbico",
     "text": "3. Centri sottocorticali e sistema limbico\nOltre alla corteccia, le funzioni vitali ed emotive dipendono da strutture profonde:\n\nTalamo: il “centralino” sensoriale del cervello. Riceve e smista quasi tutti gli input sensoriali (tranne l’olfatto) verso le rispettive aree corticali.\nIppocampo: struttura a forma di cavalluccio marino essenziale per la consolidazione dei ricordi dichiarativi a breve termine in memoria a lungo termine e per la navigazione spaziale.\nAmigdala: il centro di rilevamento delle minacce e di elaborazione della paura. Valuta rapidamente la rilevanza emotiva degli stimoli e attiva le risposte di sopravvivenza.\nNucleo accumbens: hub del sistema di ricompensa e motivazione. Traduce lo stimolo motivazionale (dopaminergico) in azione motoria."
   },
   {
-    "objectID": "pkb/neuroscienze/dieci-stanze-del-cervello.html#la-chimica-del-cervello-i-principali-messaggeri",
-    "href": "pkb/neuroscienze/dieci-stanze-del-cervello.html#la-chimica-del-cervello-i-principali-messaggeri",
+    "objectID": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#la-chimica-del-cervello-i-principali-messaggeri",
+    "href": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#la-chimica-del-cervello-i-principali-messaggeri",
     "title": "Le dieci stanze del cervello",
     "section": "4. La chimica del cervello: i principali messaggeri",
     "text": "4. La chimica del cervello: i principali messaggeri\nCome evidenzia Dingman, ridurre un neurotrasmettitore a una singola etichetta emotiva è un errore; ognuno opera all’interno di complessi circuiti:\n\n\n\n\n\n\n\n\nNeurotrasmettitore / Ormone\nFunzioni Prevalenti\nMeccanismo Principale\n\n\n\n\nDopamina\nAnticipazione, Motivazione, Apprendimento\nSegnala l’errore di predizione della ricompensa (Wanting).\n\n\nSerotonina\nUmore, Sonno, Status\nPromuove la stabilità emotiva e la percezione di sicurezza.\n\n\nOssitocina\nLegami sociali, Empatia\nInibisce l’amigdala e riduce lo stress da sfiducia.\n\n\nAdrenalina\nRisposta immediata di Attacco o Fuga\nAttivazione simpatica istantanea (cardiovascolare e respiratoria).\n\n\nCortisolo\nGestione dello stress a medio/lungo termine\nMobilitazione di glucosio tramite l’asse HPA.\n\n\nGABA\nInibizione neuronale\nFrena l’ipereccitabilità del sistema nervoso.\n\n\nGlutammato\nEccitazione neuronale\nFacilita la trasmissione e la plasticità sinaptica.\n\n\nEndorfine\nAnalgesia, Piacere reale\nModulazione del dolore e piacere edonico (Liking)."
   },
   {
-    "objectID": "pkb/neuroscienze/dieci-stanze-del-cervello.html#la-plasticità-cerebrale-larchitettura-dinamica-del-cervello",
-    "href": "pkb/neuroscienze/dieci-stanze-del-cervello.html#la-plasticità-cerebrale-larchitettura-dinamica-del-cervello",
+    "objectID": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#la-plasticità-cerebrale-larchitettura-dinamica-del-cervello",
+    "href": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#la-plasticità-cerebrale-larchitettura-dinamica-del-cervello",
     "title": "Le dieci stanze del cervello",
     "section": "5. La plasticità cerebrale: l’architettura dinamica del cervello",
     "text": "5. La plasticità cerebrale: l’architettura dinamica del cervello\nUn concetto cardine per comprendere il cervello è la neuroplasticità: la capacità del sistema nervoso di modificare la propria struttura e il proprio funzionamento in risposta all’esperienza, all’apprendimento, all’ambiente o a un danno traumatico.\nIl cervello non è un hardware rigido, ma una rete in costante rimodellamento. A livello cellulare, la plasticità si basa sul principio enunciato da Donald Hebb: “I neuroni che si attivano insieme, si collegano insieme”.\n\n\n\n\n\n\nTipPrincipi di plasticità sinaptica\n\n\n\n\nPotenziamento a lungo termine (LTP): quando due neuroni comunicano frequentemente, la sinapsi tra di loro si rafforza: aumentano i recettori postsinaptici e la quantità di neurotrasmettitore rilasciata. Questo meccanismo costituisce la base biologica della memoria e dell’apprendimento.\nDepressione a lungo termine (LTD): al contrario, le connessioni poco utilizzate si indeboliscono o vengono eliminate (processo di pruning o potatura sinaptica), ottimizzando l’efficienza della rete.\n\n\n\nLa plasticità dimostra che l’architettura cerebrale è dinamica: ogni nuova abilità appresa, ogni abitudine cambiata o informazione memorizzata altera fisicamente la mappa delle connessioni sinaptiche."
   },
   {
-    "objectID": "pkb/neuroscienze/dieci-stanze-del-cervello.html#il-funzionamento-delle-10-stanze-del-cervello",
-    "href": "pkb/neuroscienze/dieci-stanze-del-cervello.html#il-funzionamento-delle-10-stanze-del-cervello",
+    "objectID": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#il-funzionamento-delle-10-stanze-del-cervello",
+    "href": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#il-funzionamento-delle-10-stanze-del-cervello",
     "title": "Le dieci stanze del cervello",
     "section": "6. Il funzionamento delle 10 “stanze” del cervello",
     "text": "6. Il funzionamento delle 10 “stanze” del cervello\nMarc Dingman analizza dieci fenomeni fondamentali, spiegando per ciascuno i complessi meccanismi fisiologici e neurali sottostanti.\n\nI. Paura\nLa risposta alla paura è un circuito di sopravvivenza rapido. L’informazione sensoriale arriva al talamo, che invia una traccia rapida ma imprecisa direttamente all’amigdala (la via breve o “subcorticale”). L’amigdala valuta istantaneamente la minaccia e attiva due canali: il sistema nervoso simpatico (che rilascia adrenalina tramite la midollare del surrene per la reazione immediata) e l’asse HPA (Ipotalamo-Ipofisi-Surrene, che rilascia cortisolo per sostenere l’energia). Solo successivamente la via lenta (attraverso la corteccia visiva o uditiva) analizza nel dettaglio lo stimolo, confermando l’allarme o disattivando l’amigdala.\n\n\nII. Memoria\nLa formazione dei ricordi non avviene in un unico luogo, ma richiede la cooperazione tra l’ippocampo e la corteccia cerebrale. Quando viviamo un’esperienza, l’ippocampo agisce come un “indice” temporaneo, legando insieme le varie componenti sensoriali ed emotive distribuite nella corteccia. Attraverso il processo di consolidamento (che avviene in gran parte durante il sonno), l’ippocampo riattiva ripetutamente queste reti corticali fino a quando le connessioni dirette tra neuroni corticali diventano autonome. A quel punto, il ricordo a lungo termine è archiviato nella corteccia e non dipende più dall’ippocampo.\n\n\nIII. Sonno\nIl sonno è regolato dall’interazione tra due meccanismi: l’omeostasi del sonno (l’accumulo progressivo di adenosina nel cervello durante la veglia, che genera la “pressione” a dormire) e il ritmo circadiano gestito dal nucleo soprachiasmatico dell’ipotalamo. Il sonno si divide in fasi NREM (in cui le onde cerebrali rallentano, favorendo il recupero fisico e il consolidamento della memoria dichiarativa) e fasi REM (caratterizzate da paralisi muscolare, sogni vividi e consolidamento emotivo/procedurale). Durante il sonno profondo si attiva inoltre il sistema glinfatico, che drena le tossine metaboliche accumulate durante il giorno.\n\n\nIV. Piacere e ricompensa\nLa ricompensa poggia sulla via dopaminergica mesolimbica. Quando anticipiamo o sperimentiamo uno stimolo gratificante, le cellule dell’Area Tegmentale Ventrale (VTA)rilasciano dopamina nel Nucleo Accumbens. Questo circuito non genera direttamente la sensazione edonica di piacere, ma codifica l’errore di predizione della ricompensa e aziona la spinta motivazionale (Wanting). Il piacere effettivo e istantaneo (Liking) è invece gestito dal rilascio di oppioidi ed endocannabinoidi endogeni in specifiche sub-regioni chiamate “hotspot edonici”.\n\n\nV. Dolore\nIl dolore non è la mera registrazione passiva di un danno, ma un’esperienza complessa generata dal cervello. I recettori periferici (nocicettori) inviano segnali al midollo spinale e da lì al talamo. Da qui l’informazione si ramifica nella matrice del dolore: la corteccia somatosensoriale definisce la localizzazione e l’intensità del danno, mentre la corteccia cingolata anteriore e l’insula elaborano la componente emotiva e sgradevole del dolore. Il cervello può anche modulare o bloccare i segnali dolorosi in arrivo attraverso vie discendenti che rilasciano endorfine.\n\n\nVI. Attenzione\nL’attenzione funziona come un filtro selettivo gestito dall’interazione di due reti principali:\n\nRete dorsale frontoparietale (Top-Down): è guidata dalla volontà e dagli obiettivi interni. La corteccia prefrontale seleziona consapevolmente su quale stimolo concentrare le risorse analitiche.\nRete ventrale frontoparietale (Bottom-Up): è un sistema d’interruzione automatico. Quando nell’ambiente compare uno stimolo imprevisto, saliente o potenzialmente pericoloso, questa rete cattura istantaneamente l’attenzione, spostando il focus indipendentemente dalla volontà.\n\n\n\nVII. Linguaggio\nL’elaborazione del linguaggio umano si basa sul lavoro coordinato di due macro-aree connesse dal fascicolo arcuato:\n\nArea di Wernicke (Lobo temporale): è preposta alla decodifica e comprensione del linguaggio. Analizza i suoni o i segni grafici e vi associa il corrispondente significato semantico.\nArea di Broca (Lobo frontale): è preposta alla programmazione e produzione del linguaggio. Organizza la sintassi e invia le istruzioni motorie alla corteccia motoria per muovere lingua, labbra e corde vocali.\n\n\n\nVIII. Movimento\nL’esecuzione di un movimento volontario inizia con la pianificazione nelle aree motorie della corteccia prefrontale e premotoria. L’intenzione viene inviata ai gangli della base, un circuito di controllo che funziona come un cancello: seleziona il programma motorio desiderato ed inibisce i movimenti parassiti involontari. Il segnale passa poi alla corteccia motoria primaria, che invia l’impulso lungo i motoneuroni verso i muscoli. Contemporaneamente, il cervelletto riceve una copia del comando motorio e la confronta in tempo reale con i dati sensoriali di ritorno, apportando micro-correzioni per garantire precisione, equilibrio e fluidità.\n\n\nIX. Tristezza\nLa tristezza e i disturbi dell’umore deriverebbero da una disfunzione nei circuiti di regolazione emotiva. Nei soggetti depressi si osserva un’alterazione nella connettività tra la corteccia prefrontale dorsolaterale (che fatica a esercitare un controllo inibitorio) e il sistema limbico (in particolare l’amigdala e la corteccia cingolata subgenuale, che risultano iperattive). Questa de-sincronizzazione si riflette su sbilanciamenti dei sistemi monoaminergici (serotonina, noradrenalina e dopamina) e su una ridotta neuroplasticità legate a bassi livelli di fattori neurotrofici (BDNF).\n\n\nX. Visione\nLa visione è un processo di ricostruzione attiva. La luce colpisce i fotorecettori della retina, che convertono i fotoni in impulsi elettrici trasmessi tramite il nervo ottico al corpo genicolato laterale del talamo e da qui alla corteccia visiva primaria (V1) nel lobo occipitale. Qui l’immagine viene decomposta in elementi primari (orientamento delle linee, contrasto). L’informazione viene poi elaborata lungo due vie distinte:\n\nvia ventrale (il “cosa”): Corre verso il lobo temporale per identificare gli oggetti e i volti.\nvia dorsale (il “dove/come”): Corre verso il lobo parietale per analizzare la posizione, il movimento e lo spazio tridimensionale, permettendo l’interazione motoria con l’oggetto."
   },
   {
-    "objectID": "pkb/neuroscienze/dieci-stanze-del-cervello.html#considerazioni-personali",
-    "href": "pkb/neuroscienze/dieci-stanze-del-cervello.html#considerazioni-personali",
+    "objectID": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#considerazioni-personali",
+    "href": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html#considerazioni-personali",
     "title": "Le dieci stanze del cervello",
     "section": "7. Considerazioni personali",
     "text": "7. Considerazioni personali\nHo iniziato la lettura de “Le dieci stanze del cervello” con l’intenzione di comprendere meglio i meccanismi biologici alla base dei pensieri e delle emozioni, ma ne ho ricavato un’ispirazione molto più profonda. Studiare il cervello si è rivelato un’impresa priva di confini: più si scava nei suoi circuiti, più ci si rende conto che ci sarà sempre un nuovo livello di complessità da esplorare, ed è proprio questo suo fascino inesauribile ad avermi catturato.\n\nPer molti versi, il nostro cervello coincide con la nostra stessa identità. Quale modo migliore per comprendere chi siamo — e dare un senso a ciò che ci muove — se non imparando a conoscere l’organo che dà origine alla nostra personalità?\n\nVanno i miei sinceri complimenti all’autore Marc Dingman per la straordinaria semplicità con cui riesce a guidare il lettore attraverso temi complessi, arricchendo ogni spiegazione con riflessioni ed esempi tratti dalla vita reale."
   },
   {
-    "objectID": "escursionismo/index.html",
-    "href": "escursionismo/index.html",
-    "title": "Escursionismo e montagna",
+    "objectID": "public/pkb/index.html",
+    "href": "public/pkb/index.html",
+    "title": "Personal Knowledge Base",
     "section": "",
-    "text": "Benvenuto nel mio diario d’alta quota. In questa sezione raccolgo il mio curriculum escursionistico, le relazioni delle salite, i dettagli tecnici sui percorsi e le tracce GPX."
+    "text": "Benvenuto nella mia Personal Knowledge Base (PKB). 📖\nA differenza di un archivio statico, questo spazio è concepito come una Map of Content (MOC) dinamica: un punto d’incontro ipertestuale in cui la teoria dell’informazione, la natura e le scienze della mente dialogano tra loro.\nTutte le note qui contenute seguono la filosofia delle note atomiche (un concetto chiave per singola pagina) e sono in continua evoluzione e contaminazione reciproca."
   },
   {
-    "objectID": "escursionismo/index.html#itinerari-e-percorsi",
-    "href": "escursionismo/index.html#itinerari-e-percorsi",
-    "title": "Escursionismo e montagna",
-    "section": "Itinerari e percorsi",
-    "text": "Itinerari e percorsi\n\nItinerari\nSchede dettagliate sui percorsi, dislivelli e relazioni di salita."
+    "objectID": "public/pkb/index.html#le-macro-aree-di-interesse",
+    "href": "public/pkb/index.html#le-macro-aree-di-interesse",
+    "title": "Personal Knowledge Base",
+    "section": "Le macro-aree di interesse",
+    "text": "Le macro-aree di interesse\n\n\nInformatica e IA\nSistemi complessi, intelligenza artificiale, algoritmi e cybersicurezza.\n\n\nScienze cognitive e della mente\nNeuroscienze, modelli della percezione, cognitive injection e filosofia della mente.\n\n\nScienze naturali ed etologia\nComportamento animale, intelligenza di sciame e dinamiche evolutive.\n\n\n\nIl vero valore che ricerco con la scrittura di questo giardino digitale risiede nel trovare punti di convergenza e ponti interdisciplinari.\n\n\n\n\n\n\nNote\n\n\n\nQuesto spazio è in continua evoluzione e riflette un processo di apprendimento costante. Trattandosi di un cantiere aperto, potresti imbatterti in alcune note ancora incomplete o in fase di prima stesura: sono idee in lavorazione che integrerò e consoliderò progressivamente nel tempo."
   }
 ]
