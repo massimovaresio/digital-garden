@@ -5,6 +5,7 @@
   "customizations": {
     "vscode": {
       "extensions": [
+        "anthropic.claude-code",
         "quarto.quarto",
         "ms-python.python",
         "ms-toolsai.jupyter",
@@ -13,5 +14,5 @@
       ]
     }
   },
-  "postCreateCommand": "pip install jupyter matplotlib plotly pandas"
+  "postCreateCommand": "pip install jupyter matplotlib plotly pandas && curl -fsSL https://claude.ai/install.sh | bash"
 }
