@@ -15,7 +15,7 @@ Tutte le note qui contenute seguono la filosofia delle *note atomiche* (un conce
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4}
-### Informatica e IA
+### [Informatica e IA](informatica-ia/index.qmd)
 Sistemi complessi, intelligenza artificiale, algoritmi e cybersicurezza.
 :::
 

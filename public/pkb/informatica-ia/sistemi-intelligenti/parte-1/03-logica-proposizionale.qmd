@@ -1,0 +1,149 @@
+---
+title: "Logica proposizionale"
+subtitle: "Sistemi Intelligenti · Capitolo 3"
+description: "Sintassi e semantica della logica proposizionale, conseguenza logica, modelli e inferenza."
+date: 2026-12-05
+number-sections: true
+---
+
+## In breve {.unnumbered}
+
+Una logica è un linguaggio formale con sintassi (come si scrivono le frasi) e semantica (quando sono vere). La conseguenza logica $\mathit{KB} \models \alpha$ dice che $\alpha$ è vera in tutti i modelli in cui è vera la KB; l'inferenza $\mathit{KB} \vdash \alpha$ dice che $\alpha$ si ricava con un algoritmo. Un algoritmo è corretto (sound) se deriva solo conseguenze logiche, completo se le deriva tutte. La logica proposizionale è la più semplice: simboli, connettivi e tavole di verità. L'inferenza per enumerazione è corretta e completa ma costa $O(2^{n})$.
+
+## Il Wumpus World
+
+È un ambiente semplificato usato per illustrare il ragionamento basato sulla conoscenza. L'agente si muove in una griglia di stanze e deve trovare l'oro evitando il Wumpus (un mostro) e le buche.
+
+- Vicino al Wumpus si sente un odore (Stench, S).
+- Vicino a una buca (Pit, P) c'è una corrente d'aria (Breeze, B).
+- Nella casella dell'oro c'è un luccichio (Glitter).
+- Sensori: Stench, Breeze, Glitter, Bump, Scream.
+- Attuatori: gira, avanza, prendi, lascia, spara.
+
+Ogni movimento dà informazioni parziali: l'agente le aggiunge alla KB e ne deduce quali caselle sono sicure e quali pericolose.
+
+## La logica in generale
+
+- Le logiche sono linguaggi formali per rappresentare informazioni in modo da poterne trarre conclusioni.
+- La **sintassi** è l'insieme di regole per costruire frasi ben formate.
+- La **semantica** definisce il significato delle frasi, cioè quando sono vere o false in un "mondo".
+
+## Conseguenza logica (entailment)
+
+$\mathit{KB} \models \alpha$ significa che $\alpha$ è vera in tutti i mondi in cui è vera la KB. È una relazione tra frasi basata sulla semantica.
+
+Esempio: se la KB contiene "i Giants hanno vinto" e "i Reds hanno vinto", e $\alpha$ è "hanno vinto i Giants o i Reds", allora $\mathit{KB} \models \alpha$.
+
+La relazione tra rappresentazione e mondo si può riassumere così:
+
+| Livello | Punto di partenza | Relazione | Punto di arrivo |
+| --- | --- | --- | --- |
+| Rappresentazione | Frasi (KB) | **implica** (entails) | Frase $\alpha$ |
+| Mondo reale | Aspetti del mondo | **ne segue** (follows) | Aspetto del mondo |
+
+Le frecce verticali tra i due livelli sono la semantica: se la KB implica $\alpha$ nella rappresentazione, allora nel mondo il fatto descritto da $\alpha$ segue dai fatti descritti dalla KB.
+
+## Modelli
+
+Un modello è un mondo formalmente strutturato rispetto al quale si valuta la verità.
+
+- m è un modello di $\alpha$ se $\alpha$ è vera in m.
+- $M(\alpha )$ è l'insieme dei modelli di $\alpha$.
+
+$$
+\mathit{KB} \models \alpha \quad\text{se e solo se}\quad M(\mathit{KB}) \subseteq M(\alpha)
+$$
+
+La KB implica $\alpha$ se e solo se ogni modello della KB è anche un modello di $\alpha$.
+
+## Inferenza
+
+L'inferenza è il processo che deriva $\alpha$ dalla KB tramite un algoritmo i:
+
+$$
+\mathit{KB} \vdash_i \alpha
+$$
+
+- **Correttezza (soundness)**: i è corretta se, ogni volta che $\mathit{KB} \vdash _{i} \alpha$, vale anche $\mathit{KB} \models \alpha$. Tutto ciò che deriva è conseguenza logica.
+- **Completezza**: i è completa se, ogni volta che $\mathit{KB} \models \alpha$, vale anche $\mathit{KB} \vdash _{i} \alpha$. Ogni conseguenza logica è derivabile.
+
+Correttezza e completezza sono proprietà della procedura di inferenza, non della logica.
+
+## Sintassi della logica proposizionale
+
+È il sistema logico più semplice. Le frasi sono composte da:
+
+- simboli proposizionali: $P_1, P_2, \ldots$
+- connettivi logici: negazione $(\neg )$, congiunzione $(\land )$, disgiunzione $(\lor )$, implicazione $(\Rightarrow )$, bicondizionale $(\Leftrightarrow )$.
+
+## Semantica
+
+Un modello assegna vero (V) o falso (F) a ogni simbolo; la verità di una formula si calcola con queste regole:
+
+| Formula | È vera se e solo se |
+| --- | --- |
+| $\neg S$ | S è falsa |
+| $S_{1} \land S_{2}$ | $S_{1}$ è vera e $S_{2}$ è vera |
+| $S_{1} \lor S_{2}$ | $S_{1}$ è vera oppure $S_{2}$ è vera |
+| $S_{1} \Rightarrow S_{2}$ | $S_{1}$ è falsa oppure $S_{2}$ è vera (è falsa solo se $S_{1}$ è vera e $S_{2}$ è falsa) |
+| $S_{1} \Leftrightarrow S_{2}$ | $S_{1} \Rightarrow S_{2}$ è vera e $S_{2} \Rightarrow S_{1}$ è vera |
+
+Esempio con $P_{1} = F, P_{2} = V, P_{3} = F$:
+
+$$
+\neg P_{1} \land (P_{2} \lor P_{3}) = V \land (V \lor F) = V \land V = V
+$$
+
+$\neg P_{1}$ è vera perché $P_{1}$ è falsa.
+
+## Tavola di verità dei connettivi
+
+| P | Q | $\neg P$ | $P \land Q$ | $P \lor Q$ | $P \Rightarrow Q$ | $P \Leftrightarrow Q$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| F | F | V | F | F | V | V |
+| F | V | V | F | V | V | F |
+| V | F | F | F | V | F | F |
+| V | V | F | V | V | V | V |
+
+## Il Wumpus World in logica proposizionale
+
+Sia $P_{i,j}$ vero se c'è una buca in \[i,j\] e $B_{i,j}$ vero se c'è brezza in \[i,j\].
+
+- $\neg P_{1,1}$: non c'è una buca in \[1,1\].
+- $\neg B_{1,1}$: non c'è brezza in \[1,1\].
+- $B_{2,1}$: c'è brezza in \[2,1\].
+
+Le buche causano brezza solo nelle caselle adiacenti:
+
+$$
+B_{1,1} \Leftrightarrow (P_{1,2} \lor P_{2,1})
+$$
+
+$$
+B_{2,1} \Leftrightarrow (P_{1,1} \lor P_{2,2} \lor P_{3,1})
+$$
+
+C'è brezza in \[2,1\] se e solo se c'è almeno una buca in una casella adiacente.
+
+## Inferenza per enumerazione
+
+Per decidere se $\mathit{KB} \models \alpha$ si esplorano tutti i modelli possibili e si controlla che $\alpha$ sia vera in ognuno di quelli in cui è vera la KB.
+
+- È corretta e completa.
+- Costa $O(2^{n})$ in tempo e O(n) in spazio, con n simboli.
+
+È esatta ma non scala. In pratica si usano metodi più efficienti: DPLL e WalkSAT ([capitolo 8](../parte-2/08-dpll-walksat.qmd)), risoluzione ([capitolo 9](../parte-2/09-risoluzione.qmd)), forward e backward chaining ([capitolo 10](../parte-2/10-forward-backward-chaining.qmd)).
+
+## Punti chiave {.unnumbered}
+
+- Sintassi = come si scrivono le frasi; semantica = quando sono vere.
+- $\mathit{KB} \models \alpha$ (conseguenza, semantica) è diverso da $\mathit{KB} \vdash \alpha$ (derivazione, algoritmo).
+- $\mathit{KB} \models \alpha$ se e solo se $M(\mathit{KB}) \subseteq M(\alpha )$.
+- Sound = deriva solo conseguenze vere; completo = le deriva tutte.
+- $P \Rightarrow Q$ è falsa solo quando P è vera e Q è falsa.
+- Enumerazione: corretta e completa, esponenziale.
+
+## Da collegare {.unnumbered}
+
+- [Appendice A, esercizi di logica proposizionale (traduzione di frasi in formule)](../appendici/a-esercizi-formalizzazione.qmd#logica-proposizionale).
+- [Appendice B](../appendici/b-ripasso-parte-1.qmd), domande di ripasso 1–5.

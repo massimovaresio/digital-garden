@@ -1,0 +1,144 @@
+---
+title: "Risoluzione SLD"
+subtitle: "Sistemi Intelligenti · Capitolo 11"
+description: "Risoluzione SLD, unificazione, alberi SLD e interpretazione procedurale dei programmi logici."
+date: 2026-12-05
+number-sections: true
+---
+
+## In breve {.unnumbered}
+
+La risoluzione SLD è la forma di risoluzione usata dai programmi logici (Prolog). Lavora per refutazione su clausole definite: parte dal goal negato, sceglie un letterale con una regola di selezione, lo sostituisce con il corpo di una clausola la cui testa si unifica con esso, e continua finché il goal è vuoto. Le sostituzioni raccolte lungo il ramo di successo danno la risposta. Le derivazioni possibili formano un albero SLD; con la ricerca in profondità, l'ordine delle clausole e la regola di selezione possono creare rami infiniti, ed è il limite dell'interpretazione procedurale.
+
+## Obiettivo e refutazione
+
+Per dimostrare che F è conseguenza logica di un insieme S si assume $\neg F$: se $S \cup \{\neg F\}$ è inconsistente, cioè produce la clausola vuota $\Box$, allora $S \models F$.
+
+## Clausole di Horn nei programmi logici
+
+Una clausola di Horn definita ha la forma $p_1 \land \ldots \land p_n \rightarrow p$ con $n \geq 0$; se $n = 0$ è un fatto. In CNF diventa:
+
+$$
+\neg p_{1} \lor \ldots \lor \neg p_{n} \lor p
+$$
+
+Esempio: $\mathit{padre}(X,Y) \land \mathit{padre}(Y,Z) \rightarrow \mathit{nonno}(X,Z)$. In Prolog si scrive nonno(X,Z) :- padre(X,Y), padre(Y,Z).
+
+## Il backward chaining come risoluzione
+
+1. Si parte dal goal negato $\neg F$, scritto come clausola $\neg q_{1} \lor \neg q_{2} \lor \ldots$
+2. Si sceglie un letterale $\neg q_{1}$.
+3. Si cerca in S una clausola $\neg r_{1} \lor \ldots \lor \neg r_{k} \lor q_{1}$, cioè una regola con testa $q_{1}$.
+4. Risolvendo si ottiene il nuovo goal $\neg r_{1} \lor \ldots \lor \neg r_{k} \lor \neg q_{2} \lor \ldots$
+5. Si ripete finché si trova $\Box$ (dimostrazione riuscita) o non si può più procedere (fallimento).
+
+In termini di goal: si sceglie $q_{1}$ in $q_{1} \land \ldots \land q_{m}$, si trova una regola $r_{1} \land \ldots \land r_{k} \rightarrow q_{1}$ e si sostituisce $q_{1}$ con il suo corpo, fino alla congiunzione vuota.
+
+## Che cosa significa SLD
+
+| Lettera | Significato |
+| --- | --- |
+| S – Selective | Una regola di selezione sceglie il letterale da risolvere (per esempio il primo a sinistra) |
+| L – Linear | La derivazione è lineare: ogni passo usa l'ultimo risolvente e una clausola del programma |
+| D – Definite | Il programma contiene solo clausole definite, con una sola testa positiva |
+
+## Albero SLD
+
+- Ogni nodo è un goal parziale.
+- Un nodo ha tanti figli quante sono le clausole utilizzabili per il letterale selezionato.
+- La dimostrazione riesce se almeno un ramo termina con $\Box$; ogni ramo di successo dà una risposta.
+
+## Esempio: i nonni
+
+```prolog
+(1) nonno(X,Y) :- padre(X,Z), padre(Z,Y).
+(2) padre(antonio, bernardo).
+(3) padre(antonio, eugenio).
+(4) padre(bernardo, carlo).
+(5) padre(bernardo, davide).
+(6) padre(eugenio, filippo).
+
+?- nonno(antonio, W).
+```
+
+1. Il goal si unifica con la testa di (1) con X = antonio, Y = W. Nuovo goal: padre(antonio, Z), padre(Z, W).
+2. Con (2), Z = bernardo e resta padre(bernardo, W): con (4) si ottiene W = carlo, con (5) W = davide.
+3. Con (3), Z = eugenio e resta padre(eugenio, W): con (6) si ottiene W = filippo.
+
+L'albero ha tre rami di successo, quindi tre risposte: carlo, davide, filippo.
+
+## SLD con variabili: unificazione
+
+1. Si sceglie un letterale $A_{1}$ nel goal.
+2. Si cerca una clausola la cui testa A sia unificabile con $A_{1}$.
+3. Si calcola la sostituzione unificatrice $\sigma$.
+4. Si sostituisce $A_{1}$ con il corpo della clausola e si applica $\sigma$ a tutto il goal.
+5. Si ripete.
+
+Si usa l'**unificatore più generale** (most general unifier, MGU), e le variabili delle clausole vanno rinominate a ogni uso per evitare conflitti. Esempio: il goal p(X) e la clausola p(Y) :- q(Y) si unificano con {X/Y}; anche {X/a, Y/a} li unifica, ma è meno generale.
+
+## Le risposte
+
+Se si arriva a $\Box$, si compongono le sostituzioni $\sigma_1, \sigma_2, \ldots, \sigma_n$ in un'unica $\sigma$:
+
+- $G_{0}\sigma$ (il goal iniziale con $\sigma$ applicata) è conseguenza logica della KB (correttezza);
+- se $G_{0}\theta$ è conseguenza logica per qualche $\theta$, esiste una derivazione con una risposta $\sigma$ almeno altrettanto generale (completezza).
+
+## Regola di selezione e albero di ricerca
+
+```prolog
+(1) genitore(adele, bianca).
+(2) genitore(bianca, carla).
+(3) ant(X,Y) :- genitore(X,Y).
+(4) ant(X,Y) :- genitore(X,Z), ant(Z,Y).
+
+?- ant(adele, W).
+```
+
+1. Con (3): genitore(adele, W) dà W = bianca.
+2. Con (4): genitore(adele, Z1), ant(Z1, W); Z1 = bianca e resta ant(bianca, W).
+   - Con (3): W = carla.
+   - Con (4): genitore(bianca, Z2), ant(Z2, W); Z2 = carla e resta ant(carla, W), che fallisce perché carla non ha figli.
+
+Risposte: W = bianca e W = carla.
+
+## Rami infiniti
+
+Se la regola ricorsiva è scritta con le premesse invertite:
+
+```prolog
+(4) ant(X,Y) :- ant(Z,Y), genitore(X,Z).
+```
+
+il letterale selezionato per primo è di nuovo ant(…), che si espande all'infinito generando genitore(a,Z1), genitore(Z1,Z2), … Con la ricerca in profondità e la selezione del letterale più a sinistra (le scelte di Prolog) si entra in un ramo infinito e non si trovano le altre soluzioni. Cambiando l'ordine delle clausole o la regola di selezione l'albero cambia completamente.
+
+## Interpretazione procedurale
+
+Un programma logico si può leggere come un programma:
+
+| Programma logico | Programma procedurale |
+| --- | --- |
+| Insieme di clausole con la stessa testa | Definizione di una procedura |
+| Goal | Chiamata di procedura |
+| Argomenti del predicato | Parametri |
+| Unificazione | Passaggio dei parametri |
+
+Esempio: antenato(X,Y) :- genitore(X,Y). e antenato(X,Y) :- genitore(X,Z), antenato(Z,Y). La query antenato(a, Y) si esegue come una procedura ricorsiva.
+
+Differenze rispetto ai linguaggi imperativi:
+
+- l'unificazione è più generale del passaggio di parametri e funziona in entrambe le direzioni (**reversibilità**): un argomento può essere input, output o entrambi;
+- una variabile logica si istanzia una sola volta lungo un ramo di esecuzione;
+- più clausole per lo stesso predicato possono generare tutte le soluzioni, oppure, fissando quali argomenti sono di input, descrivere casi mutuamente esclusivi.
+
+## Limiti dell'approccio procedurale
+
+Il risultato può dipendere dall'ordine delle clausole, dalla regola di selezione o dalla strategia di ricerca. È un limite rispetto all'ideale dichiarativo, secondo cui il significato di un programma non dovrebbe dipendere da come è scritto. L'Answer Set Programming ([capitolo 14](14-answer-set-programming.qmd)) nasce anche per superarlo.
+
+## Punti chiave {.unnumbered}
+
+- SLD = Selective, Linear, Definite; lavora per refutazione su clausole definite.
+- Passo: scegli un letterale, unifica con la testa di una clausola, sostituisci con il corpo.
+- Si usa l'MGU e si rinominano le variabili.
+- Le sostituzioni lungo un ramo di successo formano la risposta; l'albero SLD può averne più d'una.
+- Depth-first + selezione a sinistra: l'ordine di clausole e letterali può causare rami infiniti.

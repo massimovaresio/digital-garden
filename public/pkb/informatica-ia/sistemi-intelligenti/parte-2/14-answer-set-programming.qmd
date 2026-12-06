@@ -1,0 +1,131 @@
+---
+title: "Answer Set Programming"
+subtitle: "Sistemi Intelligenti · Capitolo 14"
+description: "Answer Set Programming: modelli stabili, grounding, costrutti del linguaggio ed esempi."
+date: 2026-12-05
+number-sections: true
+---
+
+## In breve {.unnumbered}
+
+L'Answer Set Programming (ASP) è un paradigma dichiarativo basato sulla logica non monotona. Un programma è un insieme di regole con negazione per fallimento (not); le sue soluzioni sono i modelli stabili, detti answer set: modelli in cui ogni atomo è giustificato da una regola. Si lavora in tre fasi: modellazione, grounding (gringo) e solving (clasp). I costrutti principali sono vincoli di integrità, regole di scelta, vincoli di cardinalità, letterali condizionali e aggregati. Esempi classici: colorazione di grafi e n regine.
+
+## Programmi logici e modelli stabili
+
+Un programma logico è un insieme finito di regole della forma:
+
+$a_{0} \leftarrow a_{1}$, …, $a_{m}, \sim a_{m+1}$, …, $\sim a_{n}$
+
+In sintassi ASP si scrive `a0 :- a1, …, am, not am+1, …, not an.` La parte a sinistra è la **testa**, quella a destra il **corpo**: $\{a_1, \ldots, a_m\}$ è il corpo positivo, $\{a_{m+1}, \ldots, a_n\}$ quello negativo. Il simbolo $\sim$ (`not`) è la **negazione per fallimento**: `not a` è vero se `a` non si riesce a derivare. Un programma senza parti negative si dice positivo.
+
+Un **modello stabile** (answer set) è un insieme di atomi che:
+
+1. è un modello classico del programma;
+2. contiene solo atomi giustificati da qualche regola: nulla è vero "senza motivo".
+
+Esempio: il programma `q. p :- q, not r.` corrisponde alla formula $q \land (q \land \neg r \rightarrow p)$. Il suo unico modello stabile è $\{p, q\}$: q è un fatto, r non è derivabile, quindi `not r` è vero e p è derivato. Ogni modello stabile rappresenta una soluzione del problema.
+
+## Il processo di risoluzione
+
+1. **Modellazione**: si scrive il problema come programma logico (fatti, regole, vincoli, scelte, obiettivi).
+2. **Grounding**: il grounder (gringo) elimina le variabili istanziando le regole su tutti i valori possibili e produce un programma proposizionale.
+3. **Solving**: il solver (clasp) cerca i modelli stabili del programma proposizionale.
+
+Il flusso complessivo è: problema → programma logico → grounder → solver → modelli stabili → soluzione.
+
+## Esempio: colorazione di un grafo
+
+Istanza (fatti):
+
+```prolog
+node(1..6).
+edge(1,2). edge(1,3). edge(1,4).
+edge(2,4). edge(2,5). edge(2,6).
+edge(3,1). edge(3,4). edge(3,5).
+edge(4,1). edge(4,2).
+edge(5,3). edge(5,4). edge(5,6).
+edge(6,2). edge(6,3). edge(6,5).
+color(r). color(b). color(g).
+```
+
+Codifica del problema:
+
+```prolog
+{ assign(N,C) : color(C) } = 1 :- node(N).
+:- edge(N,M), assign(N,C), assign(M,C).
+```
+
+- La prima regola assegna a ogni nodo esattamente un colore.
+- La seconda vieta che due nodi collegati abbiano lo stesso colore.
+
+Grounding ed esecuzione:
+
+```
+$ gringo --text graph.lp color.lp
+{ assign(1,r); assign(1,b); assign(1,g) } = 1.
+...
+:- assign(1,r), assign(2,r).
+
+$ gringo graph.lp color.lp | clasp 0
+```
+
+Il grounder esplicita tutte le combinazioni nodo-colore; clasp 0 chiede tutti i modelli stabili e ne trova 6, ognuno una colorazione valida.
+
+## Esempio: le n regine
+
+Si devono mettere n regine su una scacchiera $n \times n$ senza che si attacchino.
+
+```prolog
+row(1..n). col(1..n).
+{ queen(I,J) : row(I), col(J) }.
+:- not { queen(I,J) } = n.
+
+:- queen(I,J), queen(I,J'), J != J'.                     % stessa riga
+:- queen(I,J), queen(I',J), I != I'.                     % stessa colonna
+:- queen(I,J), queen(I',J'), (I,J) != (I',J'), I-J == I'-J'.  % diagonale \
+:- queen(I,J), queen(I',J'), (I,J) != (I',J'), I+J == I'+J'.  % diagonale /
+```
+
+La regola di scelta genera un insieme qualsiasi di regine, il primo vincolo impone che siano esattamente n, gli altri eliminano gli attacchi su righe, colonne e diagonali.
+
+## Costrutti del linguaggio
+
+**Vincoli di integrità.** Regole senza testa che eliminano i candidati in cui il corpo è vero:
+
+← $a_{1}$, …, $a_{m}, \sim a_{m+1}$, …, $\sim a_{n}$
+
+Esempio: `:- edge(3,7), color(3,red), color(7,red).` Un vincolo equivale a una regola con un atomo nuovo $x$, $x \leftarrow \mathit{corpo}, \sim x$: se il corpo è vero non esiste un modello stabile coerente.
+
+**Regole di scelta.** Se il corpo è vero, si può scegliere un sottoinsieme qualsiasi degli atomi tra graffe:
+
+$\{a_{1}, \ldots, a_{m}\} \leftarrow a_{m+1}$, …, $a_{n}, \sim a_{n+1}$, …, $\sim a_{o}$
+
+Esempio: { buy(pizza); buy(wine); buy(corn) } :- at(grocery). Il programma P = { {a} ← b,  b ← } ha due modelli stabili, {b} e {a, b}, perché a è opzionale.
+
+**Vincoli di cardinalità.** l { letterali } u è soddisfatto se il numero di letterali veri è compreso tra l e u. Formalmente, per un modello candidato X:
+
+$$
+l \leq \big\lvert (\{a_1, \ldots, a_m\} \cap X) \cup (\{a_{m+1}, \ldots, a_n\} \setminus X) \big\rvert \leq u
+$$
+
+Esempio: 1 { a, b, not c } 2, almeno uno e al massimo due tra a, b e not c.
+
+**Letterali condizionali.** $l : l_1, \ldots, l_n$ rappresenta l'insieme dei letterali $l$ per cui valgono le condizioni. Con i fatti `p(1..3). q(2).` la regola `r(X) : p(X), not q(X).` diventa `r(1); r(3)`, perché `q(2)` è vero.
+
+**Aggregati.** Funzioni su insiemi di valori: count, sum, min, max (e media). I vincoli di cardinalità e di peso si basano su count e sum, e gli aggregati rendono più espressivi vincoli e regole.
+
+## Perché l'ASP
+
+- **Espressività**: scelte, vincoli, cardinalità, aggregati, negazione per default.
+- **Separazione tra modello e soluzione**: si descrive cosa, non come.
+- **Efficienza**: solver dedicati per spazi di ricerca molto grandi.
+
+È adatto a problemi combinatori con vincoli rigidi: pianificazione, configurazione, ragionamento automatico.
+
+## Punti chiave {.unnumbered}
+
+- Regola: testa :- corpo positivo, not corpo negativo; not = negazione per fallimento.
+- Modello stabile: modello classico in cui ogni atomo è giustificato.
+- Pipeline: modellazione → grounding (gringo) → solving (clasp).
+- Costrutti: vincoli di integrità (:- …), scelta ({…}), cardinalità (l {…} u), letterali condizionali (:), aggregati.
+- Schema generate-define-test: la scelta genera, i vincoli filtrano.

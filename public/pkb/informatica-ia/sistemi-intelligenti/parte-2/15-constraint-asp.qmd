@@ -1,0 +1,105 @@
+---
+title: "Constraint ASP"
+subtitle: "Sistemi Intelligenti · Capitolo 15"
+description: "Constraint ASP con clingcon: un esempio di scheduling su due macchine."
+date: 2026-12-05
+number-sections: true
+---
+
+## In breve {.unnumbered}
+
+Il Constraint ASP unisce l'ASP con i vincoli numerici, secondo lo schema del [capitolo 12](12-ragionamento-booleano-numerico.qmd). Clingcon estende clingo con vincoli lineari su variabili intere: l'ASP sceglie la struttura della soluzione (per esempio l'ordine dei task), il solver di vincoli gestisce i tempi. Il vantaggio principale è evitare il grounding su tutti i valori numerici, che in ASP classico esplode.
+
+## Clingcon
+
+Clingcon è un'estensione di ASP che permette di usare vincoli numerici lineari su variabili intere, con domini dichiarati o impliciti. Le variabili numeriche non vengono "espanse" nel grounding: le gestisce un solver di vincoli integrato.
+
+## Esempio: pianificare task su due macchine
+
+Un impianto ha due macchine; ogni task passa prima sulla macchina 1 e poi sulla macchina 2, con durate diverse. L'obiettivo è scegliere l'ordine dei task e minimizzare il tempo totale di completamento.
+
+```prolog
+machine(1). machine(2).
+task(a). duration(a,1,3). duration(a,2,4).
+task(b). duration(b,1,1). duration(b,2,6).
+task(c). duration(c,1,5). duration(c,2,5).
+```
+
+| Task | Durata su macchina 1 | Durata su macchina 2 |
+| --- | --- | --- |
+| a | 3 | 4 |
+| b | 1 | 6 |
+| c | 5 | 5 |
+
+## Parte ASP: l'ordine di esecuzione
+
+Ogni task ha esattamente un successore e un predecessore nel ciclo:
+
+```prolog
+1 { cycle(T,U) : task(U), U != T } 1 :- task(T).
+1 { cycle(T,U) : task(T), U != T } 1 :- task(U).
+```
+
+Il ciclo deve passare per tutti i task (connessione):
+
+```prolog
+reach(M) :- M = #min { T : task(T) }.
+reach(U) :- reach(T), cycle(T,U).
+:- task(T), not reach(T).
+```
+
+Si sceglie da dove partire; togliendo l'arco che entra nel task iniziale il ciclo diventa una permutazione, cioè un ordine lineare:
+
+```prolog
+1 { start(T) : task(T) } 1.
+permutation(T,U) :- cycle(T,U), not start(U).
+```
+
+## Parte a vincoli: i tempi
+
+Le variabili numeriche (T,M) rappresentano l'istante in cui il task T inizia sulla macchina M. seq(X, Y, D) dice che Y non può iniziare prima che X sia finito, se X dura D:
+
+```prolog
+seq((T,M),(T,M+1),D) :- task(T), duration(T,M,D), machine(M+1).
+seq((T1,M),(T2,M),D) :- permutation(T1,T2), duration(T1,M,D).
+
+&sum { 1*T1 + -1*T2 } <= -D :- seq(T1,T2,D).
+&sum { -1*(T,M) } <= 0 :- duration(T,M,D).
+&sum { 1*(T,M) + -1*bound } <= -D :- duration(T,M,D).
+
+&minimize { bound }.
+```
+
+- La prima regola seq: lo stesso task passa alla macchina successiva solo dopo aver finito sulla precedente.
+- La seconda regola seq: sulla stessa macchina un task inizia dopo la fine del task che lo precede nella permutazione.
+- Il primo vincolo `&sum` esprime $T_1 + D \leq T_2$; il secondo dice che i tempi di inizio non sono negativi; il terzo che ogni task finisce entro `bound`.
+- &minimize { bound } minimizza il tempo massimo di completamento (makespan).
+
+## Soluzione ottima
+
+L'ordine ottimo è b, a, c (permutation(b,a) e permutation(a,c)):
+
+| Task | Inizio macchina 1 | Fine macchina 1 | Inizio macchina 2 | Fine macchina 2 |
+| --- | --- | --- | --- | --- |
+| b | 0 | 1 | 1 | 7 |
+| a | 1 | 4 | 7 | 11 |
+| c | 4 | 9 | 11 | 16 |
+
+Il tempo totale è 16 (bound = 16, costo 16).
+
+## Domini delle variabili e grounding
+
+In Clingcon si può, ma non è obbligatorio, dichiarare il dominio di una variabile:
+
+```prolog
+&dom { 0..max-D } = (T,M) :- duration(T,M,D).
+```
+
+In ASP classico bisognerebbe invece rappresentare il tempo con atomi come `time(0..max)` e `begin(T, M, Time)` e generare tutte le combinazioni `time(Time1)`, `time(Time2)` per esprimere i vincoli: il grounding produce dell'ordine di $(\mathit{max}+1)^2$ istanze per ogni vincolo. È il motivo principale per usare il Constraint ASP.
+
+## Punti chiave {.unnumbered}
+
+- Constraint ASP = ASP per la parte combinatoria + solver di vincoli per la parte numerica.
+- Clingcon: vincoli lineari su interi con &sum, &dom, &minimize.
+- Nell'esempio, l'ASP sceglie la permutazione dei task e i vincoli fissano i tempi di inizio.
+- Si evita il grounding esplosivo sui valori numerici, $(\mathit{max}+1)^2$ in ASP puro.

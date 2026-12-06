@@ -1,0 +1,51 @@
+---
+title: "Domande di ripasso, Parte I"
+subtitle: "Sistemi Intelligenti · Appendice B"
+description: "Domande di ripasso sulla Parte I, con il rimando alla sezione che contiene la risposta."
+date: 2026-12-05
+number-sections: false
+---
+
+Sono le domande della pagina di ripasso del corso. La risposta si trova nella sezione indicata; prova a rispondere a voce prima di controllare.
+
+| N. | Domanda | Dove si trova |
+| --- | --- | --- |
+| 1 | Definizione di logica, sintassi e semantica | [Cap. 3, La logica in generale](../parte-1/03-logica-proposizionale.qmd#la-logica-in-generale) |
+| 2 | Definizione di entailment | [Cap. 3, Conseguenza logica](../parte-1/03-logica-proposizionale.qmd#conseguenza-logica-entailment) |
+| 3 | Definizione di modello | [Cap. 3, Modelli](../parte-1/03-logica-proposizionale.qmd#modelli) |
+| 4 | Definizione di inferenza, correttezza e completezza | [Cap. 3, Inferenza](../parte-1/03-logica-proposizionale.qmd#inferenza) |
+| 5 | Logica proposizionale: sintassi e semantica | [Cap. 3, Sintassi e Semantica](../parte-1/03-logica-proposizionale.qmd#sintassi-della-logica-proposizionale) |
+| 6 | Definizione di FOL e sintassi | [Cap. 4, Sintassi](../parte-1/04-logica-primo-ordine.qmd#sintassi) |
+| 7 | Quantificatore universale ed errore tipico | [Cap. 4, Quantificatore universale](../parte-1/04-logica-primo-ordine.qmd#quantificatore-universale) |
+| 8 | Quantificatore esistenziale ed errore tipico | [Cap. 4, Quantificatore esistenziale](../parte-1/04-logica-primo-ordine.qmd#quantificatore-esistenziale) |
+| 9 | Proprietà dei quantificatori | [Cap. 4, Proprietà dei quantificatori](../parte-1/04-logica-primo-ordine.qmd#proprietà-dei-quantificatori) |
+| 10 | Definizione di logica descrittiva | [Cap. 6, Contesto](../parte-1/06-logiche-descrittive.qmd#contesto-ontologie-e-semantic-web) |
+| 11 | Definizione di ontologia | [Cap. 6, Contesto](../parte-1/06-logiche-descrittive.qmd#contesto-ontologie-e-semantic-web) |
+| 12 | Sintassi della logica descrittiva | [Cap. 6, Gli ingredienti di una DL](../parte-1/06-logiche-descrittive.qmd#gli-ingredienti-di-una-dl) |
+| 13 | Costrutti della logica descrittiva (TBox, ABox) | [Cap. 6, Gli ingredienti di una DL](../parte-1/06-logiche-descrittive.qmd#gli-ingredienti-di-una-dl) |
+| 14 | Definizione di ALC | [Cap. 6, ALC](../parte-1/06-logiche-descrittive.qmd#alc) |
+| 15 | Sintassi di ALC | [Cap. 6, ALC](../parte-1/06-logiche-descrittive.qmd#alc) |
+| 16 | Grammatica di ALC | [Cap. 6, ALC](../parte-1/06-logiche-descrittive.qmd#alc) |
+| 17 | Knowledge base: TBox e ABox | [Cap. 6, Base di conoscenza](../parte-1/06-logiche-descrittive.qmd#base-di-conoscenza-tbox-e-abox) |
+| 18 | Interpretazione in ALC | [Cap. 6, Interpretazione](../parte-1/06-logiche-descrittive.qmd#interpretazione) |
+| 19 | Sussunzione | [Cap. 6, Modelli, sussunzione e conseguenza logica](../parte-1/06-logiche-descrittive.qmd#modelli-sussunzione-e-conseguenza-logica) |
+| 20 | Conseguenza logica (esempio di Mary) | [Cap. 6, Modelli, sussunzione e conseguenza logica](../parte-1/06-logiche-descrittive.qmd#modelli-sussunzione-e-conseguenza-logica) |
+| 21 | Concept satisfiability | [Cap. 6, Servizi di ragionamento](../parte-1/06-logiche-descrittive.qmd#servizi-di-ragionamento) |
+| 22 | Satisfiability della KB | [Cap. 6, Servizi di ragionamento](../parte-1/06-logiche-descrittive.qmd#servizi-di-ragionamento) |
+| 23 | Instance checking | [Cap. 6, Servizi di ragionamento](../parte-1/06-logiche-descrittive.qmd#servizi-di-ragionamento) |
+| 24 | Estensioni di ALC | [Cap. 6, Estensioni di ALC](../parte-1/06-logiche-descrittive.qmd#estensioni-di-alc) |
+| 25 | Restrizioni numeriche non qualificate (N) | [Cap. 6, Estensioni di ALC](../parte-1/06-logiche-descrittive.qmd#estensioni-di-alc) |
+| 26 | Restrizioni numeriche qualificate (Q) | [Cap. 6, Estensioni di ALC](../parte-1/06-logiche-descrittive.qmd#estensioni-di-alc) |
+| 27 | Nominali (O) | [Cap. 6, Estensioni di ALC](../parte-1/06-logiche-descrittive.qmd#estensioni-di-alc) |
+| 28 | Gerarchia di ruoli (H) | [Cap. 6, Estensioni di ALC](../parte-1/06-logiche-descrittive.qmd#estensioni-di-alc) |
+| 29 | Ruoli transitivi | [Cap. 6, Estensioni di ALC](../parte-1/06-logiche-descrittive.qmd#estensioni-di-alc) |
+| 30 | Ruoli inversi (I) | [Cap. 6, Estensioni di ALC](../parte-1/06-logiche-descrittive.qmd#estensioni-di-alc) |
+| 31 | Inheritance networks | [Cap. 7, Reti di ereditarietà](../parte-1/07-ragionamento-con-eccezioni.qmd#reti-di-ereditarietà-inheritance-networks) |
+| 32 | Ragionamento non monotono | [Cap. 7, Ragionamento non monotono](../parte-1/07-ragionamento-con-eccezioni.qmd#ragionamento-non-monotono) |
+| 33 | Closed World Assumption | [Cap. 7, Ipotesi del mondo chiuso](../parte-1/07-ragionamento-con-eccezioni.qmd#ipotesi-del-mondo-chiuso-cwa) |
+| 34 | Logica di default | [Cap. 7, Logica di default](../parte-1/07-ragionamento-con-eccezioni.qmd#logica-di-default) |
+| 35 | Teoria di default | [Cap. 7, Logica di default](../parte-1/07-ragionamento-con-eccezioni.qmd#logica-di-default) |
+| 36 | Conseguenza scettica e credula | [Cap. 7, Estensioni](../parte-1/07-ragionamento-con-eccezioni.qmd#estensioni) |
+| 37 | Logiche KLM | [Cap. 7, Logiche preferenziali KLM](../parte-1/07-ragionamento-con-eccezioni.qmd#logiche-preferenziali-klm) |
+| 38 | DL con tipicità | [Cap. 7, DL con tipicità](../parte-1/07-ragionamento-con-eccezioni.qmd#dl-con-tipicità) |
+| 39 | Definizione di preferenza | [Cap. 7, KB pesata: un esempio](../parte-1/07-ragionamento-con-eccezioni.qmd#kb-pesata-un-esempio) |

@@ -1,0 +1,19 @@
+---
+title: "Informatica e IA"
+listing:
+  contents:             # Solo le note di questa cartella e le copertine dei libri nelle sottocartelle
+    - "./*.qmd"
+    - "./*/index.qmd"
+  type: default         # Layout stile blog/journal (con data, titolo, estratto e tag)
+  sort: "date desc"
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  fields: [image, date, title, description, categories, reading-time]
+---
+
+Benvenuto nel dominio dell'**Informatica e dell'Intelligenza Artificiale**. 💻
+
+In questa sezione raccolgo note, libri di studio e riflessioni su sistemi complessi, intelligenza artificiale, algoritmi e cybersicurezza, con un occhio sempre rivolto ai ponti con le scienze cognitive e le scienze naturali.
+
+---

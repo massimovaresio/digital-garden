@@ -1,0 +1,23 @@
+---
+title: "Parte II – Inferenza e programmazione dichiarativa"
+subtitle: "Sistemi Intelligenti"
+description: "Introduzione e indice della Parte II."
+date: 2026-12-05
+number-sections: false
+---
+
+La seconda parte riguarda gli algoritmi di inferenza: come si decide in pratica se una formula è soddisfacibile (SAT), come funzionano risoluzione, chaining e risoluzione SLD, e come la logica si combina con il ragionamento numerico. Chiude con la programmazione dichiarativa: Answer Set Programming, Constraint ASP, knowledge graph e Datalog.
+
+## Capitoli
+
+8. [Inferenza proposizionale: DPLL e WalkSAT](08-dpll-walksat.qmd): inferenza come soddisfacibilità: gli algoritmi DPLL e WalkSAT e i problemi SAT difficili.
+9. [Risoluzione](09-risoluzione.qmd): forma normale congiuntiva, regola di risoluzione e dimostrazione per refutazione.
+10. [Forward e backward chaining](10-forward-backward-chaining.qmd): clausole definite, forward chaining e backward chaining a confronto.
+11. [Risoluzione SLD](11-risoluzione-sld.qmd): risoluzione SLD, unificazione, alberi SLD e interpretazione procedurale dei programmi logici.
+12. [Integrazione di ragionamento booleano e numerico](12-ragionamento-booleano-numerico.qmd): integrazione di ragionamento booleano e numerico: SMT e programmazione logica a vincoli.
+13. [Problem solving dichiarativo](13-problem-solving-dichiarativo.qmd): problem solving dichiarativo con programmazione a vincoli e Answer Set Programming.
+14. [Answer Set Programming](14-answer-set-programming.qmd): answer Set Programming: modelli stabili, grounding, costrutti del linguaggio ed esempi.
+15. [Constraint ASP](15-constraint-asp.qmd): constraint ASP con clingcon: un esempio di scheduling su due macchine.
+16. [Knowledge graph e Datalog](16-knowledge-graph-datalog.qmd): knowledge graph, inferenza sui grafi, Datalog e Datalog±.
+
+**Approfondimento.** [Risposte e spiegazioni per query biomediche complesse con ASP](approfondimento-asp-query-biomediche.qmd): un caso di studio: rispondere a query biomediche complesse e spiegare le risposte con ASP.

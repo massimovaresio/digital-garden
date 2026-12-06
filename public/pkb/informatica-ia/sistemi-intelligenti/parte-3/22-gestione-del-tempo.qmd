@@ -1,0 +1,93 @@
+---
+title: "Gestione del tempo"
+subtitle: "Sistemi Intelligenti · Capitolo 22"
+description: "Ontologie temporali, situation calculus e logica temporale lineare PLTL."
+date: 2026-12-05
+number-sections: true
+---
+
+## In breve {.unnumbered}
+
+Per rappresentare il tempo bisogna scegliere un'ontologia: punti o intervalli, tempo discreto o continuo, limitato o no, lineare, ramificato o circolare. Il situation calculus rappresenta il cambiamento come passaggio tra situazioni, ma deve affrontare i problemi di qualificazione, ramificazione e frame, che si gestiscono con logiche non monotone. Le logiche temporali estendono le logiche modali con operatori sul tempo; la PLTL, a tempo lineare, usa F (prima o poi), G (sempre), X (al passo successivo) e U (fino a).
+
+## Ontologie temporali
+
+| Aspetto | Scelte possibili |
+| --- | --- |
+| Entità di base | Punti temporali (le 10:00) oppure intervalli (10:00–10:30) |
+| Struttura | Discreta (sequenza di istanti) oppure continua (infiniti istanti tra due istanti qualsiasi) |
+| Estensione | Limitata o illimitata: il tempo ha un inizio e una fine? |
+| Ordinamento | Lineare (una sola successione), ramificato (il futuro può evolvere in modi diversi), circolare (il tempo può "tornare") |
+
+## Situation calculus
+
+Il situation calculus (introdotto nel [capitolo 4](../parte-1/04-logica-primo-ordine.qmd)) rappresenta situazioni e cambiamenti. Una situazione è lo stato completo del mondo in un certo istante.
+
+- Si usano fluenti proposizionali, veri o falsi in una situazione: at(p, x, s) significa che la persona p è nel luogo x nella situazione s.
+- Le azioni portano da una situazione all'altra con il costrutto result(…).
+
+Se nella situazione s piove in x e p è all'aperto in x, nella situazione successiva p sarà bagnato:
+
+$$
+\mathit{raining}(x, s) \land \mathit{at}(p, x, s) \land \mathit{outside}(p, s) \Rightarrow \mathit{wet}(p, \mathit{result}(\ldots))
+$$
+
+## Azioni e cambiamento
+
+Modellare gli effetti delle azioni pone tre problemi classici:
+
+1. **qualification problem**: specificare tutte le condizioni necessarie perché un'azione riesca;
+2. **ramification problem**: prevedere tutte le conseguenze di un'azione;
+3. **frame problem**: rappresentare ciò che non cambia.
+
+Si affrontano con logiche non monotone ([capitolo 7](../parte-1/07-ragionamento-con-eccezioni.qmd)), che permettono assunzioni provvisorie da ritirare se si rivelano sbagliate (ragionamento defeasible).
+
+## Logiche temporali
+
+Le logiche temporali estendono le **logiche modali**, che esprimono modalità della verità ("è possibile che p", "sarà sempre vero che q"). In ambito temporale ogni mondo possibile corrisponde a un istante, e i mondi sono collegati da relazioni temporali come "viene prima di". Gli operatori temporali descrivono come la verità delle proposizioni evolve nel tempo.
+
+## PLTL: logica temporale lineare proposizionale
+
+La PLTL (Propositional Linear Temporal Logic) assume un tempo lineare, una sola linea senza ramificazioni.
+
+| Operatore | Lettura | Vero ora se… |
+| --- | --- | --- |
+| F p | prima o poi p | p è vera in almeno uno stato futuro |
+| G p | sempre p | p è vera in tutti gli stati futuri |
+| X p | al prossimo passo p | p è vera nello stato successivo |
+| p U q | p fino a q | q diventa vera prima o poi, e fino ad allora p resta vera |
+
+In questo libro "futuro" include l'istante attuale, come nella convenzione standard della LTL.
+
+## Esempio
+
+Sequenza di stati $s_{0} < s_{1} < s_{2} < s_{3} < s_{4}$, con istante attuale $s_{1}$:
+
+| Stato | Proposizioni vere |
+| --- | --- |
+| $s_{0}$ | a, b, e |
+| $s_{1}$ (ora) | a, b |
+| $s_{2}$ | a, b, c |
+| $s_{3}$ | a, b, d |
+| $s_{4}$ | a, d |
+
+| Formula | Valore | Perché |
+| --- | --- | --- |
+| F b | Vera | b è vera in $s_{1}, s_{2}, s_{3}$ |
+| F e | Falsa | e è vera solo in $s_{0}$, che è nel passato |
+| G a | Vera | a è vera da $s_{1}$ a $s_{4}$ |
+| X c | Vera | c è vera in $s_{2}$ |
+| b U d | Vera | b resta vera in $s_{1}$ e $s_{2}$ finché d diventa vera in $s_{3}$ |
+| e U d | Falsa | e è falsa in $s_{1}$ e d non è ancora vera |
+
+## Punti chiave {.unnumbered}
+
+- Ontologia del tempo: punti o intervalli; discreto o continuo; limitato o no; lineare, ramificato o circolare.
+- Situation calculus: fluenti con argomento di situazione, result(…) per le azioni.
+- Qualification, ramification, frame problem → logiche non monotone.
+- Logiche temporali = logiche modali con mondi-istanti.
+- PLTL: F, G, X, U.
+
+## Da collegare {.unnumbered}
+
+- [Appendice C](../appendici/c-ripasso-parte-3.qmd), domande di ripasso 48–52.

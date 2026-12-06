@@ -1,0 +1,90 @@
+---
+title: "Sistemi multi-agente"
+subtitle: "Sistemi Intelligenti · Capitolo 5"
+description: "Sistemi multi-agente, linguaggi di comunicazione tra agenti e impegni."
+date: 2026-12-05
+number-sections: true
+---
+
+## In breve {.unnumbered}
+
+Un sistema multi-agente (MAS) è un insieme di agenti autonomi che interagiscono in un ambiente condiviso. Comunicano direttamente con messaggi in un Agent Communication Language (ACL) oppure indirettamente attraverso l'ambiente. Nella comunicazione basata sugli impegni (commitment) ogni messaggio crea, trasforma o cancella impegni tra agenti: una richiesta crea un pre-impegno, un'accettazione lo trasforma in impegno.
+
+## Che cos'è un MAS
+
+Un MAS (Multi-Agent System) è composto da agenti che interagiscono in un ambiente condiviso. Gli agenti sono:
+
+- **autonomi**: decidono in base alle proprie percezioni e ai propri obiettivi;
+- **sociali**: possono collaborare o competere;
+- **proattivi**: pianificano azioni per raggiungere obiettivi;
+- **reattivi**: rispondono agli stimoli dell'ambiente.
+
+## La comunicazione
+
+Gli agenti comunicano per coordinarsi, cooperare, delegare compiti e condividere conoscenza. La comunicazione può essere:
+
+- **diretta**: messaggi in un ACL;
+- **indiretta**: attraverso l'ambiente, per esempio lasciando tracce (stigmergia) o scrivendo su una lavagna condivisa (blackboard).
+
+## Agent Communication Language (ACL)
+
+Un messaggio ACL contiene:
+
+| Campo | Significato |
+| --- | --- |
+| Performativo | Tipo di atto comunicativo: inform, request, propose… |
+| Mittente e destinatario | Chi parla e a chi |
+| Contenuto | Ciò che si vuole trasmettere |
+| Linguaggio | Il linguaggio del contenuto (FOL, KIF…) |
+| Ontologia | Il dominio semantico di riferimento |
+| Codifica | La sintassi usata |
+
+L'ACL è indipendente dal contenuto: può trasportare formule logiche, proposizioni o dati strutturati.
+
+Esempio di messaggio, in cui agent1 chiede ad agent2 di svolgere il compito task3:
+
+```
+(request
+  :sender   agent1
+  :receiver agent2
+  :content  (done task3)
+  :language FIPA-SL
+  :ontology task-management)
+```
+
+## Comunicazione basata sugli impegni
+
+L'idea di base è il commitment C(x, y, p): l'agente x si impegna verso l'agente y a far sì che p valga. Esistono anche:
+
+- PC(x, y, p): pre-commitment, prima che l'impegno sia accettato;
+- CC(x, y, p, q): commitment condizionato, se vale q allora x si impegna a p.
+
+## Come evolvono gli impegni
+
+1. Una richiesta crea un pre-impegno: request(a, b, p) produce PC(b, a, p).
+2. L'accettazione lo trasforma in impegno: accept(b, a, p) insieme a PC(b, a, p) produce C(b, a, p).
+3. Le azioni successive (cancel, release, fulfill) modificano o eliminano l'impegno.
+
+Gli operatori sugli impegni sono:
+
+| Operatore | Effetto |
+| --- | --- |
+| create(c) | Crea l'impegno c |
+| release(c) | Libera il debitore dall'impegno c |
+| cancel(c) | Il debitore annulla il proprio impegno |
+| delegate(c, z) | Trasferisce l'impegno all'agente z |
+| assign(c, z) | Riassegna l'impegno a un nuovo creditore z |
+
+## Esempio: un ordine di e-commerce
+
+1. Il cliente invia request(order).
+2. Il sistema crea PC(seller, client, deliver(goods)).
+3. Il venditore accetta: l'impegno diventa C(seller, client, deliver(goods)).
+4. Se la consegna fallisce, il venditore può cancellare l'impegno o delegarlo a un corriere.
+
+## Punti chiave {.unnumbered}
+
+- Agenti di un MAS: autonomi, sociali, proattivi, reattivi.
+- Comunicazione diretta (ACL) o indiretta (stigmergia, blackboard).
+- Messaggio ACL: performativo, mittente, destinatario, contenuto, linguaggio, ontologia, codifica.
+- Impegni: C(x, y, p), PC, CC; request crea PC, accept lo trasforma in C.

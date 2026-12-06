@@ -1,0 +1,130 @@
+---
+title: "Supporto alla decisione clinica"
+subtitle: "Sistemi Intelligenti · Capitolo 18"
+description: "Supporto alla decisione clinica: linee guida computerizzate e il sistema GLARE."
+date: 2026-12-05
+number-sections: true
+---
+
+## In breve {.unnumbered}
+
+Le linee guida cliniche sono documenti basati sull'evidenza, ma scritte in linguaggio naturale: ambigue e difficili da applicare al singolo paziente. Le Computer Interpretable Guidelines (CIG) le formalizzano perché un computer possa eseguirle. GLARE è un sistema per acquisire, rappresentare, eseguire e adattare CIG: rappresenta ogni linea guida come un albero di grafi, la esegue sui dati del paziente con un'agenda, ragiona sui vincoli temporali e offre moduli di contestualizzazione, analisi di conformità, model checking e decision making. Le estensioni gestiscono le comorbidità (GLARE-SSCPM), la didattica (GLARE-Edu) e la costruzione di sistemi CIG personalizzati (Meta-GLARE).
+
+## Linee guida e CIG
+
+Le **linee guida** sono documenti basati su evidenze che raccomandano comportamenti diagnostici o terapeutici in situazioni cliniche specifiche. Hanno due problemi:
+
+- sono difficili da interpretare, perché scritte in linguaggio naturale e quindi ambigue;
+- sono difficili da applicare, perché vanno adattate ai dati reali del paziente.
+
+Le **Computer Interpretable Guidelines (CIG)** sono versioni formalizzate delle linee guida, comprensibili ed eseguibili da un computer. Gli obiettivi sono automatizzare, personalizzare e rendere tracciabili le decisioni cliniche.
+
+## GLARE: rappresentazione
+
+GLARE è un sistema per acquisire, rappresentare, eseguire e adattare linee guida in forma di CIG. Il formalismo è un **albero di grafi** (tree of graphs): ogni CIG è una gerarchia di azioni e decisioni.
+
+- Al livello più alto c'è il grafo della linea guida, per esempio A → B → C, con C collegata a D.
+- Un'azione composita come B si espande in un grafo di livello inferiore ($B_1 \rightarrow B_2$, con $B_2$ che si ripete).
+- Ogni azione di quel livello può a sua volta espandersi ($B_1$ in $B_{1.1} \rightarrow B_{1.2}$; $B_2$ in $B_{2.1}$, che porta a $B_{2.2}$ o $B_{2.3}$), fino alle azioni atomiche.
+
+Le azioni possono essere **atomiche** ("somministrare un farmaco") o **composite** (un piano terapeutico). Le relazioni tra azioni sono sequenza, controllo, alternativa e ripetizione.
+
+Le decisioni si basano sui dati del paziente:
+
+- i parametri sono triple $\langle \mathit{finding}, \mathit{attribute}, \mathit{value}\rangle$;
+- i criteri possono essere punteggi (score-based), formule logiche o alberi di decisione.
+
+## GLARE: acquisizione
+
+Un medico esperto crea le CIG in modo visuale con un'interfaccia di acquisizione. L'interfaccia consulta database di supporto (clinico, farmacologico, delle risorse, dei codici ICD-9-CM) e un knowledge manager salva le linee guida nel database delle linee guida. Il sistema controlla automaticamente sintassi, semantica (vincoli temporali, coerenza) e vocabolario medico (solo termini ammessi).
+
+## GLARE: esecuzione
+
+L'esecuzione istanzia la linea guida generale sul paziente specifico, usando i dati della cartella clinica elettronica (EHR). L'architettura ha due lati:
+
+| Lato | Utente | Componenti |
+| --- | --- | --- |
+| Acquisizione | Medico esperto | Interfaccia di acquisizione, knowledge manager, database di supporto, database delle linee guida |
+| Esecuzione | Medico utente | Interfaccia di esecuzione, modulo di esecuzione, database delle istanze delle linee guida, database dei pazienti |
+
+L'esecuzione è **basata su agenda**: l'agenda contiene le prossime azioni da eseguire e il loro tempo di esecuzione. Può essere:
+
+- **online**: aspetta che la prossima azione avvenga davvero, a supporto dell'attività clinica;
+- **simulata**: salta direttamente alla prossima azione, per didattica, analisi e valutazioni.
+
+## Ragionamento temporale
+
+I vincoli temporali, come il tempo tra due azioni, sono fondamentali. Servono un formalismo per rappresentarli e algoritmi corretti e completi per ragionarci sopra (capitoli [22](22-gestione-del-tempo.qmd)–[23](23-vincoli-temporali.qmd)). Tipi di vincoli:
+
+- durata di un'azione (minima, massima);
+- vincoli qualitativi (prima, durante);
+- ritardi tra azioni (minimo, massimo);
+- vincoli periodici su azioni ripetute.
+
+## I moduli di GLARE
+
+Attorno al nucleo (GLARE kernel: acquisizione ed esecuzione) ci sono quattro moduli.
+
+**Contestualizzazione.** La distanza tra la generalità delle linee guida e le particolarità dei singoli contesti è uno dei principali ostacoli al loro uso. Il modulo adatta automaticamente la linea guida alle risorse locali: riceve una linea guida generale e l'elenco delle risorse disponibili, e restituisce una linea guida "adattata localmente" in cui restano solo i percorsi realizzabili con quelle risorse.
+
+**Analisi di conformità (conformance).** Verifica se il paziente è stato trattato come prevede la linea guida. Le CIG si basano sull'evidenza ma non coprono le particolarità di ogni paziente, quindi la conformità non è sempre obbligatoria e servono spiegazioni:
+
+- la conoscenza medica di base va considerata anche quando contrasta con una raccomandazione della CIG;
+- in caso di comorbidità le raccomandazioni di CIG diverse possono contraddirsi.
+
+GLARE analizza la conformità considerando sia le CIG sia la conoscenza medica di base, e spiega gli scostamenti.
+
+**Model checking.** Dopo l'acquisizione occorre verificare le proprietà della linea guida. GLARE è collegato al model checker SPIN e può verificare qualsiasi proprietà esprimibile in logica temporale lineare (LTL):
+
+- proprietà della linea guida in sé: esiste un percorso di azioni che soddisfa certe condizioni?
+- proprietà in un contesto: le limitazioni locali rendono impossibili certe azioni?
+- proprietà su un paziente: con i dati della sua cartella, una certa azione o un certo percorso è fattibile?
+- combinazioni dei tre tipi.
+
+**Decision making.** Le decisioni cliniche devono considerare costo, efficacia e utilità attesa. GLARE offre un supporto semi-automatico basato sulla simulazione e sulla teoria delle decisioni.
+
+## GLARE-SSCPM: le comorbidità
+
+Le linee guida sono scritte per singole malattie, ma la comorbidità riguarda dal 35 all'80% dei pazienti. Un paziente con più malattie richiede l'esecuzione contemporanea di più linee guida, i cui trattamenti possono interagire in modo dannoso. Non si può scrivere una linea guida per ogni combinazione di malattie, quindi serve una metodologia formale per rilevare e risolvere le interazioni e per fondere più linee guida.
+
+Invece di chiedere ai medici di analizzare in anticipo tutte le interazioni, GLARE-SSCPM definisce un modello di conoscenza indipendente dal dominio e metodi di ragionamento che lavorano su di esso, entrambi con attenzione alla dimensione temporale. Le fonti di conoscenza sono tre:
+
+- la struttura gerarchica delle CIG;
+- la conoscenza su obiettivi, effetti e farmaci delle azioni e sulle loro interazioni;
+- i dati del paziente e le interazioni tra stato del paziente e azioni.
+
+L'approccio ha tre fasi:
+
+1. **Focalizzazione e rilevamento**: il medico seleziona le azioni rilevanti; il sistema, con un modello ontologico, individua le interazioni potenzialmente problematiche e le mostra in un albero di focalizzazione.
+2. **Risoluzione** delle interazioni, guidata dal medico.
+3. **Conciliazione**: scelte le strategie, il sistema modella il problema come CSP ([capitolo 17](17-csp.qmd)); se le scelte sono consistenti produce una nuova CIG che concilia le linee guida.
+
+I moduli di ragionamento sono:
+
+- **Temporal reasoning (TR)**: usa le informazioni temporali della CIG, i log di esecuzione, la conoscenza ontologica ed eventuali ipotesi per ricavare i vincoli temporali che provocano o evitano un'interazione;
+- **Backward CIG navigation (NAV)**: risale la CIG fino a un nodo di decisione da cui parte almeno un percorso senza interazioni;
+- **Goal-based planning (GBP)**: lavora sulla conoscenza ontologica ed estrae schemi di piano che raggiungono gli obiettivi desiderati.
+
+## GLARE-Edu
+
+Le CIG sono anche strumenti didattici. Saper agire su un paziente specifico in un dato momento di solito si impara solo con la pratica supervisionata; GLARE-Edu fa da ponte tra teoria e pratica combinando linee guida formalizzate e simulazione. Riceve una CIG e una sequenza di dati clinici, reali o inventati, e guida lo studente nell'analizzare i dati, scegliere le azioni e valutare l'aderenza alle raccomandazioni. Ha due modalità:
+
+- **simulazione standard**: lo studente, supervisionato o in autonomia, esegue le azioni previste e riceve indicazioni sulla correttezza delle decisioni;
+- **second opinion**: lo studente esprime un parere diagnostico o terapeutico, che viene confrontato con quello della linea guida per favorire l'autovalutazione.
+
+## Meta-GLARE
+
+Meta-GLARE è una meta-piattaforma: una shell generica e configurabile con cui istituzioni diverse possono costruire il proprio sistema CIG.
+
+## Punti chiave {.unnumbered}
+
+- Linee guida: ambigue e difficili da applicare; le CIG le rendono eseguibili.
+- GLARE: albero di grafi, azioni atomiche e composite, decisioni su $\langle \mathit{finding}, \mathit{attribute}, \mathit{value}\rangle$.
+- Esecuzione basata su agenda, online o simulata, sui dati della EHR.
+- Moduli: contestualizzazione, conformità, model checking (SPIN, LTL), decision making.
+- Comorbidità (GLARE-SSCPM): rilevamento, risoluzione, conciliazione come CSP; moduli TR, NAV, GBP.
+- GLARE-Edu per la didattica, Meta-GLARE per costruire sistemi CIG su misura.
+
+## Da collegare {.unnumbered}
+
+- [Appendice C](../appendici/c-ripasso-parte-3.qmd), domande di ripasso 17–22.

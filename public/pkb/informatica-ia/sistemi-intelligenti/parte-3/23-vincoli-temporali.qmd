@@ -1,0 +1,75 @@
+---
+title: "Vincoli temporali"
+subtitle: "Sistemi Intelligenti · Capitolo 23"
+description: "Vincoli temporali qualitativi e quantitativi, Point Algebra e STP."
+date: 2026-12-05
+number-sections: true
+---
+
+## In breve {.unnumbered}
+
+Invece di modellare tutto in un unico formalismo molto espressivo ma inefficiente, si isolano i vincoli temporali e li si affida a un gestore specializzato (Temporal Constraint Manager), con algoritmi efficienti, corretti e completi. I vincoli possono essere qualitativi, quantitativi o periodici, su punti o su intervalli. La Point Algebra tratta relazioni qualitative tra punti, l'algebra di Allen le 13 relazioni tra intervalli. Il metodo principale è la path consistency; nel Simple Temporal Problem (STP) la consistenza si verifica con Floyd-Warshall.
+
+## Due approcci
+
+| Approccio | Cosa modella | Pro | Contro |
+| --- | --- | --- | --- |
+| General purpose | Tutto insieme: azioni, mondo, tempo | Molto espressivo | Spesso inefficiente |
+| Specializzato | Solo aspetti temporali specifici | Efficiente | Meno espressivo |
+
+L'idea è modularizzare: isolare i sottoproblemi temporali e risolverli con un Temporal Constraint Manager. GLARE ([capitolo 18](18-decisione-clinica.qmd)) segue questo schema.
+
+## Vincoli temporali
+
+Un vincolo temporale è una parte del problema che si può isolare e su cui si può ragionare da sola. Esempio di inferenza:
+
+$$
+A \mathbin{\text{before}} B \land B \mathbin{\text{before}} C \Rightarrow A \mathbin{\text{before}} C
+$$
+
+Gli algoritmi di ragionamento temporale devono essere efficienti, corretti e completi.
+
+- **Entità temporali**: punti, intervalli, insiemi di punti o di intervalli.
+- **Tipi di vincolo**: qualitativi (A prima di B), quantitativi (A l'11/07/2025 dalle 10:00 alle 13:00), periodici (A ogni lunedì).
+
+## Formalismi
+
+- **Point Algebra**: per vincoli qualitativi tra punti. Usa le relazioni base $<$, $=$, $>$ e le loro combinazioni (per esempio $\leq$, cioè $<$ oppure $=$).
+- **Algebra di Allen**: per vincoli tra intervalli. Usa 13 relazioni base e tutte le loro disgiunzioni.
+
+| Relazione | Inversa | Significato (X rispetto a Y) |
+| --- | --- | --- |
+| before | after | X finisce prima che Y inizi |
+| meets | met-by | X finisce esattamente quando Y inizia |
+| overlaps | overlapped-by | X inizia prima di Y e finisce durante Y |
+| starts | started-by | X e Y iniziano insieme, X finisce prima |
+| during | contains | X è interamente dentro Y |
+| finishes | finished-by | X e Y finiscono insieme, X inizia dopo |
+| equals | equals | X e Y coincidono |
+
+Sei coppie di relazioni più equals fanno 13 relazioni base.
+
+## Ragionamento temporale
+
+Il metodo principale è la **path consistency** ([capitolo 17](17-csp.qmd)): per ogni terna di punti o intervalli si restringono i vincoli tra due di essi usando quelli verso il terzo.
+
+Nel **Simple Temporal Problem (STP)** i vincoli sono intervalli ammessi per le differenze tra punti temporali:
+
+$$
+a_{ij} \leq t_j - t_i \leq b_{ij}
+$$
+
+Si costruisce un grafo delle distanze e si applica l'algoritmo dei cammini minimi di **Floyd-Warshall**, che costa $O(n^{3})$ con n punti. Il sistema è consistente se il grafo non ha cicli negativi; le distanze minime trovate danno i vincoli più stretti tra ogni coppia di punti.
+
+Ripensando all'esempio del [capitolo 1](../parte-1/01-introduzione.qmd): $S_a \geq 10$, $E_a - S_a \geq 50$, $S_b \geq E_a$, $E_b - S_b \geq 30$, $E_b \leq 80$ è un STP. Sommando i vincoli si ottiene $E_b \geq 90$, che contraddice $E_b \leq 80$: è proprio il ciclo negativo che Floyd-Warshall rileva.
+
+## Punti chiave {.unnumbered}
+
+- Modularizzare: un Temporal Constraint Manager specializzato, efficiente, corretto e completo.
+- Vincoli qualitativi, quantitativi, periodici; su punti, intervalli o loro insiemi.
+- Point Algebra (<, =, >) per i punti, algebra di Allen (13 relazioni) per gli intervalli.
+- Path consistency come metodo base; STP risolto con Floyd-Warshall in $O(n^{3})$, inconsistente se c'è un ciclo negativo.
+
+## Da collegare {.unnumbered}
+
+- [Appendice C](../appendici/c-ripasso-parte-3.qmd), domande di ripasso 53–56.

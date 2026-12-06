@@ -1,0 +1,68 @@
+---
+title: "Problem solving dichiarativo"
+subtitle: "Sistemi Intelligenti · Capitolo 13"
+description: "Problem solving dichiarativo con programmazione a vincoli e Answer Set Programming."
+date: 2026-12-05
+number-sections: true
+---
+
+## In breve {.unnumbered}
+
+Nel problem solving dichiarativo si descrive che cosa deve essere vero, non come ottenerlo: un procedimento automatico trova la soluzione. I problemi combinatori (NP-completi) si descrivono in modo conciso con programmi logici, ma eseguirli con la risoluzione porta a un generate-and-test e a un'esplosione combinatoria. Le due risposte della logica computazionale sono la programmazione a vincoli (CP), che propaga i vincoli sui domini delle variabili, e l'Answer Set Programming (ASP), che usa lo schema generate-define-test e solver simili ai SAT solver.
+
+## Che cos'è
+
+- Si descrive che cosa deve essere vero, non come ottenerlo.
+- Un procedimento automatico trova la soluzione senza che si scriva un algoritmo.
+- È tipico della programmazione logica e della programmazione a vincoli.
+
+## Invertibilità degli argomenti
+
+In logica una relazione si definisce con fatti e regole, e l'inferenza non ha una direzione fissa: si può calcolare l'output dall'input e viceversa. Una relazione somma(X, Y, Z) può servire a calcolare Z da X e Y, ma anche X da Z e Y.
+
+## Problemi combinatori
+
+I problemi combinatori, come la colorazione di un grafo, si scrivono in poche righe di programma logico. Eseguiti con la risoluzione, però, diventano un generate-and-test: si generano candidati e si verificano uno per uno, con un'esplosione combinatoria anche su istanze piccole.
+
+## Primo contributo: programmazione a vincoli (CP)
+
+Nei domini finiti, ad esempio nella colorazione di un grafo, si introduce una variabile per il colore di ogni nodo, con dominio {rosso, verde, blu}, e si impone che le variabili collegate da un arco siano diverse. Il solver:
+
+- rimuove dai domini i valori non più validi: se N1 è rosso e c'è l'arco N1–N3, toglie rosso dal dominio di N3;
+- propaga le scelte: se poi N2 è blu e c'è l'arco N2–N3, N3 deve essere verde, e verde si toglie dai nodi adiacenti a N3;
+- segnala un fallimento quando un dominio si svuota: con le scelte fatte non c'è soluzione.
+
+I CSP sono trattati per esteso nel [capitolo 17](../parte-3/17-csp.qmd).
+
+## Secondo contributo: Answer Set Programming (ASP)
+
+L'ASP si basa sulla semantica dei modelli stabili. Un problema si descrive in tre parti:
+
+| Parte | Ruolo |
+| --- | --- |
+| Generate | Descrive le scelte che producono soluzioni candidate |
+| Define | Definisce altre relazioni a partire da quelle scelte |
+| Test | Impone vincoli che eliminano le soluzioni non valide |
+
+La risoluzione usa metodi di inferenza proposizionale che riducono l'esplosione combinatoria. A differenza della logica classica, le soluzioni non sono conseguenze logiche valide in tutti i modelli, ma singoli modelli che soddisfano l'intera descrizione.
+
+## ASP e SAT
+
+ASP e SAT condividono l'obiettivo, trovare un modello (stabile, nel caso dell'ASP), e molte tecniche. In entrambi i casi l'idea è avere solver efficienti nella pratica, anche se esponenziali nel caso peggiore, per una classe di problemi su cui si traducono tutti gli altri. L'ASP è più espressivo: ammette variabili non booleane, la negazione per default e rappresentazioni concise.
+
+## Quando usare ASP o CP
+
+| Approccio | Adatto a |
+| --- | --- |
+| ASP | Vincoli logici complessi, negazione, conoscenza con eccezioni |
+| CP | Vincoli numerici su domini finiti |
+
+Entrambi mirano a ridurre l'esplosione combinatoria; il Constraint ASP ([capitolo 15](15-constraint-asp.qmd)) li combina.
+
+## Punti chiave {.unnumbered}
+
+- Dichiarativo: si dice cosa, non come.
+- Le relazioni logiche sono invertibili.
+- Problemi combinatori + risoluzione = generate-and-test ed esplosione combinatoria.
+- CP: domini, vincoli, propagazione, fallimento quando un dominio si svuota.
+- ASP: modelli stabili, schema generate-define-test, solver simili ai SAT solver.

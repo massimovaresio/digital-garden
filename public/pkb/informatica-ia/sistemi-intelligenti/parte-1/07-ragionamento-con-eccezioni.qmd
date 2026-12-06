@@ -1,0 +1,243 @@
+---
+title: "Ragionamento con eccezioni"
+subtitle: "Sistemi Intelligenti · Capitolo 7"
+description: "Ragionamento non monotono: CWA, logica di default, logiche KLM e DL con tipicità."
+date: 2026-12-05
+number-sections: true
+---
+
+## In breve {.unnumbered}
+
+Il ragionamento di senso comune usa regole che valgono "di solito" (gli uccelli volano) e che ammettono eccezioni (i pinguini). La logica classica è monotona: aggiungere informazioni non può mai togliere conclusioni, quindi non basta. Il ragionamento non monotono permette conclusioni plausibili che si ritrattano quando arrivano informazioni contrarie. Gli strumenti visti sono: reti di ereditarietà, ipotesi del mondo chiuso (CWA), logica di default (normale e semi-normale), logiche preferenziali KLM, DL con tipicità (anche pesate e fuzzy).
+
+## Reti di ereditarietà (inheritance networks)
+
+Sono grafi orientati che rappresentano gerarchie di concetti e proprietà di default in modo intuitivo:
+
+- i **nodi** sono concetti (Bird, Penguin);
+- gli **archi** rappresentano ereditarietà positiva (is-a: Penguin → Bird), proprietà tipiche (Bird → Fly) ed eccezioni, cioè archi negativi (Penguin ↛ Fly: i pinguini tipicamente non volano).
+
+Permettono di concludere per default: se Tweety è un uccello si assume che voli, salvo che sia indicata un'eccezione. Gestiscono informazioni incomplete, perché non serve specificare tutto.
+
+Quando due informazioni ereditate sono in conflitto prevale la più **specifica**: da Bird → Fly e Penguin ↛ Fly si conclude che un pinguino non vola, anche se è un uccello.
+
+Le reti di ereditarietà non sono equivalenti alle DL o alla logica classica, ma si possono tradurre in formule con meccanismi di default e sono un buon punto di partenza per studiare il ragionamento non monotono.
+
+## Ragionamento non monotono
+
+La conoscenza disponibile è spesso incompleta. Per ragionare come fanno le persone servono assunzioni, guidate da regole generali che descrivono proprietà tipiche pur sapendo che esistono eccezioni.
+
+Il ragionamento non monotono deriva conclusioni plausibili ma non infallibili. Poiché non sono certe, devono poter essere ritrattate se nuove informazioni le contraddicono.
+
+La logica classica è **monotona**: se $\beta$ segue da P, segue anche da qualunque insieme più grande di P.
+
+$$
+\text{se } P \models \beta \quad\text{allora}\quad P \cup \{\alpha\} \models \beta
+$$
+
+Aggiungere conoscenza non può mai invalidare una conseguenza già ottenuta.
+
+## Il limite della logica classica
+
+"Tipicamente A" significa "in assenza di informazioni contrarie, assumi A". In logica classica la regola "gli uccelli volano" si scriverebbe elencando le eccezioni:
+
+$$
+\forall x\, (\mathit{uccello}(x) \land \neg \mathit{eccezione}(x) \Rightarrow \mathit{vola}(x))
+$$
+
+$$
+\forall x\, (\mathit{eccezione}(x) \Leftrightarrow \mathit{pinguino}(x) \lor \mathit{struzzo}(x) \lor \mathit{senza\_ali}(x) \lor \ldots )
+$$
+
+Per dimostrare che un uccello A vola bisognerebbe dimostrare $\neg \mathit{pinguino}(A), \neg \mathit{struzzo}(A)$ e così via. Si vorrebbe invece concludere che A vola perché **non si riesce a dimostrare** che è un'eccezione, non perché si dimostra che non lo è.
+
+## Ipotesi del mondo chiuso (CWA)
+
+Nelle basi di dati deduttive si assume che ciò che non è noto sia falso: se un fatto positivo non è derivabile, lo si considera falso.
+
+Esempio: in un sistema di prenotazione voli con fatti $\mathit{collega}(\mathit{volo}, \textit{città1}, \textit{città2})$, se non si dimostra $\mathit{collega}(\mathit{AZ11}, \mathit{Roma}, \mathit{Parigi})$ si conclude $\neg \mathit{collega}(\mathit{AZ11}, \mathit{Roma}, \mathit{Parigi})$.
+
+$$
+\mathit{CWA}(\Delta) = \mathit{Th}\big(\Delta \cup \{\, \neg A \mid A \text{ è un atomo ground e } \Delta \nvdash A \,\}\big)
+$$
+
+- $\Delta$ è la teoria (un insieme di formule).
+- A è un atomo ground, cioè senza variabili (hasChild(Mary, Bob)).
+- Th(S) è la chiusura deduttiva di S, l'insieme di tutto ciò che si deduce da S.
+
+La CWA è non monotona: se si aggiunge un fatto a $\Delta$, le conclusioni negative che lo riguardano spariscono.
+
+## Logica di default
+
+La logica di default usa regole di inferenza non standard per proprietà valide salvo contraddizione:
+
+$$
+\frac{\mathit{uccello}(x) : \mathit{vola}(x)}{\mathit{vola}(x)}
+$$
+
+Se x è un uccello e si può assumere in modo consistente che voli, si conclude che vola. In generale:
+
+$$
+\frac{\alpha : \beta}{\gamma}
+$$
+
+Nella notazione del corso la regola è una frazione: sopra la linea il prerequisito e la giustificazione ($\alpha : \beta$), sotto il conseguente ($\gamma$).
+
+- $\alpha$ è il **prerequisito**;
+- $\beta$ è la **giustificazione**;
+- $\gamma$ è il **conseguente**.
+
+Si legge: se $\alpha$ vale e $\beta$ si può assumere consistentemente, allora si conclude $\gamma$.
+
+Una **teoria di default** è una coppia $\langle D, W\rangle$: $D$ è un insieme di regole di default, $W$ un insieme di formule classiche. Le regole estendono $W$: se la giustificazione $\beta$ è consistente, il default si usa come la regola classica $\frac{\alpha}{\gamma}$.
+
+Esempio. $D$ contiene il default sugli uccelli; $W = \{\mathit{uccello}(\mathit{Tweety}),\ \mathit{pinguino}(x) \Rightarrow \neg \mathit{vola}(x)\}$. Poiché $\mathit{uccello}(\mathit{Tweety})$ è vero, si conclude $\mathit{vola}(\mathit{Tweety})$. Se si aggiunge $\mathit{pinguino}(\mathit{Tweety})$ a $W$, si deriva $\neg \mathit{vola}(\mathit{Tweety})$ e il default viene bloccato.
+
+## Estensioni
+
+Un'estensione $E$ di $\langle D, W\rangle$ è un insieme di formule tale che:
+
+1. $W \subseteq E$;
+2. $\mathit{Th}(E) = E$, cioè $E$ è deduttivamente chiuso;
+3. ogni default applicabile è stato applicato: per ogni default $\frac{\alpha : \beta}{\gamma}$, se $\alpha \in E$ e $\neg \beta \notin E$ allora $\gamma \in E$.
+
+Una teoria di default può avere zero, una o più estensioni. La conseguenza si può quindi definire in due modi:
+
+| Tipo | Una formula segue dalla teoria se… |
+| --- | --- |
+| Scettica | è vera in **tutte** le estensioni |
+| Credula | è vera in **almeno una** estensione |
+
+## Default normali e il problema della transitività
+
+Un default è normale quando giustificazione e conseguente coincidono ($\frac{\alpha : \gamma}{\gamma}$). I default normali possono combinarsi in modo indesiderato. Con $W = \{\mathit{studente}(\mathit{John})\}$ e:
+
+$$
+\delta_1 = \frac{\mathit{studente}(x) : \mathit{adulto}(x)}{\mathit{adulto}(x)}
+$$
+
+$$
+\delta_2 = \frac{\mathit{adulto}(x) : \mathit{ha\_lavoro}(x)}{\mathit{ha\_lavoro}(x)}
+$$
+
+si conclude che per default uno studente ha un lavoro, il che non è ragionevole. Aggiungendo
+
+$$
+\delta_3 = \frac{\mathit{studente}(x) : \neg \mathit{ha\_lavoro}(x)}{\neg \mathit{ha\_lavoro}(x)}
+$$
+
+si ottengono due estensioni:
+
+$$
+E_{1} = \mathit{Th}(\{\mathit{studente}(\mathit{John}), \mathit{adulto}(\mathit{John}), \mathit{ha\_lavoro}(\mathit{John})\})
+$$
+
+$$
+E_{2} = \mathit{Th}(\{\mathit{studente}(\mathit{John}), \mathit{adulto}(\mathit{John}), \neg \mathit{ha\_lavoro}(\mathit{John})\})
+$$
+
+## Default semi-normali
+
+Per bloccare la transitività si usano default semi-normali, in cui la giustificazione contiene una condizione in più:
+
+$$
+\frac{\alpha(x) : \beta(x) \land \gamma(x)}{\beta(x)}
+$$
+
+Nell'esempio si sostituisce $\delta _{2}$ con:
+
+$$
+\delta'_2 = \frac{\mathit{adulto}(x) : \mathit{ha\_lavoro}(x) \land \neg \mathit{studente}(x)}{\mathit{ha\_lavoro}(x)}
+$$
+
+"Se x è adulto e si può assumere che abbia un lavoro e non sia studente, allora ha un lavoro." Se di Mario si sa solo che è adulto, si conclude che lavora; se poi si aggiunge studente(Mario), la giustificazione non è più consistente e la conclusione va ritrattata.
+
+Limiti: le teorie con default semi-normali possono non avere estensioni e non godono della semi-monotonicità.
+
+## Logiche preferenziali KLM
+
+Le logiche KLM (Kraus, Lehmann, Magidor) formalizzano condizionali del tipo:
+
+$$
+A \mathrel{|\!\!\sim} B
+$$
+
+"Normalmente, se A è vero anche B è vero". $A$ e $B$ sono formule classiche, $\mathrel{|\!\!\sim}$ è la conseguenza non monotona. La semantica usa **modelli preferenziali**: insiemi di mondi ordinati per preferenza, dove $A \mathrel{|\!\!\sim} B$ vale se $B$ è vera nei mondi più normali in cui vale $A$.
+
+| Postulato | Nome | Enunciato |
+| --- | --- | --- |
+| REFL | Riflessività | $A \mathrel{|\!\!\sim} A$ |
+| LLE | Equivalenza logica a sinistra | se $A \equiv B$ e $A \mathrel{|\!\!\sim} C$, allora $B \mathrel{|\!\!\sim} C$ |
+| RW | Indebolimento a destra | se $B \models C$ e $A \mathrel{|\!\!\sim} B$, allora $A \mathrel{|\!\!\sim} C$ |
+| AND | Congiunzione | se $A \mathrel{|\!\!\sim} B$ e $A \mathrel{|\!\!\sim} C$, allora $A \mathrel{|\!\!\sim} B \land C$ |
+| OR | Disgiunzione | se $A \mathrel{|\!\!\sim} C$ e $B \mathrel{|\!\!\sim} C$, allora $A \lor B \mathrel{|\!\!\sim} C$ |
+| CM | Monotonia cauta | se $A \mathrel{|\!\!\sim} B$ e $A \mathrel{|\!\!\sim} C$, allora $A \land B \mathrel{|\!\!\sim} C$ |
+| RM | Monotonia razionale | se $A \mathrel{|\!\!\sim} C$ e non $A \mathrel{|\!\!\sim} \neg B$, allora $A \land B \mathrel{|\!\!\sim} C$ |
+
+Un **modello preferenziale** è una tripla $M = (W, v, <)$:
+
+- W è un insieme di mondi (interpretazioni classiche);
+- $v$ assegna a ogni formula $A$ un valore di verità in ogni mondo $w$, $v(A, w) \in \{t, f\}$;
+- < è una relazione di preferenza tra mondi irriflessiva, transitiva e ben fondata.
+
+## DL con tipicità
+
+Le DL con tipicità estendono le DL classiche per rappresentare conoscenza non categorica ("tipicamente i cavalli hanno la coda", "gli uccelli volano, a meno che siano pinguini").
+
+- Usano l'**operatore di tipicità** $T(C)$, che indica le istanze più normali di C, e inclusioni del tipo $T(C) \sqsubseteq D$: "tipicamente i C sono D".
+- Possono usare **pesi** per esprimere quanto è plausibile un'affermazione.
+- Usano semantiche **multi-preferenziali**: ogni concetto ha la propria relazione di preferenza.
+
+## KB pesata: un esempio
+
+ABox: $\mathit{Horse}(\mathit{buddy})$, $\mathit{Horse}(\mathit{spirit})$, $\mathit{RunFast}(\mathit{buddy})$, … Le inclusioni strette sono $\mathit{Horse} \sqsubseteq \mathit{Mammal}$ e $\mathit{Mammal} \sqsubseteq \mathit{Animal}$. Le inclusioni di tipicità per Horse sono pesate:
+
+| Inclusione | Peso |
+| --- | --- |
+| $T(\mathit{Horse}) \sqsubseteq \mathit{Tail}$ | 4,5 |
+| $T(\mathit{Horse}) \sqsubseteq \mathit{RunFast}$ | 4,2 |
+| $T(\mathit{Horse}) \sqsubseteq \mathit{Has\_Tail}$ | 9,7 |
+| $T(\mathit{Horse}) \sqsubseteq \mathit{Has\_Stripes}$ | $-20$ |
+
+Il peso di un individuo è la somma dei pesi delle proprietà tipiche che possiede:
+
+- Spirit ha la coda, non ha strisce e non corre veloce: $W_{\mathit{Horse}}(\mathit{spirit}) = 4{,}5 + 9{,}7 = 14{,}2$.
+- Buddy ha la coda, corre veloce e ha le strisce: $W_{\mathit{Horse}}(\mathit{buddy}) = 4{,}5 + 4{,}2 + 9{,}7 - 20 = -1{,}6$.
+
+Quindi $\mathit{spirit} <_{\mathit{Horse}} \mathit{buddy}$: Spirit è un cavallo più tipico di Buddy. In generale:
+
+$$
+x <_C y \quad\text{se e solo se}\quad W_C(x) > W_C(y)
+$$
+
+Più alto è il punteggio $W_C(x)$, più $x$ è tipico come istanza di $C$.
+
+## Logiche descrittive fuzzy
+
+Nelle DL fuzzy l'appartenenza a un concetto è graduale. Un'interpretazione fuzzy $\mathcal{I} = \langle \Delta, \cdot^{\mathcal{I}} \rangle$ assegna a ogni concetto atomico $C$ una funzione $C^{\mathcal{I}} : \Delta \rightarrow [0,1]$, il grado con cui ogni individuo appartiene a $C$. Questa interpretazione induce una preferenza per ogni concetto:
+
+$$
+x <_C y \quad\text{se e solo se}\quad C^{\mathcal{I}}(x) > C^{\mathcal{I}}(y)
+$$
+
+La tipicità diventa:
+
+- $(T(C))^{\mathcal{I}}(x) = C^{\mathcal{I}}(x)$, se non esiste $y$ con $y <_C x$
+- $(T(C))^{\mathcal{I}}(x) = 0$, altrimenti
+
+Sono tipici di C solo gli individui con il grado massimo. Esempi di inclusioni con grado: $T(\mathit{Penguin}) \sqsubseteq \mathit{Bird} \geq 0{,}7$ e $T(\mathit{granted\_loan}) \sqsubseteq \mathit{high\_salary} \sqcap \mathit{young} \geq 0{,}7$.
+
+## Punti chiave {.unnumbered}
+
+- Logica classica monotona: $P \models \beta$ implica $P \cup \{\alpha \} \models \beta$. Il senso comune richiede non monotonia.
+- Reti di ereditarietà: in caso di conflitto vince l'informazione più specifica.
+- CWA: ciò che non si deriva è falso; è non monotona.
+- Default $\frac{\alpha : \beta}{\gamma}$: prerequisito, giustificazione, conseguente. Estensioni: zero, una o più; conseguenza scettica o credula.
+- I default normali sono transitivi in modo indesiderato; i semi-normali lo evitano ma possono non avere estensioni.
+- KLM: $A \mathrel{|\!\!\sim} B$, modelli preferenziali $(W, v, <)$, postulati REFL, LLE, RW, AND, OR, CM, RM.
+- DL con tipicità: $T(C) \sqsubseteq D$, pesi, preferenze per concetto; versione fuzzy con gradi in $[0,1]$.
+
+## Da collegare {.unnumbered}
+
+- [Appendice A, esercizi DL con tipicità e logica di default](../appendici/a-esercizi-formalizzazione.qmd#dl-con-tipicità).
+- [Appendice B](../appendici/b-ripasso-parte-1.qmd), domande di ripasso 31–39.

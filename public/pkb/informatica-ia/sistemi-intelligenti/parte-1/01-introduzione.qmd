@@ -1,0 +1,67 @@
+---
+title: "Introduzione"
+subtitle: "Sistemi Intelligenti · Capitolo 1"
+description: "Rappresentazione dichiarativa della conoscenza e ruolo della logica nei sistemi intelligenti."
+date: 2026-12-05
+number-sections: true
+---
+
+## In breve {.unnumbered}
+
+Un sistema intelligente dichiarativo rappresenta la conoscenza in un formalismo con sintassi, semantica e una lettura comprensibile agli umani. La logica è il formalismo di riferimento: permette di scrivere cosa è vero nel dominio e di ricavarne conseguenze in modo automatico e giustificabile. La stessa base di conoscenza può servire a scopi diversi, perché la rappresentazione è separata dal calcolo.
+
+## Rappresentazione dichiarativa della conoscenza
+
+La conoscenza su un dominio si scrive in un formalismo che ha tre componenti:
+
+- **Sintassi**: le regole formali per costruire espressioni ben formate.
+- **Semantica**: il significato matematico, ben definito, di ogni espressione.
+- **Lettura in linguaggio naturale**: la rappresentazione non è una scatola nera, una persona può leggerla e capirla.
+
+Grazie a queste proprietà si possono usare metodi di ragionamento automatico, e il sistema resta trasparente e giustificabile: è il punto di partenza dell'IA spiegabile (eXplainable AI).
+
+## Le logiche
+
+La logica è un formalismo per rappresentare la conoscenza e fare inferenza. Alla base di conoscenza (KB, Knowledge Base) si possono porre domande, e il sistema risponde deducendo.
+
+Esempio di deduzione classica:
+
+$$
+A \lor B, \neg A \vdash B
+$$
+
+Se l'agente si trova nel luogo A oppure nel luogo B ($A \lor B$) e sappiamo che non è in A ($\neg A$), allora è in B. Le formule logiche descrivono ciò che è vero nel dominio.
+
+## Esempi di uso della logica
+
+**Logica del primo ordine.** Se tutti i cavalli sono mammiferi e Spirit è un cavallo, allora Spirit è un mammifero (la virgola si legge "e"):
+
+$\forall x\, \mathit{Horse}(x) \Rightarrow \mathit{Mammal}(x)$, $\mathit{Horse}(\mathit{Spirit}) \vdash \mathit{Mammal}(\mathit{Spirit})$
+
+**Logica per vincoli.** Un piano di studi deve contenere M oppure N, P oppure Q, e non può contenere insieme M e Q:
+
+$M \lor N$, $P \lor Q, \neg (M \land Q)$
+
+Una soluzione è scegliere M e P (M vero, N falso, P vero, Q falso).
+
+**Vincoli temporali.** Due attività A e B, con inizio S e fine E:
+
+$S_{a} \geq 10, E_{a} - S_{a} \geq 50$, $S_{b} \geq E_{a}$, $E_{b} - S_{b} \geq 30$, $E_{b} \leq 80$
+
+- A inizia dopo l'istante 10 e dura almeno 50.
+- B inizia dopo la fine di A e dura almeno 30.
+- B deve finire entro 80.
+
+Questi vincoli non hanno soluzione: A finisce al minimo a 60 e B, che dura almeno 30, finirebbe al minimo a 90. Se l'ultimo vincolo fosse $E_b \geq 90$ il problema diventerebbe soddisfacibile. È un esempio di rappresentazione logico-matematica usata per la schedulazione (vedi capitoli [22](../parte-3/22-gestione-del-tempo.qmd)–[23](../parte-3/23-vincoli-temporali.qmd)).
+
+## La logica come formalismo di rappresentazione
+
+- La rappresentazione è indipendente dal calcolo: la stessa KB si riusa per scopi diversi.
+- Applicazioni tipiche: diagnosi, ontologie, pianificazione, verifica di linee guida mediche, verifica di conformità dei processi.
+
+## Punti chiave {.unnumbered}
+
+- Formalismo dichiarativo = sintassi + semantica + leggibilità umana.
+- La logica rende il ragionamento automatico trasparente e spiegabile.
+- Rappresentazione e calcolo sono separati: una KB, molti usi.
+- La stessa idea si applica a deduzione, vincoli e tempo, temi che tornano nella Parte II e III.
