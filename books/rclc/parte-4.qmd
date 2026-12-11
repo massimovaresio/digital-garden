@@ -1,0 +1,23 @@
+# Answer Set Programming {.unnumbered}
+
+La quarta parte è la più ampia del corso e dell'esame. L'Answer Set
+Programming (ASP) è un linguaggio a regole, simile al Prolog nella
+sintassi ma con una semantica diversa: un programma non si "esegue"
+dall'alto in basso, ha invece un insieme di **modelli stabili**, ognuno dei
+quali rappresenta una soluzione del problema descritto.
+
+Si parte dal confronto tra i diversi modi di fare problem solving
+dichiarativo, si studia la definizione di modello stabile (con il ridotto
+e il modello minimo), poi il linguaggio di clingo e la metodologia
+*generate-define-test* per scrivere programmi; infine come lavora il
+sistema (grounding e solving), le estensioni con vincoli numerici e il
+legame con Datalog e i knowledge graph.
+
+| Capitolo | Che cosa serve per l'esame |
+|---|---|
+| @sec-problem-solving | idea del problem solving dichiarativo, confronto tra approcci |
+| @sec-modelli-stabili | ridotto, $Cn$, modelli stabili di piccoli programmi (T6) |
+| @sec-clingo | scelte con limiti, aggregati, ottimizzazione |
+| @sec-modellare-asp | scrivere regole di assegnamento, contare le soluzioni (T7) |
+| @sec-grounding | grounding, solving, Constraint ASP |
+| @sec-datalog | knowledge graph, Datalog, applicazioni |

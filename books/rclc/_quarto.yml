@@ -48,6 +48,11 @@ book:
         - 09-vincoli.qmd
         - 10-clp-programmi.qmd
         - 11-clp-modelli.qmd
+    - part: parte-4.qmd
+      chapters:
+        - 12-problem-solving.qmd
+        - 13-modelli-stabili.qmd
+        - 14-clingo.qmd
 
 crossref:
   chapters: true

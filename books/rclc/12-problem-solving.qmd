@@ -1,0 +1,190 @@
+# Problem solving dichiarativo {#sec-problem-solving}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, prolog, clingo
+```
+
+::: {.in-breve}
+**In breve.** Nel *problem solving dichiarativo* si descrive **che cosa**
+è una soluzione e si lascia a un risolutore generale il compito di
+trovarla. Lo stesso problema si può scrivere come programma Prolog
+(genera e verifica), come programma con vincoli su domini finiti, come
+formula da dare a un risolutore SAT o SMT, o come programma ASP. Questi
+approcci differiscono per il linguaggio di modellazione e per il modo in
+cui potano la ricerca; l'ASP ha il vantaggio di un linguaggio ad alto
+livello con una semantica puramente dichiarativa, che non dipende
+dall'ordine delle regole.
+:::
+
+## L'idea
+
+Molti problemi di intelligenza artificiale e di ottimizzazione
+combinatoria (orari, turni, configurazioni, percorsi, giochi logici) hanno
+la stessa forma: c'è uno **spazio di candidati** molto grande e un
+insieme di **condizioni** che una soluzione deve rispettare, a volte con
+una **funzione di costo** da ottimizzare. Scrivere a mano un algoritmo di
+ricerca efficiente per ognuno di essi è costoso e fragile. L'approccio
+dichiarativo divide il lavoro:
+
+1. il modellatore scrive una **specifica** del problema in un linguaggio
+   formale;
+2. un **risolutore** indipendente dal problema calcola le soluzioni.
+
+Il guadagno è la separazione delle competenze: cambiare le regole del
+problema significa cambiare poche righe della specifica, non l'algoritmo.
+Il prezzo è che le prestazioni dipendono dal risolutore e dal modo in cui
+il modello è scritto.
+
+## Un problema, quattro modelli
+
+Prendiamo la cartina del @sec-clp-modelli: cinque regioni, sette coppie di
+regioni confinanti, tre colori.
+
+```{mermaid}
+%%| label: fig-cartina
+%%| fig-cap: "Il grafo dei confini della cartina usata come esempio in tutta la Parte IV."
+flowchart LR
+  a --- b
+  a --- c
+  b --- c
+  b --- d
+  c --- d
+  c --- e
+  d --- e
+```
+
+### Prolog: genera e verifica
+
+```{python}
+#| output: asis
+mostra("cap12/colori_gt.pl")
+prolog("cap12", "colori_gt.pl", ["aggregate_all(count, colora(L), N)", ("colora(L)", 2)])
+```
+
+Il programma è corretto ma **cieco**: genera tutte le $3^5 = 243$
+assegnazioni e controlla i confini solo alla fine. Spostando i controlli
+subito dopo le scelte (verificare `A` diverso da `B` appena scelto `B`)
+si pota prima, ma il modello diventa una procedura che dipende
+dall'ordine delle istruzioni.
+
+### CLP(FD): vincola e genera
+
+È la versione del @sec-clp-modelli: prima i domini, poi i vincoli, che
+propagano e restringono i domini a ogni scelta, infine la labelling. La
+specifica è più dichiarativa e la ricerca più efficiente; resta però un
+programma Prolog, con il suo ordine di esecuzione.
+
+### SAT e SMT
+
+Il problema si può tradurre in una formula proposizionale: un simbolo
+$x_{r,c}$ per "la regione $r$ ha il colore $c$", e clausole che dicono
+"ogni regione ha almeno un colore", "al più uno", "regioni confinanti non
+hanno lo stesso colore":
+$$
+\bigvee_{c} x_{r,c}, \qquad
+\neg x_{r,c} \lor \neg x_{r,c'} \ (c \ne c'), \qquad
+\neg x_{r,c} \lor \neg x_{s,c} \ (r, s \text{ confinanti}).
+$$
+Un risolutore SAT (@sec-dpll) trova un modello, cioè una colorazione. I
+risolutori **SMT** (*SAT modulo theories*) estendono SAT con teorie come
+l'aritmetica lineare: alcuni atomi sono vincoli numerici, decisi da un
+risolutore specifico che collabora con quello booleano. Il limite di SAT
+è il linguaggio: bisogna scrivere a mano (o con un programma) tutte le
+clausole, senza variabili.
+
+### ASP: generate, define, test
+
+```{python}
+#| output: asis
+mostra("cap12/colori.lp")
+clingo("cap12", "colori.lp 2")
+```
+
+Il programma ASP sembra una via di mezzo tra il Prolog e SAT: ha le
+variabili e le regole del Prolog, ma la sua semantica (i **modelli
+stabili**, @sec-modelli-stabili) non dipende dall'ordine; il **grounder**
+lo traduce in un programma senza variabili e il **risolutore** lo tratta
+con tecniche derivate da quelle dei risolutori SAT (@sec-grounding).
+Per sapere quante soluzioni ci sono basta chiederle tutte (`0`) e far
+stampare solo il riepilogo:
+
+```{python}
+#| output: asis
+clingo("cap12", "colori.lp 0 --quiet=2")
+```
+
+Le soluzioni sono 6 come in Prolog (in ASP i colori sono nomi e non c'è la
+rottura di simmetria del programma CLP(FD), che fissava il colore di $a$:
+lì le soluzioni erano 2, cioè $6/3$).
+
+## Confronto
+
+| | Prolog (genera e verifica) | CLP(FD) | SAT / SMT | ASP |
+|---|---|---|---|---|
+| linguaggio | regole con variabili | regole + vincoli | formule proposizionali (+ teorie) | regole con variabili, scelte, vincoli, aggregati |
+| semantica | procedurale (ordine conta) | procedurale + vincoli | modelli di una formula | modelli stabili, dichiarativa |
+| ricerca | backtracking cieco | propagazione + labelling | DPLL/CDCL | grounding + CDCL |
+| ottimizzazione | da programmare | `labeling` con opzioni, branch and bound | MaxSAT, OMT | `#minimize` / `#maximize` |
+| negazione | per fallimento | per fallimento | classica | per default (modelli stabili) |
+
+: Quattro modi di fare problem solving dichiarativo. {#tbl-paradigmi}
+
+Gli approcci possono anche **collaborare**: i risolutori di *Constraint
+ASP* come clingcon combinano un risolutore ASP con uno per vincoli
+numerici (@sec-grounding), allo stesso modo in cui un risolutore SMT
+combina SAT con una teoria.
+
+## Punti chiave
+
+- Dichiarativo: si specifica che cosa è una soluzione, un risolutore
+  generale la cerca.
+- Genera e verifica in Prolog è corretto ma pota tardi; CLP(FD) pota con
+  la propagazione; SAT lavora su formule senza variabili; ASP unisce un
+  linguaggio a regole con un risolutore di tipo SAT.
+- In ASP l'ordine delle regole non conta: il significato è dato dai
+  modelli stabili.
+- SMT e Constraint ASP fanno collaborare un risolutore booleano con uno per
+  una teoria (aritmetica).
+
+## Da collegare
+
+- Risolutori SAT: @sec-dpll.
+- CLP(FD): @sec-clp-modelli.
+- Semantica dei programmi ASP: @sec-modelli-stabili.
+- Metodologia di modellazione in ASP: @sec-modellare-asp.
+
+## Esercizi
+
+**Esercizio 12.1.** Quante clausole servono per codificare in SAT la
+colorazione con 3 colori della cartina della @fig-cartina?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+- "almeno un colore": una clausola per regione, 5 clausole;
+- "al più un colore": per ogni regione, una clausola per ogni coppia di
+  colori distinti, $\binom{3}{2} = 3$, quindi 15 clausole;
+- "confinanti diverse": per ogni confine e ogni colore una clausola,
+  $7 \times 3 = 21$.
+
+In tutto $5 + 15 + 21 = 41$ clausole su $5 \times 3 = 15$ simboli. Il
+programma ASP equivalente ha due regole e qualche fatto: è il grounder a
+produrre l'equivalente delle clausole.
+:::
+
+**Esercizio 12.2.** Che cosa cambia nel programma ASP se si scrive il
+vincolo d'integrità **prima** della regola di scelta? E nel programma
+Prolog se si mette `\+ conflitto(...)` prima delle chiamate a `colore/1`?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+In ASP nulla: il significato di un programma è l'insieme dei suoi modelli
+stabili e non dipende dall'ordine delle regole. In Prolog invece il
+controllo verrebbe eseguito con le variabili ancora libere: `conflitto/1`
+avrebbe successo unificando i colori di due regioni confinanti (che sono
+variabili), quindi `\+ conflitto(...)` fallirebbe sempre e il programma
+non avrebbe soluzioni. È la regola di sicurezza della negazione per
+fallimento (@sec-naf).
+:::
