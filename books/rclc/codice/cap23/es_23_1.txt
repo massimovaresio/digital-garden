@@ -1,0 +1,9 @@
+# Esercizio 23.1: trattorie tipiche.
+tipicita Trattoria: PrezziBassi 4
+tipicita Trattoria: MenuDialetto 3
+tipicita Trattoria: TovaglieQuadri 2
+tipicita Trattoria: Stellato -8
+individuo r1: Trattoria PrezziBassi TovaglieQuadri
+individuo r2: Trattoria MenuDialetto TovaglieQuadri Stellato
+individuo r3: Trattoria PrezziBassi MenuDialetto
+individuo r4: Ristorante PrezziBassi

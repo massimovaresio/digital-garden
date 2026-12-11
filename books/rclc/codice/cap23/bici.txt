@@ -1,0 +1,9 @@
+# Una KB pesata: le bici da corsa tipiche.
+tipicita BiciCorsa: Leggera 5
+tipicita BiciCorsa: ManubrioCurvo 3
+tipicita BiciCorsa: Carbonio 2
+tipicita BiciCorsa: Cestino -10
+individuo b1: BiciCorsa Leggera ManubrioCurvo Carbonio
+individuo b2: BiciCorsa Leggera ManubrioCurvo Cestino
+individuo b3: BiciCorsa ManubrioCurvo Carbonio
+individuo g1: BiciGraziella Cestino

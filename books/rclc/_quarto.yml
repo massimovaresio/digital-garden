@@ -61,6 +61,11 @@ book:
         - 18-alc.qmd
         - 19-alc-esercizi.qmd
         - 20-dl-espressive.qmd
+    - part: parte-6.qmd
+      chapters:
+        - 21-ereditarieta.qmd
+        - 22-default.qmd
+        - 23-tipicita.qmd
 
 crossref:
   chapters: true

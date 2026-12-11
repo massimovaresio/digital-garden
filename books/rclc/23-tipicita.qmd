@@ -1,0 +1,293 @@
+# Tipicità nelle logiche descrittive {#sec-tipicita}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui
+```
+
+::: {.in-breve}
+**In breve.** Le DL con tipicità aggiungono un operatore $\mathbf{T}$:
+$\mathbf{T}(C)$ sono le istanze **più normali** di $C$, e l'inclusione
+$\mathbf{T}(C) \sqsubseteq D$ dice «tipicamente i $C$ sono $D$». La
+semantica ordina gli elementi del dominio per normalità, come i modelli
+preferenziali delle logiche KLM per i condizionali $A \mathrel{|\!\sim} B$.
+Le **KB pesate** associano un peso a ogni proprietà tipica e ordinano gli
+individui per somma dei pesi, con una preferenza diversa per ogni
+concetto. Nelle **DL fuzzy** l'appartenenza è graduale e i tipici sono gli
+elementi con il grado massimo.
+:::
+
+## Condizionali e logiche KLM
+
+Il ragionamento non monotono si può studiare anche dal lato della
+relazione di conseguenza: invece di regole d'inferenza speciali, si
+chiede quali proprietà debba avere un condizionale
+$$
+A \mathrel{|\!\sim} B \qquad \text{«normalmente, se } A \text{ allora } B\text{»}
+$$
+con $A$ e $B$ formule classiche. L'approccio KLM (dalle iniziali degli
+autori che lo hanno proposto) fissa un insieme di postulati e una
+semantica che li soddisfa esattamente.
+
+| Postulato | Enunciato |
+|---|---|
+| REFL (riflessività) | $A \mathrel{|\!\sim} A$ |
+| LLE (equivalenza logica a sinistra) | se $\models A \leftrightarrow B$ e $A \mathrel{|\!\sim} C$, allora $B \mathrel{|\!\sim} C$ |
+| RW (indebolimento a destra) | se $\models B \rightarrow C$ e $A \mathrel{|\!\sim} B$, allora $A \mathrel{|\!\sim} C$ |
+| AND | se $A \mathrel{|\!\sim} B$ e $A \mathrel{|\!\sim} C$, allora $A \mathrel{|\!\sim} B \land C$ |
+| OR | se $A \mathrel{|\!\sim} C$ e $B \mathrel{|\!\sim} C$, allora $A \lor B \mathrel{|\!\sim} C$ |
+| CM (monotonia cauta) | se $A \mathrel{|\!\sim} B$ e $A \mathrel{|\!\sim} C$, allora $A \land B \mathrel{|\!\sim} C$ |
+| RM (monotonia razionale) | se $A \mathrel{|\!\sim} C$ e non $A \mathrel{|\!\sim} \neg B$, allora $A \land B \mathrel{|\!\sim} C$ |
+
+: Postulati KLM. {#tbl-klm}
+
+Le relazioni che soddisfano i primi sei sono dette **preferenziali**;
+con anche RM, **razionali**. Manca, volutamente, la **monotonia**: da
+$A \mathrel{|\!\sim} C$ non segue $A \land B \mathrel{|\!\sim} C$ per un
+$B$ qualsiasi (gli uccelli volano, gli uccelli pinguini no). CM e RM
+recuperano la monotonia nei casi «innocui»: quando $B$ è a sua volta una
+conseguenza normale di $A$ (CM), o almeno non è anormale per $A$ (RM).
+
+::: {.definizione}
+**Modello preferenziale.** Una terna $\mathcal{M} = (\mathcal{W}, v, <)$
+con $\mathcal{W}$ insieme di mondi, $v$ che assegna a ogni mondo
+un'interpretazione classica, e $<$ relazione di preferenza su
+$\mathcal{W}$ irriflessiva, transitiva e **ben fondata** (non ci sono
+catene infinite discendenti: ogni insieme non vuoto ha elementi
+minimali). $w < w'$ si legge «$w$ è più normale di $w'$».
+$$
+\mathcal{M} \models A \mathrel{|\!\sim} B \iff B \text{ è vera in tutti i mondi } <\text{-minimali tra quelli in cui vale } A.
+$$
+:::
+
+## DL con tipicità
+
+Lo stesso schema si porta nelle DL: invece dei mondi, gli **elementi del
+dominio** sono ordinati per normalità.
+
+::: {.definizione}
+**Interpretazione preferenziale e tipicità.** Un'interpretazione
+$\mathcal{I} = (\Delta, \cdot^{\mathcal{I}}, <)$ è un'interpretazione di ALC
+(@sec-alc) con una relazione di preferenza $<$ su $\Delta$ (irriflessiva,
+transitiva, ben fondata). Si pone
+$$
+(\mathbf{T}(C))^{\mathcal{I}} = \min\nolimits_<(C^{\mathcal{I}}) = \{\, x \in C^{\mathcal{I}} \mid \text{non esiste } y \in C^{\mathcal{I}} \text{ con } y < x \,\}.
+$$
+Un'**inclusione di tipicità** $\mathbf{T}(C) \sqsubseteq D$ è soddisfatta
+se $(\mathbf{T}(C))^{\mathcal{I}} \subseteq D^{\mathcal{I}}$.
+:::
+
+$\mathbf{T}(C) \sqsubseteq D$ corrisponde al condizionale $C
+\mathrel{|\!\sim} D$, e i postulati KLM si riscrivono con $\mathbf{T}$:
+per esempio REFL diventa $\mathbf{T}(C) \sqsubseteq C$, AND diventa «se
+$\mathbf{T}(A) \sqsubseteq B$ e $\mathbf{T}(A) \sqsubseteq C$ allora
+$\mathbf{T}(A) \sqsubseteq B \sqcap C$», CM «se $\mathbf{T}(A) \sqsubseteq
+B$ e $\mathbf{T}(A) \sqsubseteq C$ allora $\mathbf{T}(A \sqcap B)
+\sqsubseteq C$».
+
+Il programma `preferenze.py` valuta $\mathbf{T}$ su un'interpretazione
+finita in cui la preferenza è data da un **rango** numerico (rango più
+basso, più normale; un ordinamento di questo tipo dà le relazioni
+razionali):
+
+```{python}
+#| output: asis
+mostra("cap23/preferenze.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.**
+
+```{python}
+#| output: asis
+mostra("cap23/uccelli.txt")
+esegui("cap23", 'python3 preferenze.py uccelli.txt "T(Uccello) sub Vola" "Uccello sub Vola" "T(Uccello and Pinguino) sub Vola" "T(Pinguino) sub not Vola" "T(Uccello) sub Vola and Ali"')
+```
+
+- I tipici uccelli ($a$ e $b$, rango 0) volano, anche se non tutti gli
+  uccelli volano: l'inclusione di tipicità vale, quella stretta no.
+- Tra gli uccelli pinguini l'unico, $c$, è anche il più normale: i tipici
+  uccelli pinguini non volano. La monotonia fallisce, come voluto.
+- L'ultima riga è un'istanza di AND: dalle due inclusioni $\mathbf{T}(\mathit{Uccello})
+  \sqsubseteq \mathit{Vola}$ e $\mathbf{T}(\mathit{Uccello}) \sqsubseteq
+  \mathit{Ali}$ segue la congiunzione.
+:::
+
+Una KB con tipicità contiene inclusioni strette ($\mathit{Pinguino}
+\sqsubseteq \mathit{Uccello}$), inclusioni di tipicità
+($\mathbf{T}(\mathit{Uccello}) \sqsubseteq \mathit{Vola}$,
+$\mathbf{T}(\mathit{Pinguino}) \sqsubseteq \neg\mathit{Vola}$) e una ABox.
+Senza contraddizione: i pinguini non sono uccelli tipici. Per ottenere
+le conclusioni attese su un individuo (un uccello di cui non si sa altro
+è tipico, e quindi vola) si usano semantiche che **minimizzano**
+l'atipicità, scegliendo tra i modelli quelli in cui gli individui sono
+il più possibile normali.
+
+## KB pesate e preferenze per concetto
+
+Un individuo può essere più tipico di un altro sotto un aspetto e meno
+sotto un altro: Ada è una nuotatrice più tipica di Bo, Bo un ciclista più
+tipico di Ada. Una sola preferenza globale non basta: le semantiche
+**multi-preferenziali** associano a ogni concetto $C_i$ la propria
+preferenza $<_{C_i}$.
+
+::: {.definizione}
+**KB pesata.** Per ogni concetto distinto $C_i$ un insieme di inclusioni
+di tipicità con peso,
+$$
+\mathbf{T}(C_i) \sqsubseteq D_{i,1}\ (w_{i,1}),\ \ldots,\ \mathbf{T}(C_i) \sqsubseteq D_{i,k}\ (w_{i,k}),
+$$
+dove un peso positivo rende plausibile la proprietà, uno negativo la rende
+implausibile. In un'interpretazione il **peso** di $x$ rispetto a $C_i$ è
+$$
+W_i(x) = \begin{cases} \sum_{h \,:\, x \in D_{i,h}^{\mathcal{I}}} w_{i,h} & \text{se } x \in C_i^{\mathcal{I}}\\[2pt] -\infty & \text{altrimenti}\end{cases}
+\qquad\text{e}\qquad x <_{C_i} y \iff W_i(x) > W_i(y).
+$$
+I tipici $C_i$ sono gli elementi con il peso massimo.
+:::
+
+```{python}
+#| output: asis
+mostra("cap23/pesi.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.**
+
+```{python}
+#| output: asis
+mostra("cap23/bici.txt")
+esegui("cap23", "python3 pesi.py bici.txt")
+```
+
+$b_2$ è leggera e ha il manubrio curvo, ma il cestino pesa $-10$ e la
+rende la meno tipica delle tre bici da corsa. $g_1$ non è una bici da
+corsa: peso $-\infty$, non entra nell'ordine.
+:::
+
+Con due concetti le preferenze possono andare in direzioni opposte:
+
+```{python}
+#| output: asis
+mostra("cap23/sportivi.txt")
+esegui("cap23", "python3 pesi.py sportivi.txt")
+```
+
+## Tipicità nelle DL fuzzy
+
+Nelle DL fuzzy un concetto è un **insieme sfumato**: l'interpretazione
+assegna a ogni concetto atomico una funzione $C^{\mathcal{I}} : \Delta
+\rightarrow [0, 1]$, il grado di appartenenza, e i costruttori si
+estendono con funzioni di combinazione (per esempio minimo per $\sqcap$,
+massimo per $\sqcup$, $1 - x$ per $\neg$). I gradi inducono una preferenza
+per ogni concetto, e da lì la tipicità:
+$$
+x <_C y \iff C^{\mathcal{I}}(x) > C^{\mathcal{I}}(y), \qquad
+(\mathbf{T}(C))^{\mathcal{I}}(x) = \begin{cases} C^{\mathcal{I}}(x) & \text{se non esiste } y \text{ con } y <_C x\\ 0 & \text{altrimenti.}\end{cases}
+$$
+
+Le inclusioni hanno un grado: $\langle \mathbf{T}(C) \sqsubseteq D \geq
+\alpha\rangle$ chiede che le istanze tipiche di $C$ stiano in $D$ almeno
+al grado $\alpha$. Il grado di un'inclusione dipende da quale implicazione
+fuzzy si sceglie; `fuzzy.py` usa quella di Gödel ($a \Rightarrow b = 1$ se
+$a \le b$, altrimenti $b$) e prende il minimo sugli elementi del dominio:
+
+```{python}
+#| output: asis
+mostra("cap23/fuzzy.py")
+mostra("cap23/prestiti.txt")
+esegui("cap23", 'python3 fuzzy.py prestiti.txt "T(Concesso) sub RedditoAlto" "Concesso sub RedditoAlto" "T(Concesso) sub RedditoAlto and Giovane"')
+```
+
+Le richieste tipiche accolte ($p_1$, $p_2$) hanno reddito alto almeno al
+grado 0,7; l'inclusione stretta scende a 0,3 per colpa di $p_4$, accolto
+solo al grado 0,5. Se i gradi vengono dalle uscite di un classificatore
+(per esempio una rete neurale), queste verifiche sono un modo di
+**controllare** che cosa il classificatore ha imparato: si interpreta il
+modello come un'interpretazione fuzzy e si verificano proprietà scritte in
+logica.
+
+## Punti chiave
+
+- $A \mathrel{|\!\sim} B$: normalmente se $A$ allora $B$; postulati REFL,
+  LLE, RW, AND, OR, CM (preferenziali), più RM (razionali); niente
+  monotonia.
+- Modello preferenziale $(\mathcal{W}, v, <)$ con $<$ irriflessiva,
+  transitiva, ben fondata; $A \mathrel{|\!\sim} B$ se $B$ vale nei mondi
+  minimali di $A$.
+- $\mathbf{T}(C)$ = elementi minimali di $C$; $\mathbf{T}(C) \sqsubseteq
+  D$ = «i tipici $C$ sono $D$»; corrisponde a $C \mathrel{|\!\sim} D$.
+- KB pesate: $W_C(x)$ somma dei pesi delle proprietà tipiche di $x$, o
+  $-\infty$ se $x \notin C$; $x <_C y$ se $W_C(x) > W_C(y)$; una
+  preferenza per concetto.
+- Fuzzy: gradi in $[0, 1]$; tipici = grado massimo; inclusioni con grado.
+
+## Da collegare
+
+- ALC e interpretazioni: @sec-alc.
+- Eccezioni nelle reti e nei default: @sec-ereditarieta, @sec-default.
+- Monotonia della conseguenza classica: @sec-ereditarieta.
+
+## Esercizi
+
+**Esercizio 23.1.** Calcolate i pesi rispetto a *Trattoria* e l'ordine di
+tipicità:
+
+```{python}
+#| output: asis
+mostra("cap23/es_23_1.txt")
+```
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+$W(r_1) = 4 + 2 = 6$, $W(r_2) = 3 + 2 - 8 = -3$, $W(r_3) = 4 + 3 = 7$;
+$r_4$ non è una trattoria, quindi $-\infty$. Ordine $r_3 <_{\mathit{Trattoria}} r_1
+<_{\mathit{Trattoria}} r_2$: la trattoria più tipica è $r_3$.
+
+```{python}
+#| output: asis
+esegui("cap23", "python3 pesi.py es_23_1.txt")
+```
+:::
+
+**Esercizio 23.2.** Nell'interpretazione `uccelli.txt` valgono
+$\mathbf{T}(\mathit{Uccello}) \sqsubseteq \mathit{Vola}$ e
+$\mathbf{T}(\mathit{Uccello}) \sqsubseteq \mathit{Ali}$. Quale postulato
+garantisce $\mathbf{T}(\mathit{Uccello} \sqcap \mathit{Ali}) \sqsubseteq
+\mathit{Vola}$? Perché invece non si può concludere
+$\mathbf{T}(\mathit{Pinguino}) \sqsubseteq \mathit{Vola}$, sapendo che i
+pinguini sono uccelli?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+La monotonia cauta (CM): *Ali* è una proprietà tipica degli uccelli, e
+restringersi agli uccelli con le ali non cambia i tipici. Per i pinguini
+la monotonia non vale: *Pinguino* non è una proprietà tipica degli uccelli
+(anzi, i pinguini sono uccelli atipici), quindi né CM né RM si applicano.
+
+```{python}
+#| output: asis
+esegui("cap23", 'python3 preferenze.py uccelli.txt "T(Uccello and Ali) sub Vola" "T(Pinguino) sub Vola"')
+```
+:::
+
+**Esercizio 23.3.** Con i gradi di `prestiti.txt`, quali sono gli elementi
+tipici di *Giovane*? Qual è il grado di $\mathbf{T}(\mathit{Giovane})
+\sqsubseteq \mathit{Concesso}$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Il grado massimo di *Giovane* è 0,9, di $p_3$: $\mathbf{T}(\mathit{Giovane})$
+vale 0,9 su $p_3$ e 0 altrove. Con l'implicazione di Gödel, $0{,}9
+\Rightarrow \mathit{Concesso}(p_3) = 0{,}4$ dà $0{,}4$; sugli altri
+elementi $0 \Rightarrow b = 1$. Il grado è 0,4: i giovani tipici non hanno
+avuto il prestito.
+
+```{python}
+#| output: asis
+esegui("cap23", 'python3 fuzzy.py prestiti.txt "T(Giovane) sub Concesso"')
+```
+:::

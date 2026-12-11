@@ -1,0 +1,4 @@
+# Gradi di appartenenza (per esempio prodotti da un classificatore).
+Concesso: p1=0.9 p2=0.9 p3=0.4 p4=0.5
+RedditoAlto: p1=0.8 p2=0.7 p3=0.9 p4=0.3
+Giovane: p1=0.75 p2=0.4 p3=0.9 p4=0.8

@@ -1,0 +1,8 @@
+# Esercizio 21.1: eccezioni alle eccezioni.
+k1 -> kiwi
+kiwi -> uccello
+uccello -> animale
+animale -/-> vola
+uccello -> vola
+kiwi -/-> vola
+b1 -> uccello

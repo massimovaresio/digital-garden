@@ -1,0 +1,5 @@
+# Due default in conflitto: Leo è avvocato e musicista.
+W: avvocato
+W: musicista
+D: avvocato : formale / formale
+D: musicista : -formale / -formale

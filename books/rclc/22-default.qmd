@@ -1,0 +1,359 @@
+# Logica dei default {#sec-default}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, clingo
+```
+
+::: {.in-breve}
+**In breve.** Un default $\alpha : \beta / \gamma$ dice: se vale $\alpha$
+e si può assumere $\beta$ senza contraddizioni, concludi $\gamma$. Una
+teoria di default $\langle D, W\rangle$ ha zero, una o più
+**estensioni**: insiemi di credenze chiusi per deduzione, che contengono
+$W$ e in cui ogni default applicabile è stato applicato con
+giustificazioni ancora consistenti. Si calcolano con l'**albero dei
+processi**. Ciò che vale in tutte le estensioni è conseguenza
+**scettica**, ciò che vale in almeno una **credula**. I default
+**semi-normali** bloccano catene indesiderate; per teorie con letterali,
+le estensioni sono i **modelli stabili** della traduzione in ASP.
+:::
+
+## Default e teorie di default
+
+::: {.definizione}
+**Default.** Un default è una regola d'inferenza
+$$
+\delta = \frac{\alpha : \beta_1, \ldots, \beta_n}{\gamma}
+$$
+dove $\alpha$ è il **prerequisito**, $\beta_1, \ldots, \beta_n$ le
+**giustificazioni** e $\gamma$ il **conseguente**, tutte formule. Si legge:
+«se $\alpha$ è creduto, e ciascuna $\beta_i$ è consistente con ciò che si
+crede, allora si creda $\gamma$». Nel testo si scrive anche $\alpha :
+\beta / \gamma$. Il default è
+- **normale** se ha una sola giustificazione uguale al conseguente:
+  $\alpha : \gamma / \gamma$;
+- **semi-normale** se la giustificazione è il conseguente con una
+  condizione in più: $\alpha : \gamma \land \eta / \gamma$.
+
+Una **teoria di default** è una coppia $\langle D, W\rangle$ con $D$
+insieme di default e $W$ insieme di formule (i fatti certi).
+:::
+
+I default con variabili, come $\mathit{uccello}(x) : \mathit{vola}(x) /
+\mathit{vola}(x)$, stanno per tutte le loro istanze ground.
+
+La differenza con un'implicazione $\alpha \rightarrow \gamma$ è doppia.
+Un default **non si contrappone**: da $\neg\gamma$ non si conclude
+$\neg\alpha$. E soprattutto si applica solo se la giustificazione è
+consistente con l'insieme finale delle credenze, che dipende a sua volta
+dai default applicati. Questa circolarità si risolve con le estensioni.
+
+## Estensioni
+
+::: {.definizione}
+**Estensione.** Per un insieme di formule $S$ sia $\Gamma(S)$ il più
+piccolo insieme $E$ tale che
+1. $W \subseteq E$;
+2. $E = \mathrm{Th}(E)$ ($E$ è chiuso per conseguenza logica);
+3. per ogni $\alpha : \beta_1, \ldots, \beta_n / \gamma \in D$, se $\alpha
+   \in E$ e $\neg \beta_i \notin S$ per ogni $i$, allora $\gamma \in E$.
+
+$E$ è un'**estensione** di $\langle D, W\rangle$ se $E = \Gamma(E)$.
+:::
+
+Si noti la struttura: le giustificazioni si controllano rispetto
+all'insieme $S$ **ipotizzato**, la derivazione costruisce il più piccolo
+insieme coerente con quelle scelte, e alla fine si chiede che ipotesi e
+risultato coincidano. È la stessa idea del ridotto nei modelli stabili
+(@sec-modelli-stabili): si fissa un candidato, lo si usa per decidere
+quali regole bloccare, e si controlla che il candidato si ritrovi.
+
+### Calcolare le estensioni: l'albero dei processi
+
+Indovinare $E$ e verificare $E = \Gamma(E)$ è scomodo. Il metodo
+operativo applica i default uno alla volta.
+
+::: {.definizione}
+**Processo.** Una sequenza $\Pi = (\delta_1, \delta_2, \ldots)$ di
+default distinti, con
+
+- $\mathrm{In}(\Pi) = \mathrm{Th}(W \cup \{\text{conseguenti dei default
+  di } \Pi\})$: ciò che si crede;
+- $\mathrm{Out}(\Pi) = \{\neg \beta \mid \beta \text{ giustificazione di
+  un default di } \Pi\}$: ciò che non si deve arrivare a credere.
+
+Ogni $\delta_k$ deve essere **applicabile** a $\mathrm{In}$ del prefisso
+precedente: prerequisito in $\mathrm{In}$, negazioni delle giustificazioni
+fuori da $\mathrm{In}$. Il processo è
+
+- **fallito** se $\mathrm{In}(\Pi) \cap \mathrm{Out}(\Pi) \neq
+  \emptyset$: una giustificazione usata prima è diventata inconsistente;
+- **chiuso** se ogni default applicabile a $\mathrm{In}(\Pi)$ è già in
+  $\Pi$.
+
+$E$ è un'estensione se e solo se $E = \mathrm{In}(\Pi)$ per un processo
+chiuso e non fallito.
+:::
+
+L'albero dei processi parte dalla sequenza vuota e ramifica su ogni
+default applicabile. Il programma `default.py` lo costruisce per teorie in
+cui $W$ contiene letterali e regole tra letterali, e i default hanno
+letterali come prerequisiti, giustificazioni e conseguenti (il caso degli
+esercizi d'esame):
+
+```{python}
+#| output: asis
+mostra("cap22/default.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto: non monotonia.**
+
+```{python}
+#| output: asis
+mostra("cap22/uccelli.txt")
+esegui("cap22", "python3 default.py uccelli.txt")
+```
+
+Il default è applicabile ($\mathit{uccello} \in \mathrm{In}$,
+$\neg\mathit{vola} \notin \mathrm{In}$); applicato, il processo è chiuso
+e non fallito. Ora si aggiunge a $W$ che è uno struzzo e che gli struzzi
+non volano:
+
+```{python}
+#| output: asis
+mostra("cap22/uccelli2.txt")
+esegui("cap22", "python3 default.py uccelli2.txt")
+```
+
+$\neg\mathit{vola}$ è già in $\mathrm{In}$: il default non è applicabile.
+Con più premesse si crede di meno: la logica dei default non è monotona.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto: due estensioni.** Leo è avvocato e musicista; gli
+avvocati tipicamente vestono in modo formale, i musicisti no (la stessa
+situazione del rombo in @sec-ereditarieta).
+
+```{python}
+#| output: asis
+mostra("cap22/leo.txt")
+esegui("cap22", "python3 default.py leo.txt")
+```
+
+Applicato $\delta_1$, la giustificazione di $\delta_2$ ($\neg
+\mathit{formale}$) è inconsistente con $\mathrm{In}$, e viceversa. Due
+processi chiusi, due estensioni.
+:::
+
+### Conseguenza scettica e credula
+
+| Conseguenza | Una formula $\varphi$ segue da $\langle D, W\rangle$ se… |
+|---|---|
+| scettica | $\varphi$ appartiene a **tutte** le estensioni |
+| credula | $\varphi$ appartiene ad **almeno una** estensione |
+
+: Due nozioni di conseguenza. {#tbl-default-conseguenza}
+
+Per Leo: $\mathit{avvocato}$ e $\mathit{musicista}$ sono conseguenze
+scettiche, $\mathit{formale}$ e $\neg\mathit{formale}$ sono entrambe
+credule (ma non insieme: stanno in estensioni diverse). Una teoria senza
+estensioni non ha conseguenze credule, e ha come conseguenza scettica
+qualsiasi formula a vuoto: è il motivo per cui le teorie che hanno sempre
+un'estensione sono preziose.
+
+### Proprietà
+
+- Se $W$ è inconsistente, l'unica estensione è l'insieme di tutte le
+  formule; se $W$ è consistente, ogni estensione è consistente.
+- Una teoria con soli default **normali** ha sempre almeno
+  un'estensione, e gode della **semi-monotonia**: se si aggiungono altri
+  default normali, ogni estensione della teoria di partenza è contenuta in
+  un'estensione della teoria ampliata.
+- Le estensioni sono **minimali**: se $E \subseteq E'$ sono estensioni,
+  allora $E = E'$.
+
+## Default normali e semi-normali
+
+I default normali sono comodi ma possono concatenarsi in modo
+indesiderato. I dottorandi sono tipicamente studenti, gli studenti
+tipicamente non hanno uno stipendio, ma i dottorandi tipicamente sì (la
+borsa):
+
+```{python}
+#| output: asis
+mostra("cap22/dottorandi.txt")
+esegui("cap22", "python3 default.py dottorandi.txt")
+```
+
+L'estensione $E_1$ è sbagliata: attraverso «studente» il dottorando perde
+lo stipendio. L'informazione specifica ($\delta_3$, sui dottorandi) e
+quella generale ($\delta_2$, sugli studenti) sono trattate alla pari. Un
+default **semi-normale** mette nella giustificazione l'eccezione:
+$\mathit{studente} : \neg\mathit{stipendio} \land \neg\mathit{dottorando}
+/ \neg\mathit{stipendio}$, «se è studente, e si può assumere che non abbia
+stipendio **e non sia dottorando**, allora non ha stipendio».
+
+```{python}
+#| output: asis
+mostra("cap22/dottorandi_sn.txt")
+esegui("cap22", "python3 default.py dottorandi_sn.txt")
+```
+
+$\delta_2$ non è mai applicabile, perché $\mathit{dottorando} \in W$ rende
+la giustificazione inconsistente: rimane la sola estensione corretta. È
+il modo di simulare in logica dei default la prelazione delle reti di
+ereditarietà.
+
+Il prezzo: le teorie semi-normali **possono non avere estensioni** e non
+sono semi-monotone. Tre default che si bloccano a vicenda in cerchio:
+
+```{python}
+#| output: asis
+mostra("cap22/senza.txt")
+esegui("cap22", "python3 default.py senza.txt")
+```
+
+Ogni ramo applica un default, poi quello successivo, il cui conseguente
+rende falsa la giustificazione del primo. Nessun processo chiuso e non
+fallito.
+
+## Default e ASP
+
+Per teorie in cui $W$ è un insieme di letterali e i default hanno
+letterali come prerequisito, giustificazioni e conseguente, c'è una
+traduzione diretta in un programma ASP con negazione classica:
+$$
+\frac{\alpha : \beta_1, \ldots, \beta_n}{\gamma} \quad\longmapsto\quad \gamma \leftarrow \alpha,\ \mathit{not}\ \overline{\beta_1}, \ldots, \mathit{not}\ \overline{\beta_n}
+$$
+dove $\overline{\beta}$ è il letterale complementare di $\beta$ ($p$ per
+$\neg p$ e viceversa). «$\beta$ è consistente» diventa «il contrario di
+$\beta$ non è creduto»: proprio $\mathit{not}\ \overline{\beta}$. Le
+regole di $W$ diventano regole senza $\mathit{not}$. Con questa traduzione
+le estensioni corrispondono ai modelli stabili (gli insiemi di letterali
+che contengono).
+
+```{python}
+#| output: asis
+mostra("cap22/default.lp")
+clingo("cap22", "default.lp 0")
+mostra("cap22/default_normale.lp")
+clingo("cap22", "default_normale.lp 0")
+```
+
+Con il default semi-normale c'è un solo modello: Ugo ha lo stipendio, Eva
+no. Con quello normale Ugo ha due modelli, come le due estensioni della
+versione proposizionale. La teoria senza estensioni diventa un programma
+senza modelli stabili:
+
+```{python}
+#| output: asis
+mostra("cap22/senza.lp")
+clingo("cap22", "senza.lp")
+```
+
+È un ciclo dispari attraverso la negazione, come
+$p \leftarrow \mathit{not}\ p$ (@sec-modelli-stabili).
+
+## Punti chiave
+
+- $\alpha : \beta / \gamma$: prerequisito, giustificazione, conseguente;
+  normale ($\beta = \gamma$) e semi-normale ($\beta = \gamma \land \eta$).
+- Estensione: $E = \Gamma(E)$; giustificazioni controllate rispetto a $E$
+  stesso.
+- Albero dei processi: In, Out; fallito se $\mathrm{In} \cap \mathrm{Out}
+  \neq \emptyset$; chiuso se nessun default applicabile manca; estensione
+  = In di un processo chiuso e non fallito.
+- Zero, una o più estensioni; conseguenza scettica (tutte) e credula
+  (almeno una).
+- Normali: sempre un'estensione, semi-monotonia, ma catene indesiderate.
+  Semi-normali: bloccano le catene, possono non avere estensioni.
+- Traduzione in ASP: $\gamma \leftarrow \alpha, \mathit{not}\
+  \overline{\beta}$; estensioni = modelli stabili.
+
+## Da collegare
+
+- Reti di ereditarietà e prelazione: @sec-ereditarieta.
+- Modelli stabili e cicli dispari: @sec-modelli-stabili.
+- Negazione classica e per default in clingo: @sec-clingo.
+- Esercizi d'esame sui default (T9): @sec-esercizi-esame.
+
+## Esercizi
+
+**Esercizio 22.1.** $W = \{\mathit{sportivo}, \mathit{fumatore}\}$,
+$\delta_1 = \mathit{sportivo} : \mathit{sano} / \mathit{sano}$, $\delta_2 =
+\mathit{fumatore} : \neg\mathit{sano} / \neg\mathit{sano}$, $\delta_3 =
+\mathit{sano} : \mathit{longevo} / \mathit{longevo}$. Trovate le
+estensioni con l'albero dei processi. $\mathit{longevo}$ è conseguenza
+scettica? Credula?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap22", "python3 default.py es_22_1.txt")
+```
+
+Da $(\,)$ sono applicabili $\delta_1$ e $\delta_2$. Il ramo $\delta_1$
+rende applicabile $\delta_3$ e blocca $\delta_2$: estensione $E_1$ con
+$\mathit{sano}$ e $\mathit{longevo}$. Il ramo $\delta_2$ blocca $\delta_1$
+e non rende applicabile $\delta_3$: estensione $E_2$. $\mathit{longevo}$ è
+conseguenza credula ma non scettica.
+:::
+
+**Esercizio 22.2.** Usando la teoria di `uccelli.txt`, spiegate perché la
+logica dei default non è monotona. Il fenomeno si presenterebbe con
+l'implicazione classica $\mathit{uccello} \rightarrow \mathit{vola}$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Con $W = \{\mathit{uccello}\}$ l'unica estensione contiene
+$\mathit{vola}$; aggiungendo $\mathit{struzzo}$ e $\mathit{struzzo}
+\rightarrow \neg\mathit{vola}$ l'unica estensione contiene
+$\neg\mathit{vola}$: una conclusione è stata ritirata aggiungendo
+premesse. Con l'implicazione classica, invece, la teoria
+$\{\mathit{uccello}, \mathit{uccello} \rightarrow \mathit{vola},
+\mathit{struzzo}, \mathit{struzzo} \rightarrow \neg\mathit{vola}\}$
+sarebbe **inconsistente**, e ne seguirebbe qualsiasi cosa: la logica
+classica non sa ritirare, può solo contraddirsi.
+:::
+
+**Esercizio 22.3.** $W = \{\mathit{adulto}\}$ con $\delta_1 =
+\mathit{adulto} : \mathit{sposato} \land \neg\mathit{studente} /
+\mathit{sposato}$ e $\delta_2 = \mathit{adulto} : \mathit{lavora} /
+\mathit{lavora}$. Calcolate le estensioni; poi aggiungete
+$\mathit{studente}$ a $W$. Che tipo di default è $\delta_1$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+$\delta_1$ è semi-normale. Senza informazioni sullo studio entrambi i
+default si applicano; sapendo che è studente, la giustificazione di
+$\delta_1$ è inconsistente e resta solo $\delta_2$.
+
+```{python}
+#| output: asis
+esegui("cap22", "python3 default.py es_22_3a.txt")
+esegui("cap22", "python3 default.py es_22_3b.txt")
+```
+:::
+
+**Esercizio 22.4.** Traducete in ASP la teoria dell'esercizio 22.1 con
+variabili, per Ada (sportiva), Bo (sportivo e fumatore) e Cy (fumatrice).
+Quanti modelli stabili ci sono e perché?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+mostra("cap22/es_22_4.lp")
+clingo("cap22", "es_22_4.lp 0")
+```
+
+Due modelli: Ada è sana e longeva, Cy non è sana in entrambi; solo per Bo
+c'è il conflitto tra $\delta_1$ e $\delta_2$, e ciascuna delle due scelte
+dà un modello, come le due estensioni dell'esercizio 22.1.
+:::

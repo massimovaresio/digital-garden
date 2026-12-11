@@ -1,0 +1,5 @@
+# Il triangolo: lo struzzo è un uccello, gli uccelli volano, gli struzzi no.
+pippo -> struzzo
+struzzo -> uccello
+uccello -> vola
+struzzo -/-> vola

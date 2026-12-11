@@ -1,0 +1,6 @@
+# Esercizio 22.1
+W: sportivo
+W: fumatore
+D: sportivo : sano / sano
+D: fumatore : -sano / -sano
+D: sano : longevo / longevo

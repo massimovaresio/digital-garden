@@ -1,0 +1,5 @@
+# La stessa teoria, sapendo in più che è uno struzzo.
+W: uccello
+W: struzzo
+W: struzzo -> -vola
+D: uccello : vola / vola
