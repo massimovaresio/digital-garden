@@ -143,4 +143,7 @@ def unifica(s, t):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        print(__doc__)
+        sys.exit(1)
     unifica(analizza(sys.argv[1]), analizza(sys.argv[2]))

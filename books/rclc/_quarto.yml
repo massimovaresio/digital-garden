@@ -74,6 +74,9 @@ book:
         - 27-ltl.qmd
   appendices:
     - a-esercizi-esame.qmd
+    - b-ripasso.qmd
+    - c-glossario.qmd
+    - d-strumenti.qmd
 
 crossref:
   chapters: true

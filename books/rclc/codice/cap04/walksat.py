@@ -53,6 +53,9 @@ def walksat(clausole, p=0.5, max_passi=100, seme=0, traccia=True):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 4:
+        print(__doc__)
+        sys.exit(1)
     seme, max_passi = int(sys.argv[1]), int(sys.argv[2])
     clausole = [frozenset(l.strip() for l in t.split("|")) for t in sys.argv[3:]]
     m = walksat(clausole, max_passi=max_passi, seme=seme)

@@ -1,0 +1,221 @@
+# Glossario {#sec-glossario}
+
+::: {.in-breve}
+**In breve.** I termini principali del libro in ordine alfabetico, ciascuno
+con una definizione breve e il capitolo in cui è introdotto. Quando un
+termine ha un nome inglese diffuso, questo è indicato tra parentesi.
+:::
+
+ABox
+: Parte di una base di conoscenza in logica descrittiva che contiene le
+  asserzioni sugli individui: $C(a)$ e $r(a, b)$. (@sec-alc)
+
+Albero dei processi
+: Albero che esplora le sequenze di applicazione dei default. Ogni nodo ha
+  gli insiemi $\mathit{In}$ (le credenze) e $\mathit{Out}$ (le negazioni
+  delle giustificazioni usate). Un nodo può essere chiuso (estensione) o
+  fallito. (@sec-default)
+
+Albero SLD
+: Albero di tutte le derivazioni SLD di una query con una regola di
+  selezione fissata. Le foglie sono successi (clausola vuota) o
+  fallimenti; i rami possono essere infiniti. (@sec-sld)
+
+Answer set
+: Vedi *modello stabile*.
+
+Automa di Büchi
+: Automa finito su parole infinite: accetta le parole che passano
+  infinitamente spesso per uno stato accettante. È lo strumento classico
+  del model checking di LTL. (@sec-ltl)
+
+Base di Herbrand
+: Insieme di tutti gli atomi ground costruibili con i simboli di un
+  programma. (@sec-sld)
+
+Clausola
+: Disgiunzione di letterali. È **definita** se ha esattamente un letterale
+  positivo, **di Horn** se ne ha al più uno. Una clausola senza letterali
+  positivi corrisponde a un goal. (@sec-risoluzione, @sec-chaining)
+
+Clausola unitaria
+: Clausola con un solo letterale non assegnato e tutti gli altri falsi:
+  quel letterale va reso vero. (@sec-dpll)
+
+Conseguenza credula / scettica
+: Conclusione presente in almeno una estensione (credula) o in tutte le
+  estensioni (scettica). (@sec-ereditarieta, @sec-default)
+
+Conseguenza logica
+: $KB \models \alpha$ se $\alpha$ è vera in ogni modello di $KB$.
+  (@sec-logica-kr)
+
+Consistenza (di una KB, di un concetto)
+: Una KB è consistente se ha un modello. Un concetto è consistente
+  rispetto a una KB se ha estensione non vuota in almeno un modello della
+  KB. (@sec-alc)
+
+Constraint ASP (CASP)
+: Estensione di ASP con vincoli su variabili intere, affidati a un
+  risolutore di vincoli invece che al grounding, come in clingcon.
+  (@sec-grounding)
+
+Datalog
+: Programmi logici senza simboli di funzione, valutati bottom-up. Il
+  modello minimo è finito e calcolabile in tempo polinomiale nei dati.
+  (@sec-datalog)
+
+Default
+: Regola $\alpha : \beta / \gamma$: se vale $\alpha$ e $\beta$ è coerente
+  con le credenze, si conclude $\gamma$. È **normale** se $\beta =
+  \gamma$ e **semi-normale** se $\beta$ implica $\gamma$. (@sec-default)
+
+DPLL
+: Procedura completa per la soddisfacibilità: ricerca con backtracking,
+  euristiche del simbolo puro e della clausola unitaria. (@sec-dpll)
+
+EL
+: Logica descrittiva con solo $\top$, $\sqcap$ ed $\exists$. Il
+  ragionamento è polinomiale con il calcolo di materializzazione.
+  (@sec-dl-espressive)
+
+Estensione
+: Insieme massimale e coerente di conclusioni ammesse da una rete di
+  ereditarietà o da una teoria di default. (@sec-ereditarieta,
+  @sec-default)
+
+Fluente
+: Proprietà del mondo che cambia nel tempo; nel situation calculus ha la
+  situazione come ultimo argomento. (@sec-situazioni)
+
+Forward chaining
+: Deduzione guidata dai dati: si applicano le regole a partire dai fatti
+  fino al punto fisso. È completo per le clausole definite.
+  (@sec-chaining)
+
+Frame problem
+: Il problema di dire che cosa non cambia dopo un'azione senza un assioma
+  per ogni coppia azione–fluente. (@sec-situazioni)
+
+GCI (*general concept inclusion*)
+: Inclusione $C \sqsubseteq D$ con $C$ concetto complesso. (@sec-alc)
+
+Generate–define–test
+: Schema dei programmi ASP. Le regole di scelta generano i candidati,
+  le regole normali definiscono predicati ausiliari, i vincoli scartano i
+  candidati non ammessi. (@sec-modellare-asp)
+
+Grounding
+: Sostituzione delle variabili di un programma con le costanti, che lo
+  rende proposizionale. (@sec-grounding)
+
+Interpretazione (DL)
+: Coppia $\langle\Delta, \cdot^I\rangle$. Assegna a ogni concetto un
+  sottoinsieme del dominio, a ogni ruolo una relazione binaria e a ogni
+  individuo un elemento. (@sec-alc)
+
+Labelling
+: In CLP(FD), l'enumerazione dei valori rimasti nei domini, alternata
+  alla propagazione. (@sec-clp-modelli)
+
+Lazo (traccia a lazo)
+: Sequenza infinita della forma $u\,v^\omega$: un prefisso seguito da un
+  ciclo ripetuto. (@sec-ltl)
+
+Materializzazione (calcolo di)
+: Insieme di regole che, in EL, deriva tutte le asserzioni implicate
+  sugli individui, introducendo individui ausiliari per gli esistenziali.
+  (@sec-dl-espressive)
+
+Model checking
+: Verifica automatica che tutte le esecuzioni di un sistema a stati finiti
+  soddisfino una formula; se non è così, il model checker restituisce un
+  controesempio. (@sec-ltl)
+
+Modello di Kripke
+: Insieme di mondi con una relazione di accessibilità e una valutazione
+  delle proposizioni in ogni mondo. (@sec-modali)
+
+Modello minimo
+: Il più piccolo modello di Herbrand di un programma definito. Contiene
+  esattamente gli atomi ground che sono conseguenza del programma.
+  (@sec-chaining, @sec-sld)
+
+Modello stabile
+: Insieme di atomi $X$ che coincide con il modello minimo del ridotto
+  $P^X$. (@sec-modelli-stabili)
+
+Mondo aperto / mondo chiuso
+: Con il mondo chiuso (Prolog, ASP) ciò che non è derivabile è falso. Con
+  il mondo aperto (logiche descrittive) è solo ignoto. (@sec-naf,
+  @sec-alc)
+
+Negazione per fallimento
+: `not G` (o `\+ G`) ha successo se `G` non è derivabile, cioè se fallisce
+  in modo finito. (@sec-naf)
+
+Prelazione
+: In una rete di ereditarietà, un cammino è prelazionato se un nodo più
+  specifico dice direttamente il contrario. (@sec-ereditarieta)
+
+Propagazione
+: Riduzione dei domini delle variabili dovuta ai vincoli, senza fare
+  scelte. (@sec-vincoli, @sec-clp-modelli)
+
+Ramificazione
+: Effetti indiretti delle azioni, che discendono da vincoli di stato.
+  (@sec-situazioni)
+
+Ridotto (di Gelfond–Lifschitz)
+: Programma $P^X$ ottenuto da $P$ in due passi: si tolgono le regole
+  bloccate da $X$ e si cancellano i `not` rimasti. (@sec-modelli-stabili)
+
+Risoluzione
+: Regola $C_1 \lor \ell,\; C_2 \lor \neg\ell \;\vdash\; C_1 \lor C_2$. È
+  completa per refutazione. (@sec-risoluzione)
+
+Risolutore di vincoli
+: Procedura che decide (o approssima) la soddisfacibilità di una
+  congiunzione di vincoli primitivi, rispondendo *true*, *false* o
+  *unknown*. (@sec-vincoli, @sec-clp-semantica)
+
+SATPlan
+: Pianificazione ridotta a SAT. Per ogni orizzonte $T$ si scrivono stato
+  iniziale, obiettivo, precondizioni, assiomi di stato successore ed
+  esclusione. (@sec-planning)
+
+Simbolo puro
+: Simbolo che compare con un solo segno nelle clausole non ancora
+  soddisfatte. (@sec-dpll)
+
+Situation calculus
+: Linguaggio del primo ordine per azioni e cambiamento, con situazioni
+  $S_0$ e $\mathit{do}(a, s)$. (@sec-situazioni)
+
+STRIPS
+: Formato per descrivere le azioni con precondizioni, effetti positivi
+  (*add*) ed effetti negativi (*del*). (@sec-planning)
+
+Successor state axiom
+: Assioma che dice quando un fluente vale dopo un'azione: se l'azione lo
+  rende vero, oppure se valeva prima e l'azione non lo rende falso.
+  (@sec-situazioni)
+
+Sussunzione
+: $C \sqsubseteq D$ vale in una KB se in ogni suo modello $C^I \subseteq
+  D^I$. (@sec-alc)
+
+TBox
+: Parte di una base di conoscenza in logica descrittiva che contiene gli
+  assiomi tra concetti. (@sec-alc)
+
+Tipicità ($\mathbf{T}$)
+: Operatore che seleziona gli elementi più normali di un concetto, cioè
+  quelli minimali in una relazione di preferenza. (@sec-tipicita)
+
+Unificatore più generale
+: Sostituzione che rende uguali due termini e da cui ogni altro
+  unificatore si ottiene per composizione. (@sec-sld)
+
+WalkSAT
+: Ricerca locale randomizzata per SAT. Non è completa. (@sec-dpll)

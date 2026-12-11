@@ -1,0 +1,422 @@
+# Domande di ripasso {#sec-ripasso}
+
+::: {.in-breve}
+**In breve.** Domande di teoria brevi, divise per parte del libro: sono le
+domande «a risposta aperta» che accompagnano gli esercizi della prova
+scritta. Ogni risposta è un abbozzo da ampliare con parole vostre. Il
+rimando al capitolo indica dove l'argomento è trattato per esteso.
+Rispondete prima a voce o per iscritto, poi aprite la soluzione.
+:::
+
+## Parte I. Logica proposizionale
+
+**B.1.** Che cosa vuol dire $KB \models \alpha$, e perché si può decidere
+controllando l'insoddisfacibilità di $KB \cup \{\neg\alpha\}$?
+(@sec-logica-kr, @sec-risoluzione)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+$KB \models \alpha$ se $\alpha$ è vera in ogni modello di $KB$. Questo
+equivale a dire che non c'è un modello di $KB$ in cui $\alpha$ è falsa,
+cioè che $KB \cup \{\neg\alpha\}$ non ha modelli. Il secondo problema si
+affronta con procedure di insoddisfacibilità come la risoluzione o DPLL.
+:::
+
+**B.2.** Enunciate la regola di risoluzione. In che senso è corretta? In
+che senso è completa? (@sec-risoluzione)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Da $C_1 \lor \ell$ e $C_2 \lor \neg\ell$ si deriva $C_1 \lor C_2$.
+
+- **Corretta**: ogni modello delle premesse è modello del risolvente.
+- **Completa per refutazione**: se un insieme di clausole è
+  insoddisfacibile, la risoluzione deriva prima o poi la clausola vuota.
+
+Non è completa come procedura generativa: da $\{P\}$ non deriva $P \lor
+Q$, che pure è conseguenza.
+:::
+
+**B.3.** Perché il forward chaining è completo per le clausole definite e
+non per le clausole qualsiasi? (@sec-chaining)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Al punto fisso, i simboli dedotti formano un modello (il modello minimo)
+dell'insieme di clausole definite: ogni atomo conseguenza è vero in quel
+modello e quindi è stato dedotto. Con clausole qualsiasi, come $P \lor Q$,
+non esiste un unico modello minimo, e una regola «se le premesse allora la
+conclusione» non basta a ragionare per casi.
+:::
+
+**B.4.** In DPLL, che cosa sono un simbolo puro e una clausola unitaria? Perché le due
+euristiche non compromettono la completezza? (@sec-dpll)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+- Un **simbolo puro** compare con un solo segno nelle clausole non ancora
+  soddisfatte. Rendere vero quel letterale non rende falsa nessuna
+  clausola: se c'è un modello, ce n'è uno con quell'assegnamento.
+- Una **clausola unitaria** ha un solo letterale non ancora assegnato e
+  tutti gli altri falsi. Quel letterale deve essere vero in ogni modello
+  del ramo.
+
+In nessuno dei due casi si perde un modello.
+:::
+
+**B.5.** WalkSAT è completo? Che cosa si può concludere quando non trova
+un modello? (@sec-dpll)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+No, è una ricerca locale randomizzata. Se trova un modello, l'insieme è
+soddisfacibile. Se si ferma dopo il numero massimo di passi senza trovarlo,
+non si può concludere nulla: l'insieme potrebbe essere insoddisfacibile,
+oppure la ricerca non è stata fortunata. È utile soprattutto per istanze
+grandi e soddisfacibili.
+:::
+
+## Parte II. Programmazione logica
+
+**B.6.** Che cos'è un unificatore più generale? Che cosa controlla
+l'*occur check*? (@sec-sld)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Un unificatore $\theta$ rende uguali due termini. È **più generale** se
+ogni altro unificatore si ottiene da $\theta$ componendolo con una
+sostituzione. L'*occur check* impedisce di legare una variabile a un
+termine che la contiene, come $X = f(X)$: un legame del genere non ha
+soluzione tra i termini finiti. Prolog di norma lo omette per efficienza.
+:::
+
+**B.7.** Che cosa garantiscono la correttezza e la completezza della
+risoluzione SLD? Perché Prolog non è completo? (@sec-sld, @sec-prolog)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+- **Correttezza**: ogni risposta calcolata è conseguenza logica del
+  programma.
+- **Completezza**: ogni risposta corretta è un'istanza di una risposta
+  calcolata, con qualunque regola di selezione degli atomi, purché
+  l'albero SLD sia visitato interamente.
+
+Prolog visita l'albero in profondità, da sinistra, e può perdersi in un
+ramo infinito prima di arrivare alle risposte (esercizio A.9).
+:::
+
+**B.8.** Che cosa calcola `\+ G` e in che cosa differisce dalla negazione
+classica? Perché è pericoloso con variabili libere? (@sec-naf)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+`\+ G` ha successo se `G` fallisce in modo finito: è la **negazione per
+fallimento**, che corrisponde all'ipotesi del mondo chiuso. Non è $\neg G$:
+un programma definito non implica mai letterali negativi.
+
+Con variabili libere `\+ G` non chiede «esiste $X$ per cui $G$ è falsa?»
+ma «non esiste $X$ per cui $G$ vale». Per questo `\+ p(X), q(X)` e
+`q(X), \+ p(X)` possono dare risposte diverse.
+:::
+
+**B.9.** Che differenza c'è tra un taglio «verde» e un taglio «rosso»?
+(@sec-naf)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Un taglio verde elimina solo rami che non darebbero risposte, quindi
+cambia l'efficienza e non il significato. Un taglio rosso elimina rami con
+risposte, e il significato del programma dipende dall'ordine delle
+clausole. Togliendolo, le risposte cambiano.
+:::
+
+## Parte III. Vincoli
+
+**B.10.** Che cosa sono un vincolo primitivo e un risolutore di vincoli?
+Che cosa vuol dire che un risolutore è completo? (@sec-vincoli)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Un vincolo primitivo è una relazione predefinita del dominio, per esempio
+$X \le Y + 3$ sui reali. Un risolutore riceve una congiunzione di vincoli
+primitivi e risponde se è soddisfacibile. È **completo** se risponde
+sempre *true* o *false* in modo corretto, senza *unknown*.
+
+Il simplesso per i vincoli lineari sui reali è completo. La propagazione
+sui domini finiti non lo è: per decidere serve il *labelling*.
+:::
+
+**B.11.** Che cosa fa la propagazione dei vincoli (consistenza d'arco)? Perché da sola non basta per
+risolvere un CSP? (@sec-vincoli, @sec-clp-modelli)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Toglie dal dominio di una variabile i valori che non hanno un sostegno nel
+dominio dell'altra, per ogni vincolo binario, fino al punto fisso. Può
+lasciare domini non vuoti anche quando il problema non ha soluzioni (tre
+variabili con dominio $\{1, 2\}$, tutte diverse a coppie). Serve quindi una
+ricerca che alterni scelte e propagazione.
+:::
+
+**B.12.** In un albero di derivazione CLP, come si ottengono i figli di un
+nodo $\langle G \mid C\rangle$? (@sec-clp-semantica)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+- Se il primo letterale è un vincolo, lo si sposta nel *constraint store*
+  $C$ e si chiede al solver se il nuovo store è soddisfacibile. Se la
+  risposta è *false*, il nodo fallisce.
+- Se il primo letterale è un atomo, si ha un figlio per ogni regola con
+  lo stesso predicato. Il figlio sostituisce l'atomo con le uguaglianze
+  tra argomenti e il corpo della regola (rinominata).
+
+Le risposte sono gli store delle foglie di successo, eventualmente
+semplificati.
+:::
+
+**B.13.** Perché un modello CLP(FD) si scrive con lo schema «domini,
+vincoli, labelling» in quest'ordine? (@sec-clp-modelli)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Domini e vincoli si dichiarano prima, così la propagazione riduce i domini
+già prima di qualsiasi scelta. Il labelling, alla fine, enumera i valori
+rimasti, e ogni scelta riattiva la propagazione. Con il labelling all'inizio
+si tornerebbe a «genera e verifica», con uno spazio di ricerca molto più
+grande.
+:::
+
+## Parte IV. Answer set programming
+
+**B.14.** Definite il ridotto $P^X$ e il modello stabile. Perché un
+modello stabile è sempre minimale? (@sec-modelli-stabili)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+$P^X$ si ottiene da $P$ in due passi:
+
+1. si tolgono le regole con `not a` nel corpo e $a \in X$;
+2. dalle altre si tolgono i letterali `not`.
+
+$X$ è **stabile** se coincide con il modello minimo di $P^X$. È minimale
+perché ogni atomo di $X$ dev'essere derivato nel ridotto: un modello di
+$P$ strettamente più piccolo sarebbe anche un modello di $P^X$, e
+contraddirebbe la minimalità del modello minimo.
+:::
+
+**B.15.** Che cosa sono le parti *generate*, *define* e *test* di un
+programma ASP? (@sec-modellare-asp)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+- *Generate*: regole di scelta che producono i candidati.
+- *Define*: regole normali che derivano predicati ausiliari dai candidati.
+- *Test*: vincoli di integrità che scartano i candidati non ammessi.
+
+I vincoli non creano modelli nuovi, li filtrano soltanto.
+:::
+
+**B.16.** Che cos'è il grounding e perché può essere il collo di
+bottiglia? (@sec-grounding)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Il grounding sostituisce le variabili con tutte le costanti pertinenti e
+produce un programma proposizionale, che poi il solver risolve. Il numero
+di regole ground cresce come (numero di costanti) elevato al numero di
+variabili di una regola. Su domini numerici grandi esplode. Per questo
+esiste la Constraint ASP, che lascia le variabili intere a un risolutore
+di vincoli.
+:::
+
+**B.17.** Che cos'è la valutazione semi-naive in Datalog? (@sec-datalog)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+È il calcolo bottom-up del modello minimo in cui, a ogni passo, si
+applicano le regole usando in almeno un atomo del corpo i fatti **nuovi**
+del passo precedente (il «delta»). Così non si ricalcolano derivazioni già
+fatte. Il risultato è lo stesso della valutazione naive, con meno lavoro.
+:::
+
+## Parte V. Logiche descrittive
+
+**B.18.** Che differenza c'è tra TBox e ABox? Che cosa sono il mondo
+aperto e l'assenza di nomi unici? (@sec-alc)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+- La **TBox** contiene assiomi tra concetti (inclusioni ed equivalenze).
+- L'**ABox** contiene asserzioni su individui.
+- **Mondo aperto**: ciò che non è detto non è falso, è solo ignoto.
+- **Assenza di nomi unici**: due nomi diversi possono indicare lo stesso
+  individuo, se non si dice il contrario.
+:::
+
+**B.19.** Come si riducono instance checking, sussunzione e consistenza di
+un concetto alla consistenza di una KB? (@sec-alc)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+- $KB \models C(a)$ se e solo se $KB \cup \{\neg C(a)\}$ è inconsistente.
+- $KB \models C \sqsubseteq D$ se e solo se $KB \cup \{(C \sqcap
+  \neg D)(n)\}$ è inconsistente, con $n$ nuovo.
+- $C$ è consistente se e solo se $KB \cup \{C(n)\}$ è consistente.
+:::
+
+**B.20.** Perché $\exists r.C \sqcap \exists r.D$ non implica $\exists
+r.(C \sqcap D)$? (@sec-alc-esercizi)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+I due esistenziali possono avere testimoni diversi. Un controesempio: $a$
+ha un $r$-successore in $C$ e uno, diverso, in $D$, e nessuno nei due
+insiemi insieme. L'inclusione inversa invece vale. Il $\forall$ si
+comporta in modo opposto: $\forall r.C \sqcap \forall r.D \equiv \forall
+r.(C \sqcap D)$.
+:::
+
+**B.21.** Perché in EL il ragionamento è polinomiale? (@sec-dl-espressive)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+EL non ha negazione, disgiunzione né restrizioni universali. Non c'è
+quindi bisogno di ragionare per casi, e il calcolo di materializzazione
+satura un insieme di regole Horn. Il numero di atomi derivabili è
+polinomiale nella dimensione dell'ontologia, perché ogni esistenziale usa
+un solo individuo ausiliario.
+:::
+
+## Parte VI. Ragionamento non monotono
+
+**B.22.** Che cosa vuol dire che un ragionamento è non monotono? Fate un
+esempio. (@sec-ereditarieta)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Aggiungendo premesse si possono perdere conclusioni. Da «Titti è un
+uccello» si conclude che vola. Aggiungendo «Titti è un pinguino» la
+conclusione cade. La logica classica è monotona: se $KB \models \alpha$,
+allora $KB \cup \Gamma \models \alpha$.
+:::
+
+**B.23.** In una rete di ereditarietà, quando un cammino è prelazionato?
+Che cosa sono la conseguenza credula e quella scettica?
+(@sec-ereditarieta)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Un cammino che conclude $x \rightarrow \cdots \rightarrow u \rightarrow y$
+(o $\not\rightarrow$) è **prelazionato** se esiste un nodo $v$ più
+specifico di $u$ nel cammino di $x$ con un link diretto di segno opposto
+verso $y$.
+
+- **Credula**: una conclusione presente in **almeno una** estensione.
+- **Scettica**: una conclusione presente in **tutte** le estensioni.
+:::
+
+**B.24.** Che cos'è un'estensione di una teoria di default? Perché le
+teorie normali hanno sempre un'estensione? (@sec-default)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+È un insieme di credenze che contiene $W$, è chiuso per conseguenza, e in
+cui ogni default applicabile, con giustificazione coerente con l'insieme,
+è stato applicato. Inoltre nulla vi entra senza una ragione.
+
+Nei default normali giustificazione e conseguente coincidono. Applicare un
+default non può quindi contraddire la giustificazione di uno già
+applicato, e il processo non fallisce mai. Con i semi-normali invece può
+fallire.
+:::
+
+**B.25.** Perché il postulato di monotonia non vale in una logica della
+tipicità, e che cosa lo sostituisce? (@sec-tipicita)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Da «gli uccelli tipici volano» non segue «gli uccelli pinguini tipici
+volano»: i rafforzamenti dell'antecedente possono portare a eccezioni. Al
+suo posto c'è la **monotonia cauta**: se $\mathbf{T}(C) \sqsubseteq D$ e
+$\mathbf{T}(C) \sqsubseteq E$, allora $\mathbf{T}(C \sqcap D) \sqsubseteq
+E$. Si rafforza l'antecedente solo con qualcosa che già vale tipicamente.
+:::
+
+## Parte VII. Azioni, tempo, conoscenza
+
+**B.26.** Che cos'è il *frame problem*? Come lo risolvono i *successor
+state axioms*? (@sec-situazioni)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+È il problema di dire che cosa **non** cambia dopo un'azione, senza
+scrivere un assioma per ogni coppia azione–fluente. Un successor state
+axiom dice, per ogni fluente, che esso vale dopo un'azione esattamente se
+l'azione lo ha reso vero, oppure valeva prima e l'azione non lo ha reso
+falso. Basta un assioma per fluente.
+:::
+
+**B.27.** Nella codifica SATPlan, a che cosa servono gli assiomi di
+esclusione? Come si trova il piano più corto? (@sec-planning)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+Gli assiomi di esclusione impediscono che due azioni avvengano nello
+stesso istante: ogni passo del piano è una sola azione, e il piano è
+lineare. Si prova la codifica con orizzonte $T = 0, 1, 2, \ldots$: il primo
+$T$ per cui le clausole sono soddisfacibili dà un piano di lunghezza
+minima, che si legge dalle variabili di azione vere.
+:::
+
+**B.28.** Quali proprietà della relazione di accessibilità corrispondono
+agli schemi T, D, 4 e 5? (@sec-modali)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+| Schema | Formula | Proprietà della relazione |
+|---|---|---|
+| T | $\Box p \rightarrow p$ | riflessiva |
+| D | $\Box p \rightarrow \Diamond p$ | seriale |
+| 4 | $\Box p \rightarrow \Box\Box p$ | transitiva |
+| 5 | $\Diamond p \rightarrow \Box\Diamond p$ | euclidea |
+
+S5 (riflessiva, transitiva ed euclidea, quindi di equivalenza) è la
+logica usuale della conoscenza.
+:::
+
+**B.29.** Distinguete in LTL una proprietà di sicurezza da una di vivezza,
+con un esempio ciascuna. (@sec-ltl)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+- **Sicurezza** («non succede mai nulla di cattivo»), per esempio
+  $\mathbf{G}\neg(c_1 \land c_2)$: una violazione si vede su un prefisso
+  finito.
+- **Vivezza** («prima o poi succede qualcosa di buono»), per esempio
+  $\mathbf{G}(r \rightarrow \mathbf{F}s)$: una violazione è un'esecuzione
+  infinita in cui l'evento non arriva mai, di solito un lazo.
+:::
+
+**B.30.** Come funziona il model checking di LTL con gli automi di Büchi?
+(@sec-ltl)
+
+::: {.callout-tip collapse="true"}
+## Risposta
+1. Si costruisce l'automa di Büchi di $\neg\varphi$.
+2. Se ne fa il prodotto con il sistema.
+3. Si cerca un ciclo raggiungibile che passa per uno stato accettante.
+
+Se il prodotto non accetta nulla, $\varphi$ vale su tutte le esecuzioni.
+Altrimenti il ciclo trovato è un controesempio a lazo.
+:::
+
+## Punti chiave
+
+- Le domande di teoria chiedono quasi sempre una **definizione** e una
+  **ragione**: «che cos'è» e «perché funziona».
+- Le risposte migliori portano un esempio o un controesempio piccolo.
+
+## Da collegare
+
+- Esercizi d'esame per tipologia: @sec-esercizi-esame.
+- Termini e simboli in breve: @sec-glossario.

@@ -4,7 +4,9 @@ Il file della KB contiene una clausola per riga:
     a & b -> c      (regola: corpo -> testa)
     a               (fatto)
 Le righe che iniziano con # sono commenti.
-Uso:  python3 chaining.py kb.txt simbolo
+Uso:  python3 chaining.py kb.txt simbolo [fc | bc | tutto]
+      (fc: forward chaining, il default; bc: backward chaining;
+       tutto: tutti i simboli derivati)
 """
 import sys
 from collections import deque
@@ -73,6 +75,9 @@ def backward(regole, q, in_corso=(), livello=0):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        print(__doc__)
+        sys.exit(1)
     regole = leggi(sys.argv[1])
     q = sys.argv[2]
     modo = sys.argv[3] if len(sys.argv) > 3 else "fc"

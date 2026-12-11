@@ -581,14 +581,14 @@ esegui("cap21", "python3 rete.py ../appA/rete_a.txt e1")
 **Per $t1$.** Il link positivo $\mathit{tram} \rightarrow
 \mathit{elettrico}$ e quello negativo $\mathit{mezzo\_pubblico}
 \not\rightarrow \mathit{elettrico}$ sono in conflitto. Il secondo è
-**prevaricato**, perché $\mathit{tram}$ è più specifico di
+**prelazionato**, perché $\mathit{tram}$ è più specifico di
 $\mathit{mezzo\_pubblico}$ (c'è il cammino $\mathit{tram} \rightarrow
 \mathit{mezzo\_pubblico}$). Ne viene una sola estensione, in cui $t1$ è
 elettrico e quindi targato.
 
 **Per $e1$.**
 
-- $\mathit{bici} \not\rightarrow \mathit{elettrico}$ è prevaricato da
+- $\mathit{bici} \not\rightarrow \mathit{elettrico}$ è prelazionato da
   $\mathit{ebike} \rightarrow \mathit{elettrico}$.
 - Su $\mathit{targa}$ invece $\mathit{elettrico} \rightarrow
   \mathit{targa}$ e $\mathit{bici} \not\rightarrow \mathit{targa}$ sono in
@@ -1141,7 +1141,7 @@ C'è un conflitto tra $\mathit{artista} \not\rightarrow
 \mathit{mattiniero}$. $\mathit{pianista}$ è più specifico di
 $\mathit{artista}$, perché c'è il cammino $\mathit{pianista} \rightarrow
 \mathit{musicista} \rightarrow \mathit{artista}$. Il link negativo è quindi
-prevaricato: una sola estensione, in cui $lia$ è mattiniera.
+prelazionato: una sola estensione, in cui $lia$ è mattiniera.
 :::
 
 **7. (T10)** Sulla traccia $\{a\}\,\{b\}\,(\{a, b\}\,\{c\})^\omega$ valutate

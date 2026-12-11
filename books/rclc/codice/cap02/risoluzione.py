@@ -192,6 +192,9 @@ def stampa_prova(vuota, genitori):
 
 
 if __name__ == "__main__":
+    if not any(a.startswith("?") for a in sys.argv[1:]):
+        print(__doc__)
+        sys.exit(1)
     kb = [a for a in sys.argv[1:] if not a.startswith("?")]
     alfa = [a[1:] for a in sys.argv[1:] if a.startswith("?")][0]
     insieme = set()

@@ -74,6 +74,9 @@ def elimina(vincoli, y):
 
 
 if __name__ == "__main__":
+    if "--" not in sys.argv:
+        print(__doc__)
+        sys.exit(1)
     i = sys.argv.index("--")
     variabili, testi = sys.argv[1:i], sys.argv[i + 1:]
     vincoli = [v for t in testi for v in leggi_dis(t)]
