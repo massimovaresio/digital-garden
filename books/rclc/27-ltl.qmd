@@ -1,0 +1,308 @@
+# Logica temporale lineare e model checking {#sec-ltl}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui
+```
+
+::: {.in-breve}
+**In breve.** In LTL il tempo è discreto, ha un inizio ed è infinito nel
+futuro; un'interpretazione è una **sequenza infinita di stati**, ognuno
+con le proposizioni vere in quel momento. Agli operatori proposizionali si
+aggiungono $\mathbf{X}$ (nel prossimo istante), $\mathbf{U}$ (fino a), e i
+derivati $\mathbf{F}$ (prima o poi) e $\mathbf{G}$ (sempre). LTL è una
+logica modale in cui ogni mondo ha esattamente un successore. Il **model
+checking** verifica che tutte le esecuzioni di un sistema a stati finiti
+soddisfino una formula, e quando non è così restituisce un
+**controesempio**.
+:::
+
+## Sintassi
+
+::: {.definizione}
+**Formule di LTL** (proposizionale, solo futuro):
+$$
+\alpha, \beta \;::=\; p \mid \neg\alpha \mid \alpha \lor \beta \mid \mathbf{X}\alpha \mid \alpha\, \mathbf{U}\, \beta
+$$
+con $p$ proposizione atomica. Operatori derivati:
+$$
+\mathbf{F}\alpha \equiv \mathit{true}\ \mathbf{U}\ \alpha \quad\text{(prima o poi)}, \qquad \mathbf{G}\alpha \equiv \neg\mathbf{F}\neg\alpha \quad\text{(sempre)}.
+$$
+:::
+
+## Semantica
+
+::: {.definizione}
+**Modello e verità.** Un modello è una struttura $M = \langle S, x,
+L\rangle$ con $S$ insieme di stati, $x : \mathbb{N} \rightarrow S$ una
+sequenza infinita di stati $x = (s_0, s_1, s_2, \ldots)$ e $L : S
+\rightarrow 2^P$ che dà le proposizioni vere in ogni stato. Con $x^i =
+(s_i, s_{i+1}, \ldots)$ il suffisso che parte da $s_i$:
+$$
+\begin{aligned}
+M, x &\models p &&\text{se } p \in L(s_0)\\
+M, x &\models \neg\alpha &&\text{se } M, x \not\models \alpha\\
+M, x &\models \alpha \lor \beta &&\text{se } M, x \models \alpha \text{ oppure } M, x \models \beta\\
+M, x &\models \mathbf{X}\alpha &&\text{se } M, x^1 \models \alpha\\
+M, x &\models \alpha\, \mathbf{U}\, \beta &&\text{se esiste } j \ge 0 \text{ con } M, x^j \models \beta \text{ e } M, x^k \models \alpha \text{ per ogni } 0 \le k < j
+\end{aligned}
+$$
+Ne seguono: $\mathbf{F}\alpha$ vale se $\alpha$ vale in qualche $x^j$;
+$\mathbf{G}\alpha$ se $\alpha$ vale in ogni $x^j$.
+:::
+
+Si confronti con la semantica modale (@sec-modali): gli stati sono mondi e
+la relazione di accessibilità è **funzionale**, ogni mondo ha esattamente
+un successore. $\mathbf{X}$ è il $\Box$ (e il $\Diamond$) di questa
+relazione; $\mathbf{G}$ è il $\Box$ della sua chiusura riflessiva e
+transitiva.
+
+Si noti che in $\alpha\, \mathbf{U}\, \beta$ il $\beta$ **deve** arrivare
+(è la versione «forte» dell'until), e $\alpha$ deve valere fino a quel
+momento escluso.
+
+### Tracce a lazo
+
+Una sequenza infinita non si può scrivere per intero, ma molte si
+descrivono con un **prefisso** seguito da un **ciclo** ripetuto
+all'infinito: $u\,v^\omega$. Su queste tracce le formule si valutano in
+modo finito, perché da ogni posizione le posizioni future sono un numero
+finito, visitate in un ordine fisso. Il programma `ltl.py` lo fa:
+
+```{python}
+#| output: asis
+mostra("cap27/ltl.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** La traccia $\{p\}\,\{p\}\,(\{q\}\,\{r\})^\omega$: due
+stati con $p$, poi $q$ e $r$ si alternano per sempre.
+
+```{python}
+#| output: asis
+esegui("cap27", 'python3 ltl.py --traccia "p ; p ; q ; r" --ciclo 2 "p U q" "F r" "G F q" "G (p -> X (p | q))" "X X q" "F G r" "G p & F ~p"')
+```
+
+1. $p\,\mathbf{U}\,q$: $q$ arriva nella posizione 2 e $p$ vale in 0 e 1.
+2. $\mathbf{G}\mathbf{F}q$ («infinitamente spesso $q$»): il ciclo contiene
+   $q$, che quindi ritorna sempre.
+3. $\mathbf{G}(p \rightarrow \mathbf{X}(p \lor q))$: ogni stato con $p$ è
+   seguito da uno stato con $p$ o $q$.
+4. $\mathbf{F}\mathbf{G}r$ («da un certo punto sempre $r$») è falsa: nel
+   ciclo $r$ si alterna con $q$.
+5. $\mathbf{G}p \land \mathbf{F}\neg p$ è insoddisfacibile: è falsa su
+   ogni traccia.
+:::
+
+### Proprietà tipiche
+
+| Formula | Significato | Tipo |
+|---|---|---|
+| $\mathbf{G}\neg(c_1 \land c_2)$ | i due processi non sono mai insieme in sezione critica | sicurezza (*safety*) |
+| $\mathbf{G}(r \rightarrow \mathbf{F}s)$ | ogni richiesta prima o poi è servita | risposta (*liveness*) |
+| $\mathbf{G}(p \rightarrow \mathbf{X}q)$ | ogni $p$ è seguito subito da $q$ | |
+| $\mathbf{G}\mathbf{F}p$ | $p$ vale infinitamente spesso | equità (*fairness*) |
+| $\mathbf{F}\mathbf{G}p$ | da un certo punto in poi vale sempre $p$ | stabilità |
+| $\neg p\ \mathbf{U}\ q$ | $p$ non accade prima di $q$ | precedenza |
+
+: Schemi di proprietà in LTL. {#tbl-ltl-proprieta}
+
+Una proprietà di **sicurezza** dice che qualcosa di cattivo non accade
+mai, e una sua violazione si vede su un prefisso finito. Una proprietà di
+**vivezza** dice che qualcosa di buono prima o poi accade, e una sua
+violazione è necessariamente infinita (si aspetta per sempre).
+
+## Model checking
+
+Un sistema si descrive come una **macchina a stati finiti**: un grafo i cui
+nodi sono gli stati (con le proposizioni vere in ciascuno), gli archi le
+transizioni (azioni o eventi), e alcuni stati iniziali. Ogni cammino
+infinito da uno stato iniziale è un'**esecuzione**; le esecuzioni si
+dispongono in un albero, perché da uno stato si può proseguire in più
+modi.
+
+::: {.definizione}
+**Model checking LTL.** Dato un sistema $\mathcal{S}$ e una formula
+$\varphi$, stabilire se **ogni** esecuzione di $\mathcal{S}$ soddisfa
+$\varphi$. Se no, restituire un'esecuzione che soddisfa $\neg\varphi$ (un
+**controesempio**).
+:::
+
+Il metodo classico passa per gli **automi di Büchi**: automi finiti che
+leggono parole infinite e accettano quelle che passano infinitamente spesso
+per uno stato accettante. Per ogni formula LTL $\varphi$ si costruisce un
+automa che accetta esattamente le sequenze che la soddisfano. Allora:
+
+1. si costruisce l'automa di $\neg\varphi$ (grande, nel caso peggiore,
+   esponenziale nella formula);
+2. se ne fa il prodotto con il sistema: le sue esecuzioni accettanti sono
+   le esecuzioni del sistema che violano $\varphi$;
+3. si controlla se il prodotto accetta qualcosa, cercando un ciclo
+   raggiungibile che passa per uno stato accettante (tempo lineare nella
+   dimensione del prodotto).
+
+Se il linguaggio è vuoto, $\varphi$ vale; altrimenti il ciclo trovato è un
+controesempio **a lazo**. Allo stesso modo si decide la validità di una
+formula (problema PSPACE-completo). Model checker come SPIN usano questo
+schema; il sistema si descrive in un linguaggio apposito e si applica
+anche a sistemi lontani dall'informatica, come la verifica di linee guida
+cliniche.
+
+`ltl.py` fa una versione semplice: prova tutte le esecuzioni a lazo fino
+a un certo numero di stati, dalle più corte, e si ferma al primo
+controesempio. Trovato un controesempio, la violazione è certa; se non ne
+trova, la formula vale sulle esecuzioni esaminate, il che dà la garanzia
+completa solo se il limite è abbastanza grande rispetto al sistema e alla
+formula. È la stessa logica del *bounded model checking*.
+
+::: {.esempio-svolto}
+**Esempio svolto: un semaforo.**
+
+```{mermaid}
+flowchart LR
+  r["r: rosso"] --> v["v: verde"] --> g["g: giallo"] --> r
+```
+
+```{python}
+#| output: asis
+mostra("cap27/semaforo.txt")
+esegui("cap27", 'python3 ltl.py --sistema semaforo.txt "G (giallo -> X rosso)" "G F verde" "G ~(rosso & verde)" "G (rosso -> X giallo)"')
+```
+
+Le prime tre proprietà valgono. L'ultima è sbagliata (dopo il rosso viene
+il verde) e il controesempio è l'unica esecuzione del sistema.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto: una stampante che si blocca.**
+
+```{mermaid}
+flowchart LR
+  libera --> libera
+  libera --> attesa["attesa: richiesta"]
+  attesa --> stampa["stampa: servita"]
+  attesa --> bloccata["bloccata: richiesta"]
+  bloccata --> bloccata
+  stampa --> libera
+```
+
+```{python}
+#| output: asis
+mostra("cap27/stampante.txt")
+esegui("cap27", 'python3 ltl.py --sistema stampante.txt "G (richiesta -> F servita)" "G (servita -> X ~servita)" "F richiesta"')
+```
+
+La proprietà di risposta è violata: una richiesta può finire nello stato
+bloccato e restarci per sempre. Il controesempio indica esattamente il
+problema. Anche $\mathbf{F}\,\mathit{richiesta}$ è violata, ma qui non è
+un difetto: nessuno è obbligato a stampare.
+:::
+
+## Punti chiave
+
+- Tempo discreto, con inizio, infinito; modello = sequenza infinita di
+  stati etichettati.
+- $\mathbf{X}$, $\mathbf{U}$ (forte); $\mathbf{F}\alpha \equiv
+  \mathit{true}\,\mathbf{U}\,\alpha$, $\mathbf{G}\alpha \equiv
+  \neg\mathbf{F}\neg\alpha$.
+- LTL è una logica modale con relazione funzionale.
+- $\mathbf{G}\mathbf{F}p$ infinitamente spesso, $\mathbf{F}\mathbf{G}p$
+  da un certo punto sempre; $\mathbf{G}p \land \mathbf{F}\neg p$
+  insoddisfacibile.
+- Sicurezza (mai qualcosa di cattivo) e vivezza (prima o poi qualcosa di
+  buono).
+- Model checking: tutte le esecuzioni del sistema soddisfano $\varphi$?
+  Automa di Büchi di $\neg\varphi$, prodotto con il sistema, test di
+  vuotezza; controesempi a lazo. Validità PSPACE-completa.
+
+## Da collegare
+
+- Logiche modali e modelli di Kripke: @sec-modali.
+- Situazioni e azioni: @sec-situazioni.
+- Planning come ricerca di un'esecuzione: @sec-planning.
+
+## Esercizi
+
+**Esercizio 27.1.** Sulla traccia $\{a\}\,(\{a, b\}\,\{c\}\,\{b\})^\omega$
+valutate $a\,\mathbf{U}\,c$, $\mathbf{G}\mathbf{F}b$,
+$\mathbf{X}(b\,\mathbf{U}\,c)$, $\mathbf{F}\mathbf{G}a$,
+$\mathbf{G}(c \rightarrow \mathbf{X}b)$, $a\,\mathbf{U}\,(b \land c)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap27", 'python3 ltl.py --traccia "a ; a,b ; c ; b" --ciclo 1 "a U c" "G F b" "X (b U c)" "F G a" "G (c -> X b)" "a U (b & c)"')
+```
+
+- $a\,\mathbf{U}\,c$: $c$ arriva in posizione 2, $a$ vale in 0 e 1: vera.
+- $\mathbf{G}\mathbf{F}b$: il ciclo contiene $b$: vera.
+- $\mathbf{X}(b\,\mathbf{U}\,c)$: dalla posizione 1, $b$ vale e poi arriva
+  $c$: vera.
+- $\mathbf{F}\mathbf{G}a$: nel ciclo $a$ manca in due stati su tre: falsa.
+- $\mathbf{G}(c \rightarrow \mathbf{X}b)$: dopo $c$ viene sempre $\{b\}$:
+  vera.
+- $a\,\mathbf{U}\,(b \land c)$: nessuno stato ha insieme $b$ e $c$, e
+  l'until forte richiede che arrivi: falsa.
+:::
+
+**Esercizio 27.2.** Scrivete in LTL: (a) «non si stampa mai senza una
+richiesta precedente»; (b) «ogni volta che il semaforo è giallo, il
+successivo è rosso»; (c) «il sistema prima o poi si stabilizza in uno
+stato di riposo».
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+(a) «Non si stampa prima che arrivi una richiesta»:
+$(\neg\mathit{servita}\ \mathbf{U}\ \mathit{richiesta}) \lor
+\mathbf{G}\neg\mathit{servita}$. Il secondo disgiunto serve perché
+l'until forte da solo obbligherebbe una richiesta ad arrivare, mentre una
+traccia senza richieste e senza stampe va bene; la combinazione si chiama
+until **debole**. La formula parla della prima stampa; per dire «ogni
+stampa è preceduta da una sua richiesta» servirebbero operatori al
+passato.
+
+(b) $\mathbf{G}(\mathit{giallo} \rightarrow \mathbf{X}\,\mathit{rosso})$.
+
+(c) $\mathbf{F}\mathbf{G}\,\mathit{riposo}$.
+:::
+
+**Esercizio 27.3.** Dimostrate che $\mathbf{F}\mathbf{G}p \rightarrow
+\mathbf{G}\mathbf{F}p$ è valida, e che il viceversa non lo è.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Se da una posizione $j$ in poi vale sempre $p$, allora da qualsiasi
+posizione $i$ si trova più avanti una posizione con $p$ (per esempio
+$\max(i, j)$): quindi $\mathbf{G}\mathbf{F}p$. Il viceversa fallisce su
+una traccia in cui $p$ si alterna con $\neg p$:
+
+```{python}
+#| output: asis
+esegui("cap27", 'python3 ltl.py --traccia "p ; q" --ciclo 0 "G F p" "F G p" "G F p -> F G p"')
+```
+:::
+
+**Esercizio 27.4.** Correggete la stampante in modo che dallo stato
+bloccato si passi sempre alla stampa. La proprietà di risposta vale ora?
+Vale anche $\mathbf{G}\mathbf{F}\,\mathit{servita}$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+mostra("cap27/stampante_corretta.txt")
+esegui("cap27", 'python3 ltl.py --sistema stampante_corretta.txt "G (richiesta -> F servita)" "G F servita"')
+```
+
+Ogni richiesta (stato *attesa* o *bloccata*) porta ora alla stampa entro
+due passi, in ogni esecuzione: da *attesa* si va in *stampa* o in
+*bloccata*, e da *bloccata* solo in *stampa*. Quindi la proprietà di
+risposta vale, come conferma l'assenza di controesempi. $\mathbf{G}\mathbf{F}\,\mathit{servita}$ invece
+è violata dall'esecuzione che resta per sempre nello stato libero: se
+nessuno chiede, nessuno è servito.
+:::

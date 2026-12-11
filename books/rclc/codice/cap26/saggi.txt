@@ -1,0 +1,9 @@
+# Due saggi, A e B: almeno uno ha la macchia bianca (wa, wb).
+# Ogni saggio vede la fronte dell'altro, non la propria: non distingue
+# i mondi che differiscono solo per la propria macchia.
+mondi: bb bn nb
+vero bb: wa wb
+vero bn: wa
+vero nb: wb
+R a: bb,bb bb,nb nb,bb nb,nb bn,bn
+R b: bb,bb bb,bn bn,bb bn,bn nb,nb

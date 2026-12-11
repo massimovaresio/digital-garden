@@ -70,6 +70,8 @@ book:
       chapters:
         - 24-situazioni.qmd
         - 25-planning.qmd
+        - 26-modali.qmd
+        - 27-ltl.qmd
 
 crossref:
   chapters: true

@@ -1,0 +1,333 @@
+# Logiche modali {#sec-modali}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui
+```
+
+::: {.in-breve}
+**In breve.** Le logiche modali aggiungono alla logica proposizionale due
+operatori non vero-funzionali: $\Box\varphi$ («necessariamente
+$\varphi$») e $\Diamond\varphi$ («possibilmente $\varphi$»). La semantica
+usa **modelli di Kripke**: mondi possibili collegati da una relazione di
+accessibilità; $\Box\varphi$ vale in un mondo se $\varphi$ vale in tutti i
+mondi accessibili. L'assioma K e la necessitazione valgono sempre; altri
+assiomi (T, D, 4, 5) corrispondono a proprietà della relazione
+(riflessiva, seriale, transitiva, euclidea) e combinandoli si ottengono i
+sistemi T, S4, S5. Con $\Box$ letto come «l'agente sa» si ottiene la
+logica epistemica; altre letture danno la logica dinamica, deontica e
+temporale.
+:::
+
+## Perché servono operatori modali
+
+Si vuole dire «Ada crede che piova». Scritto come $\mathit{Crede}(\mathit{ada},
+\mathit{piove})$ non è una formula della logica del primo ordine: il
+secondo argomento è una formula, non un termine. E l'operatore non è
+**vero-funzionale**: il valore di «Ada crede che piova» non dipende solo
+dal fatto che piova. Inoltre crea contesti **opachi**: se Ada crede che
+l'autore dei *Promessi sposi* sia milanese, non segue che creda che Manzoni
+sia milanese, a meno che non sappia che sono la stessa persona.
+
+Le logiche modali trattano questi operatori con una semantica a **mondi
+possibili**: ogni mondo è una situazione che l'agente considera possibile,
+e l'agente crede ciò che è vero in tutti i mondi che considera possibili.
+Un giocatore di carte che conosce solo la propria mano considera possibile
+ogni distribuzione delle altre carte compatibile con ciò che vede.
+
+## Sintassi e semantica
+
+::: {.definizione}
+**Formule modali.**
+$$
+\varphi, \psi \;::=\; p \mid \neg\varphi \mid \varphi \lor \psi \mid \Box\varphi \mid \Diamond\varphi
+$$
+con $p$ proposizione atomica; gli altri connettivi si definiscono come al
+solito. I due operatori sono **duali**: $\Box\varphi \equiv
+\neg\Diamond\neg\varphi$.
+
+**Modello di Kripke.** Una terna $M = \langle W, R, L\rangle$ con $W$
+insieme non vuoto di **mondi**, $R \subseteq W \times W$ relazione di
+**accessibilità**, $L : W \rightarrow 2^P$ che dà le proposizioni vere in
+ogni mondo. La verità è relativa a un mondo:
+$$
+\begin{aligned}
+M, w &\models p &&\text{se } p \in L(w)\\
+M, w &\models \neg\varphi &&\text{se } M, w \not\models \varphi\\
+M, w &\models \varphi \lor \psi &&\text{se } M, w \models \varphi \text{ oppure } M, w \models \psi\\
+M, w &\models \Box\varphi &&\text{se } M, w' \models \varphi \text{ per ogni } w' \text{ con } (w, w') \in R\\
+M, w &\models \Diamond\varphi &&\text{se } M, w' \models \varphi \text{ per qualche } w' \text{ con } (w, w') \in R
+\end{aligned}
+$$
+$\varphi$ è **valida** se è vera in ogni mondo di ogni modello.
+:::
+
+La lettura di $\Box$ cambia da una logica all'altra: è necessario che, si
+sa che, si crede che, è obbligatorio che, sarà sempre vero che, al
+termine del programma vale che.
+
+Il programma `kripke.py` valuta formule su un modello finito:
+
+```{python}
+#| output: asis
+mostra("cap26/kripke.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.**
+
+```{mermaid}
+flowchart TD
+  w0["w0: p"] --> w1["w1: p, q"]
+  w0 --> w2["w2: p"]
+  w1 --> w3["w3: q"]
+  w1 --> w4["w4: p, q"]
+  w2 --> w5["w5: p"]
+```
+
+```{python}
+#| output: asis
+mostra("cap26/albero.txt")
+esegui("cap26", 'python3 kripke.py albero.txt "[]p" "[][]p" "<>q" "<>[]p" "[](p -> q) -> ([]p -> []q)"')
+```
+
+1. $\Box p$ vale in $w_0$ ($w_1$ e $w_2$ hanno $p$) e in $w_2$; non in
+   $w_1$, che vede $w_3$ senza $p$. Nei mondi **senza successori**
+   ($w_3, w_4, w_5$) ogni formula $\Box\varphi$ è vera a vuoto.
+2. $\Box\Box p$ in $w_0$ chiede $\Box p$ in $w_1$ e $w_2$: falso per $w_1$.
+3. $\Diamond q$ vale in $w_0$ (attraverso $w_1$) e in $w_1$. Nei mondi
+   senza successori ogni $\Diamond\varphi$ è falsa.
+4. L'ultima formula è l'assioma K: vale in ogni mondo.
+:::
+
+## Assiomi e proprietà della relazione
+
+Due principi valgono in ogni modello di Kripke:
+
+- **assioma K**: $\Box(\varphi \rightarrow \psi) \rightarrow (\Box\varphi
+  \rightarrow \Box\psi)$; se $\varphi \rightarrow \psi$ e $\varphi$ valgono
+  in tutti i mondi accessibili, ci vale anche $\psi$;
+- **necessitazione**: se $\varphi$ è valida, anche $\Box\varphi$ è valida.
+
+Le logiche che li contengono si dicono **normali**; la più debole è K.
+Altri assiomi valgono solo se la relazione ha certe proprietà.
+
+| Assioma | Formula | Proprietà di $R$ | Definizione |
+|---|---|---|---|
+| T | $\Box\varphi \rightarrow \varphi$ | riflessiva | $\forall w.\ (w, w) \in R$ |
+| D | $\Box\varphi \rightarrow \Diamond\varphi$ | seriale | $\forall w\, \exists w'.\ (w, w') \in R$ |
+| 4 | $\Box\varphi \rightarrow \Box\Box\varphi$ | transitiva | $(w, w') \in R \land (w', w'') \in R \rightarrow (w, w'') \in R$ |
+| 5 | $\Diamond\varphi \rightarrow \Box\Diamond\varphi$ | euclidea | $(w, w') \in R \land (w, w'') \in R \rightarrow (w', w'') \in R$ |
+
+: Teoria della corrispondenza. {#tbl-corrispondenza}
+
+La corrispondenza è precisa: l'assioma vale in **tutti** i modelli con
+una relazione che ha la proprietà, e se la relazione non ce l'ha si trova
+un modello (sulla stessa relazione) che lo falsifica. Nell'esempio sopra
+la relazione non è riflessiva e T fallisce in $w_3$, che non vede
+nessun mondo:
+
+```{python}
+#| output: asis
+esegui("cap26", 'python3 kripke.py albero.txt "[]p -> p" "[]p -> <>p"')
+esegui("cap26", "python3 kripke.py albero.txt --proprieta")
+```
+
+Per una relazione non transitiva basta un cammino di due passi senza la
+scorciatoia:
+
+```{python}
+#| output: asis
+mostra("cap26/non_transitivo.txt")
+esegui("cap26", 'python3 kripke.py non_transitivo.txt "[]p -> [][]p" "[]p" "[][]p"')
+```
+
+In $u$ vale $\Box p$ (l'unico successore $v$ ha $p$) ma non $\Box\Box p$
+($v$ vede $z$, senza $p$).
+
+### Sistemi modali
+
+| Sistema | Assiomi | Relazione |
+|---|---|---|
+| K | K | qualsiasi |
+| T | K + T | riflessiva |
+| S4 | K + T + 4 | riflessiva e transitiva (preordine) |
+| KD45 (S5 debole) | K + D + 4 + 5 | seriale, transitiva, euclidea |
+| S5 | K + T + 4 + 5 | equivalenza |
+
+: Sistemi modali normali. {#tbl-sistemi-modali}
+
+La validità in questi sistemi è decidibile: PSPACE-completa in generale,
+NP-completa per S5 (in S5, sostanzialmente, ogni mondo vede tutti i mondi
+della propria classe, e la struttura si appiattisce).
+
+## Logica epistemica
+
+Con $\Box$ letto come conoscenza si scrive $K\varphi$, «l'agente sa che
+$\varphi$»; con più agenti $K_a\varphi$, con una relazione $R_a$ per
+ciascuno. I mondi accessibili da $w$ per $a$ sono quelli che $a$, in $w$,
+non sa distinguere da quello reale.
+
+| Assioma | Per la conoscenza | Per la credenza |
+|---|---|---|
+| D: $K\varphi \rightarrow \neg K\neg\varphi$ | sì (niente contraddizioni) | sì |
+| T: $K\varphi \rightarrow \varphi$ | sì (ciò che si sa è vero) | no (si possono credere cose false) |
+| 4: $K\varphi \rightarrow KK\varphi$ | introspezione positiva | di solito sì |
+| 5: $\neg K\varphi \rightarrow K\neg K\varphi$ | introspezione negativa | di solito sì |
+
+: Assiomi per conoscenza e credenza. {#tbl-epistemica}
+
+Per questo S5 è la scelta tipica per la conoscenza e KD45 per la
+credenza. Un limite noto: per K e la necessitazione un agente sa tutte le
+conseguenze logiche di ciò che sa (**onniscienza logica**). Chi conosce
+gli assiomi dell'aritmetica dovrebbe conoscere ogni teorema, compresi
+quelli che nessuno ha ancora dimostrato.
+
+::: {.esempio-svolto}
+**Esempio svolto: i saggi.** Due saggi, A e B, sanno che almeno uno dei
+due ha una macchia bianca sulla fronte; ognuno vede la fronte dell'altro
+ma non la propria. In realtà la macchia ce l'hanno entrambi. B dice: «non
+so se ho la macchia». A che cosa può concludere?
+
+I mondi sono le distribuzioni compatibili con ciò che sanno tutti: $bb$
+(entrambi), $bn$ (solo A), $nb$ (solo B). A non distingue due mondi che
+differiscono solo per la propria macchia, e lo stesso B.
+
+```{python}
+#| output: asis
+mostra("cap26/saggi.txt")
+esegui("cap26", 'python3 kripke.py saggi.txt "[a]wa | [a]~wa" "[b]wb | [b]~wb" "[a](~wa -> [b]~wa)" "[a][b](~wa -> wb)" "~[b]wb & ~[b]~wb"')
+esegui("cap26", "python3 kripke.py saggi.txt --proprieta")
+```
+
+Nel mondo reale $bb$ nessuno dei due sa se ha la macchia. Le formule
+3 e 4 descrivono ciò che A sa: se lui non avesse la macchia, B lo
+vedrebbe; e B sa che, se A non ce l'ha, ce l'ha lui. L'ultima formula è
+l'annuncio di B, «non so se ho la macchia»: è falso in $nb$. Dopo
+l'annuncio tutti sanno che il mondo non è $nb$, e lo si toglie dal
+modello:
+
+```{python}
+#| output: asis
+mostra("cap26/saggi_dopo.txt")
+esegui("cap26", 'python3 kripke.py saggi_dopo.txt "[a]wa"')
+```
+
+Ora A sa di avere la macchia in ogni mondo rimasto. Il ragionamento di A,
+a parole: «se non l'avessi, B vedrebbe la mia fronte pulita e saprebbe di
+averla lui; ma ha detto di non saperlo, quindi l'ho io». Con tre saggi
+l'argomento si ripete un livello più in alto.
+:::
+
+## Altre letture
+
+- **Logica dinamica**: un operatore per ogni programma $p$, con $[p]\varphi$
+  «comunque termini $p$, termina in uno stato con $\varphi$» e $\langle p
+  \rangle\varphi$ «$p$ può terminare in uno stato con $\varphi$». I
+  programmi si compongono: sequenza $p;q$, scelta $p + q$, iterazione
+  $p^*$, test $\varphi?$.
+- **Logica deontica**: $O\varphi$ (è obbligatorio) e $P\varphi$ (è
+  permesso), duali come $\Box$ e $\Diamond$; di solito un sistema KD,
+  perché ciò che è obbligatorio deve essere permesso ($O\varphi
+  \rightarrow P\varphi$), ma non è detto che accada (T non vale). Il
+  divieto è $F\varphi \equiv \neg P\varphi$.
+- **Logica temporale**: i mondi sono istanti e la relazione è «viene
+  dopo»; è l'argomento del @sec-ltl.
+
+## Punti chiave
+
+- $\Box$ e $\Diamond$ non sono vero-funzionali; $\Box\varphi \equiv
+  \neg\Diamond\neg\varphi$.
+- Modello di Kripke $\langle W, R, L\rangle$; $\Box\varphi$ vero in $w$ se
+  vero in tutti i mondi accessibili (a vuoto se non ce ne sono).
+- K e necessitazione valgono sempre (logiche normali).
+- T riflessiva, D seriale, 4 transitiva, 5 euclidea; T = KT, S4 = KT4,
+  S5 = KT45, S5 debole = KD45.
+- Validità PSPACE-completa (NP-completa per S5).
+- Epistemica: $K_a\varphi$, S5 per la conoscenza, KD45 per la credenza;
+  onniscienza logica.
+- Dinamica $[p]\varphi$, deontica $O$ e $P$ (KD), temporale.
+
+## Da collegare
+
+- Logica proposizionale e modelli: @sec-logica-kr.
+- Restrizioni $\forall r.C$ ed $\exists r.C$ come $\Box$ e $\Diamond$:
+  @sec-alc.
+- Logica temporale lineare: @sec-ltl.
+
+## Esercizi
+
+**Esercizio 26.1.** Nel modello `albero.txt`, in quali mondi valgono
+$\Diamond\Box p$ e $\Box\Diamond q$? Spiegate il risultato nei mondi senza
+successori.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap26", 'python3 kripke.py albero.txt "<>[]p" "[]<>q"')
+```
+
+$\Diamond\Box p$: in $w_0$ perché $w_2$ ha $\Box p$; in $w_1$ perché $w_3$
+(senza successori) ha $\Box p$ a vuoto; in $w_2$ perché $w_5$ ha $\Box p$
+a vuoto. Nei mondi senza successori $\Diamond$ è sempre falso.
+$\Box\Diamond q$ è vera solo dove tutti i successori hanno un successore
+con $q$, oppure dove non ci sono successori: quindi in $w_3, w_4, w_5$ a
+vuoto. In $w_0$ è falsa perché $w_2$ non ha $\Diamond q$ ($w_5$ non ha
+$q$); in $w_1$ è falsa perché i suoi successori $w_3$ e $w_4$ non hanno
+successori, e lì $\Diamond q$ è falsa.
+:::
+
+**Esercizio 26.2.** Mostrate che $\Box\varphi \rightarrow \varphi$ vale in
+ogni modello con relazione riflessiva, e costruite un modello in cui
+fallisce.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Se $R$ è riflessiva e $M, w \models \Box\varphi$, allora $\varphi$ vale in
+tutti i mondi accessibili da $w$, tra cui $w$ stesso: $M, w \models
+\varphi$. Controesempio: un solo mondo $u$ in cui $p$ è falso, con $R =
+\emptyset$: $\Box p$ vale a vuoto, $p$ no. Lo stesso accade in $w_3$ del
+modello `albero.txt`. Con la relazione riflessiva di `riflessivo.txt`
+l'assioma vale ovunque:
+
+```{python}
+#| output: asis
+mostra("cap26/riflessivo.txt")
+esegui("cap26", 'python3 kripke.py riflessivo.txt "[]p -> p"')
+```
+:::
+
+**Esercizio 26.3.** Perché T è accettabile per la conoscenza ma non per la
+credenza? Quale sistema usereste per un agente che può sbagliare ma non è
+contraddittorio?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+T dice che ciò che si sa è vero: è parte del significato di «sapere». Una
+credenza invece può essere falsa (credo che il treno parta alle 8, ma
+l'orario è cambiato). Per un agente che può sbagliare ma non crede cose
+contraddittorie serve D al posto di T: $B\varphi \rightarrow
+\neg B\neg\varphi$. Con l'introspezione si ottiene KD45, la logica tipica
+della credenza.
+:::
+
+**Esercizio 26.4.** Nel modello dei saggi prima dell'annuncio, B sa che A
+ha la macchia? Che cosa cambia nel mondo $nb$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap26", 'python3 kripke.py saggi.txt "[b]wa" "[b]wb"')
+```
+
+Sì nei mondi $bb$ e $bn$: B vede la fronte di A, e in entrambi i mondi che
+non distingue A ha la macchia. In $nb$ B vede che A non ha la macchia, e
+quindi sa di averla lui ($\Box_b\,\mathit{wb}$ vale in $nb$): è proprio il
+mondo che l'annuncio di B esclude.
+:::
