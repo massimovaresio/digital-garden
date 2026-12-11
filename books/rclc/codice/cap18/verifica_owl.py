@@ -8,9 +8,9 @@ consistenza di una KB, come si fa in teoria:
 
 Uso:
     python3 verifica_owl.py kb.txt                      la KB è consistente?
-    python3 verifica_owl.py kb.txt --conseguenza "C(a)"
+    python3 verifica_owl.py kb.txt --conseguenza "C(a)" ...  (una o più)
     python3 verifica_owl.py kb.txt --sussume "C" "D"    vale C ⊑ D?
-    python3 verifica_owl.py kb.txt --concetto "C"       C è consistente?
+    python3 verifica_owl.py kb.txt --concetto "C" ...   C è consistente?
 Nomi di individui distinti NON sono assunti diversi (come in OWL).
 """
 import os
@@ -97,19 +97,21 @@ def main(argv):
         return 0
     opzione = argv[1]
     if opzione == "--conseguenza":
-        m = re.fullmatch(r"(.+)\(\s*(\w+)\s*\)", argv[2].strip())
-        c, a = concetto(m.group(1)), m.group(2)
-        segue = not consistente(kb + [("inst", ("not", c), a)])
-        risposta = "è" if segue else "NON è"
-        print(f"{scrivi_assioma(('inst', c, a))} {risposta} conseguenza della KB.")
+        for testo in argv[2:]:
+            m = re.fullmatch(r"(.+)\(\s*(\w+)\s*\)", testo.strip())
+            c, a = concetto(m.group(1)), m.group(2)
+            segue = not consistente(kb + [("inst", ("not", c), a)])
+            risposta = "è" if segue else "NON è"
+            print(f"{scrivi_assioma(('inst', c, a))} {risposta} conseguenza della KB.")
     elif opzione == "--sussume":
         c, d = concetto(argv[2]), concetto(argv[3])
         vale = not consistente(kb + [("inst", ("and", c, ("not", d)), "nuovo_")])
         print(f"{scrivi(c)} ⊑ {scrivi(d)}: {'vale' if vale else 'NON vale'} nella KB.")
     elif opzione == "--concetto":
-        c = concetto(argv[2])
-        ok = consistente(kb + [("inst", c, "nuovo_")])
-        print(f"{scrivi(c)} è {'consistente' if ok else 'INCONSISTENTE'} rispetto alla KB.")
+        for testo in argv[2:]:
+            c = concetto(testo)
+            ok = consistente(kb + [("inst", c, "nuovo_")])
+            print(f"{scrivi(c)} è {'consistente' if ok else 'INCONSISTENTE'} rispetto alla KB.")
     else:
         print(__doc__)
         return 1

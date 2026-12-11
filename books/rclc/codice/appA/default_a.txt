@@ -1,0 +1,6 @@
+# Esercizio A.18: Marta è medico e appassionata di montagna.
+W: medico
+W: montanara
+D: medico : reperibile / reperibile
+D: montanara : -reperibile / -reperibile
+D: medico : vicino, reperibile / vicino

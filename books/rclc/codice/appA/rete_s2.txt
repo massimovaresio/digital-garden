@@ -1,0 +1,6 @@
+# Simulazione 2, domanda 6.
+lia -> pianista
+pianista -> musicista
+musicista -> artista
+artista -/-> mattiniero
+pianista -> mattiniero

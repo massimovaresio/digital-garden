@@ -72,6 +72,8 @@ book:
         - 25-planning.qmd
         - 26-modali.qmd
         - 27-ltl.qmd
+  appendices:
+    - a-esercizi-esame.qmd
 
 crossref:
   chapters: true

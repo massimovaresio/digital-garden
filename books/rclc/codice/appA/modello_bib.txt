@@ -1,0 +1,14 @@
+# Un modello della KB delle biblioteche.
+dominio: b1 b2 m1 e c
+concetto Biblioteca: b1 b2
+concetto BibliotecaStorica: b1
+concetto Manoscritto: m1
+concetto Catalogo: c
+concetto Archivista: e
+ruolo ha: b1,c b2,c
+ruolo conserva: b1,m1
+ruolo custode: b1,e
+individuo b1: b1
+individuo b2: b2
+individuo m1: m1
+individuo eva: e

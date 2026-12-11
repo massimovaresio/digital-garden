@@ -1,0 +1,6 @@
+# Esercizio A.22: una porta da aprire con la chiave.
+init: chiusa_a_chiave
+goal: aperta
+azione sblocca: pre chiusa_a_chiave ; del chiusa_a_chiave
+azione apri: pre -chiusa_a_chiave -aperta ; add aperta
+azione blocca: pre -chiusa_a_chiave -aperta ; add chiusa_a_chiave
