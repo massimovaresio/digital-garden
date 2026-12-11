@@ -1,0 +1,7 @@
+# Esercizio A.4: forward chaining.
+pioggia
+pioggia -> strada_bagnata
+strada_bagnata & buio -> pericolo
+strada_bagnata -> rallentare
+pericolo -> fari
+buio

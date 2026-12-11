@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendice D — Strumenti: clingo, clingcon, SWI-Prolog e i programmi del libro – Rappresentazione della conoscenza e logica computazionale</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./c-glossario.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-04159d4bf4c0f2b912aeebe66be1be44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Rappresentazione della conoscenza e logica computazionale</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../../index.html"> 
+<span class="menu-text">← Digital garden</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./../../public/pkb/informatica-ia/index.html"> 
+<span class="menu-text">Informatica e IA</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra degli strumenti">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./a-esercizi-esame.html">Appendici</a></li><li class="breadcrumb-item"><a href="./d-strumenti.html"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Strumenti: clingo, clingcon, SWI-Prolog e i programmi del libro</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benvenuti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Logica proposizionale e ragionamento automatico</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logica proposizionale e ragionamento automatico">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-logica-kr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Logica e rappresentazione della conoscenza</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-risoluzione.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Soddisfacibilità e risoluzione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-chaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Clausole definite: forward e backward chaining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-dpll-walksat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">DPLL e WalkSAT</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Programmazione logica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-fol.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Logica del primo ordine: l’essenziale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-sld.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Risoluzione SLD e unificazione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-prolog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Prolog: interpretazione procedurale e liste</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-naf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Negazione per fallimento, taglio e metaprogrammazione</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Programmazione logica a vincoli</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica a vincoli">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-vincoli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Vincoli e risolutori</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-clp-programmi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Programmi logici con vincoli</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-clp-modelli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modellare con CLP(R) e CLP(FD)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Answer Set Programming</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Attiva/disattiva sezione: Answer Set Programming">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-problem-solving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Problem solving dichiarativo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-modelli-stabili.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Modelli stabili</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-clingo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Il linguaggio di clingo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-modellare-asp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Modellare in ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-grounding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dal grounding alla soluzione; Constraint ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-datalog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Knowledge graph, Datalog e applicazioni</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Logiche descrittive e ontologie</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logiche descrittive e ontologie">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-alc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">La logica descrittiva ALC</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-alc-esercizi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Ragionare in ALC: esercizi tipo esame</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-dl-espressive.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">DL espressive, OWL ed EL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Ragionamento non monotono</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Attiva/disattiva sezione: Ragionamento non monotono">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-ereditarieta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Ereditarietà con eccezioni</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-default.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Logica dei default</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-tipicita.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Tipicità nelle logiche descrittive</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Azioni, tempo e verifica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Attiva/disattiva sezione: Azioni, tempo e verifica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-situazioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Situation calculus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-planning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Pianificazione classica e SATPlan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-modali.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Logiche modali</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-ltl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Logica temporale lineare e model checking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendici</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a-esercizi-esame.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Esercizi d’esame per tipologia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./b-ripasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Domande di ripasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./c-glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossario</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./d-strumenti.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Strumenti: clingo, clingcon, SWI-Prolog e i programmi del libro</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questo capitolo</h2>
+   
+  <ul>
+  <li><a href="#installazione" id="toc-installazione" class="nav-link active" data-scroll-target="#installazione"><span class="header-section-number">D.1</span> Installazione</a></li>
+  <li><a href="#riga-di-comando" id="toc-riga-di-comando" class="nav-link" data-scroll-target="#riga-di-comando"><span class="header-section-number">D.2</span> Riga di comando</a>
+  <ul class="collapse">
+  <li><a href="#clingo-e-clingcon" id="toc-clingo-e-clingcon" class="nav-link" data-scroll-target="#clingo-e-clingcon"><span class="header-section-number">D.2.1</span> clingo e clingcon</a></li>
+  <li><a href="#swi-prolog" id="toc-swi-prolog" class="nav-link" data-scroll-target="#swi-prolog"><span class="header-section-number">D.2.2</span> SWI-Prolog</a></li>
+  <li><a href="#gli-script-python" id="toc-gli-script-python" class="nav-link" data-scroll-target="#gli-script-python"><span class="header-section-number">D.2.3</span> Gli script Python</a></li>
+  </ul></li>
+  <li><a href="#da-eclipse-a-swi-prolog" id="toc-da-eclipse-a-swi-prolog" class="nav-link" data-scroll-target="#da-eclipse-a-swi-prolog"><span class="header-section-number">D.3</span> Da ECLiPSe a SWI-Prolog</a></li>
+  <li><a href="#i-programmi-del-libro" id="toc-i-programmi-del-libro" class="nav-link" data-scroll-target="#i-programmi-del-libro"><span class="header-section-number">D.4</span> I programmi del libro</a></li>
+  <li><a href="#punti-chiave" id="toc-punti-chiave" class="nav-link" data-scroll-target="#punti-chiave"><span class="header-section-number">D.5</span> Punti chiave</a></li>
+  <li><a href="#da-collegare" id="toc-da-collegare" class="nav-link" data-scroll-target="#da-collegare"><span class="header-section-number">D.6</span> Da collegare</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./a-esercizi-esame.html">Appendici</a></li><li class="breadcrumb-item"><a href="./d-strumenti.html"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Strumenti: clingo, clingcon, SWI-Prolog e i programmi del libro</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-strumenti" class="quarto-section-identifier">Appendice D — Strumenti: clingo, clingcon, SWI-Prolog e i programmi del libro</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="in-breve">
+<p><strong>In breve.</strong> Tutti gli output del libro sono prodotti da programmi eseguiti davvero. Questa appendice spiega come installare gli strumenti e come lanciarli da riga di comando. Spiega poi come leggere l’output di clingo e di clingcon e che cosa cambia tra ECLiPSe e SWI-Prolog. Chiude l’elenco dei programmi scaricabili, capitolo per capitolo.</p>
+</div>
+<section id="installazione" class="level2" data-number="D.1">
+<h2 data-number="D.1" class="anchored" data-anchor-id="installazione"><span class="header-section-number">D.1</span> Installazione</h2>
+<div id="tbl-strumenti" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-strumenti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;D.1: Strumenti e installazione.
+</figcaption>
+<div aria-describedby="tbl-strumenti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Strumento</th>
+<th>A che cosa serve</th>
+<th>Come installarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python 3</td>
+<td>gli script <code>.py</code> del libro</td>
+<td>già presente su Linux e macOS; su Windows da python.org</td>
+</tr>
+<tr class="even">
+<td>clingo</td>
+<td>ASP (parte IV, default, EL, planning)</td>
+<td><code>pip install clingo</code></td>
+</tr>
+<tr class="odd">
+<td>clingcon</td>
+<td>Constraint ASP (<a href="16-grounding.html" class="quarto-xref"><span>Capitolo 16</span></a>)</td>
+<td><code>pip install clingcon</code></td>
+</tr>
+<tr class="even">
+<td>SWI-Prolog</td>
+<td>Prolog e CLP con <code>clpr</code> e <code>clpfd</code></td>
+<td>pacchetto <code>swi-prolog</code> della distribuzione, o l’installatore di swi-prolog.org</td>
+</tr>
+<tr class="odd">
+<td>owlready2 + Java</td>
+<td>il reasoner HermiT per ALC e OWL</td>
+<td><code>pip install owlready2</code>, più un JDK recente (Java 11 o successivo)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Le versioni usate per costruire il libro sono clingo 5.8, clingcon 5.2, SWI-Prolog 9.2, owlready2 0.51 e Java 21. Gli script Python usano solo la libreria standard, tranne <code>verifica_owl.py</code> ed <code>espressive.py</code>, che richiedono owlready2.</p>
+<p>Se <code>pip install clingo</code> installa il modulo ma non il comando <code>clingo</code>, lo si può lanciare come <code>python3 -m clingo</code>. Lo stesso vale per clingcon.</p>
+</section>
+<section id="riga-di-comando" class="level2" data-number="D.2">
+<h2 data-number="D.2" class="anchored" data-anchor-id="riga-di-comando"><span class="header-section-number">D.2</span> Riga di comando</h2>
+<section id="clingo-e-clingcon" class="level3" data-number="D.2.1">
+<h3 data-number="D.2.1" class="anchored" data-anchor-id="clingo-e-clingcon"><span class="header-section-number">D.2.1</span> clingo e clingcon</h3>
+<pre class="text"><code>clingo programma.lp            il primo modello stabile
+clingo programma.lp 0          tutti i modelli stabili
+clingo a.lp b.lp 0             più file insieme (come un unico programma)
+clingo programma.lp 0 -q       solo il riepilogo, senza i modelli
+clingo programma.lp -c n=5     dà il valore 5 alla costante n (#const n = …)
+clingo programma.lp --text     mostra il programma dopo il grounding
+gringo programma.lp --text     lo stesso, con il solo grounder
+clingcon programma.lp 0        come clingo, con i vincoli &amp;sum, &amp;dom, …</code></pre>
+<p>Esempio di output:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo es_a12.lp 0</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+c a
+Answer: 2
+c a e
+Answer: 3
+d b
+SATISFIABLE
+
+Models       : 3</code></pre>
+<p>Come si legge:</p>
+<ul>
+<li><code>Answer: k</code> introduce il <span class="math inline">k</span>-esimo modello stabile, e la riga successiva ne elenca gli atomi, filtrati da <code>#show</code>.</li>
+<li><code>SATISFIABLE</code> vuol dire che c’è almeno un modello, <code>UNSATISFIABLE</code> che non ce n’è nessuno.</li>
+<li><code>Models : 3</code> è il numero di modelli trovati. La forma <code>1+</code> indica che la ricerca si è fermata al primo modello (manca lo <code>0</code> sulla riga di comando), e potrebbero esisterne altri.</li>
+<li>Con <code>#minimize</code> o <code>#maximize</code> compaiono <code>Optimization: c</code>, il costo di ciascun modello (via via migliore), e <code>OPTIMUM FOUND</code> quando l’ottimo è dimostrato.</li>
+<li>Con clingcon, dopo gli atomi compare la riga <code>Assignment:</code> con i valori delle variabili intere, per esempio <code>inizio(pittura)=7</code>.</li>
+</ul>
+<p>Le righe <code>info: atom does not occur in any rule head</code> segnalano un atomo usato nei corpi ma mai definito. Spesso è un errore di battitura. Se l’atomo è voluto, si dichiara con <code>#defined p/1.</code></p>
+</section>
+<section id="swi-prolog" class="level3" data-number="D.2.2">
+<h3 data-number="D.2.2" class="anchored" data-anchor-id="swi-prolog"><span class="header-section-number">D.2.2</span> SWI-Prolog</h3>
+<pre class="text"><code>swipl file.pl                              apre l'interprete con il file caricato
+swipl -q -g 'goal' -t halt file.pl         esegue goal e termina (uso negli script)
+?- [file].                                 carica (o ricarica) file.pl dall'interprete
+?- trace, goal.                            esegue goal passo per passo</code></pre>
+<p>Le opzioni vanno scritte <strong>prima</strong> dei file. Nell’interprete:</p>
+<ul>
+<li><code>;</code> chiede la risposta successiva, Invio si ferma;</li>
+<li><code>false.</code> vuol dire che la query fallisce;</li>
+<li><code>true.</code> che ha successo senza legami.</li>
+</ul>
+<p>I vincoli residui di <code>clpr</code> compaiono tra graffe, come <code>{X &gt;= 10.0}</code>. Quelli di <code>clpfd</code> compaiono come domini, per esempio <code>X in 1..3</code>.</p>
+<p>Gli alberi SLD e CLP del libro sono prodotti da due meta-interpreti, <code>albero_sld.pl</code> (<a href="06-sld.html" class="quarto-xref"><span>Capitolo 6</span></a>) e <code>albero_clp.pl</code> (<a href="10-clp-programmi.html" class="quarto-xref"><span>Capitolo 10</span></a>). Si usano caricando prima il meta-interprete e poi il programma:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> swipl <span class="at">-q</span> <span class="at">-g</span> <span class="st">'albero("ultimo([a, b], U)")'</span> <span class="at">-t</span> halt albero_sld.pl ../appA/ultimo.pl</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>?- ultimo([a, b], U).
+└─[ultimo/2 #2]  ultimo([b], U)
+   ├─[ultimo/2 #1]  □
+   │     SUCCESSO: U = b
+   └─[ultimo/2 #2]  ultimo([], U)
+         FALLIMENTO
+Risposte calcolate (1), nell'ordine:
+   U = b</code></pre>
+</section>
+<section id="gli-script-python" class="level3" data-number="D.2.3">
+<h3 data-number="D.2.3" class="anchored" data-anchor-id="gli-script-python"><span class="header-section-number">D.2.3</span> Gli script Python</h3>
+<p>Lanciato senza argomenti, ogni script stampa le istruzioni d’uso oppure, se non ne ha bisogno, esegue un piccolo esempio dimostrativo. I file di dati (<code>.txt</code>) usano formati semplici, descritti nei capitoli e nell’intestazione di ogni script. Alcuni esempi:</p>
+<pre class="text"><code>python3 risoluzione.py "P | Q" "Q -&gt; R" "?P"           refutazione (@sec-risoluzione)
+python3 dpll.py "A | B" "~A | C"                         DPLL con traccia (@sec-dpll)
+python3 alc.py interpretazione.txt "some r.C"            estensioni ALC (@sec-alc)
+python3 verifica_owl.py kb.txt --conseguenza "C(a)"      HermiT (@sec-alc)
+python3 rete.py rete.txt individuo                       ereditarietà (@sec-ereditarieta)
+python3 default.py teoria.txt                            default (@sec-default)
+python3 satplan.py dominio.txt                           SATPlan (@sec-planning)
+python3 kripke.py modello.txt "[]p -&gt; p"                 logica modale (@sec-modali)
+python3 ltl.py --traccia "p ; q" --ciclo 1 "G F q"       LTL (@sec-ltl)</code></pre>
+</section>
+</section>
+<section id="da-eclipse-a-swi-prolog" class="level2" data-number="D.3">
+<h2 data-number="D.3" class="anchored" data-anchor-id="da-eclipse-a-swi-prolog"><span class="header-section-number">D.3</span> Da ECLiPSe a SWI-Prolog</h2>
+<p>Nel corso alcuni esempi di programmazione con vincoli sono presentati in ECLiPSe; questo libro li riscrive per SWI-Prolog. Le differenze principali:</p>
+<div id="tbl-eclipse-swi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eclipse-swi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;D.2: Corrispondenze tra ECLiPSe e SWI-Prolog.
+</figcaption>
+<div aria-describedby="tbl-eclipse-swi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>ECLiPSe</th>
+<th>SWI-Prolog</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>vincoli sui reali</td>
+<td><code>:- lib(clpr).</code> (o <code>lib(eplex)</code>)</td>
+<td><code>:- use_module(library(clpr)).</code></td>
+</tr>
+<tr class="even">
+<td>vincoli su domini finiti</td>
+<td><code>:- lib(ic).</code> o <code>lib(fd)</code></td>
+<td><code>:- use_module(library(clpfd)).</code></td>
+</tr>
+<tr class="odd">
+<td>dominio</td>
+<td><code>X :: 1..9</code>, <code>[X, Y] :: 1..9</code></td>
+<td><code>X in 1..9</code>, <code>[X, Y] ins 1..9</code></td>
+</tr>
+<tr class="even">
+<td>vincoli</td>
+<td><code>#=</code>, <code>#\=</code>, <code>#&lt;</code>, …</td>
+<td>gli stessi</td>
+</tr>
+<tr class="odd">
+<td>ricerca</td>
+<td><code>labeling([X, Y])</code></td>
+<td><code>label([X, Y])</code> o <code>labeling(Opzioni, [X, Y])</code></td>
+</tr>
+<tr class="even">
+<td>risposta con vincoli</td>
+<td><code>X = X</code>, <code>Yes</code>, <code>% Linear constraints: {X &lt; 10.0}</code></td>
+<td><code>{X &lt; 10.0}</code></td>
+</tr>
+<tr class="odd">
+<td>ottimizzazione</td>
+<td><code>minimize/2</code>, <code>bb_min/3</code></td>
+<td><code>labeling([min(E)], Vs)</code> (<code>clpfd</code>); <code>minimize/1</code>, <code>inf/2</code>, <code>sup/2</code> (<code>clpr</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In ECLiPSe <code>X = X</code> indica che <span class="math inline">X</span> non ha ricevuto un valore. In SWI-Prolog la stessa situazione si riconosce perché la risposta mostra solo i vincoli residui (<a href="10-clp-programmi.html#tbl-ecl-swi" class="quarto-xref">Tabella&nbsp;<span>10.1</span></a>). Il significato dei programmi non cambia: cambiano soltanto la sintassi delle librerie e il modo di stampare le risposte.</p>
+</section>
+<section id="i-programmi-del-libro" class="level2" data-number="D.4">
+<h2 data-number="D.4" class="anchored" data-anchor-id="i-programmi-del-libro"><span class="header-section-number">D.4</span> I programmi del libro</h2>
+<p>Tutti i file stanno nella cartella <code>codice/</code>, divisa per capitolo. Ogni listato nel libro ha il suo link «scarica». La tabella elenca gli script Python, che sono gli strumenti riutilizzabili. Gli altri file (<code>.lp</code>, <code>.pl</code>, <code>.txt</code>) sono esempi ed esercizi del capitolo corrispondente.</p>
+<div id="tbl-script" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-script-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;D.3: Gli script Python del libro.
+</figcaption>
+<div aria-describedby="tbl-script-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Capitolo</th>
+<th>Script</th>
+<th>Che cosa fa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><a href="codice/cap01/modelli.py" download="modelli.py"><code>modelli.py</code></a></td>
+<td>Conseguenza logica per enumerazione dei modelli (tabella di verità).</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><a href="codice/cap02/risoluzione.py" download="risoluzione.py"><code>risoluzione.py</code></a></td>
+<td>Forma a clausole (CNF) e refutazione per risoluzione proposizionale.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><a href="codice/cap03/chaining.py" download="chaining.py"><code>chaining.py</code></a></td>
+<td>Forward e backward chaining su clausole definite proposizionali.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><a href="codice/cap04/dpll.py" download="dpll.py"><code>dpll.py</code></a></td>
+<td>DPLL con traccia delle chiamate ricorsive.</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td><a href="codice/cap04/fase.py" download="fase.py"><code>fase.py</code></a></td>
+<td>Transizione di fase per 3-SAT casuale.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><a href="codice/cap04/walksat.py" download="walksat.py"><code>walksat.py</code></a></td>
+<td>WalkSAT con traccia dei passi.</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td><a href="codice/cap06/unifica.py" download="unifica.py"><code>unifica.py</code></a></td>
+<td>Algoritmo di unificazione di Martelli e Montanari, passo per passo.</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td><a href="codice/cap09/fourier.py" download="fourier.py"><code>fourier.py</code></a></td>
+<td>Proiezione di vincoli lineari con l’eliminazione di Fourier.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><a href="codice/cap09/gauss.py" download="gauss.py"><code>gauss.py</code></a></td>
+<td>Risolutore di Gauss-Jordan per vincoli di uguaglianza lineari.</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td><a href="codice/cap13/stabili.py" download="stabili.py"><code>stabili.py</code></a></td>
+<td>Modelli stabili di un programma normale proposizionale, per definizione.</td>
+</tr>
+<tr class="odd">
+<td>16</td>
+<td><a href="codice/cap16/expand.py" download="expand.py"><code>expand.py</code></a></td>
+<td>Calcolo dei modelli stabili con approssimazioni L ⊆ X ⊆ U.</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td><a href="codice/cap17/bottom_up.py" download="bottom_up.py"><code>bottom_up.py</code></a></td>
+<td>Valutazione bottom-up della chiusura transitiva, round per round.</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td><a href="codice/cap18/alc.py" download="alc.py"><code>alc.py</code></a></td>
+<td>Concetti ALC su interpretazioni finite.</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td><a href="codice/cap18/verifica_owl.py" download="verifica_owl.py"><code>verifica_owl.py</code></a></td>
+<td>Servizi di ragionamento su una KB ALC, con il reasoner HermiT (owlready2).</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td><a href="codice/cap20/espressive.py" download="espressive.py"><code>espressive.py</code></a></td>
+<td>Tre costruttori oltre ALC, provati con il reasoner HermiT (owlready2).</td>
+</tr>
+<tr class="even">
+<td>21</td>
+<td><a href="codice/cap21/rete.py" download="rete.py"><code>rete.py</code></a></td>
+<td>Reti di ereditarietà con eccezioni: estensioni credule e conclusioni scettiche.</td>
+</tr>
+<tr class="odd">
+<td>22</td>
+<td><a href="codice/cap22/default.py" download="default.py"><code>default.py</code></a></td>
+<td>Estensioni di una teoria di default proposizionale, con l’albero dei processi.</td>
+</tr>
+<tr class="even">
+<td>23</td>
+<td><a href="codice/cap23/fuzzy.py" download="fuzzy.py"><code>fuzzy.py</code></a></td>
+<td>Tipicità in una interpretazione fuzzy (finita).</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td><a href="codice/cap23/pesi.py" download="pesi.py"><code>pesi.py</code></a></td>
+<td>KB pesate con tipicità: peso di ogni individuo rispetto a un concetto.</td>
+</tr>
+<tr class="even">
+<td>23</td>
+<td><a href="codice/cap23/preferenze.py" download="preferenze.py"><code>preferenze.py</code></a></td>
+<td>Tipicità su un’interpretazione preferenziale finita.</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td><a href="codice/cap25/satplan.py" download="satplan.py"><code>satplan.py</code></a></td>
+<td>SATPlan: un problema di planning tradotto in SAT, orizzonte dopo orizzonte.</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td><a href="codice/cap26/kripke.py" download="kripke.py"><code>kripke.py</code></a></td>
+<td>Formule modali su un modello di Kripke finito.</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td><a href="codice/cap27/ltl.py" download="ltl.py"><code>ltl.py</code></a></td>
+<td>LTL su tracce a lazo e verifica limitata di sistemi a stati finiti.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="tbl-file" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-file-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;D.4: Gli altri file, per cartella (<code>appA</code> contiene i dati dell’appendice A).
+</figcaption>
+<div aria-describedby="tbl-file-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Cartella</th>
+<th>File di esempio e di esercizio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>appA</code></td>
+<td><a href="codice/appA/aule.lp" download="aule.lp"><code>aule.lp</code></a>, <a href="codice/appA/auto.txt" download="auto.txt"><code>auto.txt</code></a>, <a href="codice/appA/auto_c.txt" download="auto_c.txt"><code>auto_c.txt</code></a>, <a href="codice/appA/biblioteche.txt" download="biblioteche.txt"><code>biblioteche.txt</code></a>, <a href="codice/appA/biblioteche_c.txt" download="biblioteche_c.txt"><code>biblioteche_c.txt</code></a>, <a href="codice/appA/clp_a.pl" download="clp_a.pl"><code>clp_a.pl</code></a>, <a href="codice/appA/clp_s1.pl" download="clp_s1.pl"><code>clp_s1.pl</code></a>, <a href="codice/appA/clp_s2.pl" download="clp_s2.pl"><code>clp_s2.pl</code></a>, <a href="codice/appA/collega.pl" download="collega.pl"><code>collega.pl</code></a>, <a href="codice/appA/collega_sx.pl" download="collega_sx.pl"><code>collega_sx.pl</code></a>, <a href="codice/appA/default_a.txt" download="default_a.txt"><code>default_a.txt</code></a>, <a href="codice/appA/el_a.lp" download="el_a.lp"><code>el_a.lp</code></a>, <a href="codice/appA/el_s2.lp" download="el_s2.lp"><code>el_s2.lp</code></a>, <a href="codice/appA/es_a12.lp" download="es_a12.lp"><code>es_a12.lp</code></a>, <a href="codice/appA/es_a13.lp" download="es_a13.lp"><code>es_a13.lp</code></a>, <a href="codice/appA/guardie.lp" download="guardie.lp"><code>guardie.lp</code></a>, <a href="codice/appA/kb_a4.txt" download="kb_a4.txt"><code>kb_a4.txt</code></a>, <a href="codice/appA/kb_s2.txt" download="kb_s2.txt"><code>kb_s2.txt</code></a>, <a href="codice/appA/kripke_s1.txt" download="kripke_s1.txt"><code>kripke_s1.txt</code></a>, <a href="codice/appA/lunghi.pl" download="lunghi.pl"><code>lunghi.pl</code></a>, <a href="codice/appA/menu.lp" download="menu.lp"><code>menu.lp</code></a>, <a href="codice/appA/modello_bib.txt" download="modello_bib.txt"><code>modello_bib.txt</code></a>, <a href="codice/appA/pari.pl" download="pari.pl"><code>pari.pl</code></a>, <a href="codice/appA/porta.txt" download="porta.txt"><code>porta.txt</code></a>, <a href="codice/appA/promossi.pl" download="promossi.pl"><code>promossi.pl</code></a>, <a href="codice/appA/rete_a.txt" download="rete_a.txt"><code>rete_a.txt</code></a>, <a href="codice/appA/rete_s2.txt" download="rete_s2.txt"><code>rete_s2.txt</code></a>, <a href="codice/appA/s1_asp.lp" download="s1_asp.lp"><code>s1_asp.lp</code></a>, <a href="codice/appA/ultimo.pl" download="ultimo.pl"><code>ultimo.pl</code></a></td>
+</tr>
+<tr class="even">
+<td><code>cap03</code></td>
+<td><a href="codice/cap03/kb_es31.txt" download="kb_es31.txt"><code>kb_es31.txt</code></a>, <a href="codice/cap03/kb_es33.txt" download="kb_es33.txt"><code>kb_es33.txt</code></a>, <a href="codice/cap03/kb_impianto.txt" download="kb_impianto.txt"><code>kb_impianto.txt</code></a></td>
+</tr>
+<tr class="odd">
+<td><code>cap06</code></td>
+<td><a href="codice/cap06/albero_sld.pl" download="albero_sld.pl"><code>albero_sld.pl</code></a>, <a href="codice/cap06/famiglia.pl" download="famiglia.pl"><code>famiglia.pl</code></a>, <a href="codice/cap06/membro.pl" download="membro.pl"><code>membro.pl</code></a>, <a href="codice/cap06/parenti.pl" download="parenti.pl"><code>parenti.pl</code></a></td>
+</tr>
+<tr class="even">
+<td><code>cap07</code></td>
+<td><a href="codice/cap07/liste.pl" download="liste.pl"><code>liste.pl</code></a>, <a href="codice/cap07/peano.pl" download="peano.pl"><code>peano.pl</code></a>, <a href="codice/cap07/ricorsione.pl" download="ricorsione.pl"><code>ricorsione.pl</code></a></td>
+</tr>
+<tr class="odd">
+<td><code>cap08</code></td>
+<td><a href="codice/cap08/meta.pl" download="meta.pl"><code>meta.pl</code></a>, <a href="codice/cap08/negazione.pl" download="negazione.pl"><code>negazione.pl</code></a>, <a href="codice/cap08/taglio.pl" download="taglio.pl"><code>taglio.pl</code></a></td>
+</tr>
+<tr class="even">
+<td><code>cap10</code></td>
+<td><a href="codice/cap10/albero_clp.pl" download="albero_clp.pl"><code>albero_clp.pl</code></a>, <a href="codice/cap10/clpr_base.pl" download="clpr_base.pl"><code>clpr_base.pl</code></a>, <a href="codice/cap10/es_10_3.pl" download="es_10_3.pl"><code>es_10_3.pl</code></a>, <a href="codice/cap10/fattoriale.pl" download="fattoriale.pl"><code>fattoriale.pl</code></a></td>
+</tr>
+<tr class="odd">
+<td><code>cap11</code></td>
+<td><a href="codice/cap11/abbonamenti.pl" download="abbonamenti.pl"><code>abbonamenti.pl</code></a>, <a href="codice/cap11/amici_fd.pl" download="amici_fd.pl"><code>amici_fd.pl</code></a>, <a href="codice/cap11/colori_fd.pl" download="colori_fd.pl"><code>colori_fd.pl</code></a>, <a href="codice/cap11/prestito.pl" download="prestito.pl"><code>prestito.pl</code></a>, <a href="codice/cap11/rotte.pl" download="rotte.pl"><code>rotte.pl</code></a>, <a href="codice/cap11/zaino.pl" download="zaino.pl"><code>zaino.pl</code></a></td>
+</tr>
+<tr class="even">
+<td><code>cap12</code></td>
+<td><a href="codice/cap12/colori.lp" download="colori.lp"><code>colori.lp</code></a>, <a href="codice/cap12/colori_gt.pl" download="colori_gt.pl"><code>colori_gt.pl</code></a></td>
+</tr>
+<tr class="odd">
+<td><code>cap13</code></td>
+<td><a href="codice/cap13/conflitto.lp" download="conflitto.lp"><code>conflitto.lp</code></a>, <a href="codice/cap13/es_13_2.lp" download="es_13_2.lp"><code>es_13_2.lp</code></a>, <a href="codice/cap13/es_13_3.lp" download="es_13_3.lp"><code>es_13_3.lp</code></a>, <a href="codice/cap13/negozi.lp" download="negozi.lp"><code>negozi.lp</code></a>, <a href="codice/cap13/scelta.lp" download="scelta.lp"><code>scelta.lp</code></a>, <a href="codice/cap13/scelta_tradotta.lp" download="scelta_tradotta.lp"><code>scelta_tradotta.lp</code></a></td>
+</tr>
+<tr class="even">
+<td><code>cap14</code></td>
+<td><a href="codice/cap14/aggregati.lp" download="aggregati.lp"><code>aggregati.lp</code></a>, <a href="codice/cap14/es_14_1.lp" download="es_14_1.lp"><code>es_14_1.lp</code></a>, <a href="codice/cap14/es_14_2.lp" download="es_14_2.lp"><code>es_14_2.lp</code></a>, <a href="codice/cap14/es_14_3.lp" download="es_14_3.lp"><code>es_14_3.lp</code></a>, <a href="codice/cap14/negazioni.lp" download="negazioni.lp"><code>negazioni.lp</code></a>, <a href="codice/cap14/sintassi.lp" download="sintassi.lp"><code>sintassi.lp</code></a>, <a href="codice/cap14/turni.lp" download="turni.lp"><code>turni.lp</code></a>, <a href="codice/cap14/turni_ottimo.lp" download="turni_ottimo.lp"><code>turni_ottimo.lp</code></a></td>
+</tr>
+<tr class="odd">
+<td><code>cap15</code></td>
+<td><a href="codice/cap15/es_15_1.lp" download="es_15_1.lp"><code>es_15_1.lp</code></a>, <a href="codice/cap15/es_15_2a.lp" download="es_15_2a.lp"><code>es_15_2a.lp</code></a>, <a href="codice/cap15/es_15_2b.lp" download="es_15_2b.lp"><code>es_15_2b.lp</code></a>, <a href="codice/cap15/es_15_3.lp" download="es_15_3.lp"><code>es_15_3.lp</code></a>, <a href="codice/cap15/giro.lp" download="giro.lp"><code>giro.lp</code></a>, <a href="codice/cap15/regine.lp" download="regine.lp"><code>regine.lp</code></a>, <a href="codice/cap15/revisori.lp" download="revisori.lp"><code>revisori.lp</code></a>, <a href="codice/cap15/squadre.lp" download="squadre.lp"><code>squadre.lp</code></a>, <a href="codice/cap15/tutor.lp" download="tutor.lp"><code>tutor.lp</code></a>, <a href="codice/cap15/tutor_carico.lp" download="tutor_carico.lp"><code>tutor_carico.lp</code></a></td>
+</tr>
+<tr class="even">
+<td><code>cap16</code></td>
+<td><a href="codice/cap16/cantiere.lp" download="cantiere.lp"><code>cantiere.lp</code></a>, <a href="codice/cap16/cantiere_asp.lp" download="cantiere_asp.lp"><code>cantiere_asp.lp</code></a>, <a href="codice/cap16/es_16_2.lp" download="es_16_2.lp"><code>es_16_2.lp</code></a>, <a href="codice/cap16/grounding.lp" download="grounding.lp"><code>grounding.lp</code></a>, <a href="codice/cap16/meno_di_8.lp" download="meno_di_8.lp"><code>meno_di_8.lp</code></a></td>
+</tr>
+<tr class="odd">
+<td><code>cap17</code></td>
+<td><a href="codice/cap17/controllo.lp" download="controllo.lp"><code>controllo.lp</code></a>, <a href="codice/cap17/es_17_1.lp" download="es_17_1.lp"><code>es_17_1.lp</code></a>, <a href="codice/cap17/es_17_2.lp" download="es_17_2.lp"><code>es_17_2.lp</code></a>, <a href="codice/cap17/genitori.lp" download="genitori.lp"><code>genitori.lp</code></a>, <a href="codice/cap17/kg.lp" download="kg.lp"><code>kg.lp</code></a>, <a href="codice/cap17/manager.lp" download="manager.lp"><code>manager.lp</code></a>, <a href="codice/cap17/raggiungibilita.lp" download="raggiungibilita.lp"><code>raggiungibilita.lp</code></a></td>
+</tr>
+<tr class="even">
+<td><code>cap18</code></td>
+<td><a href="codice/cap18/famiglia.txt" download="famiglia.txt"><code>famiglia.txt</code></a>, <a href="codice/cap18/mondo_aperto.txt" download="mondo_aperto.txt"><code>mondo_aperto.txt</code></a>, <a href="codice/cap18/ricette.txt" download="ricette.txt"><code>ricette.txt</code></a>, <a href="codice/cap18/studio_int.txt" download="studio_int.txt"><code>studio_int.txt</code></a>, <a href="codice/cap18/studio_int2.txt" download="studio_int2.txt"><code>studio_int2.txt</code></a>, <a href="codice/cap18/studio_kb.txt" download="studio_kb.txt"><code>studio_kb.txt</code></a></td>
+</tr>
+<tr class="odd">
+<td><code>cap19</code></td>
+<td><a href="codice/cap19/contro_all.txt" download="contro_all.txt"><code>contro_all.txt</code></a>, <a href="codice/cap19/contro_and.txt" download="contro_and.txt"><code>contro_and.txt</code></a>, <a href="codice/cap19/contro_or.txt" download="contro_or.txt"><code>contro_or.txt</code></a>, <a href="codice/cap19/corsi.txt" download="corsi.txt"><code>corsi.txt</code></a>, <a href="codice/cap19/corsi_b.txt" download="corsi_b.txt"><code>corsi_b.txt</code></a>, <a href="codice/cap19/corsi_modello.txt" download="corsi_modello.txt"><code>corsi_modello.txt</code></a>, <a href="codice/cap19/musei.txt" download="musei.txt"><code>musei.txt</code></a>, <a href="codice/cap19/musei_c.txt" download="musei_c.txt"><code>musei_c.txt</code></a>, <a href="codice/cap19/musei_d.txt" download="musei_d.txt"><code>musei_d.txt</code></a>, <a href="codice/cap19/musei_modello.txt" download="musei_modello.txt"><code>musei_modello.txt</code></a>, <a href="codice/cap19/vuota.txt" download="vuota.txt"><code>vuota.txt</code></a></td>
+</tr>
+<tr class="even">
+<td><code>cap20</code></td>
+<td><a href="codice/cap20/classifica.lp" download="classifica.lp"><code>classifica.lp</code></a>, <a href="codice/cap20/el.lp" download="el.lp"><code>el.lp</code></a>, <a href="codice/cap20/es_20_1.lp" download="es_20_1.lp"><code>es_20_1.lp</code></a>, <a href="codice/cap20/es_20_2.lp" download="es_20_2.lp"><code>es_20_2.lp</code></a>, <a href="codice/cap20/malattie.lp" download="malattie.lp"><code>malattie.lp</code></a>, <a href="codice/cap20/malattie.txt" download="malattie.txt"><code>malattie.txt</code></a>, <a href="codice/cap20/mostra.lp" download="mostra.lp"><code>mostra.lp</code></a></td>
+</tr>
+<tr class="odd">
+<td><code>cap21</code></td>
+<td><a href="codice/cap21/ambiguita.txt" download="ambiguita.txt"><code>ambiguita.txt</code></a>, <a href="codice/cap21/elefanti.txt" download="elefanti.txt"><code>elefanti.txt</code></a>, <a href="codice/cap21/es_21_1.txt" download="es_21_1.txt"><code>es_21_1.txt</code></a>, <a href="codice/cap21/es_21_2.txt" download="es_21_2.txt"><code>es_21_2.txt</code></a>, <a href="codice/cap21/struzzi.txt" download="struzzi.txt"><code>struzzi.txt</code></a>, <a href="codice/cap21/studenti.txt" download="studenti.txt"><code>studenti.txt</code></a></td>
+</tr>
+<tr class="even">
+<td><code>cap22</code></td>
+<td><a href="codice/cap22/default.lp" download="default.lp"><code>default.lp</code></a>, <a href="codice/cap22/default_normale.lp" download="default_normale.lp"><code>default_normale.lp</code></a>, <a href="codice/cap22/dottorandi.txt" download="dottorandi.txt"><code>dottorandi.txt</code></a>, <a href="codice/cap22/dottorandi_sn.txt" download="dottorandi_sn.txt"><code>dottorandi_sn.txt</code></a>, <a href="codice/cap22/es_22_1.txt" download="es_22_1.txt"><code>es_22_1.txt</code></a>, <a href="codice/cap22/es_22_3a.txt" download="es_22_3a.txt"><code>es_22_3a.txt</code></a>, <a href="codice/cap22/es_22_3b.txt" download="es_22_3b.txt"><code>es_22_3b.txt</code></a>, <a href="codice/cap22/es_22_4.lp" download="es_22_4.lp"><code>es_22_4.lp</code></a>, <a href="codice/cap22/leo.txt" download="leo.txt"><code>leo.txt</code></a>, <a href="codice/cap22/senza.lp" download="senza.lp"><code>senza.lp</code></a>, <a href="codice/cap22/senza.txt" download="senza.txt"><code>senza.txt</code></a>, <a href="codice/cap22/uccelli.txt" download="uccelli.txt"><code>uccelli.txt</code></a>, <a href="codice/cap22/uccelli2.txt" download="uccelli2.txt"><code>uccelli2.txt</code></a></td>
+</tr>
+<tr class="odd">
+<td><code>cap23</code></td>
+<td><a href="codice/cap23/bici.txt" download="bici.txt"><code>bici.txt</code></a>, <a href="codice/cap23/es_23_1.txt" download="es_23_1.txt"><code>es_23_1.txt</code></a>, <a href="codice/cap23/prestiti.txt" download="prestiti.txt"><code>prestiti.txt</code></a>, <a href="codice/cap23/sportivi.txt" download="sportivi.txt"><code>sportivi.txt</code></a>, <a href="codice/cap23/uccelli.txt" download="uccelli.txt"><code>uccelli.txt</code></a></td>
+</tr>
+<tr class="even">
+<td><code>cap24</code></td>
+<td><a href="codice/cap24/ramificazione.pl" download="ramificazione.pl"><code>ramificazione.pl</code></a>, <a href="codice/cap24/situazioni.pl" download="situazioni.pl"><code>situazioni.pl</code></a></td>
+</tr>
+<tr class="odd">
+<td><code>cap25</code></td>
+<td><a href="codice/cap25/foto.txt" download="foto.txt"><code>foto.txt</code></a>, <a href="codice/cap25/robot.lp" download="robot.lp"><code>robot.lp</code></a>, <a href="codice/cap25/robot.txt" download="robot.txt"><code>robot.txt</code></a>, <a href="codice/cap25/satplan.lp" download="satplan.lp"><code>satplan.lp</code></a></td>
+</tr>
+<tr class="even">
+<td><code>cap26</code></td>
+<td><a href="codice/cap26/albero.txt" download="albero.txt"><code>albero.txt</code></a>, <a href="codice/cap26/non_transitivo.txt" download="non_transitivo.txt"><code>non_transitivo.txt</code></a>, <a href="codice/cap26/riflessivo.txt" download="riflessivo.txt"><code>riflessivo.txt</code></a>, <a href="codice/cap26/saggi.txt" download="saggi.txt"><code>saggi.txt</code></a>, <a href="codice/cap26/saggi_dopo.txt" download="saggi_dopo.txt"><code>saggi_dopo.txt</code></a></td>
+</tr>
+<tr class="odd">
+<td><code>cap27</code></td>
+<td><a href="codice/cap27/due_anelli.txt" download="due_anelli.txt"><code>due_anelli.txt</code></a>, <a href="codice/cap27/semaforo.txt" download="semaforo.txt"><code>semaforo.txt</code></a>, <a href="codice/cap27/stampante.txt" download="stampante.txt"><code>stampante.txt</code></a>, <a href="codice/cap27/stampante_corretta.txt" download="stampante_corretta.txt"><code>stampante_corretta.txt</code></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="punti-chiave" class="level2" data-number="D.5">
+<h2 data-number="D.5" class="anchored" data-anchor-id="punti-chiave"><span class="header-section-number">D.5</span> Punti chiave</h2>
+<ul>
+<li>clingo: <code>0</code> per avere tutti i modelli, <code>-q</code> per contarli, <code>--text</code> per vedere il grounding.</li>
+<li>SWI-Prolog: opzioni prima dei file. Le risposte con vincoli sono tra graffe (<code>clpr</code>) o in forma di domini (<code>clpfd</code>).</li>
+<li>La notazione ECLiPSe e quella di SWI-Prolog differiscono solo nella sintassi delle librerie e nella stampa delle risposte.</li>
+</ul>
+</section>
+<section id="da-collegare" class="level2" data-number="D.6">
+<h2 data-number="D.6" class="anchored" data-anchor-id="da-collegare"><span class="header-section-number">D.6</span> Da collegare</h2>
+<ul>
+<li>Esercizi d’esame con i comandi già pronti: <a href="a-esercizi-esame.html" class="quarto-xref"><span>Appendice A</span></a>.</li>
+<li>Il linguaggio di clingo in dettaglio: <a href="14-clingo.html" class="quarto-xref"><span>Capitolo 14</span></a>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+<nav class="page-navigation" aria-label="Pagina">
+  <div class="nav-page nav-page-previous">
+      <a href="./c-glossario.html" class="pagination-link" aria-label="Glossario">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossario</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Massimo Varesio</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer"> <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;"> </a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Rilasciato sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>20&nbsp; DL espressive, OWL ed EL – Rappresentazione della conoscenza e logica computazionale</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./parte-6.html" rel="next">
+<link href="./19-alc-esercizi.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-04159d4bf4c0f2b912aeebe66be1be44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Rappresentazione della conoscenza e logica computazionale</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../../index.html"> 
+<span class="menu-text">← Digital garden</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./../../public/pkb/informatica-ia/index.html"> 
+<span class="menu-text">Informatica e IA</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra degli strumenti">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-5.html">Logiche descrittive e ontologie</a></li><li class="breadcrumb-item"><a href="./20-dl-espressive.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">DL espressive, OWL ed EL</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benvenuti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Logica proposizionale e ragionamento automatico</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logica proposizionale e ragionamento automatico">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-logica-kr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Logica e rappresentazione della conoscenza</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-risoluzione.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Soddisfacibilità e risoluzione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-chaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Clausole definite: forward e backward chaining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-dpll-walksat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">DPLL e WalkSAT</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Programmazione logica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-fol.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Logica del primo ordine: l’essenziale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-sld.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Risoluzione SLD e unificazione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-prolog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Prolog: interpretazione procedurale e liste</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-naf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Negazione per fallimento, taglio e metaprogrammazione</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Programmazione logica a vincoli</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica a vincoli">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-vincoli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Vincoli e risolutori</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-clp-programmi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Programmi logici con vincoli</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-clp-modelli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modellare con CLP(R) e CLP(FD)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Answer Set Programming</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Attiva/disattiva sezione: Answer Set Programming">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-problem-solving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Problem solving dichiarativo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-modelli-stabili.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Modelli stabili</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-clingo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Il linguaggio di clingo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-modellare-asp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Modellare in ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-grounding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dal grounding alla soluzione; Constraint ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-datalog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Knowledge graph, Datalog e applicazioni</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Logiche descrittive e ontologie</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logiche descrittive e ontologie">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-alc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">La logica descrittiva ALC</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-alc-esercizi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Ragionare in ALC: esercizi tipo esame</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-dl-espressive.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">DL espressive, OWL ed EL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Ragionamento non monotono</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Attiva/disattiva sezione: Ragionamento non monotono">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-ereditarieta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Ereditarietà con eccezioni</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-default.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Logica dei default</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-tipicita.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Tipicità nelle logiche descrittive</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Azioni, tempo e verifica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Attiva/disattiva sezione: Azioni, tempo e verifica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-situazioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Situation calculus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-planning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Pianificazione classica e SATPlan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-modali.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Logiche modali</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-ltl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Logica temporale lineare e model checking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendici</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a-esercizi-esame.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Esercizi d’esame per tipologia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./b-ripasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Domande di ripasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./c-glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossario</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./d-strumenti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Strumenti: clingo, clingcon, SWI-Prolog e i programmi del libro</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questo capitolo</h2>
+   
+  <ul>
+  <li><a href="#oltre-alc" id="toc-oltre-alc" class="nav-link active" data-scroll-target="#oltre-alc"><span class="header-section-number">20.1</span> Oltre ALC</a>
+  <ul class="collapse">
+  <li><a href="#il-prezzo-dellespressività" id="toc-il-prezzo-dellespressività" class="nav-link" data-scroll-target="#il-prezzo-dellespressività"><span class="header-section-number">20.1.1</span> Il prezzo dell’espressività</a></li>
+  </ul></li>
+  <li><a href="#owl" id="toc-owl" class="nav-link" data-scroll-target="#owl"><span class="header-section-number">20.2</span> OWL</a>
+  <ul class="collapse">
+  <li><a href="#profili" id="toc-profili" class="nav-link" data-scroll-target="#profili"><span class="header-section-number">20.2.1</span> Profili</a></li>
+  </ul></li>
+  <li><a href="#la-logica-el" id="toc-la-logica-el" class="nav-link" data-scroll-target="#la-logica-el"><span class="header-section-number">20.3</span> La logica EL</a>
+  <ul class="collapse">
+  <li><a href="#forma-normale" id="toc-forma-normale" class="nav-link" data-scroll-target="#forma-normale"><span class="header-section-number">20.3.1</span> Forma normale</a></li>
+  </ul></li>
+  <li><a href="#il-calcolo-di-materializzazione" id="toc-il-calcolo-di-materializzazione" class="nav-link" data-scroll-target="#il-calcolo-di-materializzazione"><span class="header-section-number">20.4</span> Il calcolo di materializzazione</a>
+  <ul class="collapse">
+  <li><a href="#classificazione" id="toc-classificazione" class="nav-link" data-scroll-target="#classificazione"><span class="header-section-number">20.4.1</span> Classificazione</a></li>
+  <li><a href="#inconsistenza-in-el-con-bot" id="toc-inconsistenza-in-el-con-bot" class="nav-link" data-scroll-target="#inconsistenza-in-el-con-bot"><span class="header-section-number">20.4.2</span> Inconsistenza in EL con <span class="math inline">\bot</span></a></li>
+  </ul></li>
+  <li><a href="#punti-chiave" id="toc-punti-chiave" class="nav-link" data-scroll-target="#punti-chiave"><span class="header-section-number">20.5</span> Punti chiave</a></li>
+  <li><a href="#da-collegare" id="toc-da-collegare" class="nav-link" data-scroll-target="#da-collegare"><span class="header-section-number">20.6</span> Da collegare</a></li>
+  <li><a href="#sec-esercizi-el" id="toc-sec-esercizi-el" class="nav-link" data-scroll-target="#sec-esercizi-el"><span class="header-section-number">20.7</span> Esercizi</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-5.html">Logiche descrittive e ontologie</a></li><li class="breadcrumb-item"><a href="./20-dl-espressive.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">DL espressive, OWL ed EL</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-dl-espressive" class="quarto-section-identifier"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">DL espressive, OWL ed EL</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="in-breve">
+<p><strong>In breve.</strong> ALC si estende con restrizioni numeriche, nominali, gerarchie di ruoli, ruoli inversi, transitivi e funzionali; ogni estensione ha una lettera, e i nomi come SHOIN o SROIQ elencano le estensioni presenti. OWL 2 DL corrisponde a SROIQ con tipi di dati. Più costruttori significano ragionamento più costoso; per ontologie molto grandi si usano <strong>profili</strong> leggeri. Il più importante è <strong>EL</strong> (solo <span class="math inline">\sqcap</span>, <span class="math inline">\exists</span>, <span class="math inline">\top</span>), in cui la classificazione è polinomiale e si calcola applicando regole fino al punto fisso: il <strong>calcolo di materializzazione</strong>.</p>
+</div>
+<section id="oltre-alc" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="oltre-alc"><span class="header-section-number">20.1</span> Oltre ALC</h2>
+<div id="tbl-estensioni-dl" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-estensioni-dl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;20.1: Estensioni di ALC.
+</figcaption>
+<div aria-describedby="tbl-estensioni-dl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lettera</th>
+<th>Costruttore</th>
+<th>Esempio</th>
+<th>Semantica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\mathcal{N}</span></td>
+<td>restrizioni numeriche</td>
+<td><span class="math inline">\geq 2\, \mathit{haFiglio}</span></td>
+<td><span class="math inline">\lvert\{y \mid (x,y) \in r^{\mathcal{I}}\}\rvert \geq n</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\mathcal{Q}</span></td>
+<td>restrizioni numeriche qualificate</td>
+<td><span class="math inline">\leq 1\, \mathit{haFiglio}.\mathit{Medico}</span></td>
+<td><span class="math inline">\lvert\{y \mid (x,y) \in r^{\mathcal{I}},\ y \in C^{\mathcal{I}}\}\rvert \leq n</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\mathcal{O}</span></td>
+<td>nominali</td>
+<td><span class="math inline">\{\mathit{italia}, \mathit{francia}\}</span></td>
+<td><span class="math inline">\{a^{\mathcal{I}}, b^{\mathcal{I}}\}</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\mathcal{I}</span></td>
+<td>ruoli inversi</td>
+<td><span class="math inline">\mathit{haCuratore}^-</span></td>
+<td><span class="math inline">\{(y, x) \mid (x, y) \in r^{\mathcal{I}}\}</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\mathcal{H}</span></td>
+<td>gerarchie di ruoli</td>
+<td><span class="math inline">\mathit{haFiglia} \sqsubseteq \mathit{haFiglio}</span></td>
+<td><span class="math inline">r^{\mathcal{I}} \subseteq s^{\mathcal{I}}</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\mathcal{S}</span></td>
+<td>ALC con ruoli transitivi</td>
+<td><span class="math inline">\mathrm{Trans}(\mathit{parteDi})</span></td>
+<td><span class="math inline">r^{\mathcal{I}}</span> transitiva</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\mathcal{F}</span></td>
+<td>ruoli funzionali</td>
+<td><span class="math inline">\mathrm{Func}(\mathit{haSede})</span></td>
+<td>ogni <span class="math inline">x</span> ha al più un successore</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\mathcal{R}</span></td>
+<td>inclusioni complesse di ruoli, ruoli riflessivi e disgiunti</td>
+<td><span class="math inline">\mathit{haGenitore} \circ \mathit{haFratello} \sqsubseteq \mathit{haZio}</span></td>
+<td><span class="math inline">r^{\mathcal{I}} \circ s^{\mathcal{I}} \subseteq t^{\mathcal{I}}</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">(\mathcal{D})</span></td>
+<td>tipi di dati</td>
+<td><span class="math inline">\exists \textit{haEtà}.{\geq_{18}}</span></td>
+<td>valori numerici, stringhe…</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Il nome di una DL si legge lettera per lettera: <span class="math inline">\mathcal{SHOIN}</span> è ALC con ruoli transitivi (<span class="math inline">\mathcal{S}</span>), gerarchie (<span class="math inline">\mathcal{H}</span>), nominali, inversi e restrizioni numeriche; è la base di OWL 1 DL. <span class="math inline">\mathcal{SROIQ}</span> è la base di <strong>OWL 2 DL</strong>. I ruoli funzionali sono un caso particolare: <span class="math inline">\mathrm{Func}(r)</span> equivale a <span class="math inline">\top \sqsubseteq {\leq
+1\, r}</span>.</p>
+<p>Alcuni esempi di ciò che diventa esprimibile:</p>
+<ul>
+<li>«un genitore con almeno tre figli»: <span class="math inline">\mathit{Persona} \sqcap {\geq 3\,
+\mathit{haFiglio}}</span>;</li>
+<li>«le nazioni dell’Unione europea fondatrici»: <span class="math inline">\{\mathit{italia},
+\mathit{francia}, \mathit{germania}, \ldots\}</span>;</li>
+<li>«chi cura un museo scientifico è un dipendente» (<a href="19-alc-esercizi.html" class="quarto-xref"><span>Capitolo 19</span></a>): <span class="math inline">\exists \mathit{haCuratore}^-.\mathit{MuseoScientifico} \sqsubseteq
+\mathit{Dipendente}</span>, senza introdurre un ruolo nuovo.</li>
+</ul>
+<p>Con un reasoner si osservano le conseguenze dei nuovi costruttori:</p>
+<p><strong>File <code>espressive.py</code></strong> · <a href="codice/cap20/espressive.py" download="espressive.py">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Tre costruttori oltre ALC, provati con il reasoner HermiT (owlready2).</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">1. ruolo transitivo: parteDi</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">2. ruolo inverso: cura come inverso di haCuratore</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">3. ruolo funzionale: haSede, con identificazione di due nomi</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">Uso: python3 espressive.py</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>sys.dont_write_bytecode <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> owlready2 <span class="im">as</span> owl  <span class="co"># noqa: E402</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nuovo_mondo():</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    mondo <span class="op">=</span> owl.World()</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> mondo, mondo.get_ontology(<span class="st">"http://esempio.org/espressive.owl"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nome(i):</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> i.name</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. transitività</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>mondo, onto <span class="op">=</span> nuovo_mondo()</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> onto:</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">class</span> parteDi(owl.ObjectProperty, owl.TransitiveProperty):</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">pass</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    pistone, motore, auto <span class="op">=</span> owl.Thing(<span class="st">"pistone"</span>), owl.Thing(<span class="st">"motore"</span>), owl.Thing(<span class="st">"auto"</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    pistone.parteDi <span class="op">=</span> [motore]</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    motore.parteDi <span class="op">=</span> [auto]</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>owl.sync_reasoner(mondo, infer_property_values<span class="op">=</span><span class="va">True</span>, debug<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"1. parteDi transitivo; asserito: pistone-&gt;motore, motore-&gt;auto"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"   il pistone è parte di:"</span>, <span class="bu">sorted</span>(nome(x) <span class="cf">for</span> x <span class="kw">in</span> pistone.parteDi))</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. ruolo inverso</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>mondo, onto <span class="op">=</span> nuovo_mondo()</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> onto:</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="kw">class</span> haCuratore(owl.ObjectProperty):</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">pass</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="kw">class</span> cura(owl.ObjectProperty):</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>        inverse_property <span class="op">=</span> haCuratore</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="kw">class</span> Dipendente(owl.Thing):</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>        <span class="cf">pass</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="co"># chi cura qualcosa è un dipendente: ∃cura.⊤ ⊑ Dipendente</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="kw">class</span> CuraQualcosa(owl.Thing):</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>        equivalent_to <span class="op">=</span> [cura.some(owl.Thing)]</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    CuraQualcosa.is_a.append(Dipendente)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    m1, ugo <span class="op">=</span> owl.Thing(<span class="st">"m1"</span>), owl.Thing(<span class="st">"ugo"</span>)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    m1.haCuratore <span class="op">=</span> [ugo]</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>owl.sync_reasoner(mondo, infer_property_values<span class="op">=</span><span class="va">True</span>, debug<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"2. cura = inverso di haCuratore; asserito: haCuratore(m1, ugo)"</span>)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"   ugo cura:"</span>, <span class="bu">sorted</span>(nome(x) <span class="cf">for</span> x <span class="kw">in</span> ugo.cura),</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>      <span class="st">"| ugo è Dipendente:"</span>, Dipendente <span class="kw">in</span> ugo.is_a <span class="kw">or</span> ugo <span class="kw">in</span> Dipendente.instances())</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. ruolo funzionale: due nomi per la stessa sede vengono identificati</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sedi(diversi):</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    mondo, onto <span class="op">=</span> nuovo_mondo()</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> onto:</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>        <span class="kw">class</span> haSede(owl.ObjectProperty, owl.FunctionalProperty):</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>            <span class="cf">pass</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>        <span class="kw">class</span> Citta(owl.Thing):</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>            <span class="cf">pass</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>        acme, torino, capoluogo <span class="op">=</span> owl.Thing(<span class="st">"acme"</span>), Citta(<span class="st">"torino"</span>), owl.Thing(<span class="st">"capoluogo"</span>)</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>        <span class="co"># due asserzioni haSede(acme, torino) e haSede(acme, capoluogo)</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> sede <span class="kw">in</span> (torino, capoluogo):</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>            onto._add_obj_triple_spo(acme.storid, haSede.storid, sede.storid)</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> diversi:</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>            owl.AllDifferent([torino, capoluogo])</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>        owl.sync_reasoner(mondo, debug<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> owl.OwlReadyInconsistentOntologyError:</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="bu">sorted</span>(nome(x) <span class="cf">for</span> x <span class="kw">in</span> torino.equivalent_to),</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>            Citta <span class="kw">in</span> capoluogo.is_a <span class="kw">or</span> capoluogo <span class="kw">in</span> Citta.instances())</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"3. haSede funzionale; asserito: haSede(acme, torino), haSede(acme, capoluogo)"</span>)</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>uguali, citta <span class="op">=</span> sedi(diversi<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"   Citta(torino) asserito; capoluogo risulta Citta:"</span>, citta)</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>esito <span class="op">=</span> sedi(diversi<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"   dichiarando torino e capoluogo diversi:"</span>,</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>      <span class="st">"KB INCONSISTENTE"</span> <span class="cf">if</span> esito <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> esito)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 espressive.py</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>1. parteDi transitivo; asserito: pistone-&gt;motore, motore-&gt;auto
+   il pistone è parte di: ['auto', 'motore']
+2. cura = inverso di haCuratore; asserito: haCuratore(m1, ugo)
+   ugo cura: ['m1'] | ugo è Dipendente: True
+3. haSede funzionale; asserito: haSede(acme, torino), haSede(acme, capoluogo)
+   Citta(torino) asserito; capoluogo risulta Citta: True
+   dichiarando torino e capoluogo diversi: KB INCONSISTENTE</code></pre>
+<p>Il terzo caso merita attenzione. Dato che il ruolo è funzionale, Torino e «capoluogo» devono essere <strong>lo stesso individuo</strong>: le proprietà dell’uno passano all’altro. Se invece i due nomi sono dichiarati diversi, la KB è inconsistente. Senza l’ipotesi dei nomi unici (<a href="18-alc.html" class="quarto-xref"><span>Capitolo 18</span></a>) un vincolo di cardinalità violato non causa un errore immediato: prima il reasoner prova a identificare gli individui.</p>
+<section id="il-prezzo-dellespressività" class="level3" data-number="20.1.1">
+<h3 data-number="20.1.1" class="anchored" data-anchor-id="il-prezzo-dellespressività"><span class="header-section-number">20.1.1</span> Il prezzo dell’espressività</h3>
+<div id="tbl-complessita-dl" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-complessita-dl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;20.2: Espressività e complessità.
+</figcaption>
+<div aria-describedby="tbl-complessita-dl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Logica</th>
+<th>Complessità della consistenza di una KB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EL</td>
+<td>polinomiale</td>
+</tr>
+<tr class="even">
+<td>ALC con TBox generale</td>
+<td>ExpTime-completa</td>
+</tr>
+<tr class="odd">
+<td>SHOIN (OWL 1 DL)</td>
+<td>NExpTime-completa</td>
+</tr>
+<tr class="even">
+<td>SROIQ (OWL 2 DL)</td>
+<td>2NExpTime-completa</td>
+</tr>
+<tr class="odd">
+<td>SROIQ senza le restrizioni sulle catene di ruoli</td>
+<td>indecidibile</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>I casi peggiori sono rari nella pratica, e i reasoner ottimizzati come HermiT lavorano bene su ontologie di dimensioni ragionevoli. Ma la progettazione di SROIQ impone vincoli precisi (per esempio sulle catene di ruoli e sui ruoli che possono comparire nelle restrizioni numeriche) proprio per restare decidibile.</p>
+</section>
+</section>
+<section id="owl" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="owl"><span class="header-section-number">20.2</span> OWL</h2>
+<p>OWL (<em>Web Ontology Language</em>) è lo standard del W3C per le ontologie. Usa un vocabolario diverso da quello delle DL ma con lo stesso significato:</p>
+<div id="tbl-dl-owl" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dl-owl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;20.3: Corrispondenza tra DL e OWL.
+</figcaption>
+<div aria-describedby="tbl-dl-owl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>DL</th>
+<th>OWL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>concetto</td>
+<td>classe (<em>class</em>)</td>
+</tr>
+<tr class="even">
+<td>ruolo</td>
+<td>proprietà di oggetto (<em>object property</em>)</td>
+</tr>
+<tr class="odd">
+<td>ruolo verso un tipo di dati</td>
+<td>proprietà di dato (<em>data property</em>)</td>
+</tr>
+<tr class="even">
+<td>individuo</td>
+<td>individuo</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\top</span>, <span class="math inline">\bot</span></td>
+<td><code>owl:Thing</code>, <code>owl:Nothing</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Un’ontologia OWL si può salvare in vari formati (RDF/XML, Turtle, la sintassi funzionale); la più leggibile è la <strong>sintassi di Manchester</strong>, usata dall’editor Protégé.</p>
+<div id="tbl-manchester" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manchester-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;20.4: La sintassi di Manchester.
+</figcaption>
+<div aria-describedby="tbl-manchester-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>DL</th>
+<th>Manchester</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">C \sqcap D</span>, <span class="math inline">C \sqcup D</span>, <span class="math inline">\neg C</span></td>
+<td><code>C and D</code>, <code>C or D</code>, <code>not C</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\exists r.C</span>, <span class="math inline">\forall r.C</span></td>
+<td><code>r some C</code>, <code>r only C</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">{\geq n}\, r.C</span>, <span class="math inline">{\leq n}\, r.C</span>, <span class="math inline">= n\, r.C</span></td>
+<td><code>r min n C</code>, <code>r max n C</code>, <code>r exactly n C</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\exists r.\{a\}</span></td>
+<td><code>r value a</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">r^-</span></td>
+<td><code>inverse r</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">C \sqsubseteq D</span>, <span class="math inline">C \equiv D</span></td>
+<td><code>Class: C SubClassOf: D</code>, <code>Class: C EquivalentTo: D</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">C \sqcap D \sqsubseteq \bot</span></td>
+<td><code>Class: C DisjointWith: D</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La TBox dei musei del <a href="19-alc-esercizi.html" class="quarto-xref"><span>Capitolo 19</span></a> in sintassi di Manchester:</p>
+<pre class="text"><code>Class: Museo
+    SubClassOf: Pinacoteca or MuseoScientifico
+Class: Pinacoteca
+    SubClassOf: espone some Dipinto
+    DisjointWith: MuseoScientifico
+Class: MuseoScientifico
+    SubClassOf: haCuratore only Scienziato
+Class: ConPlanetario
+    EquivalentTo: haPlanetario some owl:Thing
+    SubClassOf: not Pinacoteca</code></pre>
+<p>L’ultimo assioma mostra un trucco già usato da <code>verifica_owl.py</code>: in un editor la GCI <span class="math inline">\exists \mathit{haPlanetario}.\top \sqsubseteq \neg
+\mathit{Pinacoteca}</span> si scrive dando un nome al concetto a sinistra.</p>
+<p>Protégé permette di scrivere l’ontologia, lanciare un reasoner (HermiT, Pellet, ELK…), vedere la tassonomia calcolata e le spiegazioni delle conseguenze; un tutorial classico usa un’ontologia di pizze.</p>
+<section id="profili" class="level3" data-number="20.2.1">
+<h3 data-number="20.2.1" class="anchored" data-anchor-id="profili"><span class="header-section-number">20.2.1</span> Profili</h3>
+<p>Per ontologie con milioni di assiomi o di fatti OWL 2 definisce tre <strong>profili</strong>, frammenti con ragionamento polinomiale:</p>
+<ul>
+<li><strong>OWL 2 EL</strong>, basato su EL: grandi terminologie (mediche, biologiche), classificazione veloce;</li>
+<li><strong>OWL 2 QL</strong>, basato su DL-Lite: interrogare basi di dati attraverso un’ontologia, riscrivendo le query in SQL;</li>
+<li><strong>OWL 2 RL</strong>: ragionamento con regole (tipo Datalog) su grandi quantità di fatti, come nei knowledge graph (<a href="17-datalog.html" class="quarto-xref"><span>Capitolo 17</span></a>).</li>
+</ul>
+</section>
+</section>
+<section id="la-logica-el" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="la-logica-el"><span class="header-section-number">20.3</span> La logica EL</h2>
+<div class="definizione">
+<p><strong>EL.</strong> I concetti di EL sono <span class="math display">
+C, D \;::=\; A \mid \top \mid C \sqcap D \mid \exists r.C
+</span> e gli assiomi sono inclusioni <span class="math inline">C \sqsubseteq D</span> ed equivalenze tra concetti EL, più asserzioni <span class="math inline">C(a)</span> e <span class="math inline">r(a, b)</span>. Mancano <span class="math inline">\neg</span>, <span class="math inline">\sqcup</span> e <span class="math inline">\forall</span>. L’estensione EL<span class="math inline">^{++}</span> (base di OWL 2 EL) aggiunge tra l’altro <span class="math inline">\bot</span>, nominali e catene di ruoli.</p>
+</div>
+<div id="tbl-el-ammessi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-el-ammessi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;20.5: Assiomi dentro e fuori da EL.
+</figcaption>
+<div aria-describedby="tbl-el-ammessi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ammesso in EL</th>
+<th>Non ammesso in EL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\mathit{Polmonite} \sqsubseteq \mathit{Infezione} \sqcap \exists \mathit{colpisce}.\mathit{Polmone}</span></td>
+<td><span class="math inline">\mathit{Museo} \sqsubseteq \mathit{Pinacoteca} \sqcup \mathit{MuseoScientifico}</span> (<span class="math inline">\sqcup</span>)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\exists \mathit{colpisce}.\mathit{Organo} \sqsubseteq \mathit{Malattia}</span></td>
+<td><span class="math inline">\mathit{MuseoScientifico} \sqsubseteq \forall \mathit{haCuratore}.\mathit{Scienziato}</span> (<span class="math inline">\forall</span>)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\mathit{Genitore} \equiv \mathit{Persona} \sqcap \exists \mathit{haFiglio}.\top</span></td>
+<td><span class="math inline">\mathit{Praticante} \sqsubseteq \neg\mathit{Socio}</span> (<span class="math inline">\neg</span>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Senza negazione né <span class="math inline">\bot</span> una KB EL è <strong>sempre consistente</strong> (basta mettere tutto in tutti i concetti), e senza disgiunzione non c’è mai da ragionare per casi: esiste un unico modello «canonico» che si costruisce in modo deterministico. Per questo la classificazione è polinomiale. Le grandi terminologie mediche sono scritte in EL proprio per questo motivo.</p>
+<section id="forma-normale" class="level3" data-number="20.3.1">
+<h3 data-number="20.3.1" class="anchored" data-anchor-id="forma-normale"><span class="header-section-number">20.3.1</span> Forma normale</h3>
+<p>Ogni TBox EL si può trasformare, introducendo nomi nuovi, in una TBox con assiomi di soli quattro tipi (<span class="math inline">A, A_1, A_2, B</span> nomi di concetto o <span class="math inline">\top</span>): <span class="math display">
+A \sqsubseteq B, \qquad A_1 \sqcap A_2 \sqsubseteq B, \qquad \exists r.A \sqsubseteq B, \qquad A \sqsubseteq \exists r.B.
+</span> Le regole sono semplici: una congiunzione a destra si spezza in più assiomi (<span class="math inline">A \sqsubseteq B \sqcap C</span> diventa <span class="math inline">A \sqsubseteq B</span> e <span class="math inline">A
+\sqsubseteq C</span>); un concetto complesso dentro un altro si sostituisce con un nome nuovo <span class="math inline">N</span> (<span class="math inline">\mathit{Infezione} \sqcap \exists
+\mathit{colpisce}.\mathit{Polmone} \sqsubseteq \mathit{MR}</span> diventa <span class="math inline">\exists \mathit{colpisce}.\mathit{Polmone} \sqsubseteq N</span> e <span class="math inline">\mathit{Infezione} \sqcap N \sqsubseteq \mathit{MR}</span>). Il risultato ha le stesse conseguenze sui nomi originali.</p>
+</section>
+</section>
+<section id="il-calcolo-di-materializzazione" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="il-calcolo-di-materializzazione"><span class="header-section-number">20.4</span> Il calcolo di materializzazione</h2>
+<p>Il calcolo tratta la KB come una base di dati di fatti e la satura con regole, come il forward chaining (<a href="03-chaining.html" class="quarto-xref"><span>Capitolo 3</span></a>) o Datalog (<a href="17-datalog.html" class="quarto-xref"><span>Capitolo 17</span></a>). Due predicati descrivono il modello in costruzione: <span class="math inline">\mathit{inst}(x, A)</span>, l’individuo <span class="math inline">x</span> appartiene al concetto <span class="math inline">A</span>, e <span class="math inline">\mathit{triple}(x, r, y)</span>, <span class="math inline">x</span> è in relazione <span class="math inline">r</span> con <span class="math inline">y</span>.</p>
+<div class="definizione">
+<p><strong>Traduzione degli assiomi</strong> (<em>input translation</em>):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Assioma</th>
+<th>Fatto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">A(c)</span></td>
+<td><span class="math inline">\mathit{inst}(c, A)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">r(c, d)</span></td>
+<td><span class="math inline">\mathit{triple}(c, r, d)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">A \sqsubseteq C</span></td>
+<td><span class="math inline">\mathit{subClass}(A, C)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">A \sqcap B \sqsubseteq C</span></td>
+<td><span class="math inline">\mathit{subConj}(A, B, C)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\exists r.A \sqsubseteq C</span></td>
+<td><span class="math inline">\mathit{subEx}(r, A, C)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">A \sqsubseteq \exists r.B</span></td>
+<td><span class="math inline">\mathit{supEx}(A, r, B, e)</span>, con <span class="math inline">e</span> individuo ausiliario nuovo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regole d’inferenza:</strong> <span class="math display">
+\begin{aligned}
+\mathit{inst}(x, y) \land \mathit{subClass}(y, z) &amp;\rightarrow \mathit{inst}(x, z)\\
+\mathit{subConj}(y_1, y_2, z) \land \mathit{inst}(x, y_1) \land \mathit{inst}(x, y_2) &amp;\rightarrow \mathit{inst}(x, z)\\
+\mathit{subEx}(v, y, z) \land \mathit{triple}(x, v, x') \land \mathit{inst}(x', y) &amp;\rightarrow \mathit{inst}(x, z)\\
+\mathit{supEx}(y, v, z, x') \land \mathit{inst}(x, y) &amp;\rightarrow \mathit{triple}(x, v, x')\\
+\mathit{supEx}(y, v, z, x') \land \mathit{inst}(x, y) &amp;\rightarrow \mathit{inst}(x', z)
+\end{aligned}
+</span></p>
+</div>
+<p>La terza regola si legge: se <span class="math inline">\exists v.y \sqsubseteq z</span>, e <span class="math inline">x</span> ha un <span class="math inline">v</span>-successore <span class="math inline">x'</span> che sta in <span class="math inline">y</span>, allora <span class="math inline">x</span> sta in <span class="math inline">z</span>. Le ultime due creano il successore richiesto da <span class="math inline">y \sqsubseteq \exists v.z</span>, ma <strong>riusano</strong> sempre lo stesso individuo ausiliario <span class="math inline">e</span> per lo stesso assioma, invece di crearne uno nuovo ogni volta: così il numero di individui resta finito e la saturazione termina in tempo polinomiale. In EL questo basta per ottenere tutte le appartenenze a nomi di concetto che sono conseguenza della KB.</p>
+<p>Le regole sono clausole di Horn senza funzioni: un programma ASP (o Datalog) le applica direttamente.</p>
+<p><strong>File <code>el.lp</code></strong> · <a href="codice/cap20/el.lp" download="el.lp">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">% Calcolo di materializzazione per EL (assiomi in forma normale).</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">% Traduzione degli assiomi (input translation), come fatti:</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">%   A(c)          -&gt; inst(c, A)          R(c, d)       -&gt; triple(c, R, d)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">%   A ⊑ C         -&gt; subClass(A, C)      A ⊓ B ⊑ C     -&gt; subConj(A, B, C)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">%   ∃R.A ⊑ C      -&gt; subEx(R, A, C)      A ⊑ ∃R.B      -&gt; supEx(A, R, B, e)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">% dove e è un individuo ausiliario, uno per ogni assioma A ⊑ ∃R.B.</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">% regole d'inferenza</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>inst(<span class="dt">X</span><span class="kw">,</span> <span class="dt">Z</span>)   <span class="kw">:-</span> inst(<span class="dt">X</span><span class="kw">,</span> <span class="dt">Y</span>)<span class="kw">,</span> subClass(<span class="dt">Y</span><span class="kw">,</span> <span class="dt">Z</span>)<span class="kw">.</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>inst(<span class="dt">X</span><span class="kw">,</span> <span class="dt">Z</span>)   <span class="kw">:-</span> subConj(<span class="dt">Y1</span><span class="kw">,</span> <span class="dt">Y2</span><span class="kw">,</span> <span class="dt">Z</span>)<span class="kw">,</span> inst(<span class="dt">X</span><span class="kw">,</span> <span class="dt">Y1</span>)<span class="kw">,</span> inst(<span class="dt">X</span><span class="kw">,</span> <span class="dt">Y2</span>)<span class="kw">.</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>inst(<span class="dt">X</span><span class="kw">,</span> <span class="dt">Z</span>)   <span class="kw">:-</span> subEx(<span class="dt">V</span><span class="kw">,</span> <span class="dt">Y</span><span class="kw">,</span> <span class="dt">Z</span>)<span class="kw">,</span> triple(<span class="dt">X</span><span class="kw">,</span> <span class="dt">V</span><span class="kw">,</span> <span class="dt">X1</span>)<span class="kw">,</span> inst(<span class="dt">X1</span><span class="kw">,</span> <span class="dt">Y</span>)<span class="kw">.</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>triple(<span class="dt">X</span><span class="kw">,</span> <span class="dt">V</span><span class="kw">,</span> <span class="dt">E</span>) <span class="kw">:-</span> supEx(<span class="dt">Y</span><span class="kw">,</span> <span class="dt">V</span><span class="kw">,</span> <span class="dt">Z</span><span class="kw">,</span> <span class="dt">E</span>)<span class="kw">,</span> inst(<span class="dt">X</span><span class="kw">,</span> <span class="dt">Y</span>)<span class="kw">.</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>inst(<span class="dt">E</span><span class="kw">,</span> <span class="dt">Z</span>)   <span class="kw">:-</span> supEx(<span class="dt">Y</span><span class="kw">,</span> <span class="dt">V</span><span class="kw">,</span> <span class="dt">Z</span><span class="kw">,</span> <span class="dt">E</span>)<span class="kw">,</span> inst(<span class="dt">X</span><span class="kw">,</span> <span class="dt">Y</span>)<span class="kw">.</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">% ⊤ e ⊥: ogni individuo è in top; un individuo in bottom rende la KB inconsistente</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>individuo(<span class="dt">X</span>) <span class="kw">:-</span> inst(<span class="dt">X</span><span class="kw">,</span> <span class="dt">_</span>)<span class="kw">.</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>individuo(<span class="dt">X</span>) <span class="kw">:-</span> triple(<span class="dt">X</span><span class="kw">,</span> <span class="dt">_</span><span class="kw">,</span> <span class="dt">_</span>)<span class="kw">.</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>individuo(<span class="dt">Y</span>) <span class="kw">:-</span> triple(<span class="dt">_</span><span class="kw">,</span> <span class="dt">_</span><span class="kw">,</span> <span class="dt">Y</span>)<span class="kw">.</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>inst(<span class="dt">X</span><span class="kw">,</span> top) <span class="kw">:-</span> individuo(<span class="dt">X</span>)<span class="kw">.</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>inconsistente <span class="kw">:-</span> inst(<span class="dt">_</span><span class="kw">,</span> bottom)<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>File <code>malattie.lp</code></strong> · <a href="codice/cap20/malattie.lp" download="malattie.lp">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">% Una piccola ontologia EL, già in forma normale, con la sua ABox.</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">% Polmonite ⊑ Infezione ⊓ ∃colpisce.Polmone  (spezzato in due assiomi)</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>subClass(polmonite<span class="kw">,</span> infezione)<span class="kw">.</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>supEx(polmonite<span class="kw">,</span> colpisce<span class="kw">,</span> polmone<span class="kw">,</span> e1)<span class="kw">.</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">% Polmone ⊑ Organo</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>subClass(polmone<span class="kw">,</span> organo)<span class="kw">.</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">% ∃colpisce.Organo ⊑ Malattia</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>subEx(colpisce<span class="kw">,</span> organo<span class="kw">,</span> malattia)<span class="kw">.</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">% Infezione ⊓ ∃colpisce.Polmone ⊑ MalattiaRespiratoria, normalizzato con N1:</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">%   ∃colpisce.Polmone ⊑ N1   e   Infezione ⊓ N1 ⊑ MalattiaRespiratoria</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>subEx(colpisce<span class="kw">,</span> polmone<span class="kw">,</span> n1)<span class="kw">.</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>subConj(infezione<span class="kw">,</span> n1<span class="kw">,</span> malattia_respiratoria)<span class="kw">.</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>ausiliario(n1)<span class="kw">.</span>   <span class="co">% nome introdotto dalla normalizzazione</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co">% ∃haDiagnosi.MalattiaRespiratoria ⊑ PazientePneumologia</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>subEx(ha_diagnosi<span class="kw">,</span> malattia_respiratoria<span class="kw">,</span> paziente_pneumologia)<span class="kw">.</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="co">% ABox: Polmonite(d1), haDiagnosi(paola, d1)</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>inst(d1<span class="kw">,</span> polmonite)<span class="kw">.</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>triple(paola<span class="kw">,</span> ha_diagnosi<span class="kw">,</span> d1)<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>File <code>mostra.lp</code></strong> · <a href="codice/cap20/mostra.lp" download="mostra.lp">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">% Mostra le appartenenze derivate (senza top) ed eventuale inconsistenza.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>#show inconsistente<span class="fu">/</span><span class="dv">0</span><span class="kw">.</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>#show inst(<span class="dt">X</span><span class="kw">,</span> <span class="dt">C</span>) <span class="fu">:</span> inst(<span class="dt">X</span><span class="kw">,</span> <span class="dt">C</span>)<span class="kw">,</span> <span class="dt">C</span> <span class="kw">!=</span> top<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo el.lp malattie.lp mostra.lp</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+inst(d1,polmonite) inst(e1,polmone) inst(d1,infezione) inst(d1,n1) inst(e1,organo) inst(d1,malattia) inst(d1,malattia_respiratoria) inst(paola,paziente_pneumologia)
+SATISFIABLE
+
+Models       : 1+</code></pre>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto.</strong> La derivazione di <span class="math inline">\mathit{inst}(\mathit{paola},
+\mathit{paziente\_pneumologia})</span>:</p>
+<ol type="1">
+<li><span class="math inline">\mathit{inst}(d_1, \mathit{polmonite})</span> e <span class="math inline">\mathit{subClass}</span> danno <span class="math inline">\mathit{inst}(d_1, \mathit{infezione})</span>.</li>
+<li><span class="math inline">\mathit{supEx}(\mathit{polmonite}, \mathit{colpisce}, \mathit{polmone},
+e_1)</span> dà <span class="math inline">\mathit{triple}(d_1, \mathit{colpisce}, e_1)</span> e <span class="math inline">\mathit{inst}(e_1, \mathit{polmone})</span>; poi <span class="math inline">\mathit{inst}(e_1,
+\mathit{organo})</span>.</li>
+<li>Con <span class="math inline">\mathit{subEx}(\mathit{colpisce}, \mathit{polmone}, n_1)</span> e la tripla del passo 2: <span class="math inline">\mathit{inst}(d_1, n_1)</span>; con <span class="math inline">\mathit{subEx}(\mathit{colpisce}, \mathit{organo}, \mathit{malattia})</span>: <span class="math inline">\mathit{inst}(d_1, \mathit{malattia})</span>.</li>
+<li><span class="math inline">\mathit{subConj}(\mathit{infezione}, n_1,
+\mathit{malattia\_respiratoria})</span>: <span class="math inline">\mathit{inst}(d_1,
+\mathit{malattia\_respiratoria})</span>.</li>
+<li><span class="math inline">\mathit{triple}(\mathit{paola}, \mathit{ha\_diagnosi}, d_1)</span> e <span class="math inline">\mathit{subEx}(\mathit{ha\_diagnosi}, \mathit{malattia\_respiratoria},
+\mathit{paziente\_pneumologia})</span>: Paola è paziente di pneumologia.</li>
+</ol>
+<p>Il reasoner HermiT, sulla stessa ontologia scritta in ALC, conferma:</p>
+<p><strong>File <code>malattie.txt</code></strong> · <a href="codice/cap20/malattie.txt" download="malattie.txt">scarica</a></p>
+<pre class="text"><code># La stessa ontologia nel formato di alc.py, per il controllo con HermiT.
+Polmonite sub Infezione and some colpisce.Polmone
+Polmone sub Organo
+some colpisce.Organo sub Malattia
+Infezione and some colpisce.Polmone sub MalattiaRespiratoria
+some haDiagnosi.MalattiaRespiratoria sub PazientePneumologia
+Polmonite(d1)
+haDiagnosi(paola, d1)</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 ../cap18/verifica_owl.py malattie.txt <span class="at">--conseguenza</span> <span class="st">"PazientePneumologia(paola)"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>PazientePneumologia(paola) è conseguenza della KB.</code></pre>
+</div>
+<section id="classificazione" class="level3" data-number="20.4.1">
+<h3 data-number="20.4.1" class="anchored" data-anchor-id="classificazione"><span class="header-section-number">20.4.1</span> Classificazione</h3>
+<p>Per classificare la TBox si aggiunge, per ogni nome di concetto <span class="math inline">A</span>, un individuo <strong>testimone</strong> <span class="math inline">c_A</span> con <span class="math inline">\mathit{inst}(c_A, A)</span>, e si satura: <span class="math inline">A \sqsubseteq B</span> vale se e solo se si deriva <span class="math inline">\mathit{inst}(c_A, B)</span>.</p>
+<p><strong>File <code>classifica.lp</code></strong> · <a href="codice/cap20/classifica.lp" download="classifica.lp">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">% Classificazione: per ogni nome di concetto A un individuo testimone c(A)</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">% con inst(c(A), A). Allora A ⊑ B vale se e solo se si deriva inst(c(A), B).</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>concetto(<span class="dt">A</span>) <span class="kw">:-</span> subClass(<span class="dt">A</span><span class="kw">,</span> <span class="dt">_</span>)<span class="kw">.</span>   concetto(<span class="dt">B</span>) <span class="kw">:-</span> subClass(<span class="dt">_</span><span class="kw">,</span> <span class="dt">B</span>)<span class="kw">.</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>concetto(<span class="dt">A</span>) <span class="kw">:-</span> subConj(<span class="dt">A</span><span class="kw">,</span> <span class="dt">_</span><span class="kw">,</span> <span class="dt">_</span>)<span class="kw">.</span> concetto(<span class="dt">B</span>) <span class="kw">:-</span> subConj(<span class="dt">_</span><span class="kw">,</span> <span class="dt">B</span><span class="kw">,</span> <span class="dt">_</span>)<span class="kw">.</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>concetto(<span class="dt">C</span>) <span class="kw">:-</span> subConj(<span class="dt">_</span><span class="kw">,</span> <span class="dt">_</span><span class="kw">,</span> <span class="dt">C</span>)<span class="kw">.</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>concetto(<span class="dt">A</span>) <span class="kw">:-</span> subEx(<span class="dt">_</span><span class="kw">,</span> <span class="dt">A</span><span class="kw">,</span> <span class="dt">_</span>)<span class="kw">.</span>   concetto(<span class="dt">C</span>) <span class="kw">:-</span> subEx(<span class="dt">_</span><span class="kw">,</span> <span class="dt">_</span><span class="kw">,</span> <span class="dt">C</span>)<span class="kw">.</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>concetto(<span class="dt">A</span>) <span class="kw">:-</span> supEx(<span class="dt">A</span><span class="kw">,</span> <span class="dt">_</span><span class="kw">,</span> <span class="dt">_</span><span class="kw">,</span> <span class="dt">_</span>)<span class="kw">.</span> concetto(<span class="dt">B</span>) <span class="kw">:-</span> supEx(<span class="dt">_</span><span class="kw">,</span> <span class="dt">_</span><span class="kw">,</span> <span class="dt">B</span><span class="kw">,</span> <span class="dt">_</span>)<span class="kw">.</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>inst(c(<span class="dt">A</span>)<span class="kw">,</span> <span class="dt">A</span>) <span class="kw">:-</span> concetto(<span class="dt">A</span>)<span class="kw">.</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>sussunto(<span class="dt">A</span><span class="kw">,</span> <span class="dt">B</span>) <span class="kw">:-</span> concetto(<span class="dt">A</span>)<span class="kw">,</span> concetto(<span class="dt">B</span>)<span class="kw">,</span> <span class="dt">A</span> <span class="kw">!=</span> <span class="dt">B</span><span class="kw">,</span> inst(c(<span class="dt">A</span>)<span class="kw">,</span> <span class="dt">B</span>)<span class="kw">,</span> <span class="dt">B</span> <span class="kw">!=</span> top<span class="kw">,</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>                 not ausiliario(<span class="dt">A</span>)<span class="kw">,</span> not ausiliario(<span class="dt">B</span>)<span class="kw">.</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>#defined ausiliario<span class="fu">/</span><span class="dv">1</span><span class="kw">.</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>#show<span class="kw">.</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>#show sussunto<span class="fu">/</span><span class="dv">2</span><span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo el.lp malattie.lp classifica.lp</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+sussunto(polmone,organo) sussunto(polmonite,infezione) sussunto(polmonite,malattia) sussunto(polmonite,malattia_respiratoria)
+SATISFIABLE
+
+Models       : 1+</code></pre>
+<p><span class="math inline">\mathit{Polmonite} \sqsubseteq \mathit{Malattia}</span> non è scritta da nessuna parte: segue dal fatto che ogni polmonite colpisce un polmone, che è un organo.</p>
+</section>
+<section id="inconsistenza-in-el-con-bot" class="level3" data-number="20.4.2">
+<h3 data-number="20.4.2" class="anchored" data-anchor-id="inconsistenza-in-el-con-bot"><span class="header-section-number">20.4.2</span> Inconsistenza in EL con <span class="math inline">\bot</span></h3>
+<p>Con <span class="math inline">\bot</span> (in EL<span class="math inline">^{++}</span>) una KB può essere inconsistente: basta derivare <span class="math inline">\mathit{inst}(x, \bot)</span> per qualche <span class="math inline">x</span>. Nel programma, la regola <code>inconsistente :- inst(_, bottom).</code> lo segnala (<a href="#sec-esercizi-el" class="quarto-xref"><span>Sezione 20.7</span></a>).</p>
+</section>
+</section>
+<section id="punti-chiave" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="punti-chiave"><span class="header-section-number">20.5</span> Punti chiave</h2>
+<ul>
+<li>Lettere: <span class="math inline">\mathcal{N}</span>, <span class="math inline">\mathcal{Q}</span> numeri; <span class="math inline">\mathcal{O}</span> nominali; <span class="math inline">\mathcal{I}</span> inversi; <span class="math inline">\mathcal{H}</span> gerarchie di ruoli; <span class="math inline">\mathcal{S}</span> transitività; <span class="math inline">\mathcal{F}</span> funzionalità; <span class="math inline">\mathcal{R}</span> catene di ruoli.</li>
+<li>OWL 1 DL ≈ SHOIN(D), OWL 2 DL ≈ SROIQ(D); più espressività, più costo.</li>
+<li>OWL: classi, proprietà, individui; Manchester: <code>some</code>, <code>only</code>, <code>min</code>, <code>max</code>, <code>value</code>, <code>SubClassOf</code>, <code>EquivalentTo</code>, <code>DisjointWith</code>.</li>
+<li>Profili EL, QL, RL: polinomiali.</li>
+<li>EL: <span class="math inline">\sqcap</span>, <span class="math inline">\exists</span>, <span class="math inline">\top</span>; niente <span class="math inline">\neg</span>, <span class="math inline">\sqcup</span>, <span class="math inline">\forall</span>; KB sempre consistenti (senza <span class="math inline">\bot</span>); classificazione polinomiale.</li>
+<li>Forma normale: quattro tipi di assiomi, con nomi nuovi.</li>
+<li>Calcolo di materializzazione: traduzione in fatti <span class="math inline">\mathit{subClass}</span>, <span class="math inline">\mathit{subConj}</span>, <span class="math inline">\mathit{subEx}</span>, <span class="math inline">\mathit{supEx}</span>, <span class="math inline">\mathit{inst}</span>, <span class="math inline">\mathit{triple}</span>; cinque regole; un individuo ausiliario per ogni assioma esistenziale; testimoni per la classificazione.</li>
+</ul>
+</section>
+<section id="da-collegare" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="da-collegare"><span class="header-section-number">20.6</span> Da collegare</h2>
+<ul>
+<li>ALC: <a href="18-alc.html" class="quarto-xref"><span>Capitolo 18</span></a>; esercizi: <a href="19-alc-esercizi.html" class="quarto-xref"><span>Capitolo 19</span></a>.</li>
+<li>Forward chaining e punto fisso: <a href="03-chaining.html" class="quarto-xref"><span>Capitolo 3</span></a>.</li>
+<li>Datalog, knowledge graph, OWL RL: <a href="17-datalog.html" class="quarto-xref"><span>Capitolo 17</span></a>.</li>
+<li>Esercizi d’esame su EL (T11): <a href="a-esercizi-esame.html" class="quarto-xref"><span>Appendice A</span></a>.</li>
+</ul>
+</section>
+<section id="sec-esercizi-el" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="sec-esercizi-el"><span class="header-section-number">20.7</span> Esercizi</h2>
+<p><strong>Esercizio 20.1.</strong> Portate in forma normale la TBox EL <span class="math inline">\{\mathit{Gatto} \sqsubseteq \mathit{Felino},\ \mathit{Felino}
+\sqsubseteq \mathit{Mammifero} \sqcap \exists
+\mathit{mangia}.\mathit{Carne},\ \mathit{Mammifero} \sqcap \exists
+\mathit{mangia}.\mathit{Carne} \sqsubseteq \mathit{Carnivoro}\}</span>, scrivete la traduzione con l’asserzione <span class="math inline">\mathit{Gatto}(\mathit{tom})</span> e applicate il calcolo. Tom è carnivoro? Vale <span class="math inline">\mathit{Gatto} \sqsubseteq
+\mathit{Carnivoro}</span>?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La seconda inclusione si spezza in <span class="math inline">\mathit{Felino} \sqsubseteq
+\mathit{Mammifero}</span> e <span class="math inline">\mathit{Felino} \sqsubseteq \exists
+\mathit{mangia}.\mathit{Carne}</span>; la terza richiede un nome nuovo <span class="math inline">N_1</span>: <span class="math inline">\exists \mathit{mangia}.\mathit{Carne} \sqsubseteq N_1</span> e <span class="math inline">\mathit{Mammifero} \sqcap N_1 \sqsubseteq \mathit{Carnivoro}</span>.</p>
+<p><strong>File <code>es_20_1.lp</code></strong> · <a href="codice/cap20/es_20_1.lp" download="es_20_1.lp">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">% Esercizio 20.1: ontologia EL in forma normale.</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">% Gatto ⊑ Felino</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>subClass(gatto<span class="kw">,</span> felino)<span class="kw">.</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">% Felino ⊑ Mammifero ⊓ ∃mangia.Carne</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>subClass(felino<span class="kw">,</span> mammifero)<span class="kw">.</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>supEx(felino<span class="kw">,</span> mangia<span class="kw">,</span> carne<span class="kw">,</span> e1)<span class="kw">.</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">% Mammifero ⊓ ∃mangia.Carne ⊑ Carnivoro, con il nome ausiliario n1</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>subEx(mangia<span class="kw">,</span> carne<span class="kw">,</span> n1)<span class="kw">.</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>subConj(mammifero<span class="kw">,</span> n1<span class="kw">,</span> carnivoro)<span class="kw">.</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>ausiliario(n1)<span class="kw">.</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="co">% ABox: Gatto(tom)</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>inst(tom<span class="kw">,</span> gatto)<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo el.lp es_20_1.lp mostra.lp</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+inst(tom,gatto) inst(tom,felino) inst(e1,carne) inst(tom,mammifero) inst(tom,n1) inst(tom,carnivoro)
+SATISFIABLE
+
+Models       : 1+</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo el.lp es_20_1.lp classifica.lp</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+sussunto(felino,mammifero) sussunto(gatto,felino) sussunto(gatto,mammifero) sussunto(felino,carnivoro) sussunto(gatto,carnivoro)
+SATISFIABLE
+
+Models       : 1+</code></pre>
+<p>Tom è felino, quindi mammifero; mangia l’individuo ausiliario <span class="math inline">e_1</span>, che è carne; quindi è in <span class="math inline">N_1</span> e, con la congiunzione, carnivoro. La classificazione dà anche <span class="math inline">\mathit{Gatto} \sqsubseteq \mathit{Carnivoro}</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 20.2.</strong> Aggiungete <span class="math inline">\mathit{Carnivoro} \sqcap
+\mathit{Erbivoro} \sqsubseteq \bot</span> e <span class="math inline">\mathit{Erbivoro}(\mathit{tom})</span>. Che cosa succede? È ancora una KB EL?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Non è più EL in senso stretto: <span class="math inline">\bot</span> appartiene a EL<span class="math inline">^{++}</span>. Si deriva <span class="math inline">\mathit{inst}(\mathit{tom}, \bot)</span> e la KB è inconsistente.</p>
+<p><strong>File <code>es_20_2.lp</code></strong> · <a href="codice/cap20/es_20_2.lp" download="es_20_2.lp">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">% Esercizio 20.2: da aggiungere a es_20_1.lp.</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co">% Carnivoro ⊓ Erbivoro ⊑ ⊥  e  Erbivoro(tom)</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>subConj(carnivoro<span class="kw">,</span> erbivoro<span class="kw">,</span> bottom)<span class="kw">.</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>inst(tom<span class="kw">,</span> erbivoro)<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo el.lp es_20_1.lp es_20_2.lp mostra.lp</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+inconsistente inst(tom,gatto) inst(tom,erbivoro) inst(tom,felino) inst(e1,carne) inst(tom,mammifero) inst(tom,n1) inst(tom,carnivoro) inst(tom,bottom)
+SATISFIABLE
+
+Models       : 1+</code></pre>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 20.3.</strong> Scrivete in sintassi di Manchester: (a) «una squadra di calcio ha esattamente undici titolari»; (b) «un cittadino italiano è una persona che ha cittadinanza Italia»; (c) «chi è curato da qualcuno è un’opera».</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p><code>Class: SquadraCalcio SubClassOf: haTitolare exactly 11 Giocatore</code> (DL: <span class="math inline">\mathit{SquadraCalcio} \sqsubseteq {=11}\,
+\mathit{haTitolare}.\mathit{Giocatore}</span>, logica <span class="math inline">\mathcal{Q}</span>).</p></li>
+<li><p><code>Class: CittadinoItaliano EquivalentTo: Persona and (haCittadinanza value italia)</code> (nominale, <span class="math inline">\mathcal{O}</span>).</p></li>
+<li><p>Nella lettura «chi è curato da qualcuno»: <code>Class: Curato EquivalentTo: (inverse cura) some owl:Thing</code> e <code>Curato SubClassOf: Opera</code>; in DL <span class="math inline">\exists \mathit{cura}^-.\top \sqsubseteq \mathit{Opera}</span>, cioè il codominio di <em>cura</em> è <em>Opera</em> (ruoli inversi, <span class="math inline">\mathcal{I}</span>).</p></li>
+</ol>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 20.4.</strong> Perché in EL non si può dimostrare per casi, come nell’esempio di Lia del <a href="18-alc.html" class="quarto-xref"><span>Capitolo 18</span></a>?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Il ragionamento per casi nasce da un <span class="math inline">\sqcup</span> (Lia è medico <strong>o</strong> veterinaria) e dall’eliminazione di un caso con una negazione (non è veterinaria). In EL non ci sono né <span class="math inline">\sqcup</span> né <span class="math inline">\neg</span>: ogni regola d’inferenza aggiunge fatti in modo deterministico, e un’unica saturazione basta. È il motivo per cui EL è polinomiale e ALC no.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+<nav class="page-navigation" aria-label="Pagina">
+  <div class="nav-page nav-page-previous">
+      <a href="./19-alc-esercizi.html" class="pagination-link" aria-label="Ragionare in ALC: esercizi tipo esame">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Ragionare in ALC: esercizi tipo esame</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./parte-6.html" class="pagination-link" aria-label="Ragionamento non monotono">
+        <span class="nav-page-text">Ragionamento non monotono</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Massimo Varesio</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer"> <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;"> </a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Rilasciato sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

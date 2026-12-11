@@ -1,0 +1,11 @@
+# Diagnosi di un impianto di irrigazione (clausole definite)
+pompa_ok & valvola_aperta -> flusso
+flusso & tubo_integro -> irrigazione
+irrigazione -> prato_bagnato
+pioggia -> prato_bagnato
+prato_bagnato -> sensore_umido
+sensore_umido -> valvola_aperta
+corrente -> pompa_ok
+corrente
+tubo_integro
+pioggia

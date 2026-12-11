@@ -1,0 +1,7 @@
+# Simulazione 2, domanda 2.
+sole
+sole & vento -> vela
+sole -> spiaggia
+spiaggia & caldo -> bagno
+vela -> barca
+caldo

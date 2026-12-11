@@ -1,0 +1,7 @@
+# Un semaforo: rosso -> verde -> giallo -> rosso.
+stati: r v g
+iniziali: r
+vero r: rosso
+vero v: verde
+vero g: giallo
+T: r,v v,g g,r

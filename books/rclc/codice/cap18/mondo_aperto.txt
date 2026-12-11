@@ -1,0 +1,3 @@
+# Mondo aperto: la KB non dice che Ada abbia solo il figlio Bo.
+haFiglio(ada, bo)
+Medico(bo)

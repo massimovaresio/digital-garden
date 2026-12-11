@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>24&nbsp; Situation calculus – Rappresentazione della conoscenza e logica computazionale</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./25-planning.html" rel="next">
+<link href="./parte-7.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-04159d4bf4c0f2b912aeebe66be1be44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Rappresentazione della conoscenza e logica computazionale</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../../index.html"> 
+<span class="menu-text">← Digital garden</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./../../public/pkb/informatica-ia/index.html"> 
+<span class="menu-text">Informatica e IA</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra degli strumenti">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-7.html">Azioni, tempo e verifica</a></li><li class="breadcrumb-item"><a href="./24-situazioni.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Situation calculus</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benvenuti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Logica proposizionale e ragionamento automatico</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logica proposizionale e ragionamento automatico">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-logica-kr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Logica e rappresentazione della conoscenza</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-risoluzione.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Soddisfacibilità e risoluzione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-chaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Clausole definite: forward e backward chaining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-dpll-walksat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">DPLL e WalkSAT</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Programmazione logica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-fol.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Logica del primo ordine: l’essenziale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-sld.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Risoluzione SLD e unificazione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-prolog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Prolog: interpretazione procedurale e liste</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-naf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Negazione per fallimento, taglio e metaprogrammazione</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Programmazione logica a vincoli</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica a vincoli">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-vincoli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Vincoli e risolutori</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-clp-programmi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Programmi logici con vincoli</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-clp-modelli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modellare con CLP(R) e CLP(FD)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Answer Set Programming</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Attiva/disattiva sezione: Answer Set Programming">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-problem-solving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Problem solving dichiarativo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-modelli-stabili.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Modelli stabili</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-clingo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Il linguaggio di clingo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-modellare-asp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Modellare in ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-grounding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dal grounding alla soluzione; Constraint ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-datalog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Knowledge graph, Datalog e applicazioni</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Logiche descrittive e ontologie</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logiche descrittive e ontologie">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-alc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">La logica descrittiva ALC</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-alc-esercizi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Ragionare in ALC: esercizi tipo esame</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-dl-espressive.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">DL espressive, OWL ed EL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Ragionamento non monotono</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Attiva/disattiva sezione: Ragionamento non monotono">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-ereditarieta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Ereditarietà con eccezioni</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-default.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Logica dei default</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-tipicita.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Tipicità nelle logiche descrittive</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Azioni, tempo e verifica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Attiva/disattiva sezione: Azioni, tempo e verifica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-situazioni.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Situation calculus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-planning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Pianificazione classica e SATPlan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-modali.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Logiche modali</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-ltl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Logica temporale lineare e model checking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendici</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a-esercizi-esame.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Esercizi d’esame per tipologia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./b-ripasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Domande di ripasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./c-glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossario</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./d-strumenti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Strumenti: clingo, clingcon, SWI-Prolog e i programmi del libro</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questo capitolo</h2>
+   
+  <ul>
+  <li><a href="#situazioni-fluenti-azioni" id="toc-situazioni-fluenti-azioni" class="nav-link active" data-scroll-target="#situazioni-fluenti-azioni"><span class="header-section-number">24.1</span> Situazioni, fluenti, azioni</a>
+  <ul class="collapse">
+  <li><a href="#un-esempio-il-bollitore" id="toc-un-esempio-il-bollitore" class="nav-link" data-scroll-target="#un-esempio-il-bollitore"><span class="header-section-number">24.1.1</span> Un esempio: il bollitore</a></li>
+  </ul></li>
+  <li><a href="#il-frame-problem" id="toc-il-frame-problem" class="nav-link" data-scroll-target="#il-frame-problem"><span class="header-section-number">24.2</span> Il frame problem</a>
+  <ul class="collapse">
+  <li><a href="#successor-state-axioms" id="toc-successor-state-axioms" class="nav-link" data-scroll-target="#successor-state-axioms"><span class="header-section-number">24.2.1</span> Successor state axioms</a></li>
+  </ul></li>
+  <li><a href="#proiezione-e-pianificazione" id="toc-proiezione-e-pianificazione" class="nav-link" data-scroll-target="#proiezione-e-pianificazione"><span class="header-section-number">24.3</span> Proiezione e pianificazione</a></li>
+  <li><a href="#ramificazione-e-qualificazione" id="toc-ramificazione-e-qualificazione" class="nav-link" data-scroll-target="#ramificazione-e-qualificazione"><span class="header-section-number">24.4</span> Ramificazione e qualificazione</a>
+  <ul class="collapse">
+  <li><a href="#effetti-indiretti" id="toc-effetti-indiretti" class="nav-link" data-scroll-target="#effetti-indiretti"><span class="header-section-number">24.4.1</span> Effetti indiretti</a></li>
+  <li><a href="#altri-problemi" id="toc-altri-problemi" class="nav-link" data-scroll-target="#altri-problemi"><span class="header-section-number">24.4.2</span> Altri problemi</a></li>
+  </ul></li>
+  <li><a href="#punti-chiave" id="toc-punti-chiave" class="nav-link" data-scroll-target="#punti-chiave"><span class="header-section-number">24.5</span> Punti chiave</a></li>
+  <li><a href="#da-collegare" id="toc-da-collegare" class="nav-link" data-scroll-target="#da-collegare"><span class="header-section-number">24.6</span> Da collegare</a></li>
+  <li><a href="#esercizi" id="toc-esercizi" class="nav-link" data-scroll-target="#esercizi"><span class="header-section-number">24.7</span> Esercizi</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-7.html">Azioni, tempo e verifica</a></li><li class="breadcrumb-item"><a href="./24-situazioni.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Situation calculus</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-situazioni" class="quarto-section-identifier"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Situation calculus</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="in-breve">
+<p><strong>In breve.</strong> Il situation calculus descrive il cambiamento in logica del primo ordine: le <strong>situazioni</strong> sono termini (<span class="math inline">s_0</span>, oppure <span class="math inline">\mathit{result}(a, s)</span>, la situazione dopo l’azione <span class="math inline">a</span>), i <strong>fluenti</strong> sono predicati il cui valore dipende dalla situazione, le <strong>azioni</strong> hanno precondizioni ed effetti. Dire che cosa cambia è facile; dire che tutto il resto non cambia è il <strong>frame problem</strong>, risolto dai <strong>successor state axioms</strong>, uno per fluente. Restano i problemi della <strong>ramificazione</strong> (effetti indiretti) e della <strong>qualificazione</strong> (precondizioni implicite). Con questi assiomi si risolvono la <strong>proiezione</strong> temporale e la <strong>pianificazione</strong>.</p>
+</div>
+<section id="situazioni-fluenti-azioni" class="level2" data-number="24.1">
+<h2 data-number="24.1" class="anchored" data-anchor-id="situazioni-fluenti-azioni"><span class="header-section-number">24.1</span> Situazioni, fluenti, azioni</h2>
+<p>Un agente deve ragionare sugli effetti delle azioni, proprie o altrui. Il situation calculus fissa tre ingredienti:</p>
+<ul>
+<li><strong>situazioni</strong>: stati del mondo in un certo momento; <span class="math inline">s_0</span> è quella iniziale e <span class="math inline">\mathit{result}(a, s)</span> è quella ottenuta eseguendo l’azione <span class="math inline">a</span> in <span class="math inline">s</span>. Il tempo non è esplicito e le azioni non hanno durata;</li>
+<li><strong>fluenti</strong>: proprietà che possono cambiare, scritte come predicati con un argomento situazione, per esempio <span class="math inline">\mathit{pieno}(s)</span>;</li>
+<li><strong>azioni</strong>: termini come <span class="math inline">\mathit{riempi}</span> o <span class="math inline">\mathit{accendi}</span>, con un predicato <span class="math inline">\mathit{Poss}(a, s)</span> che dice quando <span class="math inline">a</span> è eseguibile in <span class="math inline">s</span>.</li>
+</ul>
+<p>Una sequenza di azioni <span class="math inline">a_1, \ldots, a_k</span> eseguita da <span class="math inline">s_0</span> porta alla situazione <span class="math inline">\mathit{result}(a_k, \ldots \mathit{result}(a_1, s_0) \ldots)</span>: le situazioni sono <strong>storie</strong>, non solo stati. Due storie diverse possono dare gli stessi valori dei fluenti ed essere comunque situazioni diverse.</p>
+<section id="un-esempio-il-bollitore" class="level3" data-number="24.1.1">
+<h3 data-number="24.1.1" class="anchored" data-anchor-id="un-esempio-il-bollitore"><span class="header-section-number">24.1.1</span> Un esempio: il bollitore</h3>
+<p>Fluenti: <span class="math inline">\mathit{pieno}</span>, <span class="math inline">\mathit{acceso}</span>, <span class="math inline">\mathit{bollente}</span>. Azioni: <span class="math inline">\mathit{riempi}</span>, <span class="math inline">\mathit{accendi}</span>, <span class="math inline">\mathit{spegni}</span>, <span class="math inline">\mathit{svuota}</span>. All’inizio il bollitore è vuoto, spento e freddo.</p>
+<p><strong>Assiomi di precondizione:</strong> <span class="math display">
+\begin{aligned}
+&amp;\forall s.\ \neg\mathit{pieno}(s) \rightarrow \mathit{Poss}(\mathit{riempi}, s)\\
+&amp;\forall s.\ \mathit{pieno}(s) \land \neg\mathit{acceso}(s) \rightarrow \mathit{Poss}(\mathit{accendi}, s)\\
+&amp;\forall s.\ \mathit{acceso}(s) \rightarrow \mathit{Poss}(\mathit{spegni}, s)\\
+&amp;\forall s.\ \mathit{pieno}(s) \land \neg\mathit{acceso}(s) \rightarrow \mathit{Poss}(\mathit{svuota}, s)
+\end{aligned}
+</span></p>
+<p><strong>Assiomi di effetto:</strong> <span class="math display">
+\begin{aligned}
+&amp;\forall s.\ \mathit{Poss}(\mathit{riempi}, s) \rightarrow \mathit{pieno}(\mathit{result}(\mathit{riempi}, s))\\
+&amp;\forall s.\ \mathit{Poss}(\mathit{accendi}, s) \rightarrow \mathit{acceso}(\mathit{result}(\mathit{accendi}, s)) \land \mathit{bollente}(\mathit{result}(\mathit{accendi}, s))\\
+&amp;\forall s.\ \mathit{Poss}(\mathit{spegni}, s) \rightarrow \neg\mathit{acceso}(\mathit{result}(\mathit{spegni}, s))\\
+&amp;\forall s.\ \mathit{Poss}(\mathit{svuota}, s) \rightarrow \neg\mathit{pieno}(\mathit{result}(\mathit{svuota}, s)) \land \neg\mathit{bollente}(\mathit{result}(\mathit{svuota}, s))
+\end{aligned}
+</span></p>
+</section>
+</section>
+<section id="il-frame-problem" class="level2" data-number="24.2">
+<h2 data-number="24.2" class="anchored" data-anchor-id="il-frame-problem"><span class="header-section-number">24.2</span> Il frame problem</h2>
+<p>Gli assiomi di effetto dicono che cosa cambia, ma non che cosa <strong>resta uguale</strong>. Dopo <span class="math inline">\mathit{accendi}</span> il bollitore è ancora pieno? Nessun assioma lo dice: esistono modelli in cui l’acqua sparisce accendendo. Il nome viene dal cinema: tra un fotogramma (<em>frame</em>) e il successivo quasi tutto resta com’è, e bisogna dirlo.</p>
+<p>La soluzione ingenua sono gli <strong>assiomi di frame</strong>, uno per ogni coppia (azione, fluente non toccato): <span class="math display">
+\forall s.\ \mathit{Poss}(\mathit{accendi}, s) \land \mathit{pieno}(s) \rightarrow \mathit{pieno}(\mathit{result}(\mathit{accendi}, s)).
+</span> Con <span class="math inline">A</span> azioni e <span class="math inline">F</span> fluenti servono <span class="math inline">O(A \times F)</span> assiomi, quasi tutti banali. Ma ogni azione tocca pochi fluenti (al più <span class="math inline">E \ll F</span>): si vorrebbe una rappresentazione di dimensione <span class="math inline">O(A \times E)</span>.</p>
+<section id="successor-state-axioms" class="level3" data-number="24.2.1">
+<h3 data-number="24.2.1" class="anchored" data-anchor-id="successor-state-axioms"><span class="header-section-number">24.2.1</span> Successor state axioms</h3>
+<div class="definizione">
+<p><strong>Successor state axiom.</strong> Per ogni fluente <span class="math inline">F</span> un unico assioma <span class="math display">
+\forall a, s.\ \mathit{Poss}(a, s) \rightarrow \bigl[\, F(\mathit{result}(a, s)) \leftrightarrow \gamma^+_F(a, s) \lor (F(s) \land \neg \gamma^-_F(a, s)) \,\bigr]
+</span> dove <span class="math inline">\gamma^+_F(a, s)</span> elenca le azioni (con condizioni) che <strong>rendono vero</strong> <span class="math inline">F</span> e <span class="math inline">\gamma^-_F(a, s)</span> quelle che lo <strong>rendono falso</strong>.</p>
+</div>
+<p>Si legge: <span class="math inline">F</span> vale dopo <span class="math inline">a</span> se e solo se <span class="math inline">a</span> lo rende vero, oppure valeva già e <span class="math inline">a</span> non lo rende falso. Il doppio verso dell’equivalenza esprime insieme gli effetti e la persistenza. Per il bollitore: <span class="math display">
+\begin{aligned}
+\mathit{pieno}(\mathit{result}(a, s)) &amp;\leftrightarrow a = \mathit{riempi} \lor (\mathit{pieno}(s) \land a \neq \mathit{svuota})\\
+\mathit{acceso}(\mathit{result}(a, s)) &amp;\leftrightarrow a = \mathit{accendi} \lor (\mathit{acceso}(s) \land a \neq \mathit{spegni})\\
+\mathit{bollente}(\mathit{result}(a, s)) &amp;\leftrightarrow a = \mathit{accendi} \lor (\mathit{bollente}(s) \land a \neq \mathit{svuota})
+\end{aligned}
+</span> (tutti sotto l’ipotesi <span class="math inline">\mathit{Poss}(a, s)</span>). Spegnere non raffredda subito l’acqua: <span class="math inline">\mathit{bollente}</span> persiste dopo <span class="math inline">\mathit{spegni}</span>. Servono anche gli <strong>assiomi dei nomi unici</strong> per le azioni (<span class="math inline">\mathit{riempi} \neq \mathit{svuota}</span>, …), altrimenti <span class="math inline">a \neq
+\mathit{svuota}</span> non si potrebbe dimostrare.</p>
+<p>Gli assiomi in Prolog si scrivono quasi alla lettera. La negazione per fallimento fa da mondo chiuso sulla situazione iniziale (vale solo ciò che è elencato):</p>
+<p><strong>File <code>situazioni.pl</code></strong> · <a href="codice/cap24/situazioni.pl" download="situazioni.pl">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">% Situation calculus in Prolog: un bollitore.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">% Fluenti: pieno, bollente, acceso.  Azioni: riempi, accendi, spegni, svuota.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">% Una situazione è s0 oppure result(A, S).  holds(F, S): F vale in S.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">:-</span> discontiguous holds<span class="fu">/</span><span class="dv">2</span><span class="kw">.</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">% situazione iniziale: vuoto, freddo, spento (mondo chiuso: vale solo ciò che è elencato)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>iniziale([])<span class="kw">.</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>holds(<span class="dt">F</span><span class="kw">,</span> s0) <span class="kw">:-</span> iniziale(<span class="dt">L</span>)<span class="kw">,</span> memberchk(<span class="dt">F</span><span class="kw">,</span> <span class="dt">L</span>)<span class="kw">.</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">% precondizioni (assiomi di possibilità)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>poss(riempi<span class="kw">,</span> <span class="dt">S</span>)  <span class="kw">:-</span> <span class="kw">\+</span> holds(pieno<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>poss(accendi<span class="kw">,</span> <span class="dt">S</span>) <span class="kw">:-</span> holds(pieno<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> <span class="kw">\+</span> holds(acceso<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>poss(spegni<span class="kw">,</span> <span class="dt">S</span>)  <span class="kw">:-</span> holds(acceso<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>poss(svuota<span class="kw">,</span> <span class="dt">S</span>)  <span class="kw">:-</span> holds(pieno<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> <span class="kw">\+</span> holds(acceso<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">% successor state axioms: F vale dopo A se e solo se</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">% A la rende vera, oppure valeva prima e A non la rende falsa</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>holds(pieno<span class="kw">,</span> result(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)) <span class="kw">:-</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    poss(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> ( <span class="dt">A</span> <span class="kw">=</span> riempi <span class="kw">;</span> holds(pieno<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> <span class="dt">A</span> <span class="kw">\=</span> svuota )<span class="kw">.</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>holds(acceso<span class="kw">,</span> result(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)) <span class="kw">:-</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    poss(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> ( <span class="dt">A</span> <span class="kw">=</span> accendi <span class="kw">;</span> holds(acceso<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> <span class="dt">A</span> <span class="kw">\=</span> spegni )<span class="kw">.</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>holds(bollente<span class="kw">,</span> result(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)) <span class="kw">:-</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    poss(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> ( <span class="dt">A</span> <span class="kw">=</span> accendi <span class="kw">;</span> holds(bollente<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> <span class="dt">A</span> <span class="kw">\=</span> svuota )<span class="kw">.</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co">% eseguire una sequenza di azioni: result_seq([a1,...,ak], s0, S)</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>result_seq([]<span class="kw">,</span> <span class="dt">S</span><span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>result_seq([<span class="dt">A</span> <span class="fu">|</span> <span class="dt">As</span>]<span class="kw">,</span> <span class="dt">S0</span><span class="kw">,</span> <span class="dt">S</span>) <span class="kw">:-</span> poss(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S0</span>)<span class="kw">,</span> result_seq(<span class="dt">As</span><span class="kw">,</span> result(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S0</span>)<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co">% proiezione: dopo la sequenza vale il fluente?</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>proiezione(<span class="dt">Azioni</span><span class="kw">,</span> <span class="dt">F</span>) <span class="kw">:-</span> result_seq(<span class="dt">Azioni</span><span class="kw">,</span> s0<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> holds(<span class="dt">F</span><span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co">% pianificazione: la sequenza più corta (al più 6 azioni) che soddisfa i goal;</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co">% un goal è un fluente F oppure non(F)</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>azione(riempi)<span class="kw">.</span> azione(accendi)<span class="kw">.</span> azione(spegni)<span class="kw">.</span> azione(svuota)<span class="kw">.</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>piano(<span class="dt">Goal</span><span class="kw">,</span> <span class="dt">Piano</span>) <span class="kw">:-</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    between(<span class="dv">0</span><span class="kw">,</span> <span class="dv">6</span><span class="kw">,</span> <span class="dt">N</span>)<span class="kw">,</span> length(<span class="dt">Piano</span><span class="kw">,</span> <span class="dt">N</span>)<span class="kw">,</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    maplist(azione<span class="kw">,</span> <span class="dt">Piano</span>)<span class="kw">,</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    result_seq(<span class="dt">Piano</span><span class="kw">,</span> s0<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    forall(member(<span class="dt">G</span><span class="kw">,</span> <span class="dt">Goal</span>)<span class="kw">,</span> soddisfatto(<span class="dt">G</span><span class="kw">,</span> <span class="dt">S</span>))<span class="kw">,</span> <span class="kw">!.</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>soddisfatto(non(<span class="dt">F</span>)<span class="kw">,</span> <span class="dt">S</span>) <span class="kw">:-</span> <span class="kw">!,</span> <span class="kw">\+</span> holds(<span class="dt">F</span><span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>soddisfatto(<span class="dt">F</span><span class="kw">,</span> <span class="dt">S</span>) <span class="kw">:-</span> holds(<span class="dt">F</span><span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="co">% i fluenti veri dopo una sequenza eseguibile di azioni</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>stato(<span class="dt">Azioni</span><span class="kw">,</span> <span class="dt">L</span>) <span class="kw">:-</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    result_seq(<span class="dt">Azioni</span><span class="kw">,</span> s0<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    findall(<span class="dt">F</span><span class="kw">,</span> (member(<span class="dt">F</span><span class="kw">,</span> [pieno, acceso, bollente])<span class="kw">,</span> holds(<span class="dt">F</span><span class="kw">,</span> <span class="dt">S</span>))<span class="kw">,</span> <span class="dt">L</span>)<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="proiezione-e-pianificazione" class="level2" data-number="24.3">
+<h2 data-number="24.3" class="anchored" data-anchor-id="proiezione-e-pianificazione"><span class="header-section-number">24.3</span> Proiezione e pianificazione</h2>
+<div class="definizione">
+<p><strong>Proiezione temporale.</strong> Data la descrizione del dominio, lo stato iniziale e una sequenza <span class="math inline">a_1, \ldots, a_k</span>, stabilire se il goal vale alla fine: <span class="math display">
+\mathit{Holds}(\mathit{Goal}, \mathit{result}(a_k, \ldots \mathit{result}(a_1, s_0) \ldots)).
+</span> <strong>Pianificazione.</strong> Trovare una sequenza che rende vero il goal: <span class="math display">
+\exists a_1, \ldots, a_k.\ \mathit{Holds}(\mathit{Goal}, \mathit{result}(a_k, \ldots \mathit{result}(a_1, s_0) \ldots)).
+</span></p>
+</div>
+<p>La pianificazione è una dimostrazione costruttiva: il piano si legge dal termine che rende vera la formula esistenziale, come le risposte calcolate nella risoluzione SLD (<a href="06-sld.html" class="quarto-xref"><span>Capitolo 6</span></a>).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> swipl situazioni.pl</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> proiezione([riempi, accendi]<span class="kw">,</span> bollente)<span class="kw">.</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">true.</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> proiezione([accendi]<span class="kw">,</span> pieno)<span class="kw">.</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">false.</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> stato([riempi, accendi, spegni]<span class="kw">,</span> <span class="dt">L</span>)<span class="kw">.</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="dt">L</span> <span class="kw">=</span> [pieno,bollente]<span class="kw">.</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> result_seq([riempi, accendi]<span class="kw">,</span> s0<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="dt">S</span> <span class="kw">=</span> result(accendi<span class="kw">,</span>result(riempi<span class="kw">,</span>s0))<span class="kw">.</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> piano([bollente, non(acceso)]<span class="kw">,</span> <span class="dt">P</span>)<span class="kw">.</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="dt">P</span> <span class="kw">=</span> [riempi,accendi,spegni]<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><span class="math inline">\mathit{accendi}</span> da solo non è eseguibile in <span class="math inline">s_0</span> (il bollitore è vuoto): la proiezione fallisce.</li>
+<li>Dopo <span class="math inline">\mathit{spegni}</span> il bollitore è ancora pieno e bollente: è la persistenza garantita dagli assiomi.</li>
+<li>Il piano più corto per avere acqua bollente a bollitore spento è <span class="math inline">\mathit{riempi}, \mathit{accendi}, \mathit{spegni}</span>. Il predicato <code>piano/2</code> prova le sequenze in ordine di lunghezza (approfondimento iterativo): è corretto e trova il piano più corto, ma esplora un numero di sequenze che cresce esponenzialmente.</li>
+</ul>
+</section>
+<section id="ramificazione-e-qualificazione" class="level2" data-number="24.4">
+<h2 data-number="24.4" class="anchored" data-anchor-id="ramificazione-e-qualificazione"><span class="header-section-number">24.4</span> Ramificazione e qualificazione</h2>
+<section id="effetti-indiretti" class="level3" data-number="24.4.1">
+<h3 data-number="24.4.1" class="anchored" data-anchor-id="effetti-indiretti"><span class="header-section-number">24.4.1</span> Effetti indiretti</h3>
+<p>Le azioni hanno effetti diretti, e i fluenti possono dipendere l’uno dall’altro. Due valvole in serie: girare una valvola la apre o la chiude (effetto diretto); l’acqua scorre quando entrambe sono aperte (effetto <strong>indiretto</strong>). Il problema della <strong>ramificazione</strong> è rappresentare gli effetti indiretti senza elencarli in ogni azione.</p>
+<p>Se il fluente dipendente non ha una sua persistenza, basta un <strong>vincolo di stato</strong>: <span class="math display">
+\forall s.\ \mathit{aperta}_1(s) \land \mathit{aperta}_2(s) \leftrightarrow \mathit{flusso}(s).
+</span> Ma se il fluente causato <strong>persiste</strong> anche quando la causa sparisce, il vincolo non basta. Un allarme scatta quando parte il flusso e resta acceso finché non si ripristina: serve un successor state axiom anche per lui, scritto in termini delle cause. <span class="math display">
+\begin{aligned}
+\mathit{allarme}(\mathit{result}(a, s)) \leftrightarrow\ &amp; (a = \mathit{gira}_1 \land \neg\mathit{aperta}_1(s) \land \mathit{aperta}_2(s))\\
+\lor\ &amp; (a = \mathit{gira}_2 \land \neg\mathit{aperta}_2(s) \land \mathit{aperta}_1(s))\\
+\lor\ &amp; (\mathit{allarme}(s) \land a \neq \mathit{ripristina})
+\end{aligned}
+</span></p>
+<p><strong>File <code>ramificazione.pl</code></strong> · <a href="codice/cap24/ramificazione.pl" download="ramificazione.pl">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">% Ramificazione: due valvole in serie e il flusso d'acqua.</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">% Azioni: gira1, gira2 (aprono o chiudono la valvola), ripristina.</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">% flusso dipende dalle valvole (vincolo di stato, nessuna persistenza);</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">% allarme (scatta quando parte il flusso) persiste finché non si ripristina.</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">:-</span> discontiguous holds<span class="fu">/</span><span class="dv">2</span><span class="kw">.</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>holds(<span class="dt">F</span><span class="kw">,</span> s0) <span class="kw">:-</span> memberchk(<span class="dt">F</span><span class="kw">,</span> [aperta2])<span class="kw">.</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>poss(gira1<span class="kw">,</span> <span class="dt">_</span>)<span class="kw">.</span> poss(gira2<span class="kw">,</span> <span class="dt">_</span>)<span class="kw">.</span> poss(ripristina<span class="kw">,</span> <span class="dt">_</span>)<span class="kw">.</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>holds(aperta1<span class="kw">,</span> result(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)) <span class="kw">:-</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    poss(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> ( <span class="dt">A</span> <span class="kw">=</span> gira1<span class="kw">,</span> <span class="kw">\+</span> holds(aperta1<span class="kw">,</span> <span class="dt">S</span>) <span class="kw">;</span> holds(aperta1<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> <span class="dt">A</span> <span class="kw">\=</span> gira1 )<span class="kw">.</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>holds(aperta2<span class="kw">,</span> result(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)) <span class="kw">:-</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    poss(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> ( <span class="dt">A</span> <span class="kw">=</span> gira2<span class="kw">,</span> <span class="kw">\+</span> holds(aperta2<span class="kw">,</span> <span class="dt">S</span>) <span class="kw">;</span> holds(aperta2<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> <span class="dt">A</span> <span class="kw">\=</span> gira2 )<span class="kw">.</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">% vincolo di stato: il flusso c'è quando entrambe le valvole sono aperte</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>holds(flusso<span class="kw">,</span> <span class="dt">S</span>) <span class="kw">:-</span> <span class="dt">S</span> <span class="kw">\=</span> s0<span class="kw">,</span> holds(aperta1<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> holds(aperta2<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co">% fluente causato che persiste: SSA scritto in termini delle cause</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>holds(allarme<span class="kw">,</span> result(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)) <span class="kw">:-</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    poss(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    (   <span class="dt">A</span> <span class="kw">=</span> gira1<span class="kw">,</span> <span class="kw">\+</span> holds(aperta1<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> holds(aperta2<span class="kw">,</span> <span class="dt">S</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">;</span>   <span class="dt">A</span> <span class="kw">=</span> gira2<span class="kw">,</span> <span class="kw">\+</span> holds(aperta2<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> holds(aperta1<span class="kw">,</span> <span class="dt">S</span>)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">;</span>   holds(allarme<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> <span class="dt">A</span> <span class="kw">\=</span> ripristina</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    )<span class="kw">.</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="co">% situazione raggiunta con una sequenza di azioni</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>dopo([]<span class="kw">,</span> <span class="dt">S</span><span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>dopo([<span class="dt">A</span> <span class="fu">|</span> <span class="dt">As</span>]<span class="kw">,</span> <span class="dt">S0</span><span class="kw">,</span> <span class="dt">S</span>) <span class="kw">:-</span> dopo(<span class="dt">As</span><span class="kw">,</span> result(<span class="dt">A</span><span class="kw">,</span> <span class="dt">S0</span>)<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">.</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>vale(<span class="dt">F</span><span class="kw">,</span> <span class="dt">Azioni</span>) <span class="kw">:-</span> dopo(<span class="dt">Azioni</span><span class="kw">,</span> s0<span class="kw">,</span> <span class="dt">S</span>)<span class="kw">,</span> <span class="kw">once</span>(holds(<span class="dt">F</span><span class="kw">,</span> <span class="dt">S</span>))<span class="kw">.</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co">% i fluenti veri dopo una sequenza di azioni</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>stato(<span class="dt">Azioni</span><span class="kw">,</span> <span class="dt">L</span>) <span class="kw">:-</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    findall(<span class="dt">F</span><span class="kw">,</span> (member(<span class="dt">F</span><span class="kw">,</span> [aperta1, aperta2, flusso, allarme])<span class="kw">,</span> vale(<span class="dt">F</span><span class="kw">,</span> <span class="dt">Azioni</span>))<span class="kw">,</span> <span class="dt">L</span>)<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> swipl ramificazione.pl</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> stato([gira1]<span class="kw">,</span> <span class="dt">L</span>)<span class="kw">.</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">L</span> <span class="kw">=</span> [aperta1,aperta2,flusso,allarme]<span class="kw">.</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> stato([gira1, gira2]<span class="kw">,</span> <span class="dt">L</span>)<span class="kw">.</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="dt">L</span> <span class="kw">=</span> [aperta1,allarme]<span class="kw">.</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> stato([gira1, gira2, gira2, ripristina]<span class="kw">,</span> <span class="dt">L</span>)<span class="kw">.</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="dt">L</span> <span class="kw">=</span> [aperta1,aperta2,flusso]<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chiudendo la seconda valvola il flusso si ferma (vincolo di stato) ma l’allarme resta (persistenza); solo <code>ripristina</code> lo spegne.</p>
+</section>
+<section id="altri-problemi" class="level3" data-number="24.4.2">
+<h3 data-number="24.4.2" class="anchored" data-anchor-id="altri-problemi"><span class="header-section-number">24.4.2</span> Altri problemi</h3>
+<ul>
+<li><strong>Qualificazione</strong>: un’azione ha moltissime precondizioni implicite (accendere il bollitore richiede che ci sia corrente, che la spina sia inserita, che la resistenza funzioni…) che non si vogliono elencare. Si assume per default che siano soddisfatte: è di nuovo ragionamento non monotono (<a href="22-default.html" class="quarto-xref"><span>Capitolo 22</span></a>).</li>
+<li><strong>Azioni non deterministiche</strong>: lanciare una moneta può dare testa o croce; per quell’azione il fluente non ha un valore determinato e non va trattato con la persistenza.</li>
+</ul>
+</section>
+</section>
+<section id="punti-chiave" class="level2" data-number="24.5">
+<h2 data-number="24.5" class="anchored" data-anchor-id="punti-chiave"><span class="header-section-number">24.5</span> Punti chiave</h2>
+<ul>
+<li>Situazioni <span class="math inline">s_0</span> e <span class="math inline">\mathit{result}(a, s)</span>; fluenti <span class="math inline">F(s)</span>; azioni con <span class="math inline">\mathit{Poss}(a, s)</span>.</li>
+<li>Assiomi di precondizione e di effetto.</li>
+<li>Frame problem: dire che cosa non cambia; assiomi di frame <span class="math inline">O(A \times
+F)</span>.</li>
+<li>Successor state axiom: <span class="math inline">F(\mathit{result}(a,s)) \leftrightarrow
+\gamma^+ \lor (F(s) \land \neg\gamma^-)</span>, uno per fluente; servono i nomi unici delle azioni.</li>
+<li>Ramificazione: vincoli di stato per i fluenti derivati, SSA per i fluenti causati che persistono. Qualificazione: precondizioni implicite.</li>
+<li>Proiezione: verificare il goal dopo una sequenza; pianificazione: trovarla.</li>
+</ul>
+</section>
+<section id="da-collegare" class="level2" data-number="24.6">
+<h2 data-number="24.6" class="anchored" data-anchor-id="da-collegare"><span class="header-section-number">24.6</span> Da collegare</h2>
+<ul>
+<li>Logica del primo ordine: <a href="05-fol.html" class="quarto-xref"><span>Capitolo 5</span></a>.</li>
+<li>Risposte come termini costruiti: <a href="06-sld.html" class="quarto-xref"><span>Capitolo 6</span></a>, <a href="07-prolog.html" class="quarto-xref"><span>Capitolo 7</span></a>.</li>
+<li>Pianificazione classica e SATPlan: <a href="25-planning.html" class="quarto-xref"><span>Capitolo 25</span></a>.</li>
+<li>Default e qualificazione: <a href="22-default.html" class="quarto-xref"><span>Capitolo 22</span></a>.</li>
+</ul>
+</section>
+<section id="esercizi" class="level2" data-number="24.7">
+<h2 data-number="24.7" class="anchored" data-anchor-id="esercizi"><span class="header-section-number">24.7</span> Esercizi</h2>
+<p><strong>Esercizio 24.1.</strong> Scrivete il successor state axiom di <span class="math inline">\mathit{pieno}</span> e mostrate che da esso seguono sia l’assioma di effetto di <span class="math inline">\mathit{riempi}</span> sia l’assioma di frame «accendere non svuota».</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\mathit{Poss}(a, s) \rightarrow [\mathit{pieno}(\mathit{result}(a, s))
+\leftrightarrow a = \mathit{riempi} \lor (\mathit{pieno}(s) \land a \neq
+\mathit{svuota})]</span>.</p>
+<ul>
+<li>Con <span class="math inline">a = \mathit{riempi}</span> il lato destro è vero: si ottiene l’assioma di effetto.</li>
+<li>Con <span class="math inline">a = \mathit{accendi}</span> e <span class="math inline">\mathit{pieno}(s)</span>: per i nomi unici <span class="math inline">\mathit{accendi} \neq \mathit{svuota}</span>, quindi il secondo disgiunto è vero e <span class="math inline">\mathit{pieno}(\mathit{result}(\mathit{accendi}, s))</span>: è l’assioma di frame.</li>
+<li>Con <span class="math inline">a = \mathit{svuota}</span> entrambi i disgiunti sono falsi: si ottiene <span class="math inline">\neg\mathit{pieno}(\mathit{result}(\mathit{svuota}, s))</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 24.2.</strong> Che cosa risponde la proiezione per la sequenza <span class="math inline">\mathit{riempi}, \mathit{accendi}, \mathit{svuota}</span>? E per <span class="math inline">\mathit{riempi}, \mathit{accendi}, \mathit{spegni}, \mathit{svuota},
+\mathit{riempi}</span>?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La prima sequenza non è eseguibile: <span class="math inline">\mathit{svuota}</span> richiede il bollitore spento. La seconda porta a un bollitore pieno di acqua fredda: <span class="math inline">\mathit{svuota}</span> ha tolto <span class="math inline">\mathit{bollente}</span> e <span class="math inline">\mathit{riempi}</span> non lo rimette.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> stato([riempi, accendi, svuota]<span class="kw">,</span> <span class="dt">L</span>)<span class="kw">.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">false.</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> stato([riempi, accendi, spegni, svuota, riempi]<span class="kw">,</span> <span class="dt">L</span>)<span class="kw">.</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="dt">L</span> <span class="kw">=</span> [pieno]<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 24.3.</strong> Esiste un piano che porta a un bollitore pieno, acceso e <strong>non</strong> bollente? Perché?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No.&nbsp;Il bollitore diventa acceso solo con <span class="math inline">\mathit{accendi}</span>, che rende anche bollente; dopo, <span class="math inline">\mathit{bollente}</span> può diventare falso solo con <span class="math inline">\mathit{svuota}</span>, che richiede il bollitore spento. Quindi in ogni situazione raggiungibile <span class="math inline">\mathit{acceso}(s) \rightarrow
+\mathit{bollente}(s)</span>. La ricerca (fino a 6 azioni) lo conferma:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> piano([pieno, acceso, non(bollente)]<span class="kw">,</span> <span class="dt">P</span>)<span class="kw">.</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">false.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il limite sulla lunghezza è necessario: senza, la ricerca di un piano inesistente non terminerebbe. La dimostrazione dell’invariante, invece, vale per piani di qualsiasi lunghezza (per induzione sulle azioni).</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 24.4.</strong> Nell’esempio delle valvole, che cosa vale dopo <span class="math inline">\mathit{gira}_1, \mathit{ripristina}, \mathit{gira}_1</span>? Perché il fluente <span class="math inline">\mathit{allarme}</span> non si può definire con un vincolo di stato come <span class="math inline">\mathit{flusso}</span>?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">?-</span> stato([gira1, ripristina, gira1]<span class="kw">,</span> <span class="dt">L</span>)<span class="kw">.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="dt">L</span> <span class="kw">=</span> [aperta2]<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Resta aperta solo la seconda valvola; non c’è flusso e l’allarme è spento. Un vincolo di stato lega il valore di un fluente ai valori degli altri <strong>nella stessa situazione</strong>. L’allarme invece dipende dalla storia: dopo <span class="math inline">\mathit{gira}_1, \mathit{gira}_2</span> le valvole non danno flusso, ma l’allarme è acceso perché il flusso c’è stato. Serve una persistenza propria, cioè un successor state axiom.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+<nav class="page-navigation" aria-label="Pagina">
+  <div class="nav-page nav-page-previous">
+      <a href="./parte-7.html" class="pagination-link" aria-label="Azioni, tempo e verifica">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Azioni, tempo e verifica</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./25-planning.html" class="pagination-link" aria-label="Pianificazione classica e SATPlan">
+        <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Pianificazione classica e SATPlan</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Massimo Varesio</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer"> <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;"> </a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Rilasciato sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

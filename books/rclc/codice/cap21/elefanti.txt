@@ -1,0 +1,7 @@
+# Specificità contro cammino più corto: l'arco dumbo -> elefante è ridondante.
+dumbo -> cucciolo_reale
+dumbo -> elefante
+cucciolo_reale -> elefante_reale
+elefante_reale -> elefante
+elefante -> grigio
+elefante_reale -/-> grigio

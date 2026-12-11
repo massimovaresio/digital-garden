@@ -1,0 +1,5 @@
+# Default normali: la catena dottorando -> studente -> niente stipendio.
+W: dottorando
+D: dottorando : studente / studente
+D: studente : -stipendio / -stipendio
+D: dottorando : stipendio / stipendio

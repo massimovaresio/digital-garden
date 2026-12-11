@@ -1,0 +1,7 @@
+# Esercizio 27.4: la coda bloccata viene sempre sbloccata.
+stati: libera attesa stampa bloccata
+iniziali: libera
+vero attesa: richiesta
+vero bloccata: richiesta
+vero stampa: servita
+T: libera,libera libera,attesa attesa,stampa attesa,bloccata bloccata,stampa stampa,libera

@@ -1,0 +1,4 @@
+# Esercizio 22.3 (a): gli adulti tipicamente sono sposati, se non studenti.
+W: adulto
+D: adulto : sposato, -studente / sposato
+D: adulto : lavora / lavora

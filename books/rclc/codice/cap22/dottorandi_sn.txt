@@ -1,0 +1,5 @@
+# Lo stesso con un default semi-normale che blocca la catena.
+W: dottorando
+D: dottorando : studente / studente
+D: studente : -stipendio, -dottorando / -stipendio
+D: dottorando : stipendio / stipendio

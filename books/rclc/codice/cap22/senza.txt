@@ -1,0 +1,4 @@
+# Tre default semi-normali senza estensioni.
+D: : p, -q / p
+D: : q, -r / q
+D: : r, -p / r

@@ -1,0 +1,8 @@
+# Un'interpretazione che NON è un modello: manca il progetto di eva.
+dominio: e l
+concetto Professionista: e l
+concetto Socio: e
+concetto Praticante: l
+ruolo seguitoDa: l,e
+individuo eva: e
+individuo leo: l

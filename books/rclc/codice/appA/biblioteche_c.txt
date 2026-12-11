@@ -1,0 +1,12 @@
+# Esercizio A.15: biblioteche.
+Biblioteca sub some ha.Catalogo
+BibliotecaStorica eq Biblioteca and some conserva.Manoscritto
+Manoscritto sub not Prestabile
+some presta.(not Prestabile) sub bottom
+BibliotecaStorica sub all custode.Archivista
+Biblioteca(b1)
+conserva(b1, m1)
+Manoscritto(m1)
+custode(b1, eva)
+Biblioteca(b2)
+presta(b1, m1)

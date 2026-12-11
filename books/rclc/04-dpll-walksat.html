@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; DPLL e WalkSAT – Rappresentazione della conoscenza e logica computazionale</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./parte-2.html" rel="next">
+<link href="./03-chaining.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-04159d4bf4c0f2b912aeebe66be1be44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Rappresentazione della conoscenza e logica computazionale</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../../index.html"> 
+<span class="menu-text">← Digital garden</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./../../public/pkb/informatica-ia/index.html"> 
+<span class="menu-text">Informatica e IA</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra degli strumenti">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-1.html">Logica proposizionale e ragionamento automatico</a></li><li class="breadcrumb-item"><a href="./04-dpll-walksat.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">DPLL e WalkSAT</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benvenuti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Logica proposizionale e ragionamento automatico</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logica proposizionale e ragionamento automatico">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-logica-kr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Logica e rappresentazione della conoscenza</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-risoluzione.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Soddisfacibilità e risoluzione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-chaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Clausole definite: forward e backward chaining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-dpll-walksat.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">DPLL e WalkSAT</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Programmazione logica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-fol.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Logica del primo ordine: l’essenziale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-sld.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Risoluzione SLD e unificazione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-prolog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Prolog: interpretazione procedurale e liste</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-naf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Negazione per fallimento, taglio e metaprogrammazione</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Programmazione logica a vincoli</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica a vincoli">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-vincoli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Vincoli e risolutori</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-clp-programmi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Programmi logici con vincoli</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-clp-modelli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modellare con CLP(R) e CLP(FD)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Answer Set Programming</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Attiva/disattiva sezione: Answer Set Programming">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-problem-solving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Problem solving dichiarativo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-modelli-stabili.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Modelli stabili</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-clingo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Il linguaggio di clingo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-modellare-asp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Modellare in ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-grounding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dal grounding alla soluzione; Constraint ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-datalog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Knowledge graph, Datalog e applicazioni</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Logiche descrittive e ontologie</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logiche descrittive e ontologie">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-alc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">La logica descrittiva ALC</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-alc-esercizi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Ragionare in ALC: esercizi tipo esame</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-dl-espressive.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">DL espressive, OWL ed EL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Ragionamento non monotono</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Attiva/disattiva sezione: Ragionamento non monotono">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-ereditarieta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Ereditarietà con eccezioni</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-default.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Logica dei default</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-tipicita.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Tipicità nelle logiche descrittive</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Azioni, tempo e verifica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Attiva/disattiva sezione: Azioni, tempo e verifica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-situazioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Situation calculus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-planning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Pianificazione classica e SATPlan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-modali.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Logiche modali</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-ltl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Logica temporale lineare e model checking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendici</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a-esercizi-esame.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Esercizi d’esame per tipologia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./b-ripasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Domande di ripasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./c-glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossario</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./d-strumenti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Strumenti: clingo, clingcon, SWI-Prolog e i programmi del libro</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questo capitolo</h2>
+   
+  <ul>
+  <li><a href="#dal-backtracking-a-dpll" id="toc-dal-backtracking-a-dpll" class="nav-link active" data-scroll-target="#dal-backtracking-a-dpll"><span class="header-section-number">4.1</span> Dal backtracking a DPLL</a>
+  <ul class="collapse">
+  <li><a href="#un-programma-che-traccia-le-chiamate" id="toc-un-programma-che-traccia-le-chiamate" class="nav-link" data-scroll-target="#un-programma-che-traccia-le-chiamate"><span class="header-section-number">4.1.1</span> Un programma che traccia le chiamate</a></li>
+  <li><a href="#completezza-e-costo" id="toc-completezza-e-costo" class="nav-link" data-scroll-target="#completezza-e-costo"><span class="header-section-number">4.1.2</span> Completezza e costo</a></li>
+  </ul></li>
+  <li><a href="#walksat-ricerca-locale" id="toc-walksat-ricerca-locale" class="nav-link" data-scroll-target="#walksat-ricerca-locale"><span class="header-section-number">4.2</span> WalkSAT: ricerca locale</a>
+  <ul class="collapse">
+  <li><a href="#perché-walksat-non-è-completo" id="toc-perché-walksat-non-è-completo" class="nav-link" data-scroll-target="#perché-walksat-non-è-completo"><span class="header-section-number">4.2.1</span> Perché WalkSAT non è completo</a></li>
+  </ul></li>
+  <li><a href="#la-transizione-di-fase" id="toc-la-transizione-di-fase" class="nav-link" data-scroll-target="#la-transizione-di-fase"><span class="header-section-number">4.3</span> La transizione di fase</a></li>
+  <li><a href="#punti-chiave" id="toc-punti-chiave" class="nav-link" data-scroll-target="#punti-chiave"><span class="header-section-number">4.4</span> Punti chiave</a></li>
+  <li><a href="#da-collegare" id="toc-da-collegare" class="nav-link" data-scroll-target="#da-collegare"><span class="header-section-number">4.5</span> Da collegare</a></li>
+  <li><a href="#esercizi" id="toc-esercizi" class="nav-link" data-scroll-target="#esercizi"><span class="header-section-number">4.6</span> Esercizi</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-1.html">Logica proposizionale e ragionamento automatico</a></li><li class="breadcrumb-item"><a href="./04-dpll-walksat.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">DPLL e WalkSAT</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-dpll" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">DPLL e WalkSAT</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="in-breve">
+<p><strong>In breve.</strong> Per decidere se un insieme di clausole è soddisfacibile si possono esplorare gli assegnamenti in modo sistematico o cercare un modello in modo locale. <strong>DPLL</strong> esplora con backtracking ma taglia l’albero con tre accorgimenti (terminazione anticipata, simboli puri, clausole unitarie): è <strong>completo</strong>. <strong>WalkSAT</strong> parte da un assegnamento casuale e inverte un simbolo alla volta, alternando passi casuali e greedy: spesso è molto veloce ma <strong>non è completo</strong>, perché si ferma dopo un numero prefissato di passi e non può mai dimostrare che un modello non esiste.</p>
+</div>
+<section id="dal-backtracking-a-dpll" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="dal-backtracking-a-dpll"><span class="header-section-number">4.1</span> Dal backtracking a DPLL</h2>
+<p>La soddisfacibilità si può decidere generando gli assegnamenti come nell’enumerazione dei modelli (<a href="01-logica-kr.html" class="quarto-xref"><span>Capitolo 1</span></a>), ma organizzandoli come un albero: a ogni livello si sceglie il valore di un simbolo. L’algoritmo di Davis, Putnam, Logemann e Loveland (DPLL) aggiunge al semplice backtracking tre migliorie.</p>
+<ol type="1">
+<li><strong>Terminazione anticipata.</strong> Non serve un assegnamento completo per sapere se una clausola è vera: basta un suo letterale vero. Quindi
+<ul>
+<li>se <em>tutte</em> le clausole sono già vere nel modello parziale, si ha successo (i simboli non assegnati possono avere qualunque valore);</li>
+<li>se <em>una</em> clausola ha tutti i letterali falsi, il ramo fallisce subito.</li>
+</ul></li>
+<li><strong>Simbolo puro.</strong> Un simbolo è <em>puro</em> se, nelle clausole non ancora vere, compare sempre con lo stesso segno (sempre positivo o sempre negato). Conviene allora dargli il valore che rende veri quei letterali: non può rendere falsa nessuna clausola, e se l’insieme ha un modello ne ha anche uno con quel valore.</li>
+<li><strong>Clausola unitaria.</strong> Una clausola è <em>unitaria</em> quando tutti i suoi letterali sono falsi tranne uno, che non ha ancora valore. Quel letterale <strong>deve</strong> diventare vero, altrimenti la clausola sarebbe falsa: il valore del simbolo è forzato. Assegnarlo può rendere unitarie altre clausole, in una catena chiamata <strong>propagazione unitaria</strong>.</li>
+</ol>
+<div class="definizione">
+<p><strong>Algoritmo DPLL.</strong> <code>clausole</code> è l’insieme di clausole, <code>simboli</code> i simboli non ancora assegnati, <code>modello</code> l’assegnamento parziale.</p>
+<pre class="text"><code>funzione DPLL(clausole, simboli, modello):
+    se ogni clausola è vera in modello: restituisci vero
+    se qualche clausola è falsa in modello: restituisci falso
+    P, valore ← un simbolo puro (con il suo valore), se c'è
+    se c'è: restituisci DPLL(clausole, simboli − P, modello ∪ {P = valore})
+    P, valore ← il simbolo di una clausola unitaria (con il valore forzato), se c'è
+    se c'è: restituisci DPLL(clausole, simboli − P, modello ∪ {P = valore})
+    P ← il primo dei simboli; resto ← gli altri
+    restituisci DPLL(clausole, resto, modello ∪ {P = vero})
+             oppure DPLL(clausole, resto, modello ∪ {P = falso})</code></pre>
+</div>
+<p>Due dettagli contano negli esercizi:</p>
+<ul>
+<li>la ricerca del simbolo puro si fa sulle clausole <strong>non ancora vere</strong> nel modello corrente: un simbolo può diventare puro dopo qualche assegnamento;</li>
+<li>in questa versione si cerca <strong>prima</strong> il simbolo puro e <strong>poi</strong> la clausola unitaria; solo se non ci sono né l’uno né l’altra si ramifica. Quando si ramifica, si prova prima il valore vero.</li>
+</ul>
+<p>L’esercizio d’esame tipico chiede le <strong>prime chiamate ricorsive</strong> su un insieme di clausole: per ogni chiamata si indica quale regola si applica (puro, unitaria o scelta) e con quale modello parziale si prosegue.</p>
+<section id="un-programma-che-traccia-le-chiamate" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="un-programma-che-traccia-le-chiamate"><span class="header-section-number">4.1.1</span> Un programma che traccia le chiamate</h3>
+<p>Il programma segue esattamente lo pseudocodice, sceglie i simboli in ordine alfabetico e stampa una riga per chiamata, rientrata secondo la profondità.</p>
+<p><strong>File <code>dpll.py</code></strong> · <a href="codice/cap04/dpll.py" download="dpll.py">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""DPLL con traccia delle chiamate ricorsive.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">Segue lo schema classico: (1) se tutte le clausole sono vere nel modello</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">parziale -&gt; successo; se una è falsa -&gt; fallimento; (2) simbolo puro;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">(3) clausola unitaria; (4) altrimenti si ramifica sul primo simbolo</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">(in ordine alfabetico), provando prima vero e poi falso.</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">Clausole in sintassi ASCII, una per argomento:  "A | ~B | C"</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">Uso:  python3 dpll.py "A | B" "~A | C" ...</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> leggi_clausola(testo):</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">frozenset</span>(l.strip() <span class="cf">for</span> l <span class="kw">in</span> testo.split(<span class="st">"|"</span>))</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simbolo(l):</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> l.lstrip(<span class="st">"~"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> valore(l, modello):</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""True/False se il letterale ha valore nel modello parziale, None se no."""</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> simbolo(l)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> s <span class="kw">not</span> <span class="kw">in</span> modello:</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> modello[s] <span class="cf">if</span> <span class="kw">not</span> l.startswith(<span class="st">"~"</span>) <span class="cf">else</span> <span class="kw">not</span> modello[s]</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> valore_clausola(c, modello):</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    vals <span class="op">=</span> [valore(l, modello) <span class="cf">for</span> l <span class="kw">in</span> c]</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="va">True</span> <span class="kw">in</span> vals:</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">all</span>(v <span class="kw">is</span> <span class="va">False</span> <span class="cf">for</span> v <span class="kw">in</span> vals):</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simbolo_puro(simboli, clausole, modello):</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    aperte <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> clausole <span class="cf">if</span> valore_clausola(c, modello) <span class="kw">is</span> <span class="kw">not</span> <span class="va">True</span>]</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> s <span class="kw">in</span> simboli:</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>        pos <span class="op">=</span> <span class="bu">any</span>(s <span class="kw">in</span> c <span class="cf">for</span> c <span class="kw">in</span> aperte)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>        neg <span class="op">=</span> <span class="bu">any</span>(<span class="st">"~"</span> <span class="op">+</span> s <span class="kw">in</span> c <span class="cf">for</span> c <span class="kw">in</span> aperte)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> pos <span class="op">!=</span> neg:</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> s, pos</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span>, <span class="va">None</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clausola_unitaria(clausole, modello):</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> c <span class="kw">in</span> <span class="bu">sorted</span>(clausole, key<span class="op">=</span>scrivi):</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> valore_clausola(c, modello) <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>        libere <span class="op">=</span> [l <span class="cf">for</span> l <span class="kw">in</span> c <span class="cf">if</span> valore(l, modello) <span class="kw">is</span> <span class="va">None</span>]</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(libere) <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>            l <span class="op">=</span> libere[<span class="dv">0</span>]</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> simbolo(l), <span class="kw">not</span> l.startswith(<span class="st">"~"</span>), c</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span>, <span class="va">None</span>, <span class="va">None</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scrivi(c):</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"("</span> <span class="op">+</span> <span class="st">" | "</span>.join(<span class="bu">sorted</span>(c, key<span class="op">=</span><span class="kw">lambda</span> l: (simbolo(l), l))) <span class="op">+</span> <span class="st">")"</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scrivi_modello(m):</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"{"</span> <span class="op">+</span> <span class="st">", "</span>.join(<span class="ss">f"</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">=</span><span class="sc">{</span><span class="st">'V'</span> <span class="cf">if</span> v <span class="cf">else</span> <span class="st">'F'</span><span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> s, v <span class="kw">in</span> m.items()) <span class="op">+</span> <span class="st">"}"</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>chiamate <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dpll(clausole, simboli, modello, livello<span class="op">=</span><span class="dv">0</span>, motivo<span class="op">=</span><span class="st">"chiamata iniziale"</span>):</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> chiamate</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>    chiamate <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> <span class="st">"  "</span> <span class="op">*</span> livello</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>r<span class="sc">}</span><span class="ss">DPLL #</span><span class="sc">{</span>chiamate<span class="sc">}</span><span class="ss"> [</span><span class="sc">{</span>motivo<span class="sc">}</span><span class="ss">] modello </span><span class="sc">{</span>scrivi_modello(modello)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>    vals <span class="op">=</span> [valore_clausola(c, modello) <span class="cf">for</span> c <span class="kw">in</span> clausole]</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">all</span>(v <span class="kw">is</span> <span class="va">True</span> <span class="cf">for</span> v <span class="kw">in</span> vals):</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>r<span class="sc">}</span><span class="ss">  tutte le clausole sono vere: SUCCESSO"</span>)</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> modello</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">any</span>(v <span class="kw">is</span> <span class="va">False</span> <span class="cf">for</span> v <span class="kw">in</span> vals):</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>        falsa <span class="op">=</span> <span class="bu">next</span>(c <span class="cf">for</span> c, v <span class="kw">in</span> <span class="bu">zip</span>(clausole, vals) <span class="cf">if</span> v <span class="kw">is</span> <span class="va">False</span>)</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>r<span class="sc">}</span><span class="ss">  la clausola </span><span class="sc">{</span>scrivi(falsa)<span class="sc">}</span><span class="ss"> è falsa: FALLIMENTO"</span>)</span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>    s, v <span class="op">=</span> simbolo_puro(simboli, clausole, modello)</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> s:</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>        resto <span class="op">=</span> [x <span class="cf">for</span> x <span class="kw">in</span> simboli <span class="cf">if</span> x <span class="op">!=</span> s]</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> dpll(clausole, resto, {<span class="op">**</span>modello, s: v}, livello <span class="op">+</span> <span class="dv">1</span>,</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>                    <span class="ss">f"</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss"> puro, </span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">=</span><span class="sc">{</span><span class="st">'V'</span> <span class="cf">if</span> v <span class="cf">else</span> <span class="st">'F'</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>    s, v, c <span class="op">=</span> clausola_unitaria(clausole, modello)</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> s:</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>        resto <span class="op">=</span> [x <span class="cf">for</span> x <span class="kw">in</span> simboli <span class="cf">if</span> x <span class="op">!=</span> s]</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> dpll(clausole, resto, {<span class="op">**</span>modello, s: v}, livello <span class="op">+</span> <span class="dv">1</span>,</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>                    <span class="ss">f"unitaria </span><span class="sc">{</span>scrivi(c)<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">=</span><span class="sc">{</span><span class="st">'V'</span> <span class="cf">if</span> v <span class="cf">else</span> <span class="st">'F'</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>    s, resto <span class="op">=</span> simboli[<span class="dv">0</span>], simboli[<span class="dv">1</span>:]</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (dpll(clausole, resto, {<span class="op">**</span>modello, s: <span class="va">True</span>}, livello <span class="op">+</span> <span class="dv">1</span>, <span class="ss">f"scelta </span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">=V"</span>)</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>            <span class="kw">or</span> dpll(clausole, resto, {<span class="op">**</span>modello, s: <span class="va">False</span>}, livello <span class="op">+</span> <span class="dv">1</span>, <span class="ss">f"scelta </span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">=F"</span>))</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>    clausole <span class="op">=</span> [leggi_clausola(t) <span class="cf">for</span> t <span class="kw">in</span> sys.argv[<span class="dv">1</span>:]]</span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>    simboli <span class="op">=</span> <span class="bu">sorted</span>({simbolo(l) <span class="cf">for</span> c <span class="kw">in</span> clausole <span class="cf">for</span> l <span class="kw">in</span> c})</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> dpll(clausole, simboli, {})</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Soddisfacibile:"</span> <span class="cf">if</span> m <span class="cf">else</span> <span class="st">"Insoddisfacibile"</span>, scrivi_modello(m) <span class="cf">if</span> m <span class="cf">else</span> <span class="st">""</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: un insieme insoddisfacibile.</strong> Le clausole sono <span class="math display">
+\{P \lor Q,\ \ P \lor \neg Q,\ \ \neg P \lor R,\ \ \neg P \lor \neg R \lor S,\ \ \neg S \lor \neg R\}.
+</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 dpll.py <span class="st">"P | Q"</span> <span class="st">"P | ~Q"</span> <span class="st">"~P | R"</span> <span class="st">"~P | ~R | S"</span> <span class="st">"~S | ~R"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>DPLL #1 [chiamata iniziale] modello {}
+  DPLL #2 [scelta P=V] modello {P=V}
+    DPLL #3 [unitaria (~P | R), R=V] modello {P=V, R=V}
+      DPLL #4 [unitaria (~P | ~R | S), S=V] modello {P=V, R=V, S=V}
+        la clausola (~R | ~S) è falsa: FALLIMENTO
+  DPLL #5 [scelta P=F] modello {P=F}
+    DPLL #6 [R puro, R=F] modello {P=F, R=F}
+      DPLL #7 [unitaria (P | Q), Q=V] modello {P=F, R=F, Q=V}
+        la clausola (P | ~Q) è falsa: FALLIMENTO
+Insoddisfacibile</code></pre>
+<p>Lettura delle chiamate:</p>
+<ol type="1">
+<li>Alla radice nessuna clausola è vera o falsa. Nessun simbolo è puro (<span class="math inline">P</span> compare in entrambi i segni, e così <span class="math inline">Q</span>, <span class="math inline">R</span>, <span class="math inline">S</span>) e nessuna clausola è unitaria (tutte hanno almeno due letterali senza valore): si ramifica su <span class="math inline">P</span>, il primo simbolo, con <span class="math inline">P = V</span>.</li>
+<li>Con <span class="math inline">P = V</span> le prime due clausole sono vere; <span class="math inline">\neg P \lor R</span> ha <span class="math inline">\neg P</span> falso e <span class="math inline">R</span> senza valore: è unitaria e forza <span class="math inline">R = V</span>. (Prima si cercano i simboli puri: nelle clausole rimaste <span class="math inline">R</span> compare sia positivo che negato, <span class="math inline">Q</span> non compare più, <span class="math inline">S</span> compare in entrambi i segni; quindi nessuno è puro.)</li>
+<li>Con <span class="math inline">R = V</span> la clausola <span class="math inline">\neg P \lor \neg R \lor S</span> diventa unitaria e forza <span class="math inline">S = V</span>; allora <span class="math inline">\neg S \lor \neg R</span> è falsa: fallimento.</li>
+<li>Si torna alla radice e si prova <span class="math inline">P = F</span>. Ora le clausole aperte sono le prime due e <span class="math inline">\neg S \lor \neg R</span>, in cui <span class="math inline">R</span> compare solo negato: <span class="math inline">R</span> è puro e diventa falso. Poi <span class="math inline">P \lor Q</span> è unitaria e forza <span class="math inline">Q = V</span>, che rende falsa <span class="math inline">P \lor \neg Q</span>: fallimento anche qui.</li>
+</ol>
+<p>Tutti i rami falliscono, quindi l’insieme è insoddisfacibile. Si noti che bastano 7 chiamate invece dei <span class="math inline">2^4 = 16</span> assegnamenti completi.</p>
+</div>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: un insieme soddisfacibile.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 dpll.py <span class="st">"A | B | ~C"</span> <span class="st">"~A | C"</span> <span class="st">"~B | C"</span> <span class="st">"~C | D"</span> <span class="st">"~D | ~A"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>DPLL #1 [chiamata iniziale] modello {}
+  DPLL #2 [scelta A=V] modello {A=V}
+    DPLL #3 [B puro, B=F] modello {A=V, B=F}
+      DPLL #4 [unitaria (~A | C), C=V] modello {A=V, B=F, C=V}
+        DPLL #5 [unitaria (~A | ~D), D=F] modello {A=V, B=F, C=V, D=F}
+          la clausola (~C | D) è falsa: FALLIMENTO
+  DPLL #6 [scelta A=F] modello {A=F}
+    DPLL #7 [D puro, D=V] modello {A=F, D=V}
+      DPLL #8 [scelta B=V] modello {A=F, D=V, B=V}
+        DPLL #9 [C puro, C=V] modello {A=F, D=V, B=V, C=V}
+          tutte le clausole sono vere: SUCCESSO
+Soddisfacibile: {A=F, D=V, B=V, C=V}</code></pre>
+<p>Nella chiamata 3 il simbolo <span class="math inline">B</span> è puro perché, con <span class="math inline">A = V</span>, l’unica clausola che conteneva <span class="math inline">B</span> positivo (<span class="math inline">A \lor B \lor \neg C</span>) è già vera: rimane solo <span class="math inline">\neg B \lor C</span>. Il successo finale arriva quando tutte le clausole sono vere; un assegnamento che non tocca qualche simbolo è comunque accettabile (qui sono stati assegnati tutti).</p>
+</div>
+</section>
+<section id="completezza-e-costo" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="completezza-e-costo"><span class="header-section-number">4.1.2</span> Completezza e costo</h3>
+<div class="definizione">
+<p><strong>Proprietà.</strong> DPLL termina sempre ed è <strong>corretto e completo</strong>: risponde vero se e solo se l’insieme di clausole è soddisfacibile.</p>
+</div>
+<p>Il motivo è che DPLL esplora, implicitamente, <strong>tutti</strong> gli assegnamenti:</p>
+<ul>
+<li>ogni chiamata assegna un simbolo nuovo, quindi la profondità è al più il numero di simboli e l’algoritmo termina;</li>
+<li>la terminazione anticipata scarta un sottoalbero solo quando una clausola è già falsa, cioè quando nessun completamento può essere un modello;</li>
+<li>la regola del simbolo puro e quella della clausola unitaria scartano un valore solo quando è inutile (puro) o impossibile (unitaria): se esiste un modello, ne esiste uno con il valore scelto.</li>
+</ul>
+<p>Il caso peggiore resta esponenziale (SAT è NP-completo), ma i risolutori moderni derivati da DPLL (apprendimento di clausole dai conflitti, euristiche di scelta del simbolo, riavvii) risolvono istanze enormi. Gli stessi principi sono alla base dei risolutori ASP (1).</p>
+</section>
+</section>
+<section id="walksat-ricerca-locale" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="walksat-ricerca-locale"><span class="header-section-number">4.2</span> WalkSAT: ricerca locale</h2>
+<p>WalkSAT segue una strada diversa: lavora sempre su un assegnamento <strong>completo</strong> e cerca di migliorarlo localmente.</p>
+<div class="definizione">
+<p><strong>Algoritmo WalkSAT.</strong> Parametri: probabilità <span class="math inline">p</span> di un passo casuale (tipicamente <span class="math inline">0{,}5</span>) e numero massimo di passi.</p>
+<pre class="text"><code>funzione WALKSAT(clausole, p, max_passi):
+    modello ← un assegnamento casuale di tutti i simboli
+    ripeti max_passi volte:
+        se modello soddisfa tutte le clausole: restituisci modello
+        C ← una clausola falsa in modello, scelta a caso
+        con probabilità p:
+            inverti il valore di un simbolo di C scelto a caso
+        altrimenti:
+            inverti il simbolo di C che massimizza il numero di clausole vere
+    restituisci fallimento</code></pre>
+</div>
+<p>Invertire un simbolo della clausola falsa la rende sicuramente vera (tutti i suoi letterali erano falsi); può però rendere false altre clausole. Il passo greedy cerca di migliorare il più possibile; il passo casuale serve a uscire dai <strong>minimi locali</strong>, in cui nessuna inversione migliora.</p>
+<p><strong>File <code>walksat.py</code></strong> · <a href="codice/cap04/walksat.py" download="walksat.py">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""WalkSAT con traccia dei passi.</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">A ogni passo: se l'assegnamento soddisfa tutte le clausole si termina;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">altrimenti si sceglie a caso una clausola falsa e, con probabilità p, si</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">inverte un suo simbolo a caso (passo casuale), altrimenti il simbolo che</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">rende vere più clausole (passo greedy).</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">Uso:  python3 walksat.py SEME MAX_PASSI "A | B" "~A | C" ...</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> simbolo(l):</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> l.lstrip(<span class="st">"~"</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> vero(l, m):</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> m[simbolo(l)] <span class="op">!=</span> l.startswith(<span class="st">"~"</span>)</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> soddisfatte(clausole, m):</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(<span class="bu">any</span>(vero(l, m) <span class="cf">for</span> l <span class="kw">in</span> c) <span class="cf">for</span> c <span class="kw">in</span> clausole)</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> walksat(clausole, p<span class="op">=</span><span class="fl">0.5</span>, max_passi<span class="op">=</span><span class="dv">100</span>, seme<span class="op">=</span><span class="dv">0</span>, traccia<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> random.Random(seme)</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    simboli <span class="op">=</span> <span class="bu">sorted</span>({simbolo(l) <span class="cf">for</span> c <span class="kw">in</span> clausole <span class="cf">for</span> l <span class="kw">in</span> c})</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> {s: rng.choice([<span class="va">True</span>, <span class="va">False</span>]) <span class="cf">for</span> s <span class="kw">in</span> simboli}</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> passo <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, max_passi <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>        false <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> clausole <span class="cf">if</span> <span class="kw">not</span> <span class="bu">any</span>(vero(l, m) <span class="cf">for</span> l <span class="kw">in</span> c)]</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> traccia:</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>            stato <span class="op">=</span> <span class="st">" "</span>.join(<span class="ss">f"</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">=</span><span class="sc">{</span><span class="st">'V'</span> <span class="cf">if</span> m[s] <span class="cf">else</span> <span class="st">'F'</span><span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> s <span class="kw">in</span> simboli)</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"passo </span><span class="sc">{</span>passo<span class="sc">:2}</span><span class="ss">: </span><span class="sc">{</span>stato<span class="sc">}</span><span class="ss">   clausole false: </span><span class="sc">{</span><span class="bu">len</span>(false)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> false:</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> m</span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>        c <span class="op">=</span> rng.choice(false)</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> rng.random() <span class="op">&lt;</span> p:</span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>            s <span class="op">=</span> simbolo(rng.choice(<span class="bu">sorted</span>(c)))</span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>            tipo <span class="op">=</span> <span class="st">"casuale"</span></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>            <span class="kw">def</span> guadagno(s):</span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>                m[s] <span class="op">=</span> <span class="kw">not</span> m[s]</span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>                k <span class="op">=</span> soddisfatte(clausole, m)</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>                m[s] <span class="op">=</span> <span class="kw">not</span> m[s]</span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> k</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>            s <span class="op">=</span> <span class="bu">max</span>(<span class="bu">sorted</span>(simbolo(l) <span class="cf">for</span> l <span class="kw">in</span> c), key<span class="op">=</span>guadagno)</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>            tipo <span class="op">=</span> <span class="st">"greedy"</span></span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> traccia:</span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"          clausola falsa scelta (</span><span class="sc">{</span><span class="st">' | '</span><span class="sc">.</span>join(<span class="bu">sorted</span>(c))<span class="sc">}</span><span class="ss">): inverto </span><span class="sc">{</span>s<span class="sc">}</span><span class="ss"> [</span><span class="sc">{</span>tipo<span class="sc">}</span><span class="ss">]"</span>)</span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>        m[s] <span class="op">=</span> <span class="kw">not</span> m[s]</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(sys.argv) <span class="op">&lt;</span> <span class="dv">4</span>:</span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(__doc__)</span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>        sys.exit(<span class="dv">1</span>)</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>    seme, max_passi <span class="op">=</span> <span class="bu">int</span>(sys.argv[<span class="dv">1</span>]), <span class="bu">int</span>(sys.argv[<span class="dv">2</span>])</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>    clausole <span class="op">=</span> [<span class="bu">frozenset</span>(l.strip() <span class="cf">for</span> l <span class="kw">in</span> t.split(<span class="st">"|"</span>)) <span class="cf">for</span> t <span class="kw">in</span> sys.argv[<span class="dv">3</span>:]]</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> walksat(clausole, max_passi<span class="op">=</span>max_passi, seme<span class="op">=</span>seme)</span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> m:</span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Modello trovato:"</span>, <span class="st">" "</span>.join(<span class="ss">f"</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">=</span><span class="sc">{</span><span class="st">'V'</span> <span class="cf">if</span> v <span class="cf">else</span> <span class="st">'F'</span><span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> s, v <span class="kw">in</span> <span class="bu">sorted</span>(m.items())))</span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Nessun modello trovato entro"</span>, max_passi, <span class="st">"passi (non significa che non esista!)"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Su un insieme soddisfacibile WalkSAT trova spesso un modello in pochi passi (qui è lo stesso trovato da DPLL, ma in generale può essere un altro, e cambia con il seme casuale):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 walksat.py 3 20 <span class="st">"A | B | ~C"</span> <span class="st">"~A | C"</span> <span class="st">"~B | C"</span> <span class="st">"~C | D"</span> <span class="st">"~D | ~A"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>passo  1: A=V B=V C=F D=F   clausole false: 2
+          clausola falsa scelta (C | ~A): inverto A [greedy]
+passo  2: A=F B=V C=F D=F   clausole false: 1
+          clausola falsa scelta (C | ~B): inverto C [casuale]
+passo  3: A=F B=V C=V D=F   clausole false: 1
+          clausola falsa scelta (D | ~C): inverto D [greedy]
+passo  4: A=F B=V C=V D=V   clausole false: 0
+Modello trovato: A=F B=V C=V D=V</code></pre>
+<p>Su un insieme insoddisfacibile, invece, continua a “girare” finché esaurisce i passi (qui solo 10, per brevità):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 walksat.py 7 10 <span class="st">"A | B"</span> <span class="st">"~A | B"</span> <span class="st">"A | ~B"</span> <span class="st">"~A | ~B"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>passo  1: A=F B=V   clausole false: 1
+          clausola falsa scelta (A | ~B): inverto A [greedy]
+passo  2: A=V B=V   clausole false: 1
+          clausola falsa scelta (~A | ~B): inverto A [greedy]
+passo  3: A=F B=V   clausole false: 1
+          clausola falsa scelta (A | ~B): inverto A [casuale]
+passo  4: A=V B=V   clausole false: 1
+          clausola falsa scelta (~A | ~B): inverto B [casuale]
+passo  5: A=V B=F   clausole false: 1
+          clausola falsa scelta (B | ~A): inverto B [casuale]
+passo  6: A=V B=V   clausole false: 1
+          clausola falsa scelta (~A | ~B): inverto A [casuale]
+passo  7: A=F B=V   clausole false: 1
+          clausola falsa scelta (A | ~B): inverto A [greedy]
+passo  8: A=V B=V   clausole false: 1
+          clausola falsa scelta (~A | ~B): inverto A [greedy]
+passo  9: A=F B=V   clausole false: 1
+          clausola falsa scelta (A | ~B): inverto A [casuale]
+passo 10: A=V B=V   clausole false: 1
+          clausola falsa scelta (~A | ~B): inverto A [greedy]
+Nessun modello trovato entro 10 passi (non significa che non esista!)</code></pre>
+<section id="perché-walksat-non-è-completo" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="perché-walksat-non-è-completo"><span class="header-section-number">4.2.1</span> Perché WalkSAT non è completo</h3>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Domanda d’esame ricorrente: WalkSAT garantisce di trovare un modello, se esiste?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>No.</strong> WalkSAT esegue un numero prefissato di passi, ciascuno dei quali esamina un solo assegnamento; se non trova un modello entro quel limite restituisce fallimento, anche se un modello esiste. Il fallimento quindi non permette di concludere che l’insieme è insoddisfacibile: WalkSAT <strong>non può dimostrare l’insoddisfacibilità</strong> (e quindi non può dimostrare una conseguenza logica per refutazione). Inoltre le sue scelte sono casuali: nulla garantisce che esplori tutti gli assegnamenti.</p>
+<p><strong>DPLL invece è completo</strong>: esplora sistematicamente lo spazio degli assegnamenti, tagliando solo parti che non possono contenere modelli.</p>
+<p>WalkSAT resta utile perché in pratica, sulle istanze soddisfacibili, trova spesso un modello molto rapidamente, e perché permette di dare una risposta entro un tempo fissato, quando un algoritmo completo potrebbe richiedere tempo esponenziale.</p>
+</div>
+</div>
+<p>Se si lasciasse <span class="math inline">\text{max\_passi} = \infty</span> e l’insieme fosse soddisfacibile, WalkSAT troverebbe un modello con probabilità 1 (grazie ai passi casuali), ma su un insieme insoddisfacibile non terminerebbe mai.</p>
+</section>
+</section>
+<section id="la-transizione-di-fase" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="la-transizione-di-fase"><span class="header-section-number">4.3</span> La transizione di fase</h2>
+<p>Quanto sono difficili, in media, le istanze di SAT? Si generano formule casuali in 3-CNF (clausole di 3 letterali su simboli scelti a caso) con <span class="math inline">n</span> simboli e <span class="math inline">m</span> clausole, e si osserva come cambiano la probabilità che siano soddisfacibili e il lavoro richiesto a un DPLL al variare del rapporto <span class="math inline">m/n</span>.</p>
+<div id="cell-fig-fase" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div id="fig-fase" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="04-dpll-walksat_files/figure-html/fig-fase-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;4.1: 3-SAT casuale: probabilità di soddisfacibilità (sopra) e numero medio di chiamate di DPLL (sotto) al variare del rapporto clausole/simboli, per 20 e 40 simboli. Ogni punto è la media su 50 formule."><img src="04-dpll-walksat_files/figure-html/fig-fase-output-1.png" width="662" height="528" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.1: 3-SAT casuale: probabilità di soddisfacibilità (sopra) e numero medio di chiamate di DPLL (sotto) al variare del rapporto clausole/simboli, per 20 e 40 simboli. Ogni punto è la media su 50 formule.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Il grafico mostra il fenomeno:</p>
+<ul>
+<li>con <strong>poche clausole</strong> (<span class="math inline">m/n</span> piccolo) quasi tutte le formule sono soddisfacibili e sono facili: c’è un modello “dappertutto”;</li>
+<li>con <strong>molte clausole</strong> quasi tutte sono insoddisfacibili, e anche questo emerge presto perché i conflitti arrivano subito;</li>
+<li>intorno a <span class="math inline">m/n \approx 4{,}26</span> (linea tratteggiata) la probabilità crolla da 1 a 0, e lì si concentrano le istanze <strong>più difficili</strong>. Più cresce <span class="math inline">n</span>, più la caduta è ripida.</li>
+</ul>
+<p>Il programma usato per il grafico è <a href="codice/cap04/fase.py" download="fase.py">fase.py</a>; contiene un DPLL essenziale (solo propagazione unitaria e scelta) scritto per essere veloce.</p>
+</section>
+<section id="punti-chiave" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="punti-chiave"><span class="header-section-number">4.4</span> Punti chiave</h2>
+<ul>
+<li>DPLL = backtracking + terminazione anticipata + simbolo puro + clausola unitaria; ordine dei controlli: tutte vere / una falsa / puro / unitaria / scelta (prima vero, poi falso).</li>
+<li>Simbolo puro: compare con un solo segno <strong>nelle clausole non ancora vere</strong>. Clausola unitaria: un solo letterale senza valore, gli altri falsi; quel letterale diventa vero.</li>
+<li>DPLL è corretto e <strong>completo</strong>; nel caso peggiore è esponenziale.</li>
+<li>WalkSAT: ricerca locale, passi casuali con probabilità <span class="math inline">p</span> e greedy altrimenti; <strong>non è completo</strong> e non può dimostrare l’insoddisfacibilità.</li>
+<li>Le istanze casuali di 3-SAT più difficili stanno vicino a <span class="math inline">m/n \approx
+4{,}26</span>.</li>
+</ul>
+</section>
+<section id="da-collegare" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="da-collegare"><span class="header-section-number">4.5</span> Da collegare</h2>
+<ul>
+<li>Insoddisfacibilità e conseguenza logica: <a href="02-risoluzione.html" class="quarto-xref"><span>Capitolo 2</span></a>.</li>
+<li>I risolutori ASP e l’analogia con DPLL (approssimazioni e propagazione):
+<ol class="example" type="1">
+<li></li>
+</ol></li>
+<li>La codifica di problemi di pianificazione in SAT: <a href="25-planning.html" class="quarto-xref"><span>Capitolo 25</span></a>.</li>
+<li>Esercizi della tipologia T2: appendice <a href="a-esercizi-esame.html" class="quarto-xref"><span>Appendice A</span></a>.</li>
+</ul>
+</section>
+<section id="esercizi" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="esercizi"><span class="header-section-number">4.6</span> Esercizi</h2>
+<p><strong>Esercizio 4.1 (tipo esame).</strong> Che cos’è una clausola unitaria? Come si procede in DPLL quando se ne trova una? E che cos’è un simbolo puro?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Una clausola è unitaria, rispetto al modello parziale corrente, se tutti i suoi letterali sono falsi tranne uno che non ha ancora un valore (nel caso più semplice è una clausola con un solo letterale). Quel letterale deve essere reso vero, perché è l’unico modo di soddisfare la clausola: DPLL assegna al simbolo il valore corrispondente (vero se il letterale è positivo, falso se è negato) <strong>senza ramificare</strong>, cioè con una sola chiamata ricorsiva. Un simbolo è puro se nelle clausole non ancora vere compare sempre con lo stesso segno: DPLL gli assegna il valore che rende veri quei letterali, anche qui con una sola chiamata.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 4.2 (tipo esame).</strong> Indicate le prime chiamate ricorsive di DPLL sull’insieme di clausole <span class="math display">
+\{A \lor B,\ \ \neg A \lor B,\ \ \neg B \lor C,\ \ \neg C \lor \neg A,\ \ D \lor \neg B\}
+</span> (simboli in ordine alfabetico, prima il valore vero).</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 dpll.py <span class="st">"A | B"</span> <span class="st">"~A | B"</span> <span class="st">"~B | C"</span> <span class="st">"~C | ~A"</span> <span class="st">"D | ~B"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>DPLL #1 [chiamata iniziale] modello {}
+  DPLL #2 [D puro, D=V] modello {D=V}
+    DPLL #3 [scelta A=V] modello {D=V, A=V}
+      DPLL #4 [unitaria (~A | B), B=V] modello {D=V, A=V, B=V}
+        DPLL #5 [unitaria (~A | ~C), C=F] modello {D=V, A=V, B=V, C=F}
+          la clausola (~B | C) è falsa: FALLIMENTO
+    DPLL #6 [scelta A=F] modello {D=V, A=F}
+      DPLL #7 [C puro, C=V] modello {D=V, A=F, C=V}
+        DPLL #8 [B puro, B=V] modello {D=V, A=F, C=V, B=V}
+          tutte le clausole sono vere: SUCCESSO
+Soddisfacibile: {D=V, A=F, C=V, B=V}</code></pre>
+<ol type="1">
+<li>Alla radice <span class="math inline">D</span> è puro (compare solo positivo): <span class="math inline">D = V</span>; diventa vera l’ultima clausola.</li>
+<li>Non ci sono altri simboli puri (<span class="math inline">A</span>, <span class="math inline">B</span> e <span class="math inline">C</span> compaiono con entrambi i segni) né clausole unitarie: si sceglie <span class="math inline">A = V</span>.</li>
+<li><span class="math inline">A = V</span> rende unitaria <span class="math inline">\neg A \lor B</span> (si poteva scegliere anche <span class="math inline">\neg C \lor \neg A</span>; il programma prende la prima in ordine): <span class="math inline">B = V</span>.</li>
+<li>Ora <span class="math inline">\neg C \lor \neg A</span> è unitaria: <span class="math inline">C = F</span>. Allora <span class="math inline">\neg B \lor C</span> è falsa: fallimento.</li>
+<li>Si torna a <span class="math inline">A = F</span>. Le clausole non ancora vere sono <span class="math inline">A \lor B</span> e <span class="math inline">\neg B \lor C</span>; <span class="math inline">C</span> compare solo positivo ed è puro, quindi <span class="math inline">C = V</span> (anche <span class="math inline">A \lor B</span> sarebbe unitaria, ma i simboli puri si cercano prima). Resta aperta solo <span class="math inline">A \lor B</span>, dove <span class="math inline">B</span> è puro: <span class="math inline">B = V</span>, e tutte le clausole sono vere.</li>
+</ol>
+<p>Modello: <span class="math inline">A = F</span>, <span class="math inline">B = V</span>, <span class="math inline">C = V</span>, <span class="math inline">D = V</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 4.3 (tipo esame).</strong> Se una formula proposizionale è soddisfacibile, WalkSAT ne trova sicuramente un modello? E DPLL? Motivate la risposta.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>WalkSAT <strong>no</strong>: è un algoritmo di ricerca locale che esegue un numero massimo prefissato di passi; a ogni passo considera un solo assegnamento completo e ne inverte un simbolo, con scelte in parte casuali. Se il limite si esaurisce senza trovare un modello restituisce fallimento, e questo può accadere anche se un modello esiste. Per lo stesso motivo un fallimento di WalkSAT non dimostra l’insoddisfacibilità.</p>
+<p>DPLL <strong>sì</strong>: esplora in modo sistematico (con backtracking) lo spazio degli assegnamenti e ne scarta una parte solo quando è sicuro che non contiene modelli (clausola già falsa) oppure che basta considerare l’altra parte (simbolo puro, clausola unitaria). Termina sempre, e risponde “non soddisfacibile” solo dopo aver escluso tutti gli assegnamenti.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 4.4.</strong> Dimostrate che, se un insieme di clausole <span class="math inline">S</span> è soddisfacibile e <span class="math inline">P</span> è un simbolo puro che compare solo positivo, allora <span class="math inline">S</span> ha un modello con <span class="math inline">P</span> vero.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Sia <span class="math inline">m</span> un modello di <span class="math inline">S</span>. Se in <span class="math inline">m</span> il simbolo <span class="math inline">P</span> è vero abbiamo finito. Altrimenti sia <span class="math inline">m'</span> uguale a <span class="math inline">m</span> tranne che <span class="math inline">P</span> è vero. Le clausole che non contengono <span class="math inline">P</span> hanno lo stesso valore in <span class="math inline">m</span> e <span class="math inline">m'</span>, e sono vere. Le clausole che contengono <span class="math inline">P</span> lo contengono positivo (è puro), quindi in <span class="math inline">m'</span> sono vere grazie a <span class="math inline">P</span>. Dunque <span class="math inline">m'</span> è un modello di <span class="math inline">S</span> con <span class="math inline">P</span> vero. Nel DPLL l’argomento vale per le clausole non ancora vere, dato che quelle già vere restano vere qualunque valore si dia a <span class="math inline">P</span>.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+<nav class="page-navigation" aria-label="Pagina">
+  <div class="nav-page nav-page-previous">
+      <a href="./03-chaining.html" class="pagination-link" aria-label="Clausole definite: forward e backward chaining">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Clausole definite: forward e backward chaining</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./parte-2.html" class="pagination-link" aria-label="Programmazione logica">
+        <span class="nav-page-text">Programmazione logica</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Massimo Varesio</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer"> <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;"> </a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Rilasciato sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

@@ -1,0 +1,6 @@
+# Esercizio 21.2: Leo è avvocato e musicista.
+leo -> avvocato
+leo -> musicista
+avvocato -> veste_formale
+musicista -/-> veste_formale
+musicista -> nottambulo

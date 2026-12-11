@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; Modelli stabili – Rappresentazione della conoscenza e logica computazionale</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./14-clingo.html" rel="next">
+<link href="./12-problem-solving.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-04159d4bf4c0f2b912aeebe66be1be44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Rappresentazione della conoscenza e logica computazionale</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../../index.html"> 
+<span class="menu-text">← Digital garden</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./../../public/pkb/informatica-ia/index.html"> 
+<span class="menu-text">Informatica e IA</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra degli strumenti">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-4.html">Answer Set Programming</a></li><li class="breadcrumb-item"><a href="./13-modelli-stabili.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Modelli stabili</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benvenuti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Logica proposizionale e ragionamento automatico</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logica proposizionale e ragionamento automatico">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-logica-kr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Logica e rappresentazione della conoscenza</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-risoluzione.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Soddisfacibilità e risoluzione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-chaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Clausole definite: forward e backward chaining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-dpll-walksat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">DPLL e WalkSAT</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Programmazione logica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-fol.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Logica del primo ordine: l’essenziale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-sld.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Risoluzione SLD e unificazione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-prolog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Prolog: interpretazione procedurale e liste</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-naf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Negazione per fallimento, taglio e metaprogrammazione</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Programmazione logica a vincoli</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica a vincoli">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-vincoli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Vincoli e risolutori</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-clp-programmi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Programmi logici con vincoli</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-clp-modelli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modellare con CLP(R) e CLP(FD)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Answer Set Programming</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Attiva/disattiva sezione: Answer Set Programming">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-problem-solving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Problem solving dichiarativo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-modelli-stabili.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Modelli stabili</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-clingo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Il linguaggio di clingo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-modellare-asp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Modellare in ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-grounding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dal grounding alla soluzione; Constraint ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-datalog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Knowledge graph, Datalog e applicazioni</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Logiche descrittive e ontologie</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logiche descrittive e ontologie">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-alc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">La logica descrittiva ALC</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-alc-esercizi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Ragionare in ALC: esercizi tipo esame</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-dl-espressive.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">DL espressive, OWL ed EL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Ragionamento non monotono</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Attiva/disattiva sezione: Ragionamento non monotono">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-ereditarieta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Ereditarietà con eccezioni</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-default.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Logica dei default</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-tipicita.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Tipicità nelle logiche descrittive</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Azioni, tempo e verifica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Attiva/disattiva sezione: Azioni, tempo e verifica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-situazioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Situation calculus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-planning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Pianificazione classica e SATPlan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-modali.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Logiche modali</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-ltl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Logica temporale lineare e model checking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendici</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a-esercizi-esame.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Esercizi d’esame per tipologia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./b-ripasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Domande di ripasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./c-glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossario</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./d-strumenti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Strumenti: clingo, clingcon, SWI-Prolog e i programmi del libro</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questo capitolo</h2>
+   
+  <ul>
+  <li><a href="#programmi-positivi-e-loro-modello-minimo" id="toc-programmi-positivi-e-loro-modello-minimo" class="nav-link active" data-scroll-target="#programmi-positivi-e-loro-modello-minimo"><span class="header-section-number">13.1</span> Programmi positivi e loro modello minimo</a></li>
+  <li><a href="#il-ridotto-e-la-definizione-di-modello-stabile" id="toc-il-ridotto-e-la-definizione-di-modello-stabile" class="nav-link" data-scroll-target="#il-ridotto-e-la-definizione-di-modello-stabile"><span class="header-section-number">13.2</span> Il ridotto e la definizione di modello stabile</a>
+  <ul class="collapse">
+  <li><a href="#calcolare-i-modelli-stabili-a-mano" id="toc-calcolare-i-modelli-stabili-a-mano" class="nav-link" data-scroll-target="#calcolare-i-modelli-stabili-a-mano"><span class="header-section-number">13.2.1</span> Calcolare i modelli stabili a mano</a></li>
+  <li><a href="#proprietà" id="toc-proprietà" class="nav-link" data-scroll-target="#proprietà"><span class="header-section-number">13.2.2</span> Proprietà</a></li>
+  </ul></li>
+  <li><a href="#negazione-per-default" id="toc-negazione-per-default" class="nav-link" data-scroll-target="#negazione-per-default"><span class="header-section-number">13.3</span> Negazione per default</a>
+  <ul class="collapse">
+  <li><a href="#default-in-conflitto" id="toc-default-in-conflitto" class="nav-link" data-scroll-target="#default-in-conflitto"><span class="header-section-number">13.3.1</span> Default in conflitto</a></li>
+  </ul></li>
+  <li><a href="#vincoli-dintegrità" id="toc-vincoli-dintegrità" class="nav-link" data-scroll-target="#vincoli-dintegrità"><span class="header-section-number">13.4</span> Vincoli d’integrità</a></li>
+  <li><a href="#regole-di-scelta" id="toc-regole-di-scelta" class="nav-link" data-scroll-target="#regole-di-scelta"><span class="header-section-number">13.5</span> Regole di scelta</a></li>
+  <li><a href="#variabili-e-grounding" id="toc-variabili-e-grounding" class="nav-link" data-scroll-target="#variabili-e-grounding"><span class="header-section-number">13.6</span> Variabili e grounding</a></li>
+  <li><a href="#punti-chiave" id="toc-punti-chiave" class="nav-link" data-scroll-target="#punti-chiave"><span class="header-section-number">13.7</span> Punti chiave</a></li>
+  <li><a href="#da-collegare" id="toc-da-collegare" class="nav-link" data-scroll-target="#da-collegare"><span class="header-section-number">13.8</span> Da collegare</a></li>
+  <li><a href="#esercizi" id="toc-esercizi" class="nav-link" data-scroll-target="#esercizi"><span class="header-section-number">13.9</span> Esercizi</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-4.html">Answer Set Programming</a></li><li class="breadcrumb-item"><a href="./13-modelli-stabili.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Modelli stabili</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-modelli-stabili" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Modelli stabili</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="in-breve">
+<p><strong>In breve.</strong> Un programma <strong>positivo</strong> (senza negazione) ha un unico modello minimo, <span class="math inline">Cn(P)</span>, ottenuto applicando le regole fino al punto fisso. Con la negazione per default <code>not</code> si procede per tentativi: si <strong>ipotizza</strong> un insieme di atomi <span class="math inline">X</span>, si calcola il <strong>ridotto</strong> <span class="math inline">P^X</span> (cancellando le regole bloccate da <span class="math inline">X</span> e togliendo i <code>not</code> dalle altre) e si controlla se <span class="math inline">Cn(P^X) = X</span>. Gli insiemi che superano il controllo sono i <strong>modelli stabili</strong> (<em>answer set</em>): un programma può averne zero, uno o molti. Vincoli d’integrità e regole di scelta servono a eliminare e a generare modelli.</p>
+</div>
+<section id="programmi-positivi-e-loro-modello-minimo" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="programmi-positivi-e-loro-modello-minimo"><span class="header-section-number">13.1</span> Programmi positivi e loro modello minimo</h2>
+<p>Un <strong>programma normale</strong> è un insieme di regole <span class="math display">
+a \leftarrow b_1, \dots, b_m, \mathit{not}\ c_1, \dots, \mathit{not}\ c_n
+</span> con <span class="math inline">a, b_i, c_j</span> atomi; in clingo si scrive <code>a :- b1, ..., bm, not c1, ..., not cn.</code> Se <span class="math inline">n = 0</span> per tutte le regole il programma è <strong>positivo</strong> (sono le clausole definite del <a href="03-chaining.html" class="quarto-xref"><span>Capitolo 3</span></a>).</p>
+<div class="definizione">
+<p><strong>Definizione.</strong> Un insieme di atomi <span class="math inline">X</span> è <strong>chiuso</strong> rispetto a un programma positivo <span class="math inline">P</span> se, per ogni regola, quando il corpo è contenuto in <span class="math inline">X</span> anche la testa sta in <span class="math inline">X</span> (cioè <span class="math inline">X</span> è un modello di <span class="math inline">P</span>). Il più piccolo insieme chiuso si indica con <span class="math inline">Cn(P)</span>: è il <strong>modello minimo</strong> di <span class="math inline">P</span> e, per un programma positivo, il suo unico <strong>modello stabile</strong>.</p>
+</div>
+<p><span class="math inline">Cn(P)</span> si calcola con l’<strong>operatore di conseguenza immediata</strong> <span class="math display">
+T_P(X) = \{\, a \mid a \leftarrow b_1, \dots, b_m \in P,\ \{b_1, \dots, b_m\} \subseteq X \,\}
+</span> partendo dall’insieme vuoto: <span class="math inline">\emptyset \subseteq T_P(\emptyset) \subseteq
+T_P(T_P(\emptyset)) \subseteq \dots</span> fino al punto fisso. È esattamente il forward chaining nella variante che deriva tutto (<a href="03-chaining.html" class="quarto-xref"><span>Capitolo 3</span></a>).</p>
+<div class="esempio-svolto">
+<p><strong>Esempio.</strong> <span class="math inline">P = \{a \leftarrow;\ b \leftarrow a;\ c \leftarrow b, d;\ d
+\leftarrow e\}</span>. <span class="math inline">T_P(\emptyset) = \{a\}</span>, <span class="math inline">T_P(\{a\}) = \{a, b\}</span>, <span class="math inline">T_P(\{a, b\}) = \{a, b\}</span>: punto fisso. <span class="math inline">Cn(P) = \{a, b\}</span>: <span class="math inline">c</span> e <span class="math inline">d</span> non si possono derivare.</p>
+</div>
+</section>
+<section id="il-ridotto-e-la-definizione-di-modello-stabile" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="il-ridotto-e-la-definizione-di-modello-stabile"><span class="header-section-number">13.2</span> Il ridotto e la definizione di modello stabile</h2>
+<p>Con la negazione il punto fisso non funziona più direttamente: per applicare <code>a :- not b</code> bisogna sapere se <span class="math inline">b</span> sarà vero, e questo può dipendere da regole che si applicano dopo. L’idea dei modelli stabili è di <strong>indovinare</strong> la risposta e poi verificarla.</p>
+<div class="definizione">
+<p><strong>Definizione (ridotto, modello stabile).</strong> Sia <span class="math inline">P</span> un programma normale (senza variabili) e <span class="math inline">X</span> un insieme di atomi. Il <strong>ridotto</strong> <span class="math inline">P^X</span> si ottiene da <span class="math inline">P</span>:</p>
+<ol type="1">
+<li>cancellando ogni regola che contiene nel corpo un <span class="math inline">\mathit{not}\ c</span> con <span class="math inline">c \in X</span> (la regola è <em>bloccata</em>: <span class="math inline">X</span> dice che <span class="math inline">c</span> è vero);</li>
+<li>togliendo tutti i letterali <span class="math inline">\mathit{not}\ c</span> dalle regole rimaste (per esse <span class="math inline">c \notin X</span>, quindi <span class="math inline">\mathit{not}\ c</span> è considerato vero).</li>
+</ol>
+<p><span class="math inline">P^X</span> è un programma positivo. <span class="math inline">X</span> è un <strong>modello stabile</strong> di <span class="math inline">P</span> se <span class="math display">
+Cn(P^X) = X .
+</span></p>
+</div>
+<p>Il controllo dice che <span class="math inline">X</span> è <em>esattamente</em> ciò che si può derivare dal programma, una volta che le ipotesi negative fatte da <span class="math inline">X</span> sono fissate: nessun atomo di <span class="math inline">X</span> è “inventato” (senza una regola che lo giustifichi) e nessun atomo derivabile manca.</p>
+<section id="calcolare-i-modelli-stabili-a-mano" class="level3" data-number="13.2.1">
+<h3 data-number="13.2.1" class="anchored" data-anchor-id="calcolare-i-modelli-stabili-a-mano"><span class="header-section-number">13.2.1</span> Calcolare i modelli stabili a mano</h3>
+<p>Per programmi piccoli si provano tutti i candidati <span class="math inline">X</span>, oppure (più furbo) solo quelli che contengono i fatti e atomi che compaiono in testa a qualche regola. Il programma seguente lo fa in modo sistematico e stampa la tabella <span class="math inline">X</span> / <span class="math inline">P^X</span> / <span class="math inline">Cn(P^X)</span> che si usa negli esercizi.</p>
+<p><strong>File <code>stabili.py</code></strong> · <a href="codice/cap13/stabili.py" download="stabili.py">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Modelli stabili di un programma normale proposizionale, per definizione.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">Per ogni insieme candidato X di atomi:</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">  1. si calcola il ridotto P^X: si cancellano le regole con un "not a"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">     tale che a sta in X, e si tolgono i "not" rimasti dalle altre;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  2. si calcola Cn(P^X), il modello minimo del ridotto (punto fisso di T_P);</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  3. X è stabile se Cn(P^X) = X.</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">Sintassi delle regole (una per argomento):</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">    "a :- b, not c"     "a"  (fatto)     ":- a, b"  (vincolo)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">Uso:  python3 stabili.py [--traccia] "regola1" "regola2" ...</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> itertools</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> leggi(testo):</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    testo <span class="op">=</span> testo.strip().rstrip(<span class="st">"."</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">":-"</span> <span class="kw">in</span> testo:</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        testa, corpo <span class="op">=</span> testo.split(<span class="st">":-"</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        letterali <span class="op">=</span> [l.strip() <span class="cf">for</span> l <span class="kw">in</span> corpo.split(<span class="st">","</span>) <span class="cf">if</span> l.strip()]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        testa, letterali <span class="op">=</span> testo, []</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    testa <span class="op">=</span> testa.strip() <span class="kw">or</span> <span class="va">None</span>            <span class="co"># None: vincolo d'integrità</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    pos <span class="op">=</span> [l <span class="cf">for</span> l <span class="kw">in</span> letterali <span class="cf">if</span> <span class="kw">not</span> l.startswith(<span class="st">"not "</span>)]</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    neg <span class="op">=</span> [l[<span class="dv">4</span>:].strip() <span class="cf">for</span> l <span class="kw">in</span> letterali <span class="cf">if</span> l.startswith(<span class="st">"not "</span>)]</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> testa, pos, neg</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scrivi(r):</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    testa, pos, neg <span class="op">=</span> r</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    corpo <span class="op">=</span> <span class="st">", "</span>.join(pos <span class="op">+</span> [<span class="st">"not "</span> <span class="op">+</span> n <span class="cf">for</span> n <span class="kw">in</span> neg])</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> corpo:</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>testa<span class="sc">}</span><span class="ss">."</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>testa <span class="kw">or</span> <span class="st">''</span><span class="sc">}</span><span class="ss"> :- </span><span class="sc">{</span>corpo<span class="sc">}</span><span class="ss">."</span>.lstrip()</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ridotto(regole, X):</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [(t, p, []) <span class="cf">for</span> t, p, n <span class="kw">in</span> regole <span class="cf">if</span> <span class="kw">not</span> <span class="bu">any</span>(a <span class="kw">in</span> X <span class="cf">for</span> a <span class="kw">in</span> n)]</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cn(definite):</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Modello minimo di un programma definito (senza vincoli)."""</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>        nuovi <span class="op">=</span> {t <span class="cf">for</span> t, p, _ <span class="kw">in</span> definite <span class="cf">if</span> t <span class="kw">and</span> <span class="bu">all</span>(a <span class="kw">in</span> m <span class="cf">for</span> a <span class="kw">in</span> p)} <span class="op">-</span> m</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> nuovi:</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> m</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>        m <span class="op">|=</span> nuovi</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stabili(regole, traccia<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    atomi <span class="op">=</span> <span class="bu">sorted</span>({t <span class="cf">for</span> t, _, _ <span class="kw">in</span> regole <span class="cf">if</span> t} <span class="op">|</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>                   {a <span class="cf">for</span> _, p, n <span class="kw">in</span> regole <span class="cf">for</span> a <span class="kw">in</span> p <span class="op">+</span> n})</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    risultati <span class="op">=</span> []</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(atomi) <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> X <span class="kw">in</span> itertools.combinations(atomi, k):</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>            X <span class="op">=</span> <span class="bu">set</span>(X)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>            pr <span class="op">=</span> ridotto(regole, X)</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>            c <span class="op">=</span> cn(pr)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>            <span class="co"># un vincolo :- corpo è violato se il corpo è vero in X</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>            violato <span class="op">=</span> <span class="bu">any</span>(t <span class="kw">is</span> <span class="va">None</span> <span class="kw">and</span> <span class="bu">all</span>(a <span class="kw">in</span> X <span class="cf">for</span> a <span class="kw">in</span> p) <span class="kw">and</span> <span class="kw">not</span> <span class="bu">any</span>(a <span class="kw">in</span> X <span class="cf">for</span> a <span class="kw">in</span> n)</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>                          <span class="cf">for</span> t, p, n <span class="kw">in</span> regole)</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>            ok <span class="op">=</span> c <span class="op">==</span> X <span class="kw">and</span> <span class="kw">not</span> violato</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> traccia:</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>                rid <span class="op">=</span> <span class="st">" "</span>.join(scrivi(r) <span class="cf">for</span> r <span class="kw">in</span> pr <span class="cf">if</span> r[<span class="dv">0</span>]) <span class="kw">or</span> <span class="st">"(vuoto)"</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>                nota <span class="op">=</span> <span class="st">"STABILE"</span> <span class="cf">if</span> ok <span class="cf">else</span> (<span class="st">"vincolo violato"</span> <span class="cf">if</span> c <span class="op">==</span> X <span class="cf">else</span> <span class="st">"no"</span>)</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>                <span class="bu">print</span>(<span class="ss">f"X = </span><span class="sc">{</span>fmt(X)<span class="sc">:&lt;16}</span><span class="ss"> P^X: </span><span class="sc">{</span>rid<span class="sc">:&lt;40}</span><span class="ss"> Cn = </span><span class="sc">{</span>fmt(c)<span class="sc">:&lt;16}</span><span class="ss"> </span><span class="sc">{</span>nota<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> ok:</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>                risultati.append(X)</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> risultati</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fmt(s):</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"{"</span> <span class="op">+</span> <span class="st">", "</span>.join(<span class="bu">sorted</span>(s)) <span class="op">+</span> <span class="st">"}"</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>    args <span class="op">=</span> sys.argv[<span class="dv">1</span>:]</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>    traccia <span class="op">=</span> <span class="st">"--traccia"</span> <span class="kw">in</span> args</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>    regole <span class="op">=</span> [leggi(a) <span class="cf">for</span> a <span class="kw">in</span> args <span class="cf">if</span> a <span class="op">!=</span> <span class="st">"--traccia"</span>]</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>    ris <span class="op">=</span> stabili(regole, traccia)</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Modelli stabili (</span><span class="sc">{</span><span class="bu">len</span>(ris)<span class="sc">}</span><span class="ss">):"</span>, <span class="st">"  "</span>.join(fmt(x) <span class="cf">for</span> x <span class="kw">in</span> ris) <span class="kw">or</span> <span class="st">"nessuno"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: due modelli.</strong> <span class="math inline">P = \{a \leftarrow \mathit{not}\ b;\ b
+\leftarrow \mathit{not}\ a\}</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 stabili.py <span class="at">--traccia</span> <span class="st">"a :- not b"</span> <span class="st">"b :- not a"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>X = {}               P^X: a. b.                                    Cn = {a, b}           no
+X = {a}              P^X: a.                                       Cn = {a}              STABILE
+X = {b}              P^X: b.                                       Cn = {b}              STABILE
+X = {a, b}           P^X: (vuoto)                                  Cn = {}               no
+Modelli stabili (2): {a}  {b}</code></pre>
+<ul>
+<li><span class="math inline">X = \emptyset</span>: nessuna regola è bloccata, il ridotto contiene i fatti <span class="math inline">a</span> e <span class="math inline">b</span>, quindi <span class="math inline">Cn = \{a, b\} \ne \emptyset</span>.</li>
+<li><span class="math inline">X = \{a\}</span>: la seconda regola ha <span class="math inline">\mathit{not}\ a</span> con <span class="math inline">a \in X</span> e viene cancellata; la prima diventa il fatto <span class="math inline">a</span>. <span class="math inline">Cn = \{a\} = X</span>: <strong>stabile</strong>.</li>
+<li><span class="math inline">X = \{b\}</span>: simmetrico, <strong>stabile</strong>.</li>
+<li><span class="math inline">X = \{a, b\}</span>: entrambe le regole sono bloccate, <span class="math inline">Cn = \emptyset \ne X</span>.</li>
+</ul>
+</div>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: nessun modello.</strong> <span class="math inline">P = \{p \leftarrow \mathit{not}\ p\}</span>: se <span class="math inline">p \notin X</span> la regola diventa il fatto <span class="math inline">p</span> e <span class="math inline">Cn = \{p\} \ne X</span>; se <span class="math inline">p \in X</span> la regola è bloccata e <span class="math inline">Cn = \emptyset \ne X</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 stabili.py <span class="at">--traccia</span> <span class="st">"p :- not p"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>X = {}               P^X: p.                                       Cn = {p}              no
+X = {p}              P^X: (vuoto)                                  Cn = {}               no
+Modelli stabili (0): nessuno</code></pre>
+<p>Lo stesso accade con un ciclo dispari di negazioni, come <span class="math inline">\{a \leftarrow \mathit{not}\ b;\ b \leftarrow \mathit{not}\ c;\ c
+\leftarrow \mathit{not}\ a\}</span>. Si confronti con il Prolog, che su <code>p :- \+ p.</code> non termina (<a href="08-naf.html" class="quarto-xref"><span>Capitolo 8</span></a>): qui la risposta è netta, il programma non ha modelli.</p>
+</div>
+</section>
+<section id="proprietà" class="level3" data-number="13.2.2">
+<h3 data-number="13.2.2" class="anchored" data-anchor-id="proprietà"><span class="header-section-number">13.2.2</span> Proprietà</h3>
+<ul>
+<li>Un programma può avere <strong>zero, uno o più</strong> modelli stabili; un programma positivo ne ha esattamente uno.</li>
+<li>Ogni modello stabile <span class="math inline">X</span> di <span class="math inline">P</span> è un <strong>modello</strong> di <span class="math inline">P</span> (classico, se si legge <span class="math inline">\mathit{not}</span> come <span class="math inline">\neg</span>), e ogni atomo di <span class="math inline">X</span> è <strong>supportato</strong>: è la testa di una regola il cui corpo è vero in <span class="math inline">X</span>.</li>
+<li>I modelli stabili di un programma normale formano un’<strong>anticatena</strong>: se <span class="math inline">X</span> e <span class="math inline">Y</span> sono stabili e <span class="math inline">X \subseteq Y</span>, allora <span class="math inline">X = Y</span>.</li>
+<li>Non ogni modello minimo è stabile: <span class="math inline">\{p\}</span> è un modello minimo di <span class="math inline">p \leftarrow \mathit{not}\ p</span> ma non è stabile, perché <span class="math inline">p</span> non è supportato da nulla se non dalla propria assenza.</li>
+</ul>
+</section>
+</section>
+<section id="negazione-per-default" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="negazione-per-default"><span class="header-section-number">13.3</span> Negazione per default</h2>
+<p><code>not a</code> si legge “non c’è motivo di credere <span class="math inline">a</span>”. Permette di scrivere <strong>regole con eccezioni</strong> (<em>default</em>):</p>
+<p><strong>File <code>negozi.lp</code></strong> · <a href="codice/cap13/negozi.lp" download="negozi.lp">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">% Default con eccezioni: di solito un negozio è aperto di sabato,</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">% salvo che sia in ferie o che si sappia che chiude.</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>negozio(forno<span class="kw">;</span> libreria<span class="kw">;</span> ferramenta)<span class="kw">.</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>in_ferie(libreria)<span class="kw">.</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>chiude_sabato(ferramenta)<span class="kw">.</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>aperto(<span class="dt">N</span>) <span class="kw">:-</span> negozio(<span class="dt">N</span>)<span class="kw">,</span> not chiuso(<span class="dt">N</span>)<span class="kw">.</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>chiuso(<span class="dt">N</span>) <span class="kw">:-</span> in_ferie(<span class="dt">N</span>)<span class="kw">.</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>chiuso(<span class="dt">N</span>) <span class="kw">:-</span> chiude_sabato(<span class="dt">N</span>)<span class="kw">.</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>#show aperto<span class="fu">/</span><span class="dv">1</span><span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo negozi.lp</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+aperto(forno)
+SATISFIABLE
+
+Models       : 1+</code></pre>
+<p>Il forno è aperto perché nulla lo impedisce; per gli altri due negozi è derivabile <code>chiuso</code>, che blocca la regola. Se si aggiunge il fatto <code>in_ferie(forno)</code>, la conclusione <code>aperto(forno)</code> sparisce: il ragionamento è <strong>non monotono</strong>, come quello della negazione per fallimento, ma la semantica è dichiarativa.</p>
+<section id="default-in-conflitto" class="level3" data-number="13.3.1">
+<h3 data-number="13.3.1" class="anchored" data-anchor-id="default-in-conflitto"><span class="header-section-number">13.3.1</span> Default in conflitto</h3>
+<p><strong>File <code>conflitto.lp</code></strong> · <a href="codice/cap13/conflitto.lp" download="conflitto.lp">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">% Due default in conflitto: chi studia di solito non ha un reddito,</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">% chi lavora di solito sì. Per chi fa entrambe le cose i default si</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">% contraddicono e ci sono due modelli stabili.</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>studente(lia)<span class="kw">.</span> lavoratore(lia)<span class="kw">.</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>studente(ugo)<span class="kw">.</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>reddito(<span class="dt">X</span>)    <span class="kw">:-</span> lavoratore(<span class="dt">X</span>)<span class="kw">,</span> not no_reddito(<span class="dt">X</span>)<span class="kw">.</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>no_reddito(<span class="dt">X</span>) <span class="kw">:-</span> studente(<span class="dt">X</span>)<span class="kw">,</span> not reddito(<span class="dt">X</span>)<span class="kw">.</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>#show reddito<span class="fu">/</span><span class="dv">1</span><span class="kw">.</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>#show no_reddito<span class="fu">/</span><span class="dv">1</span><span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo conflitto.lp 0</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+no_reddito(ugo) no_reddito(lia)
+Answer: 2
+no_reddito(ugo) reddito(lia)
+SATISFIABLE
+
+Models       : 2</code></pre>
+<p>Per Ugo si applica solo il primo default. Per Lia, che studia e lavora, i due default si bloccano a vicenda (come nell’esempio <span class="math inline">a</span>/<span class="math inline">b</span> sopra) e ci sono <strong>due</strong> modelli stabili, uno per ciascuna conclusione. Si possono leggere in due modi:</p>
+<ul>
+<li><strong>ragionamento credulo</strong> (<em>brave</em>): è vero ciò che vale in <strong>almeno un</strong> modello stabile (Lia ha un reddito, ma anche non ce l’ha);</li>
+<li><strong>ragionamento scettico</strong> (<em>cautious</em>): è vero ciò che vale in <strong>tutti</strong> i modelli stabili (Ugo non ha reddito; su Lia non si conclude nulla).</li>
+</ul>
+<p>clingo calcola le due nozioni con <code>--enum-mode=brave</code> e <code>--enum-mode=cautious</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo conflitto.lp <span class="at">--enum-mode</span><span class="op">=</span>cautious</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+no_reddito(ugo) no_reddito(lia)
+Consequences: [1;2]
+Answer: 2
+no_reddito(ugo)
+Consequences: [1;1]
+SATISFIABLE
+
+Models       : 2
+  Cautious   : yes
+Consequences : 1</code></pre>
+<p>L’ultimo modello mostrato in modalità scettica contiene solo ciò che è comune a tutti: <code>no_reddito(ugo)</code>. Ritroveremo queste due nozioni nella logica dei default (<a href="22-default.html" class="quarto-xref"><span>Capitolo 22</span></a>) e nelle reti di ereditarietà (<a href="21-ereditarieta.html" class="quarto-xref"><span>Capitolo 21</span></a>).</p>
+</section>
+</section>
+<section id="vincoli-dintegrità" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="vincoli-dintegrità"><span class="header-section-number">13.4</span> Vincoli d’integrità</h2>
+<p>Un <strong>vincolo d’integrità</strong> è una regola senza testa: <span class="math display">
+\leftarrow b_1, \dots, b_m, \mathit{not}\ c_1, \dots, \mathit{not}\ c_n
+</span> Non deriva nulla: <strong>elimina</strong> i modelli stabili in cui il corpo è vero. Formalmente equivale a <span class="math inline">f \leftarrow b_1, \dots, \mathit{not}\ f</span> con <span class="math inline">f</span> atomo nuovo, che rende impossibile ogni modello in cui il corpo vale (come <span class="math inline">p \leftarrow \mathit{not}\ p</span>). Un vincolo non può mai aggiungere modelli né atomi ai modelli che restano.</p>
+</section>
+<section id="regole-di-scelta" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="regole-di-scelta"><span class="header-section-number">13.5</span> Regole di scelta</h2>
+<p>Una <strong>regola di scelta</strong> <code>{a} :- corpo.</code> dice: se il corpo è vero, <span class="math inline">a</span> può essere vero oppure no. Più in generale <code>{a1; ...; an} :- corpo.</code> permette di includere un sottoinsieme qualsiasi delle teste. Si può tradurre con la sola negazione introducendo un atomo nuovo <span class="math inline">\bar a</span> per ogni testa: <span class="math display">
+a \leftarrow \mathit{corpo}, \mathit{not}\ \bar a \qquad
+\bar a \leftarrow \mathit{corpo}, \mathit{not}\ a
+</span> che è il motivo a due modelli dell’esempio <span class="math inline">a</span>/<span class="math inline">b</span>.</p>
+<p><strong>File <code>scelta.lp</code></strong> · <a href="codice/cap13/scelta.lp" download="scelta.lp">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">% Una regola di scelta e un vincolo d'integrità.</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>p(<span class="dv">1</span>)<span class="kw">.</span> p(<span class="dv">2</span>)<span class="kw">.</span> p(<span class="dv">3</span>)<span class="kw">.</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">{</span> q(<span class="dt">X</span>) <span class="kw">}</span> <span class="kw">:-</span> p(<span class="dt">X</span>)<span class="kw">.</span>        <span class="co">% per ogni X si può scegliere q(X) oppure no</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="kw">:-</span> q(<span class="dv">1</span>)<span class="kw">,</span> q(<span class="dv">3</span>)<span class="kw">.</span>           <span class="co">% ma non insieme q(1) e q(3)</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>#show q<span class="fu">/</span><span class="dv">1</span><span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo scelta.lp 0</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+
+Answer: 2
+q(2)
+Answer: 3
+q(3)
+Answer: 4
+q(2) q(3)
+Answer: 5
+q(1)
+Answer: 6
+q(1) q(2)
+SATISFIABLE
+
+Models       : 6</code></pre>
+<p><strong>File <code>scelta_tradotta.lp</code></strong> · <a href="codice/cap13/scelta_tradotta.lp" download="scelta_tradotta.lp">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co">% La stessa regola di scelta scritta con la sola negazione per default:</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">% nq(X) è un atomo nuovo che significa "q(X) non è stato scelto".</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>p(<span class="dv">1</span>)<span class="kw">.</span> p(<span class="dv">2</span>)<span class="kw">.</span> p(<span class="dv">3</span>)<span class="kw">.</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>q(<span class="dt">X</span>)  <span class="kw">:-</span> p(<span class="dt">X</span>)<span class="kw">,</span> not nq(<span class="dt">X</span>)<span class="kw">.</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>nq(<span class="dt">X</span>) <span class="kw">:-</span> p(<span class="dt">X</span>)<span class="kw">,</span> not q(<span class="dt">X</span>)<span class="kw">.</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="kw">:-</span> q(<span class="dv">1</span>)<span class="kw">,</span> q(<span class="dv">3</span>)<span class="kw">.</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>#show q<span class="fu">/</span><span class="dv">1</span><span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo scelta_tradotta.lp 0</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+q(1) q(2)
+Answer: 2
+q(1)
+Answer: 3
+q(2) q(3)
+Answer: 4
+q(3)
+Answer: 5
+q(2)
+Answer: 6
+
+SATISFIABLE
+
+Models       : 6</code></pre>
+<p>Gli stessi 6 modelli (l’ordine di stampa non conta): degli <span class="math inline">2^3 = 8</span> sottoinsiemi di <span class="math inline">\{q(1), q(2), q(3)\}</span> il vincolo elimina i due che contengono sia <span class="math inline">q(1)</span> sia <span class="math inline">q(3)</span>.</p>
+<p>Una scelta può avere <strong>limiti di cardinalità</strong>: <code>l {a1; ...; an} u</code> richiede che il numero di teste vere sia tra <span class="math inline">l</span> e <span class="math inline">u</span> (<a href="14-clingo.html" class="quarto-xref"><span>Capitolo 14</span></a>).</p>
+</section>
+<section id="variabili-e-grounding" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="variabili-e-grounding"><span class="header-section-number">13.6</span> Variabili e grounding</h2>
+<p>I programmi ASP si scrivono con variabili, ma la semantica è definita sul programma <strong>ground</strong> <span class="math inline">\mathit{ground}(P)</span>, ottenuto sostituendo le variabili con le costanti in tutti i modi possibili: <span class="math inline">X</span> è un modello stabile di <span class="math inline">P</span> se <span class="math inline">Cn(\mathit{ground}(P)^X) = X</span>. Il <strong>grounder</strong> (in clingo, la sua parte <em>gringo</em>) produce un programma ground equivalente ma molto più piccolo, istanziando solo le regole che possono servire (<a href="16-grounding.html" class="quarto-xref"><span>Capitolo 16</span></a>).</p>
+<p>Perché il grounding sia finito, ogni regola deve essere <strong>sicura</strong> (<em>safe</em>): ogni variabile della regola deve comparire in un letterale <strong>positivo</strong> del corpo. Per esempio</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>aperto(<span class="dt">N</span>) <span class="kw">:-</span> not chiuso(<span class="dt">N</span>)<span class="kw">.</span>          <span class="co">% non sicura: N compare solo sotto not</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>aperto(<span class="dt">N</span>) <span class="kw">:-</span> negozio(<span class="dt">N</span>)<span class="kw">,</span> not chiuso(<span class="dt">N</span>)<span class="kw">.</span>   <span class="co">% sicura</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>È la stessa condizione che rende corretta la negazione per fallimento (<a href="08-naf.html" class="quarto-xref"><span>Capitolo 8</span></a>), qui imposta dalla sintassi.</p>
+</section>
+<section id="punti-chiave" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="punti-chiave"><span class="header-section-number">13.7</span> Punti chiave</h2>
+<ul>
+<li>Programma positivo: un unico modello stabile, <span class="math inline">Cn(P)</span>, il punto fisso di <span class="math inline">T_P</span> a partire da <span class="math inline">\emptyset</span>.</li>
+<li>Ridotto <span class="math inline">P^X</span>: cancella le regole con <span class="math inline">\mathit{not}\ c</span>, <span class="math inline">c \in X</span>; togli i <span class="math inline">\mathit{not}</span> dalle altre.</li>
+<li><span class="math inline">X</span> è stabile se <span class="math inline">Cn(P^X) = X</span>. Zero, uno o più modelli; sono modelli supportati e formano un’anticatena.</li>
+<li><code>not</code> = negazione per default; regole con eccezioni; ragionamento non monotono.</li>
+<li>Più modelli: conseguenza credula (almeno uno) e scettica (tutti).</li>
+<li>Vincolo d’integrità: elimina modelli; regola di scelta: li genera (si traduce con due regole e un atomo nuovo).</li>
+<li>Semantica sul programma ground; regole sicure.</li>
+</ul>
+</section>
+<section id="da-collegare" class="level2" data-number="13.8">
+<h2 data-number="13.8" class="anchored" data-anchor-id="da-collegare"><span class="header-section-number">13.8</span> Da collegare</h2>
+<ul>
+<li>Forward chaining e modello minimo: <a href="03-chaining.html" class="quarto-xref"><span>Capitolo 3</span></a>, <a href="05-fol.html" class="quarto-xref"><span>Capitolo 5</span></a>.</li>
+<li>Negazione per fallimento: <a href="08-naf.html" class="quarto-xref"><span>Capitolo 8</span></a>.</li>
+<li>Il linguaggio completo di clingo: <a href="14-clingo.html" class="quarto-xref"><span>Capitolo 14</span></a>.</li>
+<li>Come si calcolano i modelli: <a href="16-grounding.html" class="quarto-xref"><span>Capitolo 16</span></a>.</li>
+<li>Default e conseguenza scettica: <a href="22-default.html" class="quarto-xref"><span>Capitolo 22</span></a>.</li>
+<li>Esercizi della tipologia T6: appendice <a href="a-esercizi-esame.html" class="quarto-xref"><span>Appendice A</span></a>.</li>
+</ul>
+</section>
+<section id="esercizi" class="level2" data-number="13.9">
+<h2 data-number="13.9" class="anchored" data-anchor-id="esercizi"><span class="header-section-number">13.9</span> Esercizi</h2>
+<p><strong>Esercizio 13.1.</strong> Trovate i modelli stabili di <span class="math inline">P = \{p \leftarrow q;\ q \leftarrow p;\ r \leftarrow \mathit{not}\ p\}</span>, mostrando il ridotto per i candidati <span class="math inline">\{r\}</span> e <span class="math inline">\{p, q\}</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con <span class="math inline">X = \{r\}</span>: nessuna regola è bloccata (<span class="math inline">p \notin X</span>), il ridotto è <span class="math inline">\{p \leftarrow q;\ q \leftarrow p;\ r\}</span> e <span class="math inline">Cn = \{r\} = X</span>: stabile. Con <span class="math inline">X = \{p, q\}</span>: la terza regola è bloccata, il ridotto è <span class="math inline">\{p \leftarrow q;\ q \leftarrow p\}</span> e <span class="math inline">Cn = \emptyset</span>: non stabile, perché <span class="math inline">p</span> e <span class="math inline">q</span> si sostengono solo a vicenda (un “ciclo positivo” non giustifica nulla). Unico modello stabile: <span class="math inline">\{r\}</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 stabili.py <span class="at">--traccia</span> <span class="st">"p :- q"</span> <span class="st">"q :- p"</span> <span class="st">"r :- not p"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>X = {}               P^X: p :- q. q :- p. r.                       Cn = {r}              no
+X = {p}              P^X: p :- q. q :- p.                          Cn = {}               no
+X = {q}              P^X: p :- q. q :- p. r.                       Cn = {r}              no
+X = {r}              P^X: p :- q. q :- p. r.                       Cn = {r}              STABILE
+X = {p, q}           P^X: p :- q. q :- p.                          Cn = {}               no
+X = {p, r}           P^X: p :- q. q :- p.                          Cn = {}               no
+X = {q, r}           P^X: p :- q. q :- p. r.                       Cn = {r}              no
+X = {p, q, r}        P^X: p :- q. q :- p.                          Cn = {}               no
+Modelli stabili (1): {r}</code></pre>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 13.2 (tipo esame).</strong> Quali modelli stabili ha il programma seguente?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode prolog code-with-copy"><code class="sourceCode prolog"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="kw">{</span> x<span class="kw">;</span> y <span class="kw">}</span> <span class="dv">1</span><span class="kw">.</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>z <span class="kw">:-</span> x<span class="kw">.</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="kw">{</span> w <span class="kw">}.</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="kw">:-</span> z<span class="kw">,</span> not w<span class="kw">.</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La prima regola sceglie esattamente uno tra <span class="math inline">x</span> e <span class="math inline">y</span>; <span class="math inline">w</span> è libero. Con <span class="math inline">y</span>: <span class="math inline">z</span> non si deriva, il vincolo non si applica, <span class="math inline">w</span> può esserci o no: <span class="math inline">\{y\}</span> e <span class="math inline">\{y, w\}</span>. Con <span class="math inline">x</span>: si deriva <span class="math inline">z</span>, e il vincolo richiede <span class="math inline">w</span>: <span class="math inline">\{x, z, w\}</span>. In tutto <strong>3</strong> modelli.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo es_13_2.lp 0</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+y
+Answer: 2
+w y
+Answer: 3
+w z x
+SATISFIABLE
+
+Models       : 3</code></pre>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 13.3 (tipo esame).</strong> Quali modelli stabili ha <code>{ a; b } 1. c :- not a. :- c, b.</code>?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La scelta permette <span class="math inline">\emptyset</span>, <span class="math inline">\{a\}</span> o <span class="math inline">\{b\}</span> (al più uno). Senza <span class="math inline">a</span> si deriva <span class="math inline">c</span>. Candidati: <span class="math inline">\emptyset \Rightarrow \{c\}</span>, ammesso; <span class="math inline">\{a\}</span>, ammesso; <span class="math inline">\{b\} \Rightarrow \{b, c\}</span>, eliminato dal vincolo. I modelli sono <span class="math inline">\{c\}</span> e <span class="math inline">\{a\}</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> clingo es_13_3.lp 0</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Answer: 1
+c
+Answer: 2
+a
+SATISFIABLE
+
+Models       : 2</code></pre>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 13.4.</strong> Il programma <span class="math inline">\{p \leftarrow \mathit{not}\ q;\ q \leftarrow \mathit{not}\ p;\ r
+\leftarrow p;\ r \leftarrow \mathit{not}\ r\}</span> ha modelli stabili? Che ruolo ha l’ultima regola?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Le prime due regole generano due candidati, con <span class="math inline">p</span> o con <span class="math inline">q</span>. L’ultima regola, <span class="math inline">r \leftarrow \mathit{not}\ r</span>, si comporta come un vincolo “<span class="math inline">r</span> deve essere vero”: un modello senza <span class="math inline">r</span> non è stabile (la regola deriverebbe <span class="math inline">r</span>), e <span class="math inline">r</span> può stare nel modello solo se è derivato da un’altra regola, cioè da <span class="math inline">r \leftarrow p</span>. Resta solo <span class="math inline">\{p, r\}</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 stabili.py <span class="st">"p :- not q"</span> <span class="st">"q :- not p"</span> <span class="st">"r :- p"</span> <span class="st">"r :- not r"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>Modelli stabili (1): {p, r}</code></pre>
+<p>È un modo “antico” di scrivere il vincolo <span class="math inline">\leftarrow \mathit{not}\ r</span>.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+<nav class="page-navigation" aria-label="Pagina">
+  <div class="nav-page nav-page-previous">
+      <a href="./12-problem-solving.html" class="pagination-link" aria-label="Problem solving dichiarativo">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Problem solving dichiarativo</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./14-clingo.html" class="pagination-link" aria-label="Il linguaggio di clingo">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Il linguaggio di clingo</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Massimo Varesio</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer"> <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;"> </a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Rilasciato sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

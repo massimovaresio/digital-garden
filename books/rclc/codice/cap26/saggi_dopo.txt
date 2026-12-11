@@ -1,0 +1,7 @@
+# Dopo che B ha detto "non so se ho la macchia": si tolgono i mondi in cui
+# B lo saprebbe (qui nb, dove B vede che A non ha la macchia).
+mondi: bb bn
+vero bb: wa wb
+vero bn: wa
+R a: bb,bb bn,bn
+R b: bb,bb bb,bn bn,bb bn,bn

@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>26&nbsp; Logiche modali – Rappresentazione della conoscenza e logica computazionale</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./27-ltl.html" rel="next">
+<link href="./25-planning.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-04159d4bf4c0f2b912aeebe66be1be44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-be4d7054aaab3f0c590aeae79fce23fa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Rappresentazione della conoscenza e logica computazionale</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../../index.html"> 
+<span class="menu-text">← Digital garden</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./../../public/pkb/informatica-ia/index.html"> 
+<span class="menu-text">Informatica e IA</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra degli strumenti">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-7.html">Azioni, tempo e verifica</a></li><li class="breadcrumb-item"><a href="./26-modali.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Logiche modali</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benvenuti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Logica proposizionale e ragionamento automatico</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logica proposizionale e ragionamento automatico">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-logica-kr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Logica e rappresentazione della conoscenza</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-risoluzione.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Soddisfacibilità e risoluzione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-chaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Clausole definite: forward e backward chaining</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-dpll-walksat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">DPLL e WalkSAT</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Programmazione logica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-fol.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Logica del primo ordine: l’essenziale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-sld.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Risoluzione SLD e unificazione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-prolog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Prolog: interpretazione procedurale e liste</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-naf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Negazione per fallimento, taglio e metaprogrammazione</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Programmazione logica a vincoli</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Attiva/disattiva sezione: Programmazione logica a vincoli">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-vincoli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Vincoli e risolutori</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-clp-programmi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Programmi logici con vincoli</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-clp-modelli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modellare con CLP(R) e CLP(FD)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Answer Set Programming</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Attiva/disattiva sezione: Answer Set Programming">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-problem-solving.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Problem solving dichiarativo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-modelli-stabili.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Modelli stabili</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-clingo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Il linguaggio di clingo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-modellare-asp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Modellare in ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-grounding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dal grounding alla soluzione; Constraint ASP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-datalog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Knowledge graph, Datalog e applicazioni</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Logiche descrittive e ontologie</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Attiva/disattiva sezione: Logiche descrittive e ontologie">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-alc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">La logica descrittiva ALC</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-alc-esercizi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Ragionare in ALC: esercizi tipo esame</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-dl-espressive.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">DL espressive, OWL ed EL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Ragionamento non monotono</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Attiva/disattiva sezione: Ragionamento non monotono">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-ereditarieta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Ereditarietà con eccezioni</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-default.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Logica dei default</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-tipicita.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Tipicità nelle logiche descrittive</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Azioni, tempo e verifica</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Attiva/disattiva sezione: Azioni, tempo e verifica">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-situazioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Situation calculus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-planning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Pianificazione classica e SATPlan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-modali.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Logiche modali</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./27-ltl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Logica temporale lineare e model checking</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendici</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a-esercizi-esame.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Esercizi d’esame per tipologia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./b-ripasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Domande di ripasso</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./c-glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossario</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./d-strumenti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Strumenti: clingo, clingcon, SWI-Prolog e i programmi del libro</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questo capitolo</h2>
+   
+  <ul>
+  <li><a href="#perché-servono-operatori-modali" id="toc-perché-servono-operatori-modali" class="nav-link active" data-scroll-target="#perché-servono-operatori-modali"><span class="header-section-number">26.1</span> Perché servono operatori modali</a></li>
+  <li><a href="#sintassi-e-semantica" id="toc-sintassi-e-semantica" class="nav-link" data-scroll-target="#sintassi-e-semantica"><span class="header-section-number">26.2</span> Sintassi e semantica</a></li>
+  <li><a href="#assiomi-e-proprietà-della-relazione" id="toc-assiomi-e-proprietà-della-relazione" class="nav-link" data-scroll-target="#assiomi-e-proprietà-della-relazione"><span class="header-section-number">26.3</span> Assiomi e proprietà della relazione</a>
+  <ul class="collapse">
+  <li><a href="#sistemi-modali" id="toc-sistemi-modali" class="nav-link" data-scroll-target="#sistemi-modali"><span class="header-section-number">26.3.1</span> Sistemi modali</a></li>
+  </ul></li>
+  <li><a href="#logica-epistemica" id="toc-logica-epistemica" class="nav-link" data-scroll-target="#logica-epistemica"><span class="header-section-number">26.4</span> Logica epistemica</a></li>
+  <li><a href="#altre-letture" id="toc-altre-letture" class="nav-link" data-scroll-target="#altre-letture"><span class="header-section-number">26.5</span> Altre letture</a></li>
+  <li><a href="#punti-chiave" id="toc-punti-chiave" class="nav-link" data-scroll-target="#punti-chiave"><span class="header-section-number">26.6</span> Punti chiave</a></li>
+  <li><a href="#da-collegare" id="toc-da-collegare" class="nav-link" data-scroll-target="#da-collegare"><span class="header-section-number">26.7</span> Da collegare</a></li>
+  <li><a href="#esercizi" id="toc-esercizi" class="nav-link" data-scroll-target="#esercizi"><span class="header-section-number">26.8</span> Esercizi</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-7.html">Azioni, tempo e verifica</a></li><li class="breadcrumb-item"><a href="./26-modali.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Logiche modali</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-modali" class="quarto-section-identifier"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Logiche modali</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="in-breve">
+<p><strong>In breve.</strong> Le logiche modali aggiungono alla logica proposizionale due operatori non vero-funzionali: <span class="math inline">\Box\varphi</span> («necessariamente <span class="math inline">\varphi</span>») e <span class="math inline">\Diamond\varphi</span> («possibilmente <span class="math inline">\varphi</span>»). La semantica usa <strong>modelli di Kripke</strong>: mondi possibili collegati da una relazione di accessibilità; <span class="math inline">\Box\varphi</span> vale in un mondo se <span class="math inline">\varphi</span> vale in tutti i mondi accessibili. L’assioma K e la necessitazione valgono sempre; altri assiomi (T, D, 4, 5) corrispondono a proprietà della relazione (riflessiva, seriale, transitiva, euclidea) e combinandoli si ottengono i sistemi T, S4, S5. Con <span class="math inline">\Box</span> letto come «l’agente sa» si ottiene la logica epistemica; altre letture danno la logica dinamica, deontica e temporale.</p>
+</div>
+<section id="perché-servono-operatori-modali" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="perché-servono-operatori-modali"><span class="header-section-number">26.1</span> Perché servono operatori modali</h2>
+<p>Si vuole dire «Ada crede che piova». Scritto come <span class="math inline">\mathit{Crede}(\mathit{ada},
+\mathit{piove})</span> non è una formula della logica del primo ordine: il secondo argomento è una formula, non un termine. E l’operatore non è <strong>vero-funzionale</strong>: il valore di «Ada crede che piova» non dipende solo dal fatto che piova. Inoltre crea contesti <strong>opachi</strong>: se Ada crede che l’autore dei <em>Promessi sposi</em> sia milanese, non segue che creda che Manzoni sia milanese, a meno che non sappia che sono la stessa persona.</p>
+<p>Le logiche modali trattano questi operatori con una semantica a <strong>mondi possibili</strong>: ogni mondo è una situazione che l’agente considera possibile, e l’agente crede ciò che è vero in tutti i mondi che considera possibili. Un giocatore di carte che conosce solo la propria mano considera possibile ogni distribuzione delle altre carte compatibile con ciò che vede.</p>
+</section>
+<section id="sintassi-e-semantica" class="level2" data-number="26.2">
+<h2 data-number="26.2" class="anchored" data-anchor-id="sintassi-e-semantica"><span class="header-section-number">26.2</span> Sintassi e semantica</h2>
+<div class="definizione">
+<p><strong>Formule modali.</strong> <span class="math display">
+\varphi, \psi \;::=\; p \mid \neg\varphi \mid \varphi \lor \psi \mid \Box\varphi \mid \Diamond\varphi
+</span> con <span class="math inline">p</span> proposizione atomica; gli altri connettivi si definiscono come al solito. I due operatori sono <strong>duali</strong>: <span class="math inline">\Box\varphi \equiv
+\neg\Diamond\neg\varphi</span>.</p>
+<p><strong>Modello di Kripke.</strong> Una terna <span class="math inline">M = \langle W, R, L\rangle</span> con <span class="math inline">W</span> insieme non vuoto di <strong>mondi</strong>, <span class="math inline">R \subseteq W \times W</span> relazione di <strong>accessibilità</strong>, <span class="math inline">L : W \rightarrow 2^P</span> che dà le proposizioni vere in ogni mondo. La verità è relativa a un mondo: <span class="math display">
+\begin{aligned}
+M, w &amp;\models p &amp;&amp;\text{se } p \in L(w)\\
+M, w &amp;\models \neg\varphi &amp;&amp;\text{se } M, w \not\models \varphi\\
+M, w &amp;\models \varphi \lor \psi &amp;&amp;\text{se } M, w \models \varphi \text{ oppure } M, w \models \psi\\
+M, w &amp;\models \Box\varphi &amp;&amp;\text{se } M, w' \models \varphi \text{ per ogni } w' \text{ con } (w, w') \in R\\
+M, w &amp;\models \Diamond\varphi &amp;&amp;\text{se } M, w' \models \varphi \text{ per qualche } w' \text{ con } (w, w') \in R
+\end{aligned}
+</span> <span class="math inline">\varphi</span> è <strong>valida</strong> se è vera in ogni mondo di ogni modello.</p>
+</div>
+<p>La lettura di <span class="math inline">\Box</span> cambia da una logica all’altra: è necessario che, si sa che, si crede che, è obbligatorio che, sarà sempre vero che, al termine del programma vale che.</p>
+<p>Il programma <code>kripke.py</code> valuta formule su un modello finito:</p>
+<p><strong>File <code>kripke.py</code></strong> · <a href="codice/cap26/kripke.py" download="kripke.py">scarica</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Formule modali su un modello di Kripke finito.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">Formato del modello (una voce per riga, # per i commenti):</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">    mondi: w0 w1 w2</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">    vero w0: p q           proposizioni vere in w0 (le altre sono false)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">    R: w0,w1 w0,w2         relazione di accessibilità (unica)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">    R a: w0,w1             relazione dell'agente a (più agenti)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">Formule: p, ~f, f &amp; g, f | g, f -&gt; g, []f, &lt;&gt;f, [a]f, &lt;a&gt;f, ( f ).</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">[]f: f vale in tutti i mondi accessibili; &lt;&gt;f: in almeno uno.</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">Con un nome tra le parentesi si usa la relazione di quell'agente.</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">Uso: python3 kripke.py modello.txt "formula" ...    mondi in cui vale</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">     python3 kripke.py modello.txt --proprieta      proprietà delle relazioni</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>sys.dont_write_bytecode <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>TOKEN <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="dv">\s</span><span class="op">*</span><span class="kw">(</span><span class="vs">-&gt;</span><span class="cf">|</span><span class="ch">\[</span><span class="dv">\w</span><span class="op">*</span><span class="ch">\]</span><span class="cf">|</span><span class="vs">&lt;</span><span class="dv">\w</span><span class="op">*</span><span class="vs">&gt;</span><span class="cf">|</span><span class="pp">[~&amp;|()]</span><span class="cf">|</span><span class="dv">\w</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tokenizza(testo):</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    out, pos, testo <span class="op">=</span> [], <span class="dv">0</span>, testo.strip()</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> pos <span class="op">&lt;</span> <span class="bu">len</span>(testo):</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> TOKEN.match(testo, pos)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> m:</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">SyntaxError</span>(<span class="ss">f"carattere inatteso: </span><span class="sc">{</span>testo[pos:]<span class="sc">!r}</span><span class="ss">"</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        out.append(m.group(<span class="dv">1</span>))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        pos <span class="op">=</span> m.end()</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> pos <span class="op">&lt;</span> <span class="bu">len</span>(testo) <span class="kw">and</span> testo[pos].isspace():</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>            pos <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> out</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Parser:</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, testo):</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.t, <span class="va">self</span>.i <span class="op">=</span> tokenizza(testo), <span class="dv">0</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> vedi(<span class="va">self</span>):</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.t[<span class="va">self</span>.i] <span class="cf">if</span> <span class="va">self</span>.i <span class="op">&lt;</span> <span class="bu">len</span>(<span class="va">self</span>.t) <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> prendi(<span class="va">self</span>):</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.i <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.t[<span class="va">self</span>.i <span class="op">-</span> <span class="dv">1</span>]</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> formula(<span class="va">self</span>):              <span class="co"># implicazione, associativa a destra</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>        f <span class="op">=</span> <span class="va">self</span>.disgiunzione()</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.vedi() <span class="op">==</span> <span class="st">"-&gt;"</span>:</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.prendi()</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> (<span class="st">"-&gt;"</span>, f, <span class="va">self</span>.formula())</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> f</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> disgiunzione(<span class="va">self</span>):</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>        f <span class="op">=</span> <span class="va">self</span>.congiunzione()</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="va">self</span>.vedi() <span class="op">==</span> <span class="st">"|"</span>:</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.prendi()</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>            f <span class="op">=</span> (<span class="st">"|"</span>, f, <span class="va">self</span>.congiunzione())</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> f</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> congiunzione(<span class="va">self</span>):</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>        f <span class="op">=</span> <span class="va">self</span>.unaria()</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="va">self</span>.vedi() <span class="op">==</span> <span class="st">"&amp;"</span>:</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.prendi()</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>            f <span class="op">=</span> (<span class="st">"&amp;"</span>, f, <span class="va">self</span>.unaria())</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> f</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> unaria(<span class="va">self</span>):</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>        tok <span class="op">=</span> <span class="va">self</span>.vedi()</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> tok <span class="op">==</span> <span class="st">"~"</span>:</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.prendi()</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> (<span class="st">"~"</span>, <span class="va">self</span>.unaria())</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> tok <span class="kw">and</span> tok[<span class="dv">0</span>] <span class="kw">in</span> <span class="st">"[&lt;"</span> <span class="kw">and</span> tok[<span class="op">-</span><span class="dv">1</span>] <span class="kw">in</span> <span class="st">"]&gt;"</span>:</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.prendi()</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> (<span class="st">"box"</span> <span class="cf">if</span> tok[<span class="dv">0</span>] <span class="op">==</span> <span class="st">"["</span> <span class="cf">else</span> <span class="st">"dia"</span>, tok[<span class="dv">1</span>:<span class="op">-</span><span class="dv">1</span>], <span class="va">self</span>.unaria())</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> tok <span class="op">==</span> <span class="st">"("</span>:</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.prendi()</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>            f <span class="op">=</span> <span class="va">self</span>.formula()</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="va">self</span>.prendi() <span class="op">!=</span> <span class="st">")"</span>:</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>                <span class="cf">raise</span> <span class="pp">SyntaxError</span>(<span class="st">"manca una parentesi"</span>)</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> f</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> tok <span class="kw">is</span> <span class="va">None</span> <span class="kw">or</span> <span class="kw">not</span> re.fullmatch(<span class="vs">r"</span><span class="dv">\w</span><span class="op">+</span><span class="vs">"</span>, tok):</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">SyntaxError</span>(<span class="ss">f"formula attesa, trovato </span><span class="sc">{</span>tok<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (<span class="st">"p"</span>, <span class="va">self</span>.prendi())</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> leggi_formula(testo):</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> Parser(testo)</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> p.formula()</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> p.vedi() <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">SyntaxError</span>(<span class="ss">f"testo in più: </span><span class="sc">{</span><span class="st">' '</span><span class="sc">.</span>join(p.t[p.i:])<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> f</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Modello:</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, righe):</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.mondi, <span class="va">self</span>.vero, <span class="va">self</span>.R <span class="op">=</span> [], {}, {}</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> riga <span class="kw">in</span> righe:</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>            riga <span class="op">=</span> riga.split(<span class="st">"#"</span>, <span class="dv">1</span>)[<span class="dv">0</span>].strip()</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> riga:</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>            testa, _, valori <span class="op">=</span> riga.partition(<span class="st">":"</span>)</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>            parti, valori <span class="op">=</span> testa.split(), valori.split()</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> parti[<span class="dv">0</span>] <span class="op">==</span> <span class="st">"mondi"</span>:</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>                <span class="va">self</span>.mondi <span class="op">=</span> valori</span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elif</span> parti[<span class="dv">0</span>] <span class="op">==</span> <span class="st">"vero"</span>:</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>                <span class="va">self</span>.vero[parti[<span class="dv">1</span>]] <span class="op">=</span> <span class="bu">set</span>(valori)</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elif</span> parti[<span class="dv">0</span>] <span class="op">==</span> <span class="st">"R"</span>:</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>                agente <span class="op">=</span> parti[<span class="dv">1</span>] <span class="cf">if</span> <span class="bu">len</span>(parti) <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">""</span></span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>                <span class="va">self</span>.R[agente] <span class="op">=</span> {<span class="bu">tuple</span>(v.split(<span class="st">","</span>)) <span class="cf">for</span> v <span class="kw">in</span> valori}</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span>:</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>                <span class="cf">raise</span> <span class="pp">SyntaxError</span>(<span class="ss">f"riga non riconosciuta: </span><span class="sc">{</span>riga<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> succ(<span class="va">self</span>, agente, w):</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> agente <span class="kw">not</span> <span class="kw">in</span> <span class="va">self</span>.R:</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">KeyError</span>(<span class="ss">f"nessuna relazione per l'agente </span><span class="sc">{</span>agente<span class="sc">!r}</span><span class="ss">"</span>)</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> [v <span class="cf">for</span> (u, v) <span class="kw">in</span> <span class="bu">sorted</span>(<span class="va">self</span>.R[agente]) <span class="cf">if</span> u <span class="op">==</span> w]</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> vale(<span class="va">self</span>, f, w):</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>        k <span class="op">=</span> f[<span class="dv">0</span>]</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> k <span class="op">==</span> <span class="st">"p"</span>:</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> f[<span class="dv">1</span>] <span class="kw">in</span> <span class="va">self</span>.vero.get(w, <span class="bu">set</span>())</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> k <span class="op">==</span> <span class="st">"~"</span>:</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="kw">not</span> <span class="va">self</span>.vale(f[<span class="dv">1</span>], w)</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> k <span class="op">==</span> <span class="st">"&amp;"</span>:</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">self</span>.vale(f[<span class="dv">1</span>], w) <span class="kw">and</span> <span class="va">self</span>.vale(f[<span class="dv">2</span>], w)</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> k <span class="op">==</span> <span class="st">"|"</span>:</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">self</span>.vale(f[<span class="dv">1</span>], w) <span class="kw">or</span> <span class="va">self</span>.vale(f[<span class="dv">2</span>], w)</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> k <span class="op">==</span> <span class="st">"-&gt;"</span>:</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> (<span class="kw">not</span> <span class="va">self</span>.vale(f[<span class="dv">1</span>], w)) <span class="kw">or</span> <span class="va">self</span>.vale(f[<span class="dv">2</span>], w)</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>        succ <span class="op">=</span> <span class="va">self</span>.succ(f[<span class="dv">1</span>], w)</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> k <span class="op">==</span> <span class="st">"box"</span>:</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="bu">all</span>(<span class="va">self</span>.vale(f[<span class="dv">2</span>], v) <span class="cf">for</span> v <span class="kw">in</span> succ)</span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">any</span>(<span class="va">self</span>.vale(f[<span class="dv">2</span>], v) <span class="cf">for</span> v <span class="kw">in</span> succ)</span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> proprieta(mondi, R):</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>    rifl <span class="op">=</span> <span class="bu">all</span>((w, w) <span class="kw">in</span> R <span class="cf">for</span> w <span class="kw">in</span> mondi)</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>    seri <span class="op">=</span> <span class="bu">all</span>(<span class="bu">any</span>((w, v) <span class="kw">in</span> R <span class="cf">for</span> v <span class="kw">in</span> mondi) <span class="cf">for</span> w <span class="kw">in</span> mondi)</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>    tran <span class="op">=</span> <span class="bu">all</span>((u, z) <span class="kw">in</span> R <span class="cf">for</span> (u, v) <span class="kw">in</span> R <span class="cf">for</span> (v2, z) <span class="kw">in</span> R <span class="cf">if</span> v <span class="op">==</span> v2)</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>    eucl <span class="op">=</span> <span class="bu">all</span>((v, z) <span class="kw">in</span> R <span class="cf">for</span> (u, v) <span class="kw">in</span> R <span class="cf">for</span> (u2, z) <span class="kw">in</span> R <span class="cf">if</span> u <span class="op">==</span> u2)</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>    simm <span class="op">=</span> <span class="bu">all</span>((v, u) <span class="kw">in</span> R <span class="cf">for</span> (u, v) <span class="kw">in</span> R)</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">"riflessiva (T)"</span>: rifl, <span class="st">"seriale (D)"</span>: seri, <span class="st">"transitiva (4)"</span>: tran,</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>            <span class="st">"euclidea (5)"</span>: eucl, <span class="st">"simmetrica (B)"</span>: simm}</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main(argv):</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(argv) <span class="op">&lt;</span> <span class="dv">2</span>:</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(__doc__)</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span></span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(argv[<span class="dv">0</span>], encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>        M <span class="op">=</span> Modello(f)</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> argv[<span class="dv">1</span>] <span class="op">==</span> <span class="st">"--proprieta"</span>:</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> agente, R <span class="kw">in</span> M.R.items():</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>            nome <span class="op">=</span> <span class="ss">f"R </span><span class="sc">{</span>agente<span class="sc">}</span><span class="ss">"</span> <span class="cf">if</span> agente <span class="cf">else</span> <span class="st">"R"</span></span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(nome <span class="op">+</span> <span class="st">": "</span> <span class="op">+</span> <span class="st">", "</span>.join(<span class="ss">f"</span><span class="sc">{</span>p<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'sì'</span> <span class="cf">if</span> v <span class="cf">else</span> <span class="st">'no'</span><span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>                                          <span class="cf">for</span> p, v <span class="kw">in</span> proprieta(M.mondi, R).items()))</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> testo <span class="kw">in</span> argv[<span class="dv">1</span>:]:</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>        f <span class="op">=</span> leggi_formula(testo)</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>        mondi <span class="op">=</span> [w <span class="cf">for</span> w <span class="kw">in</span> M.mondi <span class="cf">if</span> M.vale(f, w)]</span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>testo<span class="sc">}</span><span class="ss">: vera in </span><span class="ch">{{</span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(mondi)<span class="sc">}</span><span class="ch">}}</span><span class="ss">"</span>)</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>    sys.exit(main(sys.argv[<span class="dv">1</span>:]))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto.</strong></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+  w0["w0: p"] --&gt; w1["w1: p, q"]
+  w0 --&gt; w2["w2: p"]
+  w1 --&gt; w3["w3: q"]
+  w1 --&gt; w4["w4: p, q"]
+  w2 --&gt; w5["w5: p"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>File <code>albero.txt</code></strong> · <a href="codice/cap26/albero.txt" download="albero.txt">scarica</a></p>
+<pre class="text"><code># Un modello con sei mondi.
+mondi: w0 w1 w2 w3 w4 w5
+vero w0: p
+vero w1: p q
+vero w2: p
+vero w3: q
+vero w4: p q
+vero w5: p
+R: w0,w1 w0,w2 w1,w3 w1,w4 w2,w5</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 kripke.py albero.txt <span class="st">"[]p"</span> <span class="st">"[][]p"</span> <span class="st">"&lt;&gt;q"</span> <span class="st">"&lt;&gt;[]p"</span> <span class="st">"[](p -&gt; q) -&gt; ([]p -&gt; []q)"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[]p: vera in {w0, w2, w3, w4, w5}
+[][]p: vera in {w1, w2, w3, w4, w5}
+&lt;&gt;q: vera in {w0, w1}
+&lt;&gt;[]p: vera in {w0, w1, w2}
+[](p -&gt; q) -&gt; ([]p -&gt; []q): vera in {w0, w1, w2, w3, w4, w5}</code></pre>
+<ol type="1">
+<li><span class="math inline">\Box p</span> vale in <span class="math inline">w_0</span> (<span class="math inline">w_1</span> e <span class="math inline">w_2</span> hanno <span class="math inline">p</span>) e in <span class="math inline">w_2</span>; non in <span class="math inline">w_1</span>, che vede <span class="math inline">w_3</span> senza <span class="math inline">p</span>. Nei mondi <strong>senza successori</strong> (<span class="math inline">w_3, w_4, w_5</span>) ogni formula <span class="math inline">\Box\varphi</span> è vera a vuoto.</li>
+<li><span class="math inline">\Box\Box p</span> in <span class="math inline">w_0</span> chiede <span class="math inline">\Box p</span> in <span class="math inline">w_1</span> e <span class="math inline">w_2</span>: falso per <span class="math inline">w_1</span>.</li>
+<li><span class="math inline">\Diamond q</span> vale in <span class="math inline">w_0</span> (attraverso <span class="math inline">w_1</span>) e in <span class="math inline">w_1</span>. Nei mondi senza successori ogni <span class="math inline">\Diamond\varphi</span> è falsa.</li>
+<li>L’ultima formula è l’assioma K: vale in ogni mondo.</li>
+</ol>
+</div>
+</section>
+<section id="assiomi-e-proprietà-della-relazione" class="level2" data-number="26.3">
+<h2 data-number="26.3" class="anchored" data-anchor-id="assiomi-e-proprietà-della-relazione"><span class="header-section-number">26.3</span> Assiomi e proprietà della relazione</h2>
+<p>Due principi valgono in ogni modello di Kripke:</p>
+<ul>
+<li><strong>assioma K</strong>: <span class="math inline">\Box(\varphi \rightarrow \psi) \rightarrow (\Box\varphi
+\rightarrow \Box\psi)</span>; se <span class="math inline">\varphi \rightarrow \psi</span> e <span class="math inline">\varphi</span> valgono in tutti i mondi accessibili, ci vale anche <span class="math inline">\psi</span>;</li>
+<li><strong>necessitazione</strong>: se <span class="math inline">\varphi</span> è valida, anche <span class="math inline">\Box\varphi</span> è valida.</li>
+</ul>
+<p>Le logiche che li contengono si dicono <strong>normali</strong>; la più debole è K. Altri assiomi valgono solo se la relazione ha certe proprietà.</p>
+<div id="tbl-corrispondenza" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-corrispondenza-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;26.1: Teoria della corrispondenza.
+</figcaption>
+<div aria-describedby="tbl-corrispondenza-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Assioma</th>
+<th>Formula</th>
+<th>Proprietà di <span class="math inline">R</span></th>
+<th>Definizione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T</td>
+<td><span class="math inline">\Box\varphi \rightarrow \varphi</span></td>
+<td>riflessiva</td>
+<td><span class="math inline">\forall w.\ (w, w) \in R</span></td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td><span class="math inline">\Box\varphi \rightarrow \Diamond\varphi</span></td>
+<td>seriale</td>
+<td><span class="math inline">\forall w\, \exists w'.\ (w, w') \in R</span></td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td><span class="math inline">\Box\varphi \rightarrow \Box\Box\varphi</span></td>
+<td>transitiva</td>
+<td><span class="math inline">(w, w') \in R \land (w', w'') \in R \rightarrow (w, w'') \in R</span></td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td><span class="math inline">\Diamond\varphi \rightarrow \Box\Diamond\varphi</span></td>
+<td>euclidea</td>
+<td><span class="math inline">(w, w') \in R \land (w, w'') \in R \rightarrow (w', w'') \in R</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La corrispondenza è precisa: l’assioma vale in <strong>tutti</strong> i modelli con una relazione che ha la proprietà, e se la relazione non ce l’ha si trova un modello (sulla stessa relazione) che lo falsifica. Nell’esempio sopra la relazione non è riflessiva e T fallisce in <span class="math inline">w_3</span>, che non vede nessun mondo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 kripke.py albero.txt <span class="st">"[]p -&gt; p"</span> <span class="st">"[]p -&gt; &lt;&gt;p"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[]p -&gt; p: vera in {w0, w1, w2, w4, w5}
+[]p -&gt; &lt;&gt;p: vera in {w0, w1, w2}</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 kripke.py albero.txt <span class="at">--proprieta</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>R: riflessiva (T) no, seriale (D) no, transitiva (4) no, euclidea (5) no, simmetrica (B) no</code></pre>
+<p>Per una relazione non transitiva basta un cammino di due passi senza la scorciatoia:</p>
+<p><strong>File <code>non_transitivo.txt</code></strong> · <a href="codice/cap26/non_transitivo.txt" download="non_transitivo.txt">scarica</a></p>
+<pre class="text"><code># Una relazione non transitiva: u vede v, v vede z, u non vede z.
+mondi: u v z
+vero v: p
+R: u,v v,z</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 kripke.py non_transitivo.txt <span class="st">"[]p -&gt; [][]p"</span> <span class="st">"[]p"</span> <span class="st">"[][]p"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[]p -&gt; [][]p: vera in {v, z}
+[]p: vera in {u, z}
+[][]p: vera in {v, z}</code></pre>
+<p>In <span class="math inline">u</span> vale <span class="math inline">\Box p</span> (l’unico successore <span class="math inline">v</span> ha <span class="math inline">p</span>) ma non <span class="math inline">\Box\Box p</span> (<span class="math inline">v</span> vede <span class="math inline">z</span>, senza <span class="math inline">p</span>).</p>
+<section id="sistemi-modali" class="level3" data-number="26.3.1">
+<h3 data-number="26.3.1" class="anchored" data-anchor-id="sistemi-modali"><span class="header-section-number">26.3.1</span> Sistemi modali</h3>
+<div id="tbl-sistemi-modali" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sistemi-modali-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;26.2: Sistemi modali normali.
+</figcaption>
+<div aria-describedby="tbl-sistemi-modali-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sistema</th>
+<th>Assiomi</th>
+<th>Relazione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>K</td>
+<td>K</td>
+<td>qualsiasi</td>
+</tr>
+<tr class="even">
+<td>T</td>
+<td>K + T</td>
+<td>riflessiva</td>
+</tr>
+<tr class="odd">
+<td>S4</td>
+<td>K + T + 4</td>
+<td>riflessiva e transitiva (preordine)</td>
+</tr>
+<tr class="even">
+<td>KD45 (S5 debole)</td>
+<td>K + D + 4 + 5</td>
+<td>seriale, transitiva, euclidea</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>K + T + 4 + 5</td>
+<td>equivalenza</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La validità in questi sistemi è decidibile. Per K, T e S4 è PSPACE-completa. Per S5 con un solo agente (e anche per KD45) la soddisfacibilità è NP-completa, quindi la validità è coNP-completa, come nella logica proposizionale. In S5, sostanzialmente, ogni mondo vede tutti i mondi della propria classe, e la struttura si appiattisce. Con due o più agenti anche S5 torna PSPACE-completa.</p>
+</section>
+</section>
+<section id="logica-epistemica" class="level2" data-number="26.4">
+<h2 data-number="26.4" class="anchored" data-anchor-id="logica-epistemica"><span class="header-section-number">26.4</span> Logica epistemica</h2>
+<p>Con <span class="math inline">\Box</span> letto come conoscenza si scrive <span class="math inline">K\varphi</span>, «l’agente sa che <span class="math inline">\varphi</span>»; con più agenti <span class="math inline">K_a\varphi</span>, con una relazione <span class="math inline">R_a</span> per ciascuno. I mondi accessibili da <span class="math inline">w</span> per <span class="math inline">a</span> sono quelli che <span class="math inline">a</span>, in <span class="math inline">w</span>, non sa distinguere da quello reale.</p>
+<div id="tbl-epistemica" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-epistemica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;26.3: Assiomi per conoscenza e credenza.
+</figcaption>
+<div aria-describedby="tbl-epistemica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Assioma</th>
+<th>Per la conoscenza</th>
+<th>Per la credenza</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D: <span class="math inline">K\varphi \rightarrow \neg K\neg\varphi</span></td>
+<td>sì (niente contraddizioni)</td>
+<td>sì</td>
+</tr>
+<tr class="even">
+<td>T: <span class="math inline">K\varphi \rightarrow \varphi</span></td>
+<td>sì (ciò che si sa è vero)</td>
+<td>no (si possono credere cose false)</td>
+</tr>
+<tr class="odd">
+<td>4: <span class="math inline">K\varphi \rightarrow KK\varphi</span></td>
+<td>introspezione positiva</td>
+<td>di solito sì</td>
+</tr>
+<tr class="even">
+<td>5: <span class="math inline">\neg K\varphi \rightarrow K\neg K\varphi</span></td>
+<td>introspezione negativa</td>
+<td>di solito sì</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Per questo S5 è la scelta tipica per la conoscenza e KD45 per la credenza. Un limite noto: per K e la necessitazione un agente sa tutte le conseguenze logiche di ciò che sa (<strong>onniscienza logica</strong>). Chi conosce gli assiomi dell’aritmetica dovrebbe conoscere ogni teorema, compresi quelli che nessuno ha ancora dimostrato.</p>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: i saggi.</strong> Due saggi, A e B, sanno che almeno uno dei due ha una macchia bianca sulla fronte; ognuno vede la fronte dell’altro ma non la propria. In realtà la macchia ce l’hanno entrambi. B dice: «non so se ho la macchia». A che cosa può concludere?</p>
+<p>I mondi sono le distribuzioni compatibili con ciò che sanno tutti: <span class="math inline">bb</span> (entrambi), <span class="math inline">bn</span> (solo A), <span class="math inline">nb</span> (solo B). A non distingue due mondi che differiscono solo per la propria macchia, e lo stesso B.</p>
+<p><strong>File <code>saggi.txt</code></strong> · <a href="codice/cap26/saggi.txt" download="saggi.txt">scarica</a></p>
+<pre class="text"><code># Due saggi, A e B: almeno uno ha la macchia bianca (wa, wb).
+# Ogni saggio vede la fronte dell'altro, non la propria: non distingue
+# i mondi che differiscono solo per la propria macchia.
+mondi: bb bn nb
+vero bb: wa wb
+vero bn: wa
+vero nb: wb
+R a: bb,bb bb,nb nb,bb nb,nb bn,bn
+R b: bb,bb bb,bn bn,bb bn,bn nb,nb</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 kripke.py saggi.txt <span class="st">"[a]wa | [a]~wa"</span> <span class="st">"[b]wb | [b]~wb"</span> <span class="st">"[a](~wa -&gt; [b]~wa)"</span> <span class="st">"[a][b](~wa -&gt; wb)"</span> <span class="st">"~[b]wb &amp; ~[b]~wb"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[a]wa | [a]~wa: vera in {bn}
+[b]wb | [b]~wb: vera in {nb}
+[a](~wa -&gt; [b]~wa): vera in {bb, bn, nb}
+[a][b](~wa -&gt; wb): vera in {bb, bn, nb}
+~[b]wb &amp; ~[b]~wb: vera in {bb, bn}</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 kripke.py saggi.txt <span class="at">--proprieta</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>R a: riflessiva (T) sì, seriale (D) sì, transitiva (4) sì, euclidea (5) sì, simmetrica (B) sì
+R b: riflessiva (T) sì, seriale (D) sì, transitiva (4) sì, euclidea (5) sì, simmetrica (B) sì</code></pre>
+<p>Nel mondo reale <span class="math inline">bb</span> nessuno dei due sa se ha la macchia. Le formule 3 e 4 descrivono ciò che A sa: se lui non avesse la macchia, B lo vedrebbe; e B sa che, se A non ce l’ha, ce l’ha lui. L’ultima formula è l’annuncio di B, «non so se ho la macchia»: è falso in <span class="math inline">nb</span>. Dopo l’annuncio tutti sanno che il mondo non è <span class="math inline">nb</span>, e lo si toglie dal modello:</p>
+<p><strong>File <code>saggi_dopo.txt</code></strong> · <a href="codice/cap26/saggi_dopo.txt" download="saggi_dopo.txt">scarica</a></p>
+<pre class="text"><code># Dopo che B ha detto "non so se ho la macchia": si tolgono i mondi in cui
+# B lo saprebbe (qui nb, dove B vede che A non ha la macchia).
+mondi: bb bn
+vero bb: wa wb
+vero bn: wa
+R a: bb,bb bn,bn
+R b: bb,bb bb,bn bn,bb bn,bn</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 kripke.py saggi_dopo.txt <span class="st">"[a]wa"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[a]wa: vera in {bb, bn}</code></pre>
+<p>Ora A sa di avere la macchia in ogni mondo rimasto. Il ragionamento di A, a parole: «se non l’avessi, B vedrebbe la mia fronte pulita e saprebbe di averla lui; ma ha detto di non saperlo, quindi l’ho io». Con tre saggi l’argomento si ripete un livello più in alto.</p>
+</div>
+</section>
+<section id="altre-letture" class="level2" data-number="26.5">
+<h2 data-number="26.5" class="anchored" data-anchor-id="altre-letture"><span class="header-section-number">26.5</span> Altre letture</h2>
+<ul>
+<li><strong>Logica dinamica</strong>: un operatore per ogni programma <span class="math inline">p</span>, con <span class="math inline">[p]\varphi</span> «comunque termini <span class="math inline">p</span>, termina in uno stato con <span class="math inline">\varphi</span>» e <span class="math inline">\langle p
+\rangle\varphi</span> «<span class="math inline">p</span> può terminare in uno stato con <span class="math inline">\varphi</span>». I programmi si compongono: sequenza <span class="math inline">p;q</span>, scelta <span class="math inline">p + q</span>, iterazione <span class="math inline">p^*</span>, test <span class="math inline">\varphi?</span>.</li>
+<li><strong>Logica deontica</strong>: <span class="math inline">O\varphi</span> (è obbligatorio) e <span class="math inline">P\varphi</span> (è permesso), duali come <span class="math inline">\Box</span> e <span class="math inline">\Diamond</span>; di solito un sistema KD, perché ciò che è obbligatorio deve essere permesso (<span class="math inline">O\varphi
+\rightarrow P\varphi</span>), ma non è detto che accada (T non vale). Il divieto è <span class="math inline">F\varphi \equiv \neg P\varphi</span>.</li>
+<li><strong>Logica temporale</strong>: i mondi sono istanti e la relazione è «viene dopo»; è l’argomento del <a href="27-ltl.html" class="quarto-xref"><span>Capitolo 27</span></a>.</li>
+</ul>
+</section>
+<section id="punti-chiave" class="level2" data-number="26.6">
+<h2 data-number="26.6" class="anchored" data-anchor-id="punti-chiave"><span class="header-section-number">26.6</span> Punti chiave</h2>
+<ul>
+<li><span class="math inline">\Box</span> e <span class="math inline">\Diamond</span> non sono vero-funzionali; <span class="math inline">\Box\varphi \equiv
+\neg\Diamond\neg\varphi</span>.</li>
+<li>Modello di Kripke <span class="math inline">\langle W, R, L\rangle</span>; <span class="math inline">\Box\varphi</span> vero in <span class="math inline">w</span> se vero in tutti i mondi accessibili (a vuoto se non ce ne sono).</li>
+<li>K e necessitazione valgono sempre (logiche normali).</li>
+<li>T riflessiva, D seriale, 4 transitiva, 5 euclidea; T = KT, S4 = KT4, S5 = KT45, S5 debole = KD45.</li>
+<li>Validità PSPACE-completa per K, T, S4; coNP-completa per S5 con un solo agente (la soddisfacibilità è NP-completa).</li>
+<li>Epistemica: <span class="math inline">K_a\varphi</span>, S5 per la conoscenza, KD45 per la credenza; onniscienza logica.</li>
+<li>Dinamica <span class="math inline">[p]\varphi</span>, deontica <span class="math inline">O</span> e <span class="math inline">P</span> (KD), temporale.</li>
+</ul>
+</section>
+<section id="da-collegare" class="level2" data-number="26.7">
+<h2 data-number="26.7" class="anchored" data-anchor-id="da-collegare"><span class="header-section-number">26.7</span> Da collegare</h2>
+<ul>
+<li>Logica proposizionale e modelli: <a href="01-logica-kr.html" class="quarto-xref"><span>Capitolo 1</span></a>.</li>
+<li>Restrizioni <span class="math inline">\forall r.C</span> ed <span class="math inline">\exists r.C</span> come <span class="math inline">\Box</span> e <span class="math inline">\Diamond</span>:
+<ol class="example" type="1">
+<li></li>
+</ol></li>
+<li>Logica temporale lineare: <a href="27-ltl.html" class="quarto-xref"><span>Capitolo 27</span></a>.</li>
+</ul>
+</section>
+<section id="esercizi" class="level2" data-number="26.8">
+<h2 data-number="26.8" class="anchored" data-anchor-id="esercizi"><span class="header-section-number">26.8</span> Esercizi</h2>
+<p><strong>Esercizio 26.1.</strong> Nel modello <code>albero.txt</code>, in quali mondi valgono <span class="math inline">\Diamond\Box p</span> e <span class="math inline">\Box\Diamond q</span>? Spiegate il risultato nei mondi senza successori.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 kripke.py albero.txt <span class="st">"&lt;&gt;[]p"</span> <span class="st">"[]&lt;&gt;q"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>&lt;&gt;[]p: vera in {w0, w1, w2}
+[]&lt;&gt;q: vera in {w3, w4, w5}</code></pre>
+<p><span class="math inline">\Diamond\Box p</span>: in <span class="math inline">w_0</span> perché <span class="math inline">w_2</span> ha <span class="math inline">\Box p</span>; in <span class="math inline">w_1</span> perché <span class="math inline">w_3</span> (senza successori) ha <span class="math inline">\Box p</span> a vuoto; in <span class="math inline">w_2</span> perché <span class="math inline">w_5</span> ha <span class="math inline">\Box p</span> a vuoto. Nei mondi senza successori <span class="math inline">\Diamond</span> è sempre falso. <span class="math inline">\Box\Diamond q</span> è vera solo dove tutti i successori hanno un successore con <span class="math inline">q</span>, oppure dove non ci sono successori: quindi in <span class="math inline">w_3, w_4, w_5</span> a vuoto. In <span class="math inline">w_0</span> è falsa perché <span class="math inline">w_2</span> non ha <span class="math inline">\Diamond q</span> (<span class="math inline">w_5</span> non ha <span class="math inline">q</span>); in <span class="math inline">w_1</span> è falsa perché i suoi successori <span class="math inline">w_3</span> e <span class="math inline">w_4</span> non hanno successori, e lì <span class="math inline">\Diamond q</span> è falsa.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 26.2.</strong> Mostrate che <span class="math inline">\Box\varphi \rightarrow \varphi</span> vale in ogni modello con relazione riflessiva, e costruite un modello in cui fallisce.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Se <span class="math inline">R</span> è riflessiva e <span class="math inline">M, w \models \Box\varphi</span>, allora <span class="math inline">\varphi</span> vale in tutti i mondi accessibili da <span class="math inline">w</span>, tra cui <span class="math inline">w</span> stesso: <span class="math inline">M, w \models
+\varphi</span>. Controesempio: un solo mondo <span class="math inline">u</span> in cui <span class="math inline">p</span> è falso, con <span class="math inline">R =
+\emptyset</span>: <span class="math inline">\Box p</span> vale a vuoto, <span class="math inline">p</span> no. Lo stesso accade in <span class="math inline">w_3</span> del modello <code>albero.txt</code>. Con la relazione riflessiva di <code>riflessivo.txt</code> l’assioma vale ovunque:</p>
+<p><strong>File <code>riflessivo.txt</code></strong> · <a href="codice/cap26/riflessivo.txt" download="riflessivo.txt">scarica</a></p>
+<pre class="text"><code># Una relazione riflessiva: ogni mondo vede se stesso.
+mondi: u v
+vero u: p
+R: u,u v,v u,v</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 kripke.py riflessivo.txt <span class="st">"[]p -&gt; p"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[]p -&gt; p: vera in {u, v}</code></pre>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 26.3.</strong> Perché T è accettabile per la conoscenza ma non per la credenza? Quale sistema usereste per un agente che può sbagliare ma non è contraddittorio?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>T dice che ciò che si sa è vero: è parte del significato di «sapere». Una credenza invece può essere falsa (credo che il treno parta alle 8, ma l’orario è cambiato). Per un agente che può sbagliare ma non crede cose contraddittorie serve D al posto di T: <span class="math inline">B\varphi \rightarrow
+\neg B\neg\varphi</span>. Con l’introspezione si ottiene KD45, la logica tipica della credenza.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 26.4.</strong> Nel modello dei saggi prima dell’annuncio, B sa che A ha la macchia? Che cosa cambia nel mondo <span class="math inline">nb</span>?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> python3 kripke.py saggi.txt <span class="st">"[b]wa"</span> <span class="st">"[b]wb"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>[b]wa: vera in {bb, bn}
+[b]wb: vera in {nb}</code></pre>
+<p>Sì nei mondi <span class="math inline">bb</span> e <span class="math inline">bn</span>: B vede la fronte di A, e in entrambi i mondi che non distingue A ha la macchia. In <span class="math inline">nb</span> B vede che A non ha la macchia, e quindi sa di averla lui (<span class="math inline">\Box_b\,\mathit{wb}</span> vale in <span class="math inline">nb</span>): è proprio il mondo che l’annuncio di B esclude.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+<nav class="page-navigation" aria-label="Pagina">
+  <div class="nav-page nav-page-previous">
+      <a href="./25-planning.html" class="pagination-link" aria-label="Pianificazione classica e SATPlan">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Pianificazione classica e SATPlan</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./27-ltl.html" class="pagination-link" aria-label="Logica temporale lineare e model checking">
+        <span class="nav-page-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Logica temporale lineare e model checking</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Massimo Varesio</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer"> <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;"> </a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Rilasciato sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
