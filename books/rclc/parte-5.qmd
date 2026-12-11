@@ -1,0 +1,21 @@
+# Logiche descrittive e ontologie {.unnumbered}
+
+Le logiche descrittive (DL) sono una famiglia di linguaggi per descrivere
+un dominio con **concetti** (classi di oggetti), **ruoli** (relazioni
+binarie) e **individui**. Sono frammenti decidibili della logica del primo
+ordine, progettati in modo che i problemi di ragionamento abbiano
+algoritmi che terminano sempre, e sono la base del linguaggio OWL con cui
+si scrivono le ontologie del Web semantico.
+
+La parte comincia dalla logica di base ALC: sintassi, semantica, basi di
+conoscenza e servizi di ragionamento. Il secondo capitolo è interamente
+dedicato al tipo di esercizio d'esame più ricco di punti: data una TBox e
+una ABox, stabilire consistenza, conseguenze, sussunzioni, e formalizzare
+frasi. L'ultimo capitolo presenta le DL più espressive, OWL e la logica
+leggera EL con il suo calcolo di materializzazione.
+
+| Capitolo | Che cosa serve per l'esame |
+|---|---|
+| @sec-alc | sintassi e semantica di ALC, TBox e ABox, servizi di ragionamento |
+| @sec-alc-esercizi | consistenza e modelli, conseguenze, sussunzione, formalizzazione (T8) |
+| @sec-dl-espressive | costruttori aggiuntivi, OWL, EL e materialization calculus (T11) |

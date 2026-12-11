@@ -1,0 +1,356 @@
+# Ereditarietà con eccezioni {#sec-ereditarieta}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui
+```
+
+::: {.in-breve}
+**In breve.** Una rete di ereditarietà è un grafo di concetti con archi
+positivi («è tipicamente un») e negativi («tipicamente non è»). Le
+conclusioni su un individuo sono **cammini** che partono da lui. Due
+cammini con segno opposto verso lo stesso nodo sono in **conflitto**; se
+uno dei due passa per un nodo più specifico, l'altro è **prelazionato**.
+I conflitti non risolti dalla specificità danno più **estensioni
+credule**; le conclusioni comuni a tutte sono quelle **scettiche**.
+L'ipotesi del mondo chiuso, usata nelle basi di dati, è un'altra forma
+semplice di ragionamento non monotono.
+:::
+
+## Monotonia e senso comune
+
+::: {.definizione}
+**Monotonia.** Una relazione di conseguenza $\models$ è monotona se per
+ogni insieme di formule $\Gamma$ e formule $\alpha, \beta$:
+$$
+\Gamma \models \beta \quad\Longrightarrow\quad \Gamma \cup \{\alpha\} \models \beta.
+$$
+:::
+
+La conseguenza classica è monotona: un modello di $\Gamma \cup \{\alpha\}$
+è anche un modello di $\Gamma$. Ma il ragionamento quotidiano non lo è.
+Sapendo che Pippo è un uccello concludiamo che vola; sapendo poi che è uno
+struzzo, ritiriamo la conclusione. In logica classica si dovrebbe scrivere
+$$
+\forall x\,(\mathit{uccello}(x) \land \neg \mathit{struzzo}(x) \land \neg \mathit{pinguino}(x) \land \neg \mathit{ferito}(x) \land \ldots \rightarrow \mathit{vola}(x))
+$$
+e, per concludere che un uccello vola, **dimostrare** che non è
+un'eccezione, cosa quasi mai possibile. Il ragionamento non monotono
+conclude invece che vola perché **non si sa** che sia un'eccezione.
+
+## L'ipotesi del mondo chiuso
+
+::: {.definizione}
+**CWA.** Data una teoria $\Delta$, l'ipotesi del mondo chiuso aggiunge la
+negazione di ogni atomo ground che non ne segue:
+$$
+\mathrm{CWA}(\Delta) = \mathrm{Th}\bigl(\Delta \cup \{\neg A \mid A \text{ atomo ground},\ \Delta \not\models A\}\bigr).
+$$
+:::
+
+È l'ipotesi delle basi di dati: se l'orario non riporta un treno Torino–Bari
+alle 7, quel treno non esiste. È non monotona: aggiungendo il fatto
+$\mathit{treno}(\mathit{torino}, \mathit{bari}, 7)$ la conclusione
+$\neg\mathit{treno}(\mathit{torino}, \mathit{bari}, 7)$ sparisce. La
+negazione per fallimento del Prolog (@sec-naf) ne è la versione
+procedurale.
+
+La CWA funziona bene con le clausole definite, ma produce teorie
+inconsistenti in presenza di disgiunzioni: da $\Delta = \{p \lor q\}$ non
+seguono né $p$ né $q$, quindi la CWA aggiunge $\neg p$ e $\neg q$, in
+contraddizione con $p \lor q$.
+
+## Reti di ereditarietà
+
+Le reti semantiche organizzano i concetti in gerarchie: i felini sono
+mammiferi, i mammiferi animali, e ogni concetto **eredita** le proprietà
+dei concetti più generali. Con soli archi «è un» la rete è una
+rappresentazione grafica di implicazioni classiche, ed è monotona. Le
+**reti con eccezioni** aggiungono archi che si possono annullare.
+
+::: {.definizione}
+**Rete di ereditarietà.** Un grafo orientato aciclico $\Gamma$ con due
+tipi di archi tra nodi (individui o concetti):
+
+- **positivi** $a \rightarrow b$: $a$ è (tipicamente) un $b$;
+- **negativi** $a \not\rightarrow b$: $a$ tipicamente non è un $b$.
+
+Un **cammino positivo** è una sequenza di archi positivi $x \rightarrow
+n_1 \rightarrow \cdots \rightarrow y$; un **cammino negativo** è un
+cammino positivo seguito da un solo arco negativo $x \rightarrow \cdots
+\rightarrow u \not\rightarrow y$.
+:::
+
+Un cammino da $x$ a $y$ si legge come un argomento: «$x$ è un $n_1$, che è
+un $n_2$, …, quindi $x$ è (o non è) un $y$».
+
+### Il triangolo: vince il più specifico
+
+```{mermaid}
+flowchart BT
+  pippo --> struzzo
+  struzzo --> uccello
+  uccello --> vola
+  struzzo --x|non| vola
+```
+
+Da Pippo partono due argomenti: $\mathit{pippo} \rightarrow
+\mathit{struzzo} \rightarrow \mathit{uccello} \rightarrow \mathit{vola}$ e
+$\mathit{pippo} \rightarrow \mathit{struzzo} \not\rightarrow \mathit{vola}$.
+Sono in conflitto, ma il secondo usa un'informazione **più specifica**:
+gli struzzi sono uccelli particolari, e ciò che si sa degli struzzi deve
+prevalere su ciò che si sa degli uccelli in generale.
+
+### Il rombo: un conflitto senza vincitore
+
+```{mermaid}
+flowchart BT
+  ada --> studente
+  ada --> lavoratore
+  lavoratore --> contribuente
+  studente --x|non| contribuente
+```
+
+Ada è studentessa e lavoratrice; gli studenti tipicamente non sono
+contribuenti, i lavoratori sì. Né studente né lavoratore è più specifico
+dell'altro: la rete non decide.
+
+## Cammini ereditabili ed estensioni
+
+::: {.definizione}
+**Conflitto e prelazione.** Sia $\Phi$ un insieme di cammini da $x$ (il
+**contesto** è la coppia $\langle \Gamma, \Phi\rangle$).
+
+- Un cammino da $x$ a $y$ è **in conflitto** in $\Phi$ se $\Phi$ contiene
+  un cammino da $x$ a $y$ di segno opposto.
+- Un cammino positivo $x \rightarrow \cdots \rightarrow u \rightarrow y$ è
+  **prelazionato** in $\Phi$ se esiste un nodo $v$ con $v \not\rightarrow
+  y \in \Gamma$ tale che $v = x$, oppure $\Phi$ contiene un cammino
+  positivo da $x$ a $u$ che passa per $v$. Simmetricamente, un cammino
+  negativo $x \rightarrow \cdots \rightarrow u \not\rightarrow y$ è
+  prelazionato se esiste un tale $v$ con $v \rightarrow y \in \Gamma$.
+:::
+
+In parole: un argomento è battuto se c'è un nodo $v$ «tra $x$ e $u$», cioè
+più specifico di $u$ per quanto riguarda $x$, che dice **direttamente** il
+contrario su $y$.
+
+::: {.definizione}
+**Cammino ereditabile, estensione credula.** Un cammino $\sigma$ è
+**ereditabile** nel contesto $\langle\Gamma, \Phi\rangle$ se è
+
+1. **costruibile**: è un arco di $\Gamma$ che parte da $x$, oppure il suo
+   prefisso positivo (il cammino senza l'ultimo arco) sta in $\Phi$;
+2. **non in conflitto** in $\Phi$;
+3. **non prelazionato** in $\Phi$.
+
+$\Phi$ è un'**estensione credula** di $\Gamma$ per $x$ se coincide con
+l'insieme dei cammini ereditabili in $\langle\Gamma, \Phi\rangle$. Le
+**conclusioni** di $\Phi$ sono i nodi finali dei suoi cammini, con il
+segno.
+:::
+
+La definizione è circolare (un cammino è ereditabile rispetto a un insieme
+che lo contiene), come quella di modello stabile (@sec-modelli-stabili):
+un'estensione è un insieme «che si giustifica da solo». Il programma
+`rete.py` cerca tutti gli insiemi di cammini chiusi per prefisso e tiene
+quelli che coincidono con i propri cammini ereditabili:
+
+```{python}
+#| output: asis
+mostra("cap21/rete.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto: il triangolo.**
+
+```{python}
+#| output: asis
+mostra("cap21/struzzi.txt")
+esegui("cap21", "python3 rete.py struzzi.txt pippo")
+```
+
+Il cammino $\mathit{pippo} \rightarrow \mathit{struzzo} \rightarrow
+\mathit{uccello} \rightarrow \mathit{vola}$ è prelazionato: il penultimo
+nodo è $u = \mathit{uccello}$, e il cammino $\mathit{pippo} \rightarrow
+\mathit{struzzo} \rightarrow \mathit{uccello}$ (nell'estensione) passa per
+$v = \mathit{struzzo}$, che ha l'arco diretto $\mathit{struzzo}
+\not\rightarrow \mathit{vola}$. Il cammino negativo non è prelazionato
+(nessun nodo prima di *struzzo* dice che vola). Un'unica estensione, con
+la conclusione «Pippo non vola».
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto: il rombo.**
+
+```{python}
+#| output: asis
+mostra("cap21/studenti.txt")
+esegui("cap21", "python3 rete.py studenti.txt ada")
+```
+
+Nessuno dei due cammini verso *contribuente* è prelazionato: *studente*
+non sta su un cammino verso *lavoratore*, né viceversa. Ciascuno dei due,
+una volta nell'estensione, mette l'altro in conflitto: due estensioni.
+:::
+
+### Credulo o scettico
+
+Con più estensioni ci sono due atteggiamenti:
+
+- **credulo**: si sceglie un'estensione e se ne accettano tutte le
+  conclusioni; Ada è contribuente (estensione 1) o non lo è
+  (estensione 2), a seconda della scelta;
+- **scettico**: si accetta solo ciò che vale in **tutte** le estensioni;
+  di Ada si conclude soltanto che è studentessa e lavoratrice.
+
+### Specificità, non lunghezza
+
+Si potrebbe pensare di risolvere i conflitti preferendo il cammino più
+corto. Non funziona quando la rete contiene archi **ridondanti**, cioè
+deducibili da altri archi:
+
+```{mermaid}
+flowchart BT
+  dumbo --> cucciolo_reale
+  dumbo --> elefante
+  cucciolo_reale --> elefante_reale
+  elefante_reale --> elefante
+  elefante --> grigio
+  elefante_reale --x|non| grigio
+```
+
+```{python}
+#| output: asis
+mostra("cap21/elefanti.txt")
+esegui("cap21", "python3 rete.py elefanti.txt dumbo")
+```
+
+Il cammino $\mathit{dumbo} \rightarrow \mathit{elefante} \rightarrow
+\mathit{grigio}$ ha due archi, quello che arriva a «non grigio» ne ha
+tre: il criterio della lunghezza direbbe che Dumbo è grigio. La
+prelazione invece lo esclude, perché nell'estensione c'è un cammino da
+Dumbo a *elefante* che passa per *elefante_reale*, che dice direttamente
+il contrario. La specificità è una relazione tra nodi, non una misura dei
+cammini.
+
+### Propagare l'ambiguità?
+
+Che cosa si conclude oltre un conflitto irrisolto? Si aggiunge al rombo:
+i contribuenti tipicamente non sono esenti dal bollo, gli studenti sì.
+
+```{python}
+#| output: asis
+mostra("cap21/ambiguita.txt")
+esegui("cap21", "python3 rete.py ambiguita.txt ada")
+```
+
+Le conclusioni scettiche, intese come intersezione delle estensioni, non
+dicono nulla sull'esenzione: nell'estensione 1 Ada è contribuente e,
+attraverso questo, non esente. Altri approcci scettici, detti **a blocco
+dell'ambiguità**, trattano *contribuente* come informazione inutilizzabile
+e non costruiscono cammini che passano da lì: resta solo
+$\mathit{ada} \rightarrow \mathit{studente} \rightarrow
+\mathit{esente\_bollo}$ e si conclude che Ada è esente. Quale scelta sia
+giusta dipende dall'applicazione; il punto è che «scettico» non ha una
+sola definizione possibile.
+
+### Costo
+
+Il programma di questo capitolo prova tutti gli insiemi di cammini, ed è
+esponenziale: va bene solo per reti piccole. Il costo reale dipende dai
+dettagli della definizione di ereditabilità: per alcune varianti le
+conclusioni scettiche si calcolano in tempo polinomiale con algoritmi che
+visitano la rete una volta sola, per altre il problema è NP-difficile.
+
+## Punti chiave
+
+- Monotonia: $\Gamma \models \beta \Rightarrow \Gamma \cup \{\alpha\}
+  \models \beta$; il senso comune non è monotono.
+- CWA: si aggiunge $\neg A$ per ogni atomo non derivabile; inconsistente
+  con le disgiunzioni.
+- Reti: archi positivi e negativi; cammini positivi e negativi
+  (un solo arco negativo, alla fine).
+- Ereditabile = costruibile + non in conflitto + non prelazionato.
+- Prelazione: un nodo $v$ più specifico (tra $x$ e $u$) con un arco
+  diretto opposto verso $y$.
+- Estensione credula: insieme di cammini uguale ai propri cammini
+  ereditabili.
+- Credulo: un'estensione; scettico: tutte. Specificità, non lunghezza
+  dei cammini.
+
+## Da collegare
+
+- Negazione per fallimento: @sec-naf.
+- Modelli stabili come insiemi che si giustificano da soli:
+  @sec-modelli-stabili.
+- La stessa idea con regole d'inferenza: @sec-default.
+- Gerarchie di concetti nelle DL: @sec-alc.
+
+## Esercizi
+
+**Esercizio 21.1.** Gli animali tipicamente non volano, gli uccelli
+(che sono animali) sì, i kiwi (che sono uccelli) no. Che cosa si conclude
+del kiwi $k_1$ e dell'uccello generico $b_1$? Indicate quali cammini sono
+prelazionati e perché.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+mostra("cap21/es_21_1.txt")
+esegui("cap21", "python3 rete.py es_21_1.txt k1")
+esegui("cap21", "python3 rete.py es_21_1.txt b1")
+```
+
+Per $k_1$: $k_1 \rightarrow \mathit{kiwi} \rightarrow \mathit{uccello}
+\rightarrow \mathit{vola}$ è prelazionato da *kiwi* (arco diretto
+$\mathit{kiwi} \not\rightarrow \mathit{vola}$); $k_1 \rightarrow
+\mathit{kiwi} \rightarrow \mathit{uccello} \rightarrow \mathit{animale}
+\not\rightarrow \mathit{vola}$ è prelazionato da *uccello*, che sta sul
+cammino verso *animale* e ha $\mathit{uccello} \rightarrow
+\mathit{vola}$. Conclusione: non vola. Per $b_1$ il nodo più specifico
+che si pronuncia è *uccello*: vola.
+:::
+
+**Esercizio 21.2.** Leo è avvocato e musicista; gli avvocati tipicamente
+vestono in modo formale, i musicisti no, e i musicisti sono nottambuli.
+Quante estensioni credule ci sono? Quali conclusioni sono scettiche?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+mostra("cap21/es_21_2.txt")
+esegui("cap21", "python3 rete.py es_21_2.txt leo")
+```
+
+Due estensioni, una per ciascun modo di risolvere il conflitto su
+*veste_formale*. Le conclusioni scettiche sono avvocato, musicista e
+nottambulo: quest'ultima non è toccata dal conflitto.
+:::
+
+**Esercizio 21.3.** Sia $\Delta = \{\mathit{studente}(\mathit{ada}),\
+\mathit{studente}(x) \rightarrow \mathit{iscritto}(x)\}$ sull'unico
+individuo *ada*, con i predicati *studente*, *iscritto*, *laureato*. Che
+cosa aggiunge la CWA? Che cosa succede se si aggiunge
+$\mathit{laureato}(\mathit{ada}) \lor \mathit{iscritto}(\mathit{bo})$,
+con un secondo individuo *bo*?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Da $\Delta$ seguono $\mathit{studente}(\mathit{ada})$ e
+$\mathit{iscritto}(\mathit{ada})$; la CWA aggiunge
+$\neg\mathit{laureato}(\mathit{ada})$.
+
+Con la disgiunzione e il secondo individuo, non seguono né
+$\mathit{laureato}(\mathit{ada})$ né $\mathit{iscritto}(\mathit{bo})$: la
+CWA aggiunge le negazioni di entrambi (oltre a
+$\neg\mathit{studente}(\mathit{bo})$ e
+$\neg\mathit{laureato}(\mathit{bo})$), e la teoria diventa inconsistente
+con la disgiunzione. È il limite noto della CWA: va bene per teorie senza
+disgiunzioni, come le clausole definite.
+:::

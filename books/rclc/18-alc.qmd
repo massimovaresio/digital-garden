@@ -1,0 +1,398 @@
+# La logica descrittiva ALC {#sec-alc}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui
+```
+
+::: {.in-breve}
+**In breve.** ALC descrive un dominio con **concetti** (insiemi di
+individui), **ruoli** (relazioni binarie) e **individui**. I concetti
+complessi si costruiscono con $\sqcap$, $\sqcup$, $\neg$, $\exists r.C$ e
+$\forall r.C$. Una base di conoscenza è una coppia ⟨TBox, ABox⟩: la TBox
+contiene inclusioni tra concetti (la terminologia), la ABox fatti sugli
+individui. La semantica è quella della logica del primo ordine ristretta a
+predicati unari e binari, con l'ipotesi di **mondo aperto**. Tutti i
+servizi di ragionamento si riducono alla consistenza di una KB.
+:::
+
+## Da dove vengono le logiche descrittive
+
+Le reti semantiche e i *frame* degli anni '70 rappresentavano la
+conoscenza come grafi di concetti collegati da archi "è un" e da
+attributi; erano intuitivi ma privi di una semantica precisa, e sistemi
+diversi traevano conclusioni diverse dallo stesso grafo. Le logiche
+descrittive nascono per dare a quelle idee una semantica formale, come
+frammenti della logica del primo ordine (@sec-fol) scelti in modo che il
+ragionamento sia **decidibile**. Oggi sono la base di **OWL**, il
+linguaggio delle ontologie del Web semantico (@sec-dl-espressive), e sono
+usate per terminologie mediche, biologiche e giuridiche.
+
+## Sintassi
+
+Si fissano tre insiemi disgiunti di nomi: **nomi di concetto** $A, B,
+\ldots$ (per esempio *Persona*, *Medico*), **nomi di ruolo** $r, s,
+\ldots$ (*haFiglio*, *insegna*) e **nomi di individuo** $a, b, \ldots$
+(*ada*, *logica*).
+
+::: {.definizione}
+**Concetti di ALC.** I concetti sono definiti dalla grammatica
+$$
+C, D \;::=\; A \mid \top \mid \bot \mid \neg C \mid C \sqcap D \mid C \sqcup D \mid \exists r.C \mid \forall r.C
+$$
+dove $A$ è un nome di concetto e $r$ un nome di ruolo.
+:::
+
+Il nome ALC sta per *Attributive Language with Complement*. Si leggono
+così:
+
+| Concetto | Lettura | Esempio |
+|---|---|---|
+| $C \sqcap D$ | individui che sono $C$ e $D$ | $\mathit{Persona} \sqcap \mathit{Medico}$ |
+| $C \sqcup D$ | individui che sono $C$ o $D$ | $\mathit{Medico} \sqcup \mathit{Avvocato}$ |
+| $\neg C$ | individui che non sono $C$ | $\neg \mathit{Medico}$ |
+| $\exists r.C$ | chi ha **almeno un** $r$-successore in $C$ | $\exists \mathit{haFiglio}.\mathit{Medico}$: chi ha almeno un figlio medico |
+| $\forall r.C$ | chi ha **solo** $r$-successori in $C$ (anche nessuno) | $\forall \mathit{haFiglio}.\mathit{Medico}$: chi ha solo figli medici |
+| $\top$, $\bot$ | tutti, nessuno | $\exists \mathit{haFiglio}.\top$: chi ha almeno un figlio |
+
+: I costruttori di ALC. {#tbl-alc-costruttori}
+
+I costruttori si annidano: $\mathit{Persona} \sqcap \forall
+\mathit{haFiglio}.(\mathit{Medico} \sqcap \exists
+\mathit{haFiglio}.\mathit{Medico})$ descrive le persone i cui figli sono
+tutti medici con almeno un figlio medico.
+
+## Semantica
+
+::: {.definizione}
+**Interpretazione.** Un'interpretazione $\mathcal{I} = (\Delta^{\mathcal{I}},
+\cdot^{\mathcal{I}})$ è formata da un insieme non vuoto
+$\Delta^{\mathcal{I}}$ (il **dominio**) e da una funzione che assegna a ogni
+nome di concetto $A$ un insieme $A^{\mathcal{I}} \subseteq
+\Delta^{\mathcal{I}}$, a ogni ruolo $r$ una relazione $r^{\mathcal{I}}
+\subseteq \Delta^{\mathcal{I}} \times \Delta^{\mathcal{I}}$ e a ogni
+individuo $a$ un elemento $a^{\mathcal{I}} \in \Delta^{\mathcal{I}}$.
+L'interpretazione si estende ai concetti complessi:
+$$
+\begin{aligned}
+\top^{\mathcal{I}} &= \Delta^{\mathcal{I}} & \bot^{\mathcal{I}} &= \emptyset & (\neg C)^{\mathcal{I}} &= \Delta^{\mathcal{I}} \setminus C^{\mathcal{I}}\\
+(C \sqcap D)^{\mathcal{I}} &= C^{\mathcal{I}} \cap D^{\mathcal{I}} & (C \sqcup D)^{\mathcal{I}} &= C^{\mathcal{I}} \cup D^{\mathcal{I}}
+\end{aligned}
+$$
+$$
+\begin{aligned}
+(\exists r.C)^{\mathcal{I}} &= \{\, x \mid \text{esiste } y \text{ con } (x, y) \in r^{\mathcal{I}} \text{ e } y \in C^{\mathcal{I}} \,\}\\
+(\forall r.C)^{\mathcal{I}} &= \{\, x \mid \text{per ogni } y, \text{ se } (x, y) \in r^{\mathcal{I}} \text{ allora } y \in C^{\mathcal{I}} \,\}
+\end{aligned}
+$$
+:::
+
+Su un'interpretazione finita le estensioni si calcolano meccanicamente. Il
+programma `alc.py` lo fa per qualsiasi concetto:
+
+```{python}
+#| output: asis
+mostra("cap18/alc.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** Il dominio è $\{a, b, c, d, e, f\}$, con
+$\mathit{Medico}^{\mathcal{I}} = \{b, e\}$ e $\mathit{haFiglio}^{\mathcal{I}}
+= \{(a,b), (a,c), (c,e), (d,f)\}$.
+
+```{mermaid}
+flowchart LR
+  a --> b
+  a --> c
+  c --> e
+  d --> f
+  classDef medico fill:#d8f0e0,stroke:#2e7d4f
+  class b,e medico
+```
+
+```{python}
+#| output: asis
+mostra("cap18/famiglia.txt")
+esegui("cap18", 'python3 alc.py famiglia.txt "some haFiglio.Medico" "all haFiglio.Medico" "Medico or not some haFiglio.top" "some haFiglio.(some haFiglio.Medico)"')
+```
+
+1. $\exists \mathit{haFiglio}.\mathit{Medico}$: $a$ ha il figlio $b$
+   medico, $c$ ha il figlio $e$ medico; $d$ ha solo $f$, che non è medico.
+2. $\forall \mathit{haFiglio}.\mathit{Medico}$: $a$ è escluso per colpa
+   di $c$, $d$ per colpa di $f$; $c$ ha solo figli medici. Gli elementi
+   **senza figli** ($b$, $e$, $f$) appartengono al concetto: la
+   condizione «tutti i figli sono medici» è vera a vuoto.
+3. Il terzo concetto contiene i medici e chi non ha figli.
+4. $\exists \mathit{haFiglio}.\exists \mathit{haFiglio}.\mathit{Medico}$:
+   chi ha un nipote medico; solo $a$, attraverso $c$.
+:::
+
+La differenza tra $\exists$ e $\forall$ è la fonte più frequente di
+errori: $\forall r.C$ **non** implica che ci sia un $r$-successore, e
+$\exists r.C$ non dice nulla sugli altri successori.
+
+### Traduzione nella logica del primo ordine
+
+Ogni concetto corrisponde a una formula con una variabile libera: i nomi
+di concetto diventano predicati unari, i ruoli predicati binari.
+
+| Concetto | Formula $\pi_x(\cdot)$ |
+|---|---|
+| $A$ | $A(x)$ |
+| $\neg C$, $C \sqcap D$, $C \sqcup D$ | $\neg \pi_x(C)$, $\pi_x(C) \land \pi_x(D)$, $\pi_x(C) \lor \pi_x(D)$ |
+| $\exists r.C$ | $\exists y\, (r(x, y) \land \pi_y(C))$ |
+| $\forall r.C$ | $\forall y\, (r(x, y) \rightarrow \pi_y(C))$ |
+
+: Traduzione standard di ALC in FOL. {#tbl-alc-fol}
+
+Per esempio $\mathit{Persona} \sqcap \forall \mathit{haFiglio}.\mathit{Medico}$
+diventa $\mathit{Persona}(x) \land \forall y\,(\mathit{haFiglio}(x, y)
+\rightarrow \mathit{Medico}(y))$. Alternando $x$ e $y$ bastano **due
+variabili** anche per concetti annidati: ALC sta nel frammento della FOL
+con due variabili, che è decidibile.
+
+## Basi di conoscenza
+
+::: {.definizione}
+**TBox e ABox.** Una **TBox** è un insieme finito di **inclusioni**
+$C \sqsubseteq D$ (ogni $C$ è un $D$) ed **equivalenze** $C \equiv D$
+(abbreviazione di $C \sqsubseteq D$ e $D \sqsubseteq C$). Una **ABox** è
+un insieme finito di **asserzioni** $C(a)$ ($a$ è un $C$) e $r(a, b)$ ($a$
+è in relazione $r$ con $b$). Una **base di conoscenza** è una coppia
+$\mathcal{K} = \langle \mathcal{T}, \mathcal{A} \rangle$.
+:::
+
+Un'equivalenza con un nome a sinistra, come $\mathit{Genitore} \equiv
+\mathit{Persona} \sqcap \exists \mathit{haFiglio}.\top$, è una
+**definizione**: dà condizioni necessarie e sufficienti. Un'inclusione
+$\mathit{Medico} \sqsubseteq \mathit{Persona}$ dà solo una condizione
+necessaria. Le inclusioni con un concetto complesso a sinistra (*GCI*, per
+esempio $\exists \mathit{prescrive}.\mathit{Farmaco} \sqsubseteq
+\mathit{Medico} \sqcup \mathit{Veterinario}$) sono ammesse e si usano
+molto negli esercizi.
+
+::: {.definizione}
+**Soddisfazione e modelli.** $\mathcal{I}$ soddisfa $C \sqsubseteq D$ se
+$C^{\mathcal{I}} \subseteq D^{\mathcal{I}}$; soddisfa $C(a)$ se
+$a^{\mathcal{I}} \in C^{\mathcal{I}}$; soddisfa $r(a, b)$ se
+$(a^{\mathcal{I}}, b^{\mathcal{I}}) \in r^{\mathcal{I}}$. È un **modello**
+di $\mathcal{K}$ se soddisfa tutti i suoi assiomi. $\mathcal{K}$ è
+**consistente** se ha almeno un modello; $\mathcal{K} \models \alpha$
+(**conseguenza logica**) se ogni modello di $\mathcal{K}$ soddisfa
+$\alpha$.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto.** Una KB su uno studio professionale e un'interpretazione
+candidata a esserne un modello.
+
+```{python}
+#| output: asis
+mostra("cap18/studio_kb.txt")
+mostra("cap18/studio_int.txt")
+esegui("cap18", "python3 alc.py studio_int.txt --kb studio_kb.txt")
+```
+
+Il primo assioma richiede che ogni socio coordini un progetto: per questo
+il dominio contiene un terzo elemento $p$, che non è il nome di nessun
+individuo della ABox. Togliendolo, il primo assioma non è più soddisfatto:
+
+```{python}
+#| output: asis
+esegui("cap18", "python3 alc.py studio_int2.txt --kb studio_kb.txt")
+```
+:::
+
+### Mondo aperto
+
+In una base di dati ciò che non è registrato è falso (*mondo chiuso*). In
+una KB DL ciò che non segue dagli assiomi è semplicemente **non noto**:
+i modelli possono contenere più individui, più relazioni e più
+appartenenze di quelle scritte.
+
+```{python}
+#| output: asis
+mostra("cap18/mondo_aperto.txt")
+esegui("cap18", 'python3 verifica_owl.py mondo_aperto.txt --conseguenza "all haFiglio.Medico(ada)"')
+esegui("cap18", 'python3 verifica_owl.py mondo_aperto.txt --conseguenza "some haFiglio.Medico(ada)"')
+```
+
+L'unico figlio noto di Ada è medico, ma c'è un modello in cui Ada ha un
+altro figlio che non lo è. Allo stesso modo, nomi diversi non indicano per
+forza individui diversi (in OWL non vale l'ipotesi dei nomi unici). È la
+differenza fondamentale con il Prolog e con ASP, che adottano il mondo
+chiuso attraverso la negazione per fallimento (@sec-naf).
+
+## Servizi di ragionamento
+
+| Servizio | Domanda | Esempio |
+|---|---|---|
+| consistenza della KB | $\mathcal{K}$ ha un modello? | la KB dello studio |
+| conseguenza (*instance checking*) | $\mathcal{K} \models C(a)$? | $\mathit{Medico}(\mathit{lia})$ |
+| soddisfacibilità di un concetto | esiste un modello di $\mathcal{K}$ con $C^{\mathcal{I}} \neq \emptyset$? | $\mathit{Socio} \sqcap \mathit{Praticante}$ no |
+| sussunzione | $\mathcal{K} \models C \sqsubseteq D$? | $\mathit{Praticante} \sqsubseteq \neg \mathit{Socio}$ |
+| equivalenza, disgiunzione | $C \equiv D$? $C \sqcap D \sqsubseteq \bot$? | |
+
+: Servizi di ragionamento. {#tbl-servizi}
+
+Tutti si riducono alla consistenza:
+
+- $\mathcal{K} \models C(a)$ se e solo se $\mathcal{K} \cup \{\neg C(a)\}$
+  è inconsistente;
+- $\mathcal{K} \models C \sqsubseteq D$ se e solo se $\mathcal{K} \cup
+  \{(C \sqcap \neg D)(n)\}$ è inconsistente, con $n$ individuo nuovo;
+- $C$ è soddisfacibile rispetto a $\mathcal{K}$ se e solo se $\mathcal{K}
+  \cup \{C(n)\}$ è consistente.
+
+Il programma `verifica_owl.py` fa esattamente queste riduzioni e chiede la
+risposta al reasoner HermiT, che implementa un calcolo a tableau per DL
+molto più espressive di ALC:
+
+```{python}
+#| output: asis
+mostra("cap18/verifica_owl.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto: ragionare per casi.**
+
+```{python}
+#| output: asis
+mostra("cap18/ricette.txt")
+esegui("cap18", 'python3 verifica_owl.py ricette.txt --conseguenza "Medico(lia)"')
+```
+
+In ogni modello, Lia prescrive l'amoxicillina, che è un farmaco, quindi
+Lia appartiene a $\exists \mathit{prescrive}.\mathit{Farmaco}$ e per
+l'inclusione a $\mathit{Medico} \sqcup \mathit{Veterinario}$. Non è
+veterinaria, dunque è medico. Nessuna regola singola dice «Lia è medico»:
+la conclusione nasce dall'eliminazione di un caso, cosa che il forward
+chaining sulle clausole definite non sa fare (@sec-chaining).
+:::
+
+Per la KB dello studio:
+
+```{python}
+#| output: asis
+esegui("cap18", "python3 verifica_owl.py studio_kb.txt")
+esegui("cap18", 'python3 verifica_owl.py studio_kb.txt --conseguenza "not Socio(leo)"')
+esegui("cap18", 'python3 verifica_owl.py studio_kb.txt --sussume "Praticante" "not Socio"')
+```
+
+### Tassonomia e classificazione
+
+Le sussunzioni tra i nomi di concetto, calcolate rispetto alla TBox,
+formano una **tassonomia**: un grafo aciclico che ha in alto i concetti più
+generali. Calcolarla si chiama **classificazione**, ed è il primo servizio
+che un editor di ontologie offre: mostra le sussunzioni implicite e
+segnala i concetti insoddisfacibili (in genere errori di modellazione).
+Dalla TBox dello studio:
+
+```{mermaid}
+flowchart TD
+  T["⊤"] --> P[Professionista]
+  T --> Pr[Progetto]
+  P --> S[Socio]
+  P --> Pt[Praticante]
+```
+
+*Socio* e *Praticante* sono figli di *Professionista* e sono disgiunti
+(nessun arco tra loro); *Progetto* non è sussunto da nulla.
+
+## Punti chiave
+
+- Concetti, ruoli, individui; costruttori $\sqcap, \sqcup, \neg, \exists,
+  \forall, \top, \bot$.
+- $\exists r.C$: almeno un successore in $C$; $\forall r.C$: tutti i
+  successori in $C$, vero a vuoto se non ce ne sono.
+- Semantica insiemistica; traduzione in FOL a due variabili; ALC è
+  decidibile.
+- TBox (inclusioni, equivalenze, GCI) e ABox (asserzioni); modello,
+  consistenza, conseguenza.
+- Mondo aperto, niente nomi unici: l'assenza di un fatto non lo rende falso.
+- Servizi: consistenza, instance checking, soddisfacibilità, sussunzione;
+  tutti riducibili alla consistenza.
+- Classificazione: la tassonomia delle sussunzioni tra nomi.
+
+## Da collegare
+
+- Logica del primo ordine e interpretazioni: @sec-fol.
+- Mondo chiuso e negazione per fallimento: @sec-naf.
+- Esercizi d'esame su TBox e ABox: @sec-alc-esercizi.
+- DL più espressive e OWL: @sec-dl-espressive.
+- Reti di ereditarietà, antenate delle DL: @sec-ereditarieta.
+
+## Esercizi
+
+**Esercizio 18.1.** Nell'interpretazione dell'esempio (`famiglia.txt`)
+calcolate a mano $(\neg \mathit{Medico} \sqcap \exists
+\mathit{haFiglio}.\top)^{\mathcal{I}}$ e $(\forall \mathit{haFiglio}.\neg
+\mathit{Medico})^{\mathcal{I}}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Chi ha figli: $\{a, c, d\}$; nessuno dei tre è medico, quindi il primo
+concetto vale $\{a, c, d\}$. Il secondo contiene chi non ha figli medici:
+$a$ no (ha $b$), $c$ no (ha $e$), $d$ sì, e gli elementi senza figli
+$b, e, f$.
+
+```{python}
+#| output: asis
+esegui("cap18", 'python3 alc.py famiglia.txt "not Medico and some haFiglio.top" "all haFiglio.not Medico"')
+```
+
+Si noti che $\forall \mathit{haFiglio}.\neg\mathit{Medico}$ è il
+complemento di $\exists \mathit{haFiglio}.\mathit{Medico}$: è la dualità
+$\neg \exists r.C \equiv \forall r.\neg C$.
+:::
+
+**Esercizio 18.2.** Traducete in FOL l'inclusione $\mathit{Praticante}
+\sqsubseteq \mathit{Professionista} \sqcap \forall
+\mathit{seguitoDa}.\mathit{Socio}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Un'inclusione $C \sqsubseteq D$ diventa $\forall x\,(\pi_x(C) \rightarrow
+\pi_x(D))$:
+$$
+\forall x\, \bigl(\mathit{Praticante}(x) \rightarrow \mathit{Professionista}(x) \land \forall y\,(\mathit{seguitoDa}(x, y) \rightarrow \mathit{Socio}(y))\bigr).
+$$
+:::
+
+**Esercizio 18.3.** Nella KB dello studio, $\mathit{Socio}(\mathit{eva})$
+e $\mathit{seguitoDa}(\mathit{leo}, \mathit{eva})$. È conseguenza della KB
+che Eva coordini qualcosa? Che Leo **non** coordini nulla?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Sì per la prima: Eva è socia, e ogni socio è in $\exists
+\mathit{coordina}.\mathit{Progetto}$. No per la seconda: nessun assioma lo
+vieta, e per il mondo aperto esiste un modello in cui Leo coordina un
+progetto (basta aggiungere la coppia $(l, p)$ al modello dell'esempio).
+
+```{python}
+#| output: asis
+esegui("cap18", 'python3 verifica_owl.py studio_kb.txt --conseguenza "some coordina.Progetto(eva)"')
+esegui("cap18", 'python3 verifica_owl.py studio_kb.txt --conseguenza "not some coordina.top(leo)"')
+```
+:::
+
+**Esercizio 18.4.** Mostrate che $\mathcal{K} \models C \sqsubseteq D$ se
+e solo se $\mathcal{K} \cup \{(C \sqcap \neg D)(n)\}$ è inconsistente,
+con $n$ nome nuovo.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Se $C \sqsubseteq D$ vale in ogni modello di $\mathcal{K}$, in ogni modello
+$C^{\mathcal{I}} \cap (\neg D)^{\mathcal{I}} = \emptyset$, quindi
+$n^{\mathcal{I}}$ non può stare in $(C \sqcap \neg D)^{\mathcal{I}}$:
+nessun modello per la KB estesa. Viceversa, se $C \sqsubseteq D$ non vale,
+c'è un modello $\mathcal{I}$ di $\mathcal{K}$ con un elemento $x \in
+C^{\mathcal{I}} \setminus D^{\mathcal{I}}$; poiché $n$ non compare in
+$\mathcal{K}$, si può interpretare $n^{\mathcal{I}} = x$ senza cambiare
+altro, e si ottiene un modello della KB estesa.
+:::

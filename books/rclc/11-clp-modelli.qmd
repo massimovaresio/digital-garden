@@ -1,0 +1,275 @@
+# Modellare con CLP(R) e CLP(FD) {#sec-clp-modelli}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, prolog
+```
+
+::: {.in-breve}
+**In breve.** Con i vincoli un modello si scrive in modo dichiarativo e si
+può interrogare "in tutte le direzioni". Conta però l'ordine: porre i
+vincoli **prima** delle scelte (*vincola e genera*) permette al
+risolutore di scartare presto le scelte impossibili, mentre *genera e
+verifica* controlla solo alla fine. La ricorsione modella processi
+iterativi (un prestito mese per mese); i **vincoli ridondanti** non
+cambiano le soluzioni ma rendono la ricerca più veloce o la fanno
+terminare; l'**ottimizzazione** sceglie la soluzione migliore. Sui domini
+finiti (CLP(FD)) la **propagazione** riduce i domini e la **labelling**
+completa la ricerca.
+:::
+
+## Genera e verifica, vincola e genera
+
+Un problema di scelta: per un'escursione si sceglie una bevanda, un panino
+e un frutto, con al più 650 kcal in tutto.
+
+```{python}
+#| output: asis
+mostra("cap11/zaino.pl")
+```
+
+Le due versioni hanno lo **stesso significato logico** (le stesse
+soluzioni) ma un comportamento diverso:
+
+- **genera e verifica** (`spuntino_gt`) sceglie tutti e tre gli elementi e
+  solo alla fine calcola il totale con `is` e lo confronta: prova tutte le
+  $3 + 9 + 27 = 39$ scelte;
+- **vincola e genera** (`spuntino_cg`) pone prima il vincolo sul totale (e
+  sul minimo del frutto); ogni scelta aggiunge un'uguaglianza e il
+  risolutore scarta subito una scelta parziale che non può più rispettare
+  il limite, per esempio succo e panino al salame ($250 + 520 = 770$).
+
+```{python}
+#| output: asis
+prolog("cap11", "zaino.pl", ["conta(spuntino_gt(B,P,F), S, N)", "conta(spuntino_cg(B,P,F), S, N)", "spuntino_cg(B, salame, F)"])
+```
+
+Stesse 12 soluzioni, ma 21 tentativi invece di 39; su problemi più grandi
+la differenza è esponenziale. Si noti anche il commento in `prova/3`: un
+valore dedotto dal risolutore è un numero in virgola mobile, e va
+confrontato con un vincolo, non per unificazione.
+
+## Iterazione con la ricorsione: il prestito
+
+Un prestito con capitale $C$, tasso mensile $T$ e rata $R$: dopo un mese
+il debito è $C + C\,T - R$. La relazione tra capitale iniziale, durata e
+debito finale si definisce per ricorsione sul numero di mesi.
+
+```{python}
+#| output: asis
+mostra("cap11/prestito.pl")
+prolog("cap11", "prestito.pl", ["prestito(1000, 0.01, 200, 5, D)", "prestito(1000, 0.01, R, 6, 0)", "prestito(C, 0.01, 150, 12, 0)", "prestito(C, 0.01, R, 12, 0)"])
+```
+
+Lo stesso programma risponde a domande diverse:
+
+1. con capitale e rata noti calcola il debito residuo dopo 5 mesi;
+2. con il debito finale a zero calcola la **rata** che estingue il
+   prestito in 6 mesi;
+3. calcola il capitale che si può chiedere con una rata di 150 euro per
+   un anno;
+4. con capitale e rata entrambi ignoti restituisce la **relazione** tra i
+   due: $R \approx 0{,}0888\,C$. È una risposta che non contiene valori ma
+   un vincolo, e che vale per qualsiasi capitale.
+
+L'ultima domanda funziona perché, con $N$ noto, i vincoli restano lineari
+($C \times T$ con $T$ noto). Con il tasso ignoto il vincolo diventerebbe
+non lineare e il risolutore lo terrebbe in sospeso (@sec-vincoli).
+
+## Modelli di decisione
+
+Molte regole "aziendali" sono casi distinti da intervalli: si scrive una
+regola per ogni caso, con vincoli che delimitano l'intervallo.
+
+```{python}
+#| output: asis
+mostra("cap11/abbonamenti.pl")
+prolog("cap11", "abbonamenti.pl", ["prezzo(30, 4, P)", "prezzo(70, 2, P)", "prezzo(E, I, 25)", "prezzo(E, I, 50)"])
+```
+
+Le due ultime domande vanno "all'indietro": quali clienti pagano 25 euro?
+I ragazzi o gli anziani che vanno in piscina meno di 3 volte a settimana.
+Chi paga 50? Gli adulti con almeno 3 ingressi. Quando si scrivono modelli
+di questo tipo bisogna controllare che i casi siano **esaustivi** e
+**mutuamente esclusivi** (qui le condizioni sull'età e sugli ingressi
+coprono tutti i valori senza sovrapposizioni), altrimenti si ottengono
+risposte mancanti o duplicate.
+
+## Ottimizzazione
+
+Due situazioni diverse:
+
+- se il problema è un unico insieme di vincoli lineari e si vuole il
+  minimo di un'espressione, basta il risolutore: `minimize/1`, `sup/2` e
+  `inf/2` di `clpr` (@sec-vincoli);
+- se la soluzione dipende da **scelte** (quale percorso, quale
+  combinazione), serve una ricerca tra le risposte del programma.
+
+Per il secondo caso si raccolgono le soluzioni e si sceglie la migliore:
+
+```{python}
+#| output: asis
+mostra("cap11/rotte.pl")
+prolog("cap11", "rotte.pl", ["percorso(torino, genova, P, L)", "minimo(percorso(torino, genova, P, L), L)"])
+```
+
+`minimo/2` è la versione più semplice (enumera tutto). I sistemi CLP
+offrono predicati di **ottimizzazione con potatura** (*branch and bound*):
+appena trovano una soluzione di costo $k$ aggiungono il vincolo "costo
+$< k$" e continuano, scartando i rami che non possono migliorare.
+
+### Vincoli ridondanti
+
+Un vincolo è **ridondante** se è conseguenza degli altri: aggiungerlo non
+cambia le soluzioni. Può però cambiare molto la ricerca, perché il
+risolutore lo usa **prima** che il resto del modello lo renda evidente.
+Riprendiamo il fattoriale del @sec-clp-semantica e aggiungiamo il vincolo
+$F \ge N$ (vero per ogni $N \ge 1$):
+
+```{python}
+#| output: asis
+prolog("cap10", "fattoriale.pl", [("fatt(N, 24)", 2), "fatt_r(N, 24)", "fatt_r(N, 25)"], attesa=5)
+```
+
+Senza il vincolo, dopo la risposta $N = 4$ l'esecuzione continua su un
+ramo infinito; con il vincolo ridondante, appena $N$ supera il fattoriale
+cercato il ramo fallisce, l'albero diventa **finito** e si scopre anche
+che 25 non è un fattoriale. Nello stesso spirito, nei problemi di
+minimizzazione un vincolo come "la lunghezza di un percorso parziale è
+non negativa" permette di potare un ramo appena la sua lunghezza supera
+quella della migliore soluzione nota.
+
+## Domini finiti: CLP(FD)
+
+Quando le variabili sono intere con un dominio finito (colori, orari,
+posizioni) si usa un risolutore diverso, basato su due ingredienti:
+
+- **propagazione**: ogni vincolo toglie dai domini delle sue variabili i
+  valori che non possono far parte di una soluzione (per esempio, se
+  $A = 1$ e $A \ne C$, allora $1$ esce dal dominio di $C$). Il
+  risolutore è incompleto: la propagazione da sola può lasciare domini con
+  più valori senza sapere se una soluzione esiste;
+- **ricerca** (*labelling*): si assegna un valore a una variabile, si
+  propaga, e in caso di fallimento si torna indietro.
+
+Lo schema tipico di un programma CLP(FD) è: **domini**, **vincoli**,
+**labelling**, sempre in quest'ordine (vincola e genera).
+
+```{python}
+#| output: asis
+mostra("cap11/colori_fd.pl")
+prolog("cap11", "colori_fd.pl", ["colora(3, C)", "colora(2, C)", "solo_vincoli(C)"])
+```
+
+Con tre colori ci sono due soluzioni (dopo aver fissato il colore di $a$
+per eliminare le simmetrie); con due colori nessuna, perché $a, b, c$ sono
+mutuamente confinanti. Nell'ultima query non c'è labelling: fissati $A =
+1$ e $B = 2$, la propagazione deduce da sola $C = 3$, poi $D = 1$ e $E =
+2$. Lo stesso problema si risolve in ASP nel @sec-modellare-asp: è il
+modo migliore per confrontare i due approcci (@sec-problem-solving).
+
+::: {.callout-note}
+## Da ECLiPSe a SWI-Prolog
+Gli esempi del corso per i domini finiti sono scritti per ECLiPSe
+(`lib(ic)` o `lib(fd)`, con `X :: 1..3`, `X #\= Y`, `labeling(L)`). In
+SWI-Prolog la libreria è `clpfd` e la sintassi cambia poco:
+`X in 1..3` (o `Vs ins 1..3` per una lista), `#\=`, `#=`, `#<`, e
+`label/1` o `labeling/2`. I programmi di questo libro sono scritti per
+SWI-Prolog.
+:::
+
+## Punti chiave
+
+- Stesso significato, comportamento diverso: *vincola e genera* pota prima
+  di *genera e verifica*.
+- I valori dedotti dal risolutore vanno collegati con vincoli, non per
+  unificazione (`80.0` non unifica con `80`).
+- La ricorsione modella processi iterativi; con i vincoli i predicati si
+  interrogano in più direzioni e possono rispondere con una relazione.
+- Modelli di decisione: un caso per regola, con casi esaustivi e
+  mutuamente esclusivi.
+- Ottimizzazione: con il solo risolutore (`minimize`, `sup`) o cercando
+  tra le risposte (enumerazione, branch and bound).
+- Un vincolo ridondante non cambia le soluzioni ma può rendere finito un
+  albero infinito.
+- CLP(FD): domini, vincoli (propagazione), labelling (ricerca).
+
+## Da collegare
+
+- Risolutori e proiezione: @sec-vincoli.
+- Semantica dei programmi CLP: @sec-clp-semantica.
+- Confronto tra CLP(FD), ASP e SAT: @sec-problem-solving.
+
+## Esercizi
+
+**Esercizio 11.1.** Con `prestito.pl`, quanti mesi servono per estinguere
+un prestito di 1000 euro al tasso mensile dell'1% con rate da 200 euro?
+Perché la domanda `prestito(1000, 0.01, 200, N, 0)` non è un buon modo di
+chiederlo?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Il modello richiede che il debito sia **esattamente** 0 dopo un numero
+intero di mesi, e con rate fisse da 200 questo non accade quasi mai: la
+query prova $N = 0, 1, 2, \dots$ senza mai trovare un debito nullo. Il
+ramo è infinito; in pratica il debito, ormai negativo, cresce in valore
+assoluto a ogni mese finché l'esecuzione si interrompe con un errore di
+overflow numerico:
+
+```{python}
+#| output: asis
+prolog("cap11", "prestito.pl", ["prestito(1000, 0.01, 200, N, 0)"], attesa=20)
+```
+ Conviene chiedere il debito residuo per durate crescenti, o
+riformulare con l'ultima rata più piccola:
+
+```{python}
+#| output: asis
+prolog("cap11", "prestito.pl", ["prestito(1000, 0.01, 200, 5, D)", "prestito(1000, 0.01, 200, 6, D)"])
+```
+
+Dopo 5 rate restano circa 30,81 euro; dopo 6 il debito sarebbe negativo:
+servono 6 mesi, e l'ultima rata è di circa $30{,}81 \times 1{,}01 \approx
+31{,}12$ euro invece di 200.
+:::
+
+**Esercizio 11.2.** Aggiungete ad `abbonamenti.pl` uno sconto di 5 euro
+per chi ha anche l'abbonamento alla palestra, e chiedete chi paga 20
+euro.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Basta un parametro in più e un predicato che descrive lo sconto:
+
+```prolog
+prezzo2(Eta, Ingressi, Palestra, P) :-
+    prezzo(Eta, Ingressi, P0), sconto(Palestra, S), {P = P0 - S}.
+sconto(si, 5).
+sconto(no, 0).
+```
+
+La query `prezzo2(E, I, G, 20)` dà i ragazzi o gli anziani con meno di 3
+ingressi che hanno anche la palestra: $25 - 5 = 20$. Gli altri casi danno
+30, 45, 50 o 40 (con lo sconto), mai 20.
+:::
+
+**Esercizio 11.3.** Scrivete con `clpfd` il seguente problema: tre amici
+hanno età diverse tra 18 e 25, la somma delle età è 63, il primo è più
+vecchio del secondo e il terzo ha un anno più del secondo. Quante
+soluzioni ci sono?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+mostra("cap11/amici_fd.pl", titolo=False)
+prolog("cap11", "amici_fd.pl", ["amici(A, B, C)"])
+```
+
+Le soluzioni sono **due**: $(22, 20, 21)$ e $(24, 19, 20)$. Si noti
+l'ordine: domini, vincoli, labelling. Prima della labelling la
+propagazione ha già ristretto molto i domini.
+:::

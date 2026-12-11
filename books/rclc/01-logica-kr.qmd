@@ -1,0 +1,321 @@
+# Logica e rappresentazione della conoscenza {#sec-logica-kr}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui
+```
+
+::: {.in-breve}
+**In breve.** Un agente basato sulla conoscenza tiene una *base di
+conoscenza* (KB), cioè un insieme di formule di un linguaggio logico, e ne
+ricava conseguenze. Per farlo servono una sintassi (quali formule sono
+ben formate), una semantica (quando una formula è vera in un *modello*) e
+una nozione di *conseguenza logica*: $KB \models \alpha$ se $\alpha$ è vera
+in tutti i modelli della KB. Un algoritmo di inferenza è buono se è
+*corretto* (deriva solo conseguenze) e *completo* (le deriva tutte).
+:::
+
+## Agenti basati sulla conoscenza
+
+Un programma "classico" mescola che cosa sa del problema con il modo in cui
+lo risolve. L'approccio basato sulla conoscenza separa le due cose:
+
+- una **base di conoscenza** contiene fatti e regole sul dominio, scritti
+  in un linguaggio formale di rappresentazione;
+- un **motore di inferenza**, indipendente dal dominio, ricava da essa nuove
+  formule.
+
+L'agente interagisce con la KB con due operazioni: `TELL` aggiunge una
+formula (per esempio quello che ha percepito), `ASK` chiede se una formula
+segue da ciò che è stato detto. La risposta ad `ASK` non deve dipendere da
+come la KB è memorizzata, ma solo dal suo **significato**. Questo è il
+punto di vista *dichiarativo*: si dice al sistema *che cosa* è vero e lo si
+lascia ragionare; il *come* è affidato all'inferenza.
+
+```{mermaid}
+%%| fig-cap: "Formule e fatti: l'inferenza lavora sulle formule, ma deve rispettare la relazione di conseguenza tra i fatti che esse descrivono."
+%%| label: fig-formule-fatti
+flowchart LR
+  F1["formule della KB"] -- "inferenza (⊢)" --> F2["formula derivata"]
+  F1 -. "semantica" .-> M1["fatti del mondo"]
+  F2 -. "semantica" .-> M2["fatto"]
+  M1 -- "conseguenza (⊨)" --> M2
+```
+
+## Sintassi della logica proposizionale
+
+::: {.definizione}
+**Definizione (formule proposizionali).** Dato un insieme di *simboli
+proposizionali* $P, Q, R, \dots$:
+
+- le costanti $\top$ (vero) e $\bot$ (falso) e ogni simbolo sono formule
+  (formule **atomiche**);
+- se $\alpha$ e $\beta$ sono formule, lo sono anche $\neg\alpha$,
+  $(\alpha \land \beta)$, $(\alpha \lor \beta)$, $(\alpha \rightarrow
+  \beta)$ e $(\alpha \leftrightarrow \beta)$.
+
+Un **letterale** è un simbolo ($P$, letterale positivo) o la sua
+negazione ($\neg P$, letterale negativo).
+:::
+
+Per risparmiare parentesi si usa la precedenza
+$\neg \;>\; \land \;>\; \lor \;>\; \rightarrow \;>\; \leftrightarrow$:
+così $\neg P \lor Q \land R \rightarrow S$ si legge
+$((\neg P) \lor (Q \land R)) \rightarrow S$.
+
+## Semantica: modelli e verità
+
+::: {.definizione}
+**Definizione (interpretazione, modello).** Un'**interpretazione** (o
+*mondo possibile*) assegna a ogni simbolo un valore di verità, vero (V) o
+falso (F). Il valore di una formula composta si calcola dai valori delle
+sue parti:
+
+| $\alpha$ | $\beta$ | $\neg\alpha$ | $\alpha\land\beta$ | $\alpha\lor\beta$ | $\alpha\rightarrow\beta$ | $\alpha\leftrightarrow\beta$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| F | F | V | F | F | V | V |
+| F | V | V | F | V | V | F |
+| V | F | F | F | V | F | F |
+| V | V | F | V | V | V | V |
+
+Se $\alpha$ è vera nell'interpretazione $m$ si dice che $m$
+**soddisfa** $\alpha$, o che $m$ è un **modello** di $\alpha$. L'insieme
+dei modelli di $\alpha$ si indica con $M(\alpha)$. Una KB, vista come la
+congiunzione delle sue formule, ha come modelli le interpretazioni che
+soddisfano *tutte* le sue formule.
+:::
+
+L'implicazione è la riga che crea più dubbi: $\alpha \rightarrow \beta$ è
+falsa **solo** quando la premessa è vera e la conclusione falsa. Non dice
+nulla su un legame causale: "se $2+2=5$ allora la Luna è di formaggio" è
+vera, perché la premessa è falsa.
+
+## Conseguenza logica
+
+::: {.definizione}
+**Definizione (conseguenza logica).** $\alpha$ è **conseguenza logica**
+di $KB$, e si scrive $KB \models \alpha$, se ogni modello di $KB$ è anche
+un modello di $\alpha$:
+$$
+KB \models \alpha \quad\Longleftrightarrow\quad M(KB) \subseteq M(\alpha).
+$$
+Due formule sono **equivalenti** ($\alpha \equiv \beta$) se
+$\alpha \models \beta$ e $\beta \models \alpha$, cioè se hanno gli stessi
+modelli.
+:::
+
+Più la KB contiene informazione, meno modelli ha, e quindi più formule ne
+seguono. Una formula $\alpha$ che non segue dalla KB *non* è per questo
+falsa: semplicemente, ci sono modelli della KB in cui è vera e altri in
+cui è falsa. Questa distinzione tra "$KB \not\models \alpha$" e
+"$KB \models \neg\alpha$" torna molte volte nel corso, in particolare quando
+si leggono le risposte di un programma logico (@sec-sld).
+
+::: {.esempio-svolto}
+**Esempio svolto: un piccolo campo minato.** Una griglia ha tre caselle in
+fila, $c_1, c_2, c_3$; il simbolo $M_i$ dice "c'è una mina in $c_i$".
+L'agente ha scoperto la casella $c_1$, che è sicura e indica **una** mina
+nelle caselle adiacenti; la sola adiacente è $c_2$. La KB è:
+$$
+KB = \{\neg M_1,\ \ M_2,\ \ M_2 \rightarrow \neg M_3\}
+$$
+dove l'ultima formula esprime un vincolo del gioco: in questo livello c'è
+una sola mina in tutto. Domande:
+
+1. $KB \models \neg M_3$? I simboli sono tre, quindi le interpretazioni
+   sono $2^3 = 8$. Le formule $\neg M_1$ e $M_2$ lasciano libere solo due
+   interpretazioni ($M_3$ vero o falso), e la terza formula elimina quella
+   con $M_3$ vero. Resta un solo modello, in cui $M_3$ è falso: sì, $KB
+   \models \neg M_3$.
+2. Se togliamo la terza formula, i modelli sono due e $M_3$ è vero in uno e
+   falso nell'altro: la KB ridotta non ha come conseguenza né $M_3$ né
+   $\neg M_3$.
+:::
+
+## Inferenza: correttezza e completezza
+
+La conseguenza logica è una nozione semantica. Un **algoritmo di
+inferenza** $i$ invece manipola le formule: scriviamo
+$KB \vdash_i \alpha$ se $i$ deriva $\alpha$ da $KB$.
+
+::: {.definizione}
+**Definizione.** Un algoritmo di inferenza $i$ è
+
+- **corretto** (*sound*) se deriva solo conseguenze logiche: se
+  $KB \vdash_i \alpha$ allora $KB \models \alpha$;
+- **completo** se deriva tutte le conseguenze logiche: se
+  $KB \models \alpha$ allora $KB \vdash_i \alpha$.
+:::
+
+Un algoritmo scorretto è inutile (può "dimostrare" il falso); un algoritmo
+incompleto può invece essere utile in pratica, purché si sappia che una
+risposta negativa non è definitiva. Nei capitoli seguenti la domanda
+"è completo? perché?" verrà posta per ogni algoritmo, perché è una delle
+domande d'esame più frequenti.
+
+| Algoritmo | Linguaggio | Corretto | Completo |
+|---|---|:-:|:-:|
+| enumerazione dei modelli (questo capitolo) | qualsiasi formula | sì | sì |
+| risoluzione per refutazione (@sec-risoluzione) | clausole | sì | sì (per refutazione) |
+| forward chaining (@sec-chaining) | clausole definite, query atomica | sì | sì |
+| backward chaining con controllo dei cicli (@sec-chaining) | clausole definite, query atomica | sì | sì |
+| DPLL (@sec-dpll) | soddisfacibilità di clausole | sì | sì |
+| WalkSAT (@sec-dpll) | soddisfacibilità di clausole | sì | **no** |
+
+: Gli algoritmi della prima parte. {#tbl-algoritmi}
+
+## Enumerazione dei modelli
+
+L'algoritmo più semplice per decidere se $KB \models \alpha$ segue alla
+lettera la definizione: si generano tutte le interpretazioni dei simboli
+presenti in $KB$ e $\alpha$, e si controlla che in ognuna in cui la $KB$ è
+vera sia vera anche $\alpha$. Basta un'interpretazione che soddisfa la KB
+ma non $\alpha$ (un **controesempio**) per concludere $KB \not\models
+\alpha$.
+
+L'algoritmo è corretto e completo, ma con $n$ simboli esamina $2^n$
+interpretazioni: il tempo è esponenziale (lo spazio invece è lineare, se
+le interpretazioni si generano una alla volta). Il programma seguente lo
+realizza e stampa la tabella di verità, segnalando i controesempi.
+
+```{python}
+#| output: asis
+mostra("cap01/modelli.py")
+```
+
+Applicato a una catena di implicazioni:
+
+```{python}
+#| output: asis
+esegui("cap01", 'python3 modelli.py "P -> Q" "Q -> R" "P" "?R"')
+```
+
+L'unica riga con KB vera ha anche $R$ vera, quindi $\{P\rightarrow Q,\
+Q\rightarrow R,\ P\} \models R$. Con una disgiunzione al posto del fatto,
+invece, compare un controesempio:
+
+```{python}
+#| output: asis
+esegui("cap01", 'python3 modelli.py "P | Q" "P -> R" "?R"')
+```
+
+Nella riga segnata $Q$ è vero, $P$ e $R$ sono falsi: la KB è soddisfatta
+(la disgiunzione grazie a $Q$, l'implicazione perché la premessa è falsa)
+ma $R$ no.
+
+## Validità e soddisfacibilità: un anticipo
+
+Due nozioni collegate alla conseguenza logica saranno al centro del
+prossimo capitolo:
+
+- $\alpha$ è **valida** (una *tautologia*) se è vera in tutte le
+  interpretazioni, per esempio $P \lor \neg P$;
+- $\alpha$ è **soddisfacibile** se ha almeno un modello, **insoddisfacibile**
+  se non ne ha nessuno, per esempio $P \land \neg P$.
+
+Il legame con la conseguenza logica è il seguente (si dimostra in
+@sec-risoluzione):
+$$
+KB \models \alpha \iff (KB \rightarrow \alpha) \text{ è valida}
+\iff KB \land \neg\alpha \text{ è insoddisfacibile}.
+$$
+La seconda equivalenza è il principio della **dimostrazione per
+refutazione**, cioè per assurdo: è su questo che si basano la risoluzione,
+la programmazione logica e anche l'uso di un risolutore SAT per decidere
+la conseguenza logica.
+
+## Punti chiave
+
+- Una KB è un insieme di formule; il suo significato è l'insieme dei suoi
+  **modelli**.
+- $KB \models \alpha$ significa $M(KB) \subseteq M(\alpha)$: $\alpha$ è
+  vera ovunque la KB è vera.
+- $KB \not\models \alpha$ **non** implica $KB \models \neg\alpha$: la KB
+  può non decidere $\alpha$.
+- Un algoritmo di inferenza è **corretto** se deriva solo conseguenze,
+  **completo** se le deriva tutte.
+- L'enumerazione dei modelli è corretta e completa ma costa $2^n$.
+- $KB \models \alpha$ se e solo se $KB \land \neg\alpha$ è insoddisfacibile
+  (refutazione).
+
+## Da collegare
+
+- La refutazione e la regola di risoluzione: @sec-risoluzione.
+- La differenza tra "non segue" e "segue la negazione" nelle risposte dei
+  programmi logici: @sec-sld e @sec-naf.
+- La conseguenza logica nella logica del primo ordine: @sec-fol.
+- Esercizi d'esame sulla conseguenza logica: appendice
+  @sec-esercizi-esame, tipologia T1.
+
+## Esercizi
+
+**Esercizio 1.1.** Dite se le seguenti formule sono valide,
+soddisfacibili ma non valide, o insoddisfacibili:
+(a) $(P \rightarrow Q) \lor (Q \rightarrow P)$;
+(b) $(P \lor Q) \land \neg P \land \neg Q$;
+(c) $P \rightarrow (Q \rightarrow P)$;
+(d) $(P \rightarrow Q) \rightarrow (\neg P \rightarrow \neg Q)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+(a) **Valida.** Se $Q$ è vero la prima disgiunta è vera; se $Q$ è falso
+la seconda ha premessa falsa ed è vera.
+
+(b) **Insoddisfacibile.** $\neg P \land \neg Q$ rende falsa $P \lor Q$.
+
+(c) **Valida.** L'unica possibilità di renderla falsa sarebbe $P$ vero e
+$Q \rightarrow P$ falso, ma $Q \rightarrow P$ con $P$ vero è vero.
+
+(d) **Soddisfacibile ma non valida.** È falsa con $P$ falso e $Q$ vero
+(premessa vera, conclusione $V \rightarrow F$ falsa); è vera per esempio
+con $P$ e $Q$ entrambi veri.
+:::
+
+**Esercizio 1.2.** Sia $KB = \{P \lor Q,\ P \rightarrow R,\ Q \rightarrow
+R\}$. Dimostrate con la tabella di verità che $KB \models R$. Poi dite se
+$KB \models P$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap01", 'python3 modelli.py "P | Q" "P -> R" "Q -> R" "?R"')
+```
+
+In tutte le righe con KB vera, $R$ è vera: $KB \models R$ (è il
+ragionamento "per casi": in ogni caso della disgiunzione si arriva a $R$).
+Invece $KB \not\models P$: la riga $P=F, Q=V, R=V$ soddisfa la KB e rende
+$P$ falso. Ma neanche $KB \models \neg P$, perché la riga con tutti i
+simboli veri è un modello della KB in cui $P$ è vero.
+:::
+
+**Esercizio 1.3.** Un algoritmo di inferenza risponde "sì" a ogni domanda
+$KB \vdash \alpha$. È corretto? È completo?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+È **completo**, banalmente: ogni conseguenza logica viene "derivata",
+perché tutto viene derivato. Non è **corretto**, perché deriva anche
+formule che non sono conseguenze (per esempio $\bot$ da una KB
+soddisfacibile). L'esercizio mostra che le due proprietà vanno sempre
+considerate insieme; simmetricamente, l'algoritmo che risponde sempre
+"no" è corretto ma non completo.
+:::
+
+**Esercizio 1.4.** Dimostrate che $\alpha \models \beta$ se e solo se
+$\alpha \land \neg\beta$ è insoddisfacibile.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+($\Rightarrow$) Se $\alpha \models \beta$, ogni modello di $\alpha$ rende
+vera $\beta$ e quindi falsa $\neg\beta$: nessuna interpretazione rende
+vere insieme $\alpha$ e $\neg\beta$.
+
+($\Leftarrow$) Se $\alpha \land \neg\beta$ non ha modelli, ogni modello di
+$\alpha$ deve rendere falsa $\neg\beta$, cioè vera $\beta$: dunque
+$M(\alpha) \subseteq M(\beta)$.
+:::

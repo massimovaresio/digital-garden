@@ -1,0 +1,58 @@
+# Benvenuti {.unnumbered}
+
+Questo è un libro di studio per l'esame di **Rappresentazione della
+conoscenza e logica computazionale**. Non sostituisce le lezioni: le
+riorganizza attorno a ciò che l'esame chiede, cioè saper **definire**
+con precisione e saper **applicare** le definizioni a un caso concreto,
+spesso eseguendo un algoritmo a mano o scrivendo un piccolo programma.
+
+## Mappa del libro
+
+| Parte | Argomenti | Domande d'esame tipiche |
+|---|---|---|
+| I. Logica proposizionale e ragionamento automatico | conseguenza logica, risoluzione, forward/backward chaining, DPLL, WalkSAT | regola di risoluzione e refutazione; completezza di DPLL, WalkSAT e forward chaining; prime chiamate di DPLL |
+| II. Programmazione logica | logica del primo ordine, risoluzione SLD, unificazione, Prolog, negazione per fallimento | alberi SLD; che cosa si può concludere dalle risposte di un programma |
+| III. Programmazione logica a vincoli | vincoli e risolutori, semantica operazionale, CLP(R) e CLP(FD) | ruolo del solver, figli di un nodo, lettura di una risposta di clpr |
+| IV. Answer Set Programming | modelli stabili, linguaggio di clingo, metodologia generate-define-test, grounding e solving, CASP, Datalog | modelli stabili di un programma; scrivere regole di assegnamento; contare le soluzioni |
+| V. Logiche descrittive e ontologie | ALC, ragionamento con TBox e ABox, DL espressive, OWL, EL | consistenza, instance checking, sussunzione, formalizzare frasi |
+| VI. Ragionamento non monotono | reti di ereditarietà, logica dei default, tipicità | estensioni di una teoria di default, conseguenza scettica e credula |
+| VII. Azioni, tempo e verifica | situation calculus, pianificazione e SATPlan, logiche modali, LTL | precondizioni ed effetti, codifica proposizionale di un piano, semantica di LTL |
+
+Le appendici raccolgono gli **esercizi d'esame per tipologia** con due
+simulazioni complete, le **domande di ripasso**, un **glossario** e una
+**guida agli strumenti** (clingo, clingcon e SWI-Prolog).
+
+## Come è fatto ogni capitolo
+
+1. **In breve**: il riassunto in poche righe, da rileggere prima
+   dell'esame.
+2. Il **contenuto**, con definizioni evidenziate, dimostrazioni quando
+   servono e **esempi svolti** passo per passo.
+3. **Punti chiave**: l'elenco di ciò che va saputo.
+4. **Da collegare**: rimandi ad altri capitoli e agli esercizi d'esame.
+5. **Esercizi** con soluzione nascosta: provate a risolverli prima di
+   aprire il riquadro.
+
+## Codice ed esercizi
+
+Tutti i programmi del libro (Python, SWI-Prolog, clingo) si trovano nella
+cartella `codice/`, divisi per capitolo, e si possono scaricare dal link
+accanto a ogni listato. **Ogni output riportato nel libro è prodotto
+eseguendo davvero quel programma** durante la costruzione del libro: se
+lo rieseguite con gli stessi strumenti otterrete lo stesso risultato.
+Per installare gli strumenti e usarli da riga di comando vedete
+l'appendice @sec-strumenti.
+
+Il corso usa in parte il sistema ECLiPSe per la programmazione logica a
+vincoli; qui gli esempi sono scritti per **SWI-Prolog** con le librerie
+`clpr` e `clpfd`, e le differenze di notazione sono segnalate dove
+servono.
+
+## Come usarlo per preparare l'esame
+
+- Leggete prima la parte, poi provate gli esercizi del capitolo senza
+  guardare la soluzione.
+- Usate l'appendice @sec-esercizi-esame per allenarvi sulle domande
+  ricorrenti, divise per tipologia, e fate le due simulazioni a tempo.
+- Nell'ultima settimana ripassate con gli "In breve", i "Punti chiave" e
+  le domande dell'appendice @sec-ripasso.

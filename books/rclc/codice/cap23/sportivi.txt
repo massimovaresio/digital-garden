@@ -1,0 +1,7 @@
+# Più preferenze: la tipicità dipende dal concetto.
+tipicita Nuotatore: Spalle 4
+tipicita Nuotatore: Piscina 6
+tipicita Ciclista: Gambe 5
+tipicita Ciclista: Bici 6
+individuo ada: Nuotatore Ciclista Spalle Piscina Bici
+individuo bo: Nuotatore Ciclista Gambe Bici Piscina

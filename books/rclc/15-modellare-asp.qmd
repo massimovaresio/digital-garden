@@ -1,0 +1,275 @@
+# Modellare in ASP {#sec-modellare-asp}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, clingo
+```
+
+::: {.in-breve}
+**In breve.** Un programma ASP ben scritto ha tre parti: **generate**
+(regole di scelta che producono i candidati), **define** (regole che
+definiscono concetti ausiliari a partire dai candidati) e **test**
+(vincoli d'integrità che eliminano i candidati sbagliati), più
+eventualmente un'**ottimizzazione**. Ogni modello stabile è una soluzione.
+Le domande d'esame chiedono di scrivere le regole per un assegnamento, di
+spiegare la metodologia e di contare le soluzioni: si conta ragionando
+sulle scelte possibili e poi sottraendo i casi che violano i vincoli.
+:::
+
+## La metodologia generate-define-test
+
+```{mermaid}
+%%| label: fig-gdt
+%%| fig-cap: "La struttura di un programma ASP: i dati descrivono l'istanza, le altre parti il problema."
+flowchart LR
+  D["Dati<br/>(fatti)"] --> G["GENERATE<br/>regole di scelta"]
+  G --> F["DEFINE<br/>regole ausiliarie"]
+  F --> T["TEST<br/>vincoli d'integrità"]
+  T --> O["OTTIMIZZAZIONE<br/>#minimize / #maximize"]
+```
+
+- **Dati**: i fatti che descrivono l'istanza (chi, che cosa, quanto).
+  Cambiando i dati il programma risolve un'altra istanza dello stesso
+  problema.
+- **Generate**: una o più regole di scelta definiscono lo **spazio di
+  ricerca**. Ogni combinazione di scelte è un candidato.
+- **Define**: regole normali che calcolano proprietà dei candidati
+  (carichi, raggiungibilità, somme). Non aggiungono candidati: per ogni
+  scelta danno un solo risultato.
+- **Test**: vincoli d'integrità che eliminano i candidati non ammissibili.
+  Aggiungere vincoli può solo **ridurre** le soluzioni.
+- **Ottimizzazione**: tra le soluzioni rimaste, le migliori secondo uno o
+  più criteri.
+
+Due conseguenze utili per l'esame:
+
+1. **l'ordine delle regole non ha effetto** sulle soluzioni: il significato
+   è l'insieme dei modelli stabili (@sec-modelli-stabili);
+2. per **contare** le soluzioni si contano le combinazioni permesse dalla
+   parte generate (le define non ne aggiungono) e si tolgono quelle che
+   violano un test.
+
+## Le regine
+
+```{python}
+#| output: asis
+mostra("cap15/regine.lp")
+clingo("cap15", "regine.lp 1")
+clingo("cap15", "regine.lp 0 --quiet=2")
+clingo("cap15", "regine.lp -c n=8 0 --quiet=2")
+```
+
+La scelta mette già una regina per riga ($n^n$ candidati invece di
+$\binom{n^2}{n}$ se si sceglievano $n$ caselle qualsiasi); i vincoli
+eliminano colonne e diagonali in comune. Con $n = 6$ ci sono 4 soluzioni,
+con $n = 8$ le classiche 92. Generare meno candidati possibile (qui: "una
+per riga" invece di "n caselle") è la prima regola per un modello
+efficiente.
+
+## Assegnare un tutor
+
+Problema: ogni studente riceve come tutor un docente di un corso del
+primo anno, scelto tra quelli che lavorano in una sede **diversa** dalla
+sua.
+
+```{python}
+#| output: asis
+mostra("cap15/tutor.lp")
+clingo("cap15", "tutor.lp 0")
+```
+
+La regola di scelta fa tutto: la condizione dopo `:` elenca i docenti
+ammissibili per lo studente $S$ (corso del primo anno, sede $\ne$ sede di
+$S$), e i limiti `1 … 1` ne scelgono esattamente uno. Contiamo le
+soluzioni a mano:
+
+| Studente (sede) | Docenti ammissibili | Scelte |
+|---|---|:-:|
+| Sara (Vercelli) | Rossi, Neri (Bianchi è nella stessa sede; Verdi insegna al secondo anno) | 2 |
+| Tommaso (Novara) | Bianchi | 1 |
+| Ugo (Alessandria) | Bianchi, Rossi, Neri | 3 |
+
+Le scelte sono indipendenti, quindi $2 \times 1 \times 3 = 6$ soluzioni.
+Aggiungiamo un test: nessun docente segue più di uno studente.
+
+```{python}
+#| output: asis
+mostra("cap15/tutor_carico.lp")
+clingo("cap15", "tutor.lp tutor_carico.lp 0")
+```
+
+Tommaso deve avere Bianchi; a Sara e a Ugo restano Rossi e Neri, in due
+modi: 2 soluzioni. Le stesse regole si possono scrivere separando le
+parti:
+
+```prolog
+ammissibile(D, S) :- studente(S, Sede), insegna(D, C, Sede1), anno(C, 1), Sede1 != Sede.  % define
+1 { tutor(D, S) : ammissibile(D, S) } 1 :- studente(S, _).                            % generate
+```
+
+## Revisori con carico massimo
+
+```{python}
+#| output: asis
+mostra("cap15/revisori.lp")
+clingo("cap15", "revisori.lp 1")
+clingo("cap15", "revisori.lp 0 --quiet=2")
+```
+
+**Contare le soluzioni.** La relazione `r3` (reti, relatrice Dora) ha come
+revisori possibili solo Elio e Gino: una sola scelta. Le tre relazioni di
+IA hanno ciascuna 3 docenti possibili (tutti quelli di IA tranne il
+relatore), da cui sceglierne 2: 3 modi ciascuna, $3^3 = 27$ combinazioni.
+Il test sul carico elimina quelle in cui un docente rivede tutte e tre le
+relazioni di IA: può succedere solo a Cesare e a Fabio (Ana e Bea sono
+relatrici di qualcuna). Cesare è in tutte e tre in $2 \times 2 \times 2 = 8$
+combinazioni (in ognuna delle tre relazioni Cesare è in 2 delle 3 coppie
+possibili), Fabio pure, ed entrambi in 1. Restano $27 - (8 + 8 - 1) = 12$
+soluzioni, come conferma clingo.
+
+## Squadre equilibrate
+
+Un esempio con tutti gli ingredienti: scelta con vincolo di cardinalità,
+aggregati `#count` e `#sum`, un vincolo di equilibrio, la rottura di una
+simmetria e un obiettivo da massimizzare.
+
+```{python}
+#| output: asis
+mostra("cap15/squadre.lp")
+clingo("cap15", "squadre.lp")
+```
+
+Si noti `in(ada, blu).`: senza questo fatto ogni soluzione comparirebbe due
+volte, con i colori delle squadre scambiati. L'output mostra la ricerca
+dell'ottimo: ogni modello stampato è migliore del precedente; il valore
+$-3$ significa 3 coppie di amici nella stessa squadra (un `#maximize` è un
+`#minimize` del valore opposto).
+
+## Un percorso di costo minimo
+
+Il problema del commesso viaggiatore in piccolo: partire da casa, passare
+una volta da ogni luogo e tornare, con la strada totale più corta.
+
+```{python}
+#| output: asis
+mostra("cap15/giro.lp")
+clingo("cap15", "giro.lp")
+```
+
+Le due scelte da sole permettono anche insiemi di **sottocicli** separati
+(per esempio casa–mercato–casa più un altro giro tra gli altri tre luoghi):
+la parte define calcola i luoghi raggiungibili da casa seguendo il giro
+scelto, e il test richiede che lo siano tutti. È lo schema da ricordare
+per percorsi e cicli: **scelta degli archi + raggiungibilità ricorsiva +
+vincolo**. La ricorsione nella parte define è uno dei punti di forza
+dell'ASP rispetto a SAT, dove la raggiungibilità va codificata a mano.
+
+## Rispondere alle domande d'esame
+
+::: {.callout-note}
+## Uno schema per gli esercizi di modellazione
+1. **Leggere i predicati dati** e il loro significato; non inventarne di
+   nuovi se non servono (ma un predicato ausiliario nella parte define
+   rende spesso tutto più chiaro).
+2. **Generate**: una regola di scelta per l'oggetto da assegnare, con i
+   limiti giusti (`1 { … } 1` per "esattamente uno"), il corpo che
+   enumera chi riceve l'assegnamento e la condizione `:` che elenca le
+   alternative ammissibili.
+3. **Test**: un vincolo per ogni condizione che le soluzioni devono
+   rispettare; un aggregato per le condizioni su quantità.
+4. Controllare la **sicurezza**: ogni variabile in un letterale positivo
+   del corpo (o nella condizione).
+5. Se si chiede di **contare**: contare le scelte della parte generate,
+   poi sottrarre i casi esclusi dai test (attenzione alle sovrapposizioni).
+6. Se si chiede l'effetto di **spostare** regole o vincoli: l'ordine non
+   conta; un vincolo in più riduce o lascia uguali le soluzioni, una scelta
+   in più può aumentarle.
+:::
+
+## Punti chiave
+
+- Generate (scelte), define (regole ausiliarie), test (vincoli),
+  ottimizzazione: i dati restano separati.
+- Generare il meno possibile: le scelte con condizione e limiti
+  restringono lo spazio prima dei vincoli.
+- Contare: prodotto delle scelte indipendenti, meno i casi vietati
+  (inclusione-esclusione se i casi si sovrappongono).
+- Simmetrie: fissarle con un fatto per evitare soluzioni duplicate.
+- Percorsi e cicli: scelta degli archi + raggiungibilità + vincolo.
+- L'ordine delle regole è irrilevante; i vincoli non aggiungono mai
+  soluzioni.
+
+## Da collegare
+
+- Semantica di scelte e vincoli: @sec-modelli-stabili.
+- Costrutti del linguaggio: @sec-clingo.
+- Quanto costa il grounding di un modello: @sec-grounding.
+- Esercizi della tipologia T7: appendice @sec-esercizi-esame.
+
+## Esercizi
+
+**Esercizio 15.1 (tipo esame).** Con i predicati `corso(C, Anno)`,
+`aula(A, Posti)`, `iscritti(C, N)`, scrivete regole ASP che assegnano a
+ogni corso un'aula (`assegnata(C, A)`) con posti sufficienti, in modo che
+due corsi dello stesso anno non abbiano la stessa aula. Spiegate il ruolo
+di ogni regola.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```prolog
+% generate: per ogni corso esattamente un'aula con abbastanza posti
+1 { assegnata(C, A) : aula(A, P), iscritti(C, N), P >= N } 1 :- corso(C, _).
+% test: due corsi dello stesso anno non condividono l'aula
+:- assegnata(C1, A), assegnata(C2, A), corso(C1, Y), corso(C2, Y), C1 < C2.
+```
+
+La prima regola genera i candidati e incorpora il vincolo sui posti nella
+condizione (così i candidati sbagliati non vengono neanche generati); la
+seconda elimina i candidati in cui due corsi dello stesso anno hanno la
+stessa aula. `C1 < C2` evita di considerare due volte la stessa coppia
+(e di confrontare un corso con se stesso).
+
+```{python}
+#| output: asis
+mostra("cap15/es_15_1.lp", titolo=False)
+clingo("cap15", "es_15_1.lp 0")
+```
+:::
+
+**Esercizio 15.2.** Nel programma `revisori.lp`, che cosa succede se si
+toglie il docente `gino`? E se invece si toglie `fabio`? Rispondete senza
+eseguire il programma, poi verificate.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Senza Gino, la relazione `r3` (reti, relatrice Dora) ha un solo revisore
+possibile, Elio, ma ne servono esattamente 2: la regola di scelta non può
+essere soddisfatta e il programma non ha modelli. Senza Fabio, le tre
+relazioni di IA hanno ciascuna solo 2 revisori possibili, quindi scelta
+obbligata: `r1` e `r4` hanno Bea e Cesare, `r2` ha Ana e Cesare. Cesare
+rivedrebbe 3 relazioni, oltre il limite: di nuovo nessun modello.
+
+```{python}
+#| output: asis
+clingo("cap15", "es_15_2a.lp")
+clingo("cap15", "es_15_2b.lp")
+```
+:::
+
+**Esercizio 15.3.** In `tutor.lp` (senza il vincolo di carico), quante
+soluzioni ci sarebbero se Verdi insegnasse un corso del primo anno?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Verdi è ad Alessandria: diventerebbe ammissibile per Sara (Vercelli) e per
+Tommaso (Novara), non per Ugo (stessa sede). Le scelte diventano 3 per
+Sara, 2 per Tommaso e 3 per Ugo: $3 \times 2 \times 3 = 18$.
+
+```{python}
+#| output: asis
+clingo("cap15", "tutor.lp es_15_3.lp 0 --quiet=2")
+```
+:::

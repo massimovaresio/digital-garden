@@ -1,0 +1,7 @@
+# Dal nodo h si può andare in a o in b e tornare: le esecuzioni possono
+# alternare i due anelli.
+stati: h a b
+iniziali: h
+vero a: pa
+vero b: pb
+T: h,a a,h h,b b,h

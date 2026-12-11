@@ -1,0 +1,261 @@
+# Pianificazione classica e SATPlan {#sec-planning}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, clingo
+```
+
+::: {.in-breve}
+**In breve.** Un problema di pianificazione classica dà uno stato
+iniziale, un goal e un insieme di azioni descritte da **precondizioni** ed
+**effetti**; si cerca una sequenza di azioni che porti dallo stato
+iniziale a uno stato in cui vale il goal. **SATPlan** fissa un orizzonte
+$T$, introduce una variabile proposizionale per ogni fluente e ogni azione
+a ogni istante, scrive come clausole lo stato iniziale, il goal, le
+precondizioni, gli assiomi di stato successore e l'esclusione tra azioni,
+e chiede a un risolutore SAT un modello: se c'è, il piano si legge dalle
+variabili delle azioni; altrimenti si aumenta $T$.
+:::
+
+## Il problema
+
+Il planning classico semplifica il situation calculus (@sec-situazioni):
+il mondo è osservabile, deterministico e statico (cambia solo per le
+azioni dell'agente), uno stato è un **insieme di fluenti ground veri**,
+tutti gli altri sono falsi.
+
+::: {.definizione}
+**Problema di planning (stile STRIPS/PDDL).**
+
+- `Init(...)`: i fluenti veri nello stato iniziale;
+- `Goal(...)`: una congiunzione di letterali da rendere veri (gli altri
+  fluenti sono liberi);
+- per ogni azione `Action(a, PRECOND: ..., EFFECT: ...)`:
+  - la **precondizione** è una congiunzione di letterali che deve valere
+    perché $a$ sia eseguibile;
+  - l'**effetto** è una congiunzione di letterali: quelli positivi
+    formano la *add list* (diventano veri), quelli negativi la *delete
+    list* (diventano falsi).
+
+$a$ eseguita in uno stato $s$ che soddisfa la precondizione porta a
+$$
+\mathit{Result}(s, a) = (s \setminus \mathit{Del}(a)) \cup \mathit{Add}(a).
+$$
+Un **piano** è una sequenza $a_1, \ldots, a_n$ eseguibile dallo stato
+iniziale che porta a uno stato in cui vale il goal.
+:::
+
+La formula di $\mathit{Result}$ contiene già la soluzione del frame
+problem: ciò che non è nelle due liste resta com'è (*ipotesi di STRIPS*).
+
+::: {.esempio-svolto}
+**Esempio.** Un robot deve riportare un pacco dalla stanza $b$ alla
+stanza $a$.
+```text
+Init(robot_a, pacco_b)
+Goal(pacco_a)
+Action(va_ab,    PRECOND: robot_a,                     EFFECT: robot_b ∧ ¬robot_a)
+Action(va_ba,    PRECOND: robot_b,                     EFFECT: robot_a ∧ ¬robot_b)
+Action(prendi_b, PRECOND: robot_b ∧ pacco_b ∧ ¬in_mano, EFFECT: in_mano ∧ ¬pacco_b)
+Action(lascia_a, PRECOND: robot_a ∧ in_mano,           EFFECT: pacco_a ∧ ¬in_mano)
+… (e le azioni simmetriche prendi_a, lascia_b)
+```
+Un piano: `va_ab, prendi_b, va_ba, lascia_a`.
+:::
+
+Trovare un piano si può fare con la **ricerca nello spazio degli stati**:
+in avanti dallo stato iniziale (applicando le azioni eseguibili) o
+all'indietro dal goal (regressione: quali stati, con quale azione, portano
+al goal). Lo spazio degli stati è esponenziale nel numero di fluenti, e i
+pianificatori usano **euristiche** indipendenti dal dominio, per esempio
+la lunghezza di un piano per il problema rilassato in cui si ignorano le
+delete list. In generale decidere se esiste un piano è PSPACE-completo.
+
+## SATPlan
+
+L'idea è ridurre il planning alla soddisfacibilità proposizionale
+(@sec-dpll), per cui esistono risolutori molto efficienti. Un piano lungo
+$T$ è un'assegnazione di valori a variabili con **indice temporale**:
+
+- $f_t$ per ogni fluente $f$ e $t = 0, \ldots, T$: $f$ vale al tempo $t$;
+- $a_t$ per ogni azione $a$ e $t = 0, \ldots, T-1$: $a$ viene eseguita al
+  tempo $t$.
+
+::: {.definizione}
+**Codifica di SATPlan per l'orizzonte $T$.**
+
+1. **Stato iniziale**: $f_0$ per i fluenti di `Init`, $\neg f_0$ per tutti
+   gli altri.
+2. **Goal**: i letterali del goal al tempo $T$.
+3. **Precondizioni**: $a_t \rightarrow p_t$ per ogni letterale $p$ della
+   precondizione di $a$.
+4. **Assiomi di stato successore**, per ogni fluente e ogni $t$:
+   $$
+   f_{t+1} \leftrightarrow \bigvee_{a \,:\, f \in \mathit{Add}(a)} a_t \;\lor\; \Bigl(f_t \land \bigwedge_{b \,:\, f \in \mathit{Del}(b)} \neg b_t\Bigr).
+   $$
+5. **Esclusione**: $\neg a_t \lor \neg b_t$ per ogni coppia di azioni
+   distinte (al più un'azione per istante).
+
+Se la formula, trasformata in CNF, è soddisfacibile, le variabili $a_t$
+vere nel modello danno il piano; altrimenti non esiste un piano lungo $T$
+e si riprova con $T + 1$.
+:::
+
+Gli assiomi di stato successore sono gli stessi del situation calculus,
+istanziati per ogni istante: una variabile cambia valore solo se c'è
+un'azione che la spiega. Senza di essi un fluente potrebbe cambiare
+«spontaneamente» tra due istanti e il risolutore troverebbe piani
+inesistenti. Senza l'esclusione due azioni nello stesso istante potrebbero
+interferire (una distrugge la precondizione dell'altra). Se in un istante
+non si esegue nessuna azione, tutti i fluenti persistono: un piano più
+corto di $T$ si allunga con passi vuoti.
+
+Ogni assioma di stato successore diventa poche clausole. Per esempio, con
+un'unica azione $a$ che aggiunge $f$ e un'unica $b$ che lo toglie:
+$$
+\begin{aligned}
+&\neg f_{t+1} \lor a_t \lor f_t, \qquad \neg f_{t+1} \lor a_t \lor \neg b_t && (\rightarrow)\\
+&\neg a_t \lor f_{t+1}, \qquad \neg f_t \lor b_t \lor f_{t+1} && (\leftarrow)
+\end{aligned}
+$$
+
+Il programma `satplan.py` genera la codifica e la risolve con una
+versione compatta dell'algoritmo DPLL (propagazione delle clausole
+unitarie e ramificazione):
+
+```{python}
+#| output: asis
+mostra("cap25/satplan.py")
+mostra("cap25/robot.txt")
+esegui("cap25", "python3 satplan.py robot.txt")
+```
+
+Fino a $T = 3$ la formula è insoddisfacibile: non esiste un piano con tre
+azioni o meno. Con $T = 4$ il modello dà il piano. Le dimensioni crescono
+linearmente con $T$: circa 50 clausole per istante in questo dominio,
+quadratiche nel numero di azioni a causa dell'esclusione.
+
+## La stessa idea in ASP
+
+In ASP la codifica è più compatta, perché l'inerzia si esprime con la
+negazione per default invece che con un'equivalenza per ogni fluente:
+«$f$ vale al tempo $t+1$ se valeva al tempo $t$ e **non** è stato tolto».
+
+```{python}
+#| output: asis
+mostra("cap25/satplan.lp")
+mostra("cap25/robot.lp")
+clingo("cap25", "satplan.lp robot.lp")
+clingo("cap25", "satplan.lp robot.lp -c t=3")
+```
+
+È lo schema *generate-define-test* del @sec-modellare-asp: la scelta
+genera le azioni, le regole definiscono lo stato a ogni istante, i
+vincoli scartano le esecuzioni impossibili e quelle che non raggiungono il
+goal.
+
+## Punti chiave
+
+- Planning classico: stati = insiemi di fluenti veri; `Init`, `Goal`,
+  azioni con `PRECOND` ed `EFFECT` (add e delete list);
+  $\mathit{Result}(s, a) = (s \setminus \mathit{Del}) \cup \mathit{Add}$.
+- Ricerca in avanti o all'indietro, euristiche; PSPACE-completo.
+- SATPlan: variabili $f_t$, $a_t$; stato iniziale, goal al tempo $T$,
+  precondizioni $a_t \rightarrow p_t$, assiomi di stato successore,
+  esclusione $\neg a_t \lor \neg b_t$; si aumenta $T$ fino a trovare un
+  modello.
+- Il piano si legge dalle variabili delle azioni vere nel modello.
+- In ASP: scelta delle azioni, inerzia con $\mathit{not}$, vincoli per
+  precondizioni e goal.
+
+## Da collegare
+
+- Situation calculus e successor state axioms: @sec-situazioni.
+- DPLL e CNF: @sec-dpll, @sec-risoluzione.
+- Modellare in ASP: @sec-modellare-asp.
+- Esercizi d'esame sul planning (T12): @sec-esercizi-esame.
+
+## Esercizi
+
+**Esercizio 25.1.** Una fotocamera è scarica e non ha ancora scattato
+foto. Le azioni sono
+
+```text
+Init()                     (nessun fluente vero: ¬carica, ¬foto)
+Goal(foto)
+Action(ricarica, PRECOND: ¬carica, EFFECT: carica)
+Action(scatta,   PRECOND: carica,  EFFECT: foto ∧ ¬carica)
+```
+
+Che cosa sono precondizioni ed effetti? Scrivete la codifica di SATPlan
+per $T = 2$ e trovate il piano.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+La precondizione dice quando l'azione si può eseguire (si ricarica solo
+una fotocamera scarica, si scatta solo se è carica); l'effetto dice che
+cosa cambia (ricaricare rende vero *carica*; scattare rende vero *foto* e
+falso *carica*). Tutto il resto resta com'è.
+
+Variabili: $\mathit{carica}_t, \mathit{foto}_t$ per $t = 0, 1, 2$;
+$\mathit{ricarica}_t, \mathit{scatta}_t$ per $t = 0, 1$. Le clausole:
+
+```{python}
+#| output: asis
+mostra("cap25/foto.txt")
+esegui("cap25", "python3 satplan.py foto.txt --clausole 2")
+```
+
+Nell'ordine, per ogni istante: precondizioni ($\neg\mathit{ricarica}_t
+\lor \neg\mathit{carica}_t$, cioè $\mathit{ricarica}_t \rightarrow
+\neg\mathit{carica}_t$), assioma di stato successore di *carica* (quattro
+clausole) e di *foto* (tre, perché nessuna azione lo toglie), esclusione.
+
+```{python}
+#| output: asis
+esegui("cap25", "python3 satplan.py foto.txt")
+```
+
+Il piano è `ricarica, scatta`: con $T = 1$ non c'è modello perché per
+scattare serve la fotocamera carica.
+:::
+
+**Esercizio 25.2.** Con orizzonte $t = 5$ il programma ASP del robot ha 6
+modelli. Perché, se il piano più corto è uno solo?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Il goal chiede solo che il pacco sia in $a$ al tempo 5, e un istante può
+restare senza azioni. Cinque modelli sono il piano di 4 azioni con un
+passo vuoto in una delle cinque posizioni possibili; il sesto esegue il
+piano nei primi quattro passi e poi `va_ab`: il robot, consegnato il
+pacco, torna in $b$, cosa che il goal non vieta. Per contare solo i piani
+più corti si cerca il minimo $t$ soddisfacibile, come fa SATPlan.
+
+```{python}
+#| output: asis
+clingo("cap25", "satplan.lp robot.lp -c t=5 0")
+```
+:::
+
+**Esercizio 25.3.** Che cosa succede togliendo l'esclusione (più azioni
+nello stesso istante)? Provate con `-c k=6` e $t = 3$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+clingo("cap25", "satplan.lp robot.lp -c t=3 -c k=6")
+```
+
+Si trova un "piano" di 3 passi in cui al tempo 1 il robot prende il pacco
+e contemporaneamente torna nella stanza $a$. Le precondizioni di entrambe
+le azioni valgono al tempo 1, ma `va_ba` toglie `robot_b`, che serve a
+`prendi_b`: messe in sequenza funzionano solo nell'ordine `prendi_b,
+va_ba`, e il piano parallelo non lo dice.
+L'esclusione evita queste interferenze; i pianificatori paralleli la
+sostituiscono con un'esclusione solo tra azioni in conflitto.
+:::

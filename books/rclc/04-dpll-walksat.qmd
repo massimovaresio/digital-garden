@@ -1,0 +1,389 @@
+# DPLL e WalkSAT {#sec-dpll}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui
+```
+
+::: {.in-breve}
+**In breve.** Per decidere se un insieme di clausole è soddisfacibile si
+possono esplorare gli assegnamenti in modo sistematico o cercare un
+modello in modo locale. **DPLL** esplora con backtracking ma taglia
+l'albero con tre accorgimenti (terminazione anticipata, simboli puri,
+clausole unitarie): è **completo**. **WalkSAT** parte da un assegnamento
+casuale e inverte un simbolo alla volta, alternando passi casuali e
+greedy: spesso è molto veloce ma **non è completo**, perché si ferma dopo
+un numero prefissato di passi e non può mai dimostrare che un modello non
+esiste.
+:::
+
+## Dal backtracking a DPLL
+
+La soddisfacibilità si può decidere generando gli assegnamenti come
+nell'enumerazione dei modelli (@sec-logica-kr), ma organizzandoli come un
+albero: a ogni livello si sceglie il valore di un simbolo. L'algoritmo di
+Davis, Putnam, Logemann e Loveland (DPLL) aggiunge al semplice
+backtracking tre migliorie.
+
+1. **Terminazione anticipata.** Non serve un assegnamento completo per
+   sapere se una clausola è vera: basta un suo letterale vero. Quindi
+   - se *tutte* le clausole sono già vere nel modello parziale, si ha
+     successo (i simboli non assegnati possono avere qualunque valore);
+   - se *una* clausola ha tutti i letterali falsi, il ramo fallisce subito.
+2. **Simbolo puro.** Un simbolo è *puro* se, nelle clausole non ancora
+   vere, compare sempre con lo stesso segno (sempre positivo o sempre
+   negato). Conviene allora dargli il valore che rende veri quei letterali:
+   non può rendere falsa nessuna clausola, e se l'insieme ha un modello ne
+   ha anche uno con quel valore.
+3. **Clausola unitaria.** Una clausola è *unitaria* quando tutti i suoi
+   letterali sono falsi tranne uno, che non ha ancora valore. Quel
+   letterale **deve** diventare vero, altrimenti la clausola sarebbe
+   falsa: il valore del simbolo è forzato. Assegnarlo può rendere unitarie
+   altre clausole, in una catena chiamata **propagazione unitaria**.
+
+::: {.definizione}
+**Algoritmo DPLL.** `clausole` è l'insieme di clausole, `simboli` i
+simboli non ancora assegnati, `modello` l'assegnamento parziale.
+
+```text
+funzione DPLL(clausole, simboli, modello):
+    se ogni clausola è vera in modello: restituisci vero
+    se qualche clausola è falsa in modello: restituisci falso
+    P, valore ← un simbolo puro (con il suo valore), se c'è
+    se c'è: restituisci DPLL(clausole, simboli − P, modello ∪ {P = valore})
+    P, valore ← il simbolo di una clausola unitaria (con il valore forzato), se c'è
+    se c'è: restituisci DPLL(clausole, simboli − P, modello ∪ {P = valore})
+    P ← il primo dei simboli; resto ← gli altri
+    restituisci DPLL(clausole, resto, modello ∪ {P = vero})
+             oppure DPLL(clausole, resto, modello ∪ {P = falso})
+```
+:::
+
+Due dettagli contano negli esercizi:
+
+- la ricerca del simbolo puro si fa sulle clausole **non ancora vere** nel
+  modello corrente: un simbolo può diventare puro dopo qualche
+  assegnamento;
+- in questa versione si cerca **prima** il simbolo puro e **poi** la
+  clausola unitaria; solo se non ci sono né l'uno né l'altra si
+  ramifica. Quando si ramifica, si prova prima il valore vero.
+
+L'esercizio d'esame tipico chiede le **prime chiamate ricorsive** su un
+insieme di clausole: per ogni chiamata si indica quale regola si applica
+(puro, unitaria o scelta) e con quale modello parziale si prosegue.
+
+### Un programma che traccia le chiamate
+
+Il programma segue esattamente lo pseudocodice, sceglie i simboli in
+ordine alfabetico e stampa una riga per chiamata, rientrata secondo la
+profondità.
+
+```{python}
+#| output: asis
+mostra("cap04/dpll.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto: un insieme insoddisfacibile.** Le clausole sono
+$$
+\{P \lor Q,\ \ P \lor \neg Q,\ \ \neg P \lor R,\ \ \neg P \lor \neg R \lor S,\ \ \neg S \lor \neg R\}.
+$$
+
+```{python}
+#| output: asis
+esegui("cap04", 'python3 dpll.py "P | Q" "P | ~Q" "~P | R" "~P | ~R | S" "~S | ~R"')
+```
+
+Lettura delle chiamate:
+
+1. Alla radice nessuna clausola è vera o falsa. Nessun simbolo è puro
+   ($P$ compare in entrambi i segni, e così $Q$, $R$, $S$) e nessuna
+   clausola è unitaria (tutte hanno almeno due letterali senza valore):
+   si ramifica su $P$, il primo simbolo, con $P = V$.
+2. Con $P = V$ le prime due clausole sono vere; $\neg P \lor R$ ha
+   $\neg P$ falso e $R$ senza valore: è unitaria e forza $R = V$.
+   (Prima si cercano i simboli puri: nelle clausole rimaste $R$ compare
+   sia positivo che negato, $Q$ non compare più, $S$ compare in entrambi i
+   segni; quindi nessuno è puro.)
+3. Con $R = V$ la clausola $\neg P \lor \neg R \lor S$ diventa unitaria e
+   forza $S = V$; allora $\neg S \lor \neg R$ è falsa: fallimento.
+4. Si torna alla radice e si prova $P = F$. Ora le clausole aperte sono le
+   prime due e $\neg S \lor \neg R$, in cui $R$ compare solo negato:
+   $R$ è puro e diventa falso. Poi $P \lor Q$ è unitaria e forza $Q = V$,
+   che rende falsa $P \lor \neg Q$: fallimento anche qui.
+
+Tutti i rami falliscono, quindi l'insieme è insoddisfacibile. Si noti
+che bastano 7 chiamate invece dei $2^4 = 16$ assegnamenti completi.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto: un insieme soddisfacibile.**
+
+```{python}
+#| output: asis
+esegui("cap04", 'python3 dpll.py "A | B | ~C" "~A | C" "~B | C" "~C | D" "~D | ~A"')
+```
+
+Nella chiamata 3 il simbolo $B$ è puro perché, con $A = V$, l'unica
+clausola che conteneva $B$ positivo ($A \lor B \lor \neg C$) è già vera:
+rimane solo $\neg B \lor C$. Il successo finale arriva quando tutte le
+clausole sono vere; un assegnamento che non tocca qualche simbolo è
+comunque accettabile (qui sono stati assegnati tutti).
+:::
+
+### Completezza e costo
+
+::: {.definizione}
+**Proprietà.** DPLL termina sempre ed è **corretto e completo**: risponde
+vero se e solo se l'insieme di clausole è soddisfacibile.
+:::
+
+Il motivo è che DPLL esplora, implicitamente, **tutti** gli assegnamenti:
+
+- ogni chiamata assegna un simbolo nuovo, quindi la profondità è al più
+  il numero di simboli e l'algoritmo termina;
+- la terminazione anticipata scarta un sottoalbero solo quando una
+  clausola è già falsa, cioè quando nessun completamento può essere un
+  modello;
+- la regola del simbolo puro e quella della clausola unitaria scartano un
+  valore solo quando è inutile (puro) o impossibile (unitaria): se esiste
+  un modello, ne esiste uno con il valore scelto.
+
+Il caso peggiore resta esponenziale (SAT è NP-completo), ma i risolutori
+moderni derivati da DPLL (apprendimento di clausole dai conflitti,
+euristiche di scelta del simbolo, riavvii) risolvono istanze enormi. Gli
+stessi principi sono alla base dei risolutori ASP (@sec-grounding).
+
+## WalkSAT: ricerca locale
+
+WalkSAT segue una strada diversa: lavora sempre su un assegnamento
+**completo** e cerca di migliorarlo localmente.
+
+::: {.definizione}
+**Algoritmo WalkSAT.** Parametri: probabilità $p$ di un passo casuale
+(tipicamente $0{,}5$) e numero massimo di passi.
+
+```text
+funzione WALKSAT(clausole, p, max_passi):
+    modello ← un assegnamento casuale di tutti i simboli
+    ripeti max_passi volte:
+        se modello soddisfa tutte le clausole: restituisci modello
+        C ← una clausola falsa in modello, scelta a caso
+        con probabilità p:
+            inverti il valore di un simbolo di C scelto a caso
+        altrimenti:
+            inverti il simbolo di C che massimizza il numero di clausole vere
+    restituisci fallimento
+```
+:::
+
+Invertire un simbolo della clausola falsa la rende sicuramente vera
+(tutti i suoi letterali erano falsi); può però rendere false altre
+clausole. Il passo greedy cerca di migliorare il più possibile; il passo
+casuale serve a uscire dai **minimi locali**, in cui nessuna inversione
+migliora.
+
+```{python}
+#| output: asis
+mostra("cap04/walksat.py")
+```
+
+Su un insieme soddisfacibile WalkSAT trova spesso un modello in pochi
+passi (qui è lo stesso trovato da DPLL, ma in generale può essere un
+altro, e cambia con il seme casuale):
+
+```{python}
+#| output: asis
+esegui("cap04", 'python3 walksat.py 3 20 "A | B | ~C" "~A | C" "~B | C" "~C | D" "~D | ~A"')
+```
+
+Su un insieme insoddisfacibile, invece, continua a "girare" finché esaurisce
+i passi (qui solo 10, per brevità):
+
+```{python}
+#| output: asis
+esegui("cap04", 'python3 walksat.py 7 10 "A | B" "~A | B" "A | ~B" "~A | ~B"')
+```
+
+### Perché WalkSAT non è completo
+
+::: {.callout-important}
+## Domanda d'esame ricorrente: WalkSAT garantisce di trovare un modello, se esiste?
+**No.** WalkSAT esegue un numero prefissato di passi, ciascuno dei quali
+esamina un solo assegnamento; se non trova un modello entro quel limite
+restituisce fallimento, anche se un modello esiste. Il fallimento quindi
+non permette di concludere che l'insieme è insoddisfacibile: WalkSAT
+**non può dimostrare l'insoddisfacibilità** (e quindi non può dimostrare
+una conseguenza logica per refutazione). Inoltre le sue scelte sono
+casuali: nulla garantisce che esplori tutti gli assegnamenti.
+
+**DPLL invece è completo**: esplora sistematicamente lo spazio degli
+assegnamenti, tagliando solo parti che non possono contenere modelli.
+
+WalkSAT resta utile perché in pratica, sulle istanze soddisfacibili,
+trova spesso un modello molto rapidamente, e perché permette di dare una
+risposta entro un tempo fissato, quando un algoritmo completo potrebbe
+richiedere tempo esponenziale.
+:::
+
+Se si lasciasse $\text{max\_passi} = \infty$ e l'insieme fosse
+soddisfacibile, WalkSAT troverebbe un modello con probabilità 1 (grazie ai
+passi casuali), ma su un insieme insoddisfacibile non terminerebbe mai.
+
+## La transizione di fase
+
+Quanto sono difficili, in media, le istanze di SAT? Si generano formule
+casuali in 3-CNF (clausole di 3 letterali su simboli scelti a caso) con
+$n$ simboli e $m$ clausole, e si osserva come cambiano la probabilità che
+siano soddisfacibili e il lavoro richiesto a un DPLL al variare del
+rapporto $m/n$.
+
+```{python}
+#| label: fig-fase
+#| fig-cap: "3-SAT casuale: probabilità di soddisfacibilità (sopra) e numero medio di chiamate di DPLL (sotto) al variare del rapporto clausole/simboli, per 20 e 40 simboli. Ogni punto è la media su 50 formule."
+import sys
+sys.path.insert(0, "codice/cap04")
+import fase
+import matplotlib.pyplot as plt
+
+ris = {n: fase.esperimento(n=n, prove=50) for n in (20, 40)}
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(7, 5.6), sharex=True)
+for n, stile in ((20, "o--"), (40, "s-")):
+    r, p, w = ris[n]
+    a1.plot(r, p, stile, ms=4, label=f"n = {n}")
+    a2.plot(r, w, stile, ms=4, label=f"n = {n}")
+for a in (a1, a2):
+    a.axvline(4.26, color="gray", lw=0.8, ls=":")
+    a.grid(alpha=0.3)
+a1.set_ylabel("P(soddisfacibile)")
+a2.set_ylabel("chiamate medie di DPLL")
+a2.set_xlabel("rapporto m/n (clausole / simboli)")
+a1.legend()
+fig.tight_layout()
+plt.show()
+```
+
+Il grafico mostra il fenomeno:
+
+- con **poche clausole** ($m/n$ piccolo) quasi tutte le formule sono
+  soddisfacibili e sono facili: c'è un modello "dappertutto";
+- con **molte clausole** quasi tutte sono insoddisfacibili, e anche
+  questo emerge presto perché i conflitti arrivano subito;
+- intorno a $m/n \approx 4{,}26$ (linea tratteggiata) la probabilità
+  crolla da 1 a 0, e lì si concentrano le istanze **più difficili**. Più
+  cresce $n$, più la caduta è ripida.
+
+Il programma usato per il grafico è
+[fase.py](codice/cap04/fase.py){download="fase.py"}; contiene un DPLL
+essenziale (solo propagazione unitaria e scelta) scritto per essere
+veloce.
+
+## Punti chiave
+
+- DPLL = backtracking + terminazione anticipata + simbolo puro + clausola
+  unitaria; ordine dei controlli: tutte vere / una falsa / puro / unitaria
+  / scelta (prima vero, poi falso).
+- Simbolo puro: compare con un solo segno **nelle clausole non ancora
+  vere**. Clausola unitaria: un solo letterale senza valore, gli altri
+  falsi; quel letterale diventa vero.
+- DPLL è corretto e **completo**; nel caso peggiore è esponenziale.
+- WalkSAT: ricerca locale, passi casuali con probabilità $p$ e greedy
+  altrimenti; **non è completo** e non può dimostrare l'insoddisfacibilità.
+- Le istanze casuali di 3-SAT più difficili stanno vicino a $m/n \approx
+  4{,}26$.
+
+## Da collegare
+
+- Insoddisfacibilità e conseguenza logica: @sec-risoluzione.
+- I risolutori ASP e l'analogia con DPLL (approssimazioni e propagazione):
+  @sec-grounding.
+- La codifica di problemi di pianificazione in SAT: @sec-planning.
+- Esercizi della tipologia T2: appendice @sec-esercizi-esame.
+
+## Esercizi
+
+**Esercizio 4.1 (tipo esame).** Che cos'è una clausola unitaria? Come si
+procede in DPLL quando se ne trova una? E che cos'è un simbolo puro?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Una clausola è unitaria, rispetto al modello parziale corrente, se tutti i
+suoi letterali sono falsi tranne uno che non ha ancora un valore (nel caso
+più semplice è una clausola con un solo letterale). Quel letterale deve
+essere reso vero, perché è l'unico modo di soddisfare la clausola: DPLL
+assegna al simbolo il valore corrispondente (vero se il letterale è
+positivo, falso se è negato) **senza ramificare**, cioè con una sola
+chiamata ricorsiva. Un simbolo è puro se nelle clausole non ancora vere
+compare sempre con lo stesso segno: DPLL gli assegna il valore che rende
+veri quei letterali, anche qui con una sola chiamata.
+:::
+
+**Esercizio 4.2 (tipo esame).** Indicate le prime chiamate ricorsive di
+DPLL sull'insieme di clausole
+$$
+\{A \lor B,\ \ \neg A \lor B,\ \ \neg B \lor C,\ \ \neg C \lor \neg A,\ \ D \lor \neg B\}
+$$
+(simboli in ordine alfabetico, prima il valore vero).
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap04", 'python3 dpll.py "A | B" "~A | B" "~B | C" "~C | ~A" "D | ~B"')
+```
+
+1. Alla radice $D$ è puro (compare solo positivo): $D = V$; diventa vera
+   l'ultima clausola.
+2. Non ci sono altri simboli puri ($A$, $B$ e $C$ compaiono con entrambi i
+   segni) né clausole unitarie: si sceglie $A = V$.
+3. $A = V$ rende unitaria $\neg A \lor B$ (si poteva scegliere anche
+   $\neg C \lor \neg A$; il programma prende la prima in ordine): $B = V$.
+4. Ora $\neg C \lor \neg A$ è unitaria: $C = F$. Allora $\neg B \lor C$ è
+   falsa: fallimento.
+5. Si torna a $A = F$. Le clausole non ancora vere sono $A \lor B$ e
+   $\neg B \lor C$; $C$ compare solo positivo ed è puro, quindi $C = V$
+   (anche $A \lor B$ sarebbe unitaria, ma i simboli puri si cercano
+   prima). Resta aperta solo $A \lor B$, dove $B$ è puro: $B = V$, e
+   tutte le clausole sono vere.
+
+Modello: $A = F$, $B = V$, $C = V$, $D = V$.
+:::
+
+**Esercizio 4.3 (tipo esame).** Se una formula proposizionale è
+soddisfacibile, WalkSAT ne trova sicuramente un modello? E DPLL? Motivate
+la risposta.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+WalkSAT **no**: è un algoritmo di ricerca locale che esegue un numero
+massimo prefissato di passi; a ogni passo considera un solo assegnamento
+completo e ne inverte un simbolo, con scelte in parte casuali. Se il
+limite si esaurisce senza trovare un modello restituisce fallimento, e
+questo può accadere anche se un modello esiste. Per lo stesso motivo un
+fallimento di WalkSAT non dimostra l'insoddisfacibilità.
+
+DPLL **sì**: esplora in modo sistematico (con backtracking) lo spazio degli
+assegnamenti e ne scarta una parte solo quando è sicuro che non contiene
+modelli (clausola già falsa) oppure che basta considerare l'altra parte
+(simbolo puro, clausola unitaria). Termina sempre, e risponde "non
+soddisfacibile" solo dopo aver escluso tutti gli assegnamenti.
+:::
+
+**Esercizio 4.4.** Dimostrate che, se un insieme di clausole $S$ è
+soddisfacibile e $P$ è un simbolo puro che compare solo positivo, allora
+$S$ ha un modello con $P$ vero.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Sia $m$ un modello di $S$. Se in $m$ il simbolo $P$ è vero abbiamo
+finito. Altrimenti sia $m'$ uguale a $m$ tranne che $P$ è vero. Le
+clausole che non contengono $P$ hanno lo stesso valore in $m$ e $m'$, e
+sono vere. Le clausole che contengono $P$ lo contengono positivo (è puro),
+quindi in $m'$ sono vere grazie a $P$. Dunque $m'$ è un modello di $S$
+con $P$ vero. Nel DPLL l'argomento vale per le clausole non ancora vere,
+dato che quelle già vere restano vere qualunque valore si dia a $P$.
+:::

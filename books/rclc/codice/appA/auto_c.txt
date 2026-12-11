@@ -1,0 +1,9 @@
+# Simulazione 1, domanda 7.
+Auto sub some ha.Motore
+Elettrica sub Auto and all ha.MotoreElettrico
+MotoreElettrico and MotoreTermico sub bottom
+Ibrida sub Auto and some ha.MotoreElettrico and some ha.MotoreTermico
+Elettrica(e1)
+ha(e1, m1)
+Ibrida(h1)
+MotoreTermico(m1)

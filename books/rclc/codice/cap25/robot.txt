@@ -1,0 +1,9 @@
+# Un robot deve portare il pacco dalla stanza b alla stanza a.
+init: robot_a pacco_b
+goal: pacco_a
+azione va_ab: pre robot_a ; add robot_b ; del robot_a
+azione va_ba: pre robot_b ; add robot_a ; del robot_b
+azione prendi_a: pre robot_a pacco_a -in_mano ; add in_mano ; del pacco_a
+azione prendi_b: pre robot_b pacco_b -in_mano ; add in_mano ; del pacco_b
+azione lascia_a: pre robot_a in_mano ; add pacco_a ; del in_mano
+azione lascia_b: pre robot_b in_mano ; add pacco_b ; del in_mano

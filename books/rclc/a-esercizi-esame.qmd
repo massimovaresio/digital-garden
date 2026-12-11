@@ -1,0 +1,1223 @@
+# Esercizi d'esame per tipologia {#sec-esercizi-esame}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, clingo, prolog
+```
+
+::: {.in-breve}
+**In breve.** Questa appendice raccoglie esercizi nello stile delle prove
+scritte, ordinati per **tipologia** (da T1 a T12) e seguiti da due
+**simulazioni** complete. Ogni esercizio rimanda al capitolo in cui
+l'argomento è spiegato. Le soluzioni sono nascoste: provate prima a
+risolvere l'esercizio su carta e solo dopo confrontate. Dove serve, la
+soluzione è controllata con gli stessi programmi usati nel libro, eseguiti
+sui file della cartella `codice/appA`.
+:::
+
+## Come usare questa appendice
+
+| Tipologia | Argomento | Capitoli | Esercizi |
+|---|---|---|---|
+| T1 | regola di risoluzione e refutazione | @sec-risoluzione | A.1–A.3 |
+| T2 | DPLL e forward chaining | @sec-chaining, @sec-dpll | A.4–A.5 |
+| T3 | risposte di un programma e conseguenza logica | @sec-sld, @sec-naf | A.6–A.7 |
+| T4 | alberi SLD | @sec-sld, @sec-prolog | A.8–A.9 |
+| T5 | programmazione logica con vincoli | @sec-clp-semantica | A.10–A.11 |
+| T6 | modelli stabili | @sec-modelli-stabili | A.12–A.13 |
+| T7 | modellare in ASP | @sec-modellare-asp | A.14 |
+| T8 | logica descrittiva ALC | @sec-alc, @sec-alc-esercizi | A.15–A.16 |
+| T9 | ereditarietà e default | @sec-ereditarieta, @sec-default | A.17–A.18 |
+| T10 | LTL | @sec-ltl | A.19 |
+| T11 | EL e calcolo di materializzazione | @sec-dl-espressive | A.20–A.21 |
+| T12 | planning e SATPlan | @sec-planning | A.22 |
+
+: Le tipologie di esercizio. {#tbl-tipologie}
+
+Qualche consiglio valido per tutte le tipologie:
+
+- scrivete **ogni passo**: in un esercizio di risoluzione o di DPLL conta
+  il procedimento più del risultato;
+- quando una domanda chiede «vale o non vale?», giustificate il sì con una
+  derivazione e il no con un **controesempio** (un modello);
+- negli esercizi di modellazione, dite prima a parole che cosa genera,
+  definisce e controlla ogni regola, e poi scrivetela.
+
+## T1. Risoluzione
+
+**Esercizio A.1.** Sia $KB = \{P \rightarrow Q,\; Q \rightarrow R,\; \neg R
+\lor S,\; P\}$. Dimostrate per refutazione che $KB \models S$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Si mette in forma a clausole $KB \cup \{\neg S\}$ e si cerca la clausola
+vuota.
+
+```{python}
+#| output: asis
+esegui("cap02", 'python3 risoluzione.py "P -> Q" "Q -> R" "~R | S" "P" "?S"')
+```
+
+Ogni passo elimina un letterale complementare. Dopo quattro passi si ottiene
+la clausola vuota, quindi $KB \cup \{\neg S\}$ è insoddisfacibile e $KB
+\models S$. Una sequenza equivalente parte da $\{\neg S\}$ e risale la
+catena all'indietro: è la stessa dimostrazione in ordine inverso.
+:::
+
+**Esercizio A.2.** Sia $KB = \{P \lor Q,\; Q \rightarrow R\}$. Vale $KB
+\models P$? Rispondete con la risoluzione e, se la risposta è no, date un
+modello di $KB$ in cui $P$ è falso.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap02", 'python3 risoluzione.py "P | Q" "Q -> R" "?P"')
+```
+
+Le clausole sono $\{P, Q\}$, $\{\neg Q, R\}$ e $\{\neg P\}$. I risolventi
+nuovi sono $\{Q\}$, $\{P, R\}$ e $\{R\}$. A quel punto nessuna coppia dà
+clausole nuove (si è raggiunta la **saturazione**) e la clausola vuota non
+compare. Per la completezza della risoluzione per refutazione, $KB
+\not\models P$. Un controesempio è $P = F$, $Q = V$, $R = V$: rende vere
+entrambe le formule di $KB$ e falso $P$.
+:::
+
+**Esercizio A.3.** Applicate la regola di risoluzione alle clausole $\neg A
+\lor \neg B$ e $A \lor \neg C$. Il passo è un passo di derivazione SLD di
+un programma logico? Leggete le due clausole come regole o goal.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Si risolve su $A$ e si ottiene $\neg C \lor \neg B$.
+
+- $\neg A \lor \neg B$ non ha letterali positivi: è il **goal** $\leftarrow
+  A, B$.
+- $A \lor \neg C$ ha un solo letterale positivo: è la **clausola definita**
+  $A \leftarrow C$.
+- Il risolvente $\neg C \lor \neg B$ è il nuovo goal $\leftarrow C, B$.
+
+È proprio un passo SLD: il primo atomo del goal, $A$, viene sostituito con
+il corpo di una regola che ha $A$ come testa. Qui non c'è unificazione,
+perché la logica è proposizionale (@sec-sld).
+:::
+
+## T2. DPLL e forward chaining
+
+**Esercizio A.4.** Data la base di conoscenza di clausole di Horn
+
+```{python}
+#| output: asis
+mostra("appA/kb_a4.txt")
+```
+
+dite se $\mathit{fari}$ è conseguenza con il forward chaining, mostrando
+l'agenda. Perché il forward chaining è completo per le clausole di Horn?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap03", "python3 chaining.py ../appA/kb_a4.txt fari")
+```
+
+L'agenda parte dai fatti $\mathit{pioggia}$ e $\mathit{buio}$. Ogni simbolo
+estratto decrementa il contatore delle premesse mancanti delle regole in cui
+compare. Una regola il cui contatore arriva a zero aggiunge all'agenda la sua
+conclusione. Si derivano così, nell'ordine, $\mathit{strada\_bagnata}$,
+$\mathit{rallentare}$, $\mathit{pericolo}$ e infine $\mathit{fari}$.
+
+**Completezza.** Quando l'algoritmo si ferma, l'insieme dei simboli
+dedotti, presi come veri, è un **modello** della KB: ogni clausola ha una
+premessa falsa oppure la conclusione già dedotta. Se un simbolo $q$ fosse
+conseguenza della KB, sarebbe vero in questo modello, quindi è stato
+dedotto (@sec-chaining).
+:::
+
+**Esercizio A.5.** Applicate DPLL all'insieme di clausole
+$$
+\{A \lor B,\; \neg A \lor C,\; \neg B \lor C,\; \neg C \lor D,\; \neg D \lor \neg A\}
+$$
+scegliendo i simboli in ordine alfabetico e provando prima $V$. Indicate
+ogni chiamata ricorsiva con il motivo dell'assegnamento: scelta, simbolo
+puro o clausola unitaria.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap04", 'python3 dpll.py "A | B" "~A | C" "~B | C" "~C | D" "~D | ~A"')
+```
+
+Con $A = V$ la clausola $A \lor B$ è soddisfatta. Restano $\neg A \lor C$
+(ridotta a $C$), $\neg B \lor C$, $\neg C \lor D$ e $\neg D \lor \neg A$
+(ridotta a $\neg D$). La versione di DPLL del libro cerca **prima** i
+simboli puri e poi le clausole unitarie (@sec-dpll). $B$ compare solo come
+$\neg B$ nelle clausole non ancora soddisfatte, quindi è **puro** e si pone
+$B = F$.
+
+Poi le clausole unitarie danno $C = V$ e $D = F$, e a quel punto
+$\neg C \lor D$ è falsa. Si torna indietro e si
+prova $A = F$: qui bastano i simboli puri, e il modello trovato è $A = F$,
+$B = C = D = V$.
+
+L'ordine in cui si applicano le euristiche cambia le chiamate, non la
+risposta. Se si dà precedenza alle clausole unitarie, con $A = V$ si
+ottiene subito $C = V$ dalla clausola unitaria e poi la contraddizione.
+:::
+
+## T3. Risposte e conseguenza logica
+
+**Esercizio A.6.** Il predicato `piu_lungo(X, Y)` deve valere quando la
+lista `X` ha più elementi della lista `Y`:
+
+```{python}
+#| output: asis
+mostra("appA/lunghi.pl")
+```
+
+Prevedete le risposte di `piu_lungo([a, b], L)`, `piu_lungo([a], [b])` e
+`piu_lungo(X, [c])`.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+prolog("appA", "lunghi.pl", ["piu_lungo([a, b], L)", "piu_lungo([a], [b])", ("piu_lungo(X, [c])", 3)])
+```
+
+1. `L = []` viene dalla prima clausola. `L = [_A]` viene dalla seconda e poi
+   dalla prima applicata a `[b]` e `[]`. Sono le liste più corte di due
+   elementi.
+2. Falso: dopo un passo della seconda clausola resta `piu_lungo([], [])`,
+   che nessuna clausola unifica.
+3. Una sola risposta, che descrive **tutte** le liste di almeno due
+   elementi: `X = [_A, _B | _C]`. Una risposta con variabili vale per ogni
+   loro istanza.
+:::
+
+**Esercizio A.7.** Sia $P$ il programma
+
+```{python}
+#| output: asis
+mostra("appA/promossi.pl")
+```
+
+La query `promosso(X)` ha la sola risposta `X = bo`; la query
+`promosso(ada)` fallisce in modo finito. Per ciascuna affermazione dite se è
+vera: (a) $P \models \mathit{promosso}(bo)$; (b) $P \models
+\neg\mathit{promosso}(ada)$; (c) $P \not\models \mathit{promosso}(ada)$;
+(d) la query `\+ promosso(ada)` ha successo.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+prolog("appA", "promossi.pl", ["promosso(X)", "promosso(ada)", "\\+ promosso(ada)"])
+```
+
+(a) **Vera**, per la correttezza della risoluzione SLD: ogni risposta
+calcolata è conseguenza logica del programma.
+
+(b) **Falsa**. Un programma definito non implica mai un letterale negativo,
+perché l'interpretazione in cui tutti gli atomi ground sono veri (la base di
+Herbrand) è un suo modello.
+
+(c) **Vera**. Il fallimento finito di una query ground, per la completezza
+della risoluzione SLD, dice che l'atomo non è vero nel modello minimo. Non
+è quindi conseguenza.
+
+(d) **Vera**, ma per la **negazione per fallimento**: `\+` ha successo
+perché `promosso(ada)` fallisce in modo finito. È l'ipotesi del mondo
+chiuso (@sec-naf), non la conseguenza classica del punto (b).
+:::
+
+## T4. Alberi SLD
+
+**Esercizio A.8.** Con il programma
+
+```{python}
+#| output: asis
+mostra("appA/collega.pl")
+```
+
+disegnate l'albero SLD completo della query `collega(a, W)`, con i rami di
+fallimento, ed elencate le risposte nell'ordine in cui Prolog le trova.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap06", """swipl -q -g 'albero("collega(a, W)")' -t halt albero_sld.pl ../appA/collega.pl""")
+```
+
+La prima clausola dà subito le risposte `b` e `d` attraverso i due archi
+che escono da `a`. La seconda clausola prova a proseguire da ogni vicino di
+`a`:
+
+- da `b` si arriva a `c`, che è la terza risposta;
+- l'ulteriore tentativo di proseguire da `c` fallisce, perché da `c` non
+  esce nessun arco;
+- da `d` falliscono entrambe le clausole, per la stessa ragione.
+
+Ordine delle risposte: `b`, `d`, `c`.
+:::
+
+**Esercizio A.9.** Si scambiano le clausole di `collega` e si scrive la
+ricorsione a sinistra:
+
+```{python}
+#| output: asis
+mostra("appA/collega_sx.pl")
+```
+
+Che cosa succede con `collega(a, W)`? Le risposte, come insieme, sono
+cambiate?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("appA", 'timeout 20 swipl --stack-limit=64m -q -g "catch(collega(a, W), error(E, _), (functor(E, N, _), writeln(errore(N))))" -t halt collega_sx.pl')
+```
+
+Prolog sceglie il primo atomo e la prima clausola. Da `collega(a, W)` si
+passa a `collega(a, Z), arco(Z, W)`, poi di nuovo a `collega(a, Z')`, e
+così via. Il ramo più a sinistra dell'albero è **infinito**, e la ricerca
+in profondità non arriva mai alle risposte: la pila si esaurisce.
+
+Dichiarativamente il programma è lo stesso, perché le clausole sono le
+stesse formule. Le risposte corrette (`b`, `c`, `d`) sono ancora nell'albero
+SLD, ma la strategia di ricerca di Prolog non le raggiunge. Per la
+completezza serve un'altra visita, per esempio in ampiezza.
+:::
+
+## T5. Programmazione logica con vincoli
+
+**Esercizio A.10.** Con il programma CLP(R)
+
+```{python}
+#| output: asis
+mostra("appA/clp_a.pl")
+```
+
+prevedete le risposte di (a) `p(X, 10)` e (b) `p(X, Y), {Y < 0}`.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+prolog("appA", "clp_a.pl", ["p(X, 10)", "p(X, Y), {Y < 0}"])
+```
+
+(a) Con la prima clausola l'insieme dei vincoli è $X \ge 2,\; 10 = X + 3$:
+il solver lo risolve con $X = 7$. Con la seconda è $X < 0,\; 10 = 2X$,
+cioè $X = 5$ e $X < 0$: il solver risponde *false* e il ramo fallisce.
+
+(b) La prima clausola dà $Y = X + 3 \ge 5$, incompatibile con $Y < 0$. La
+seconda dà $Y = 2X$ con $X < 0$, e allora $Y < 0$ è già implicato.
+L'unica risposta è un vincolo, non un valore: $Y = 2X,\; X < 0$.
+:::
+
+**Esercizio A.11.** Sempre con `clp_a.pl`: (a) qual è la risposta di
+`p(X, Y), {Y > 0, Y < 4}`? (b) E di `p(1, Y)`? (c) Che cosa vuol dire che
+il solver, in un nodo dell'albero, risponde *true*, *false* o *unknown*?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+prolog("appA", "clp_a.pl", ["p(X, Y), {Y > 0, Y < 4}", "p(1, Y)"])
+```
+
+(a) Falsa. La prima clausola richiede $Y \ge 5$, la seconda $Y < 0$:
+nessuna delle due è compatibile con $0 < Y < 4$.
+
+(b) Falsa. $1$ non soddisfa né $X \ge 2$ né $X < 0$: il valore cade nel
+«buco» tra i due casi.
+
+(c) Il solver decide la soddisfacibilità dei vincoli raccolti nel nodo.
+Con *false* il ramo si chiude con un fallimento. Con *true* si prosegue. Con
+*unknown* il solver non è completo per quel vincolo: la derivazione
+prosegue, e l'eventuale risposta può contenere vincoli insoddisfacibili.
+Per i vincoli lineari su $\mathbb{R}$, `clpr` è completo e non risponde mai
+*unknown* (@sec-clp-semantica).
+:::
+
+## T6. Modelli stabili
+
+**Esercizio A.12.** Trovate i modelli stabili del programma
+
+```{python}
+#| output: asis
+mostra("appA/es_a12.lp")
+```
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+clingo("appA", "es_a12.lp 0")
+```
+
+La regola di scelta impone esattamente uno tra $a$ e $b$.
+
+- Con $a$: $d$ non è derivabile, perché $b$ è falso. Allora $c$ vale, e la
+  scelta su $e$ dà due modelli: $\{a, c\}$ e $\{a, c, e\}$.
+- Con $b$: vale $d$, quindi $c$ è bloccato e $e$ non può essere scelto.
+  Si ottiene il modello $\{b, d\}$.
+
+Verifica di $\{a, c, e\}$: ogni atomo ha una ragione. $a$ ed $e$ vengono
+dalle regole di scelta (quella di $e$ è applicabile perché vale $c$); $c$
+viene da `c :- a, not d`, applicabile perché $d$ non è derivabile quando
+$b$ è falso.
+:::
+
+**Esercizio A.13.** Trovate i modelli stabili del programma
+
+```{python}
+#| output: asis
+mostra("appA/es_a13.lp")
+```
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+clingo("appA", "es_a13.lp 0")
+```
+
+Senza il vincolo ci sono due candidati, $\{p, r\}$ e $\{q, s\}$: le
+prime due regole sono il ciclo di due negazioni di @sec-modelli-stabili,
+con i due modelli $\{p\}$ e $\{q\}$, e le altre due regole aggiungono
+$r$ o $s$. Il vincolo `:- r, not s.` elimina i
+candidati in cui $r$ è vero e $s$ no, cioè $\{p, r\}$. Resta un solo
+modello stabile: $\{q, s\}$. Un vincolo non aggiunge mai modelli, li
+filtra soltanto.
+:::
+
+## T7. Modellare in ASP
+
+**Esercizio A.14.** Quattro persone (ada, bo, cy, dan) coprono tre notti di
+guardia. Ogni notte servono esattamente due persone, e nessuno fa due notti
+consecutive. Scrivete il programma, indicate la parte *generate* e la parte
+*test*, e contate le soluzioni.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+mostra("appA/guardie.lp")
+clingo("appA", "guardie.lp 0 -q")
+```
+
+**Generate**: la regola di scelta con limiti `2 { … } 2` sceglie, per ogni
+notte, una coppia di persone. **Test**: il vincolo elimina gli
+assegnamenti in cui una persona è di guardia in due notti consecutive.
+Non c'è una parte *define*, perché nessun predicato ausiliario è
+necessario.
+
+**Conteggio a mano.** La coppia della notte 2 deve essere disgiunta da
+quella della notte 1. Con quattro persone esiste una sola coppia disgiunta,
+il complemento. La notte 3 a sua volta deve usare il complemento della
+notte 2, cioè di nuovo la coppia della notte 1. Basta quindi scegliere la
+coppia della notte 1: $\binom{4}{2} = 6$ modelli, come conferma clingo.
+:::
+
+## T8. Logica descrittiva ALC
+
+**Esercizio A.15.** Si consideri la KB
+
+```{python}
+#| output: asis
+mostra("appA/biblioteche.txt")
+```
+
+(a) Spiegate a parole il significato degli assiomi della TBox.
+(b) Costruite un modello della KB.
+(c) Dite se valgono $\mathit{BibliotecaStorica}(b1)$,
+$\mathit{Archivista}(eva)$ e $\mathit{BibliotecaStorica}(b2)$.
+(d) Che cosa succede aggiungendo $\mathit{presta}(b1, m1)$?
+(e) Vale $\mathit{BibliotecaStorica} \sqsubseteq
+\exists\mathit{conserva}.\neg\mathit{Prestabile}$? E il viceversa?
+(f) Sono consistenti i concetti $\exists\mathit{presta}.\mathit{Manoscritto}$,
+$\mathit{BibliotecaStorica} \sqcap \exists\mathit{custode}.\neg\mathit{Archivista}$
+e $\mathit{Biblioteca} \sqcap \forall\mathit{ha}.\bot$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+**(a)**
+
+- Ogni biblioteca ha un catalogo.
+- Le biblioteche storiche sono **esattamente** le biblioteche che
+  conservano almeno un manoscritto (equivalenza, non sola inclusione).
+- I manoscritti non sono prestabili.
+- Niente presta qualcosa di non prestabile: il concetto di chi lo fa è
+  vuoto.
+- Tutti i custodi di una biblioteca storica sono archivisti.
+
+**(b)** Un modello piccolo: basta aggiungere un catalogo $c$ per le due
+biblioteche e mettere nelle estensioni il minimo indispensabile.
+
+```{python}
+#| output: asis
+mostra("appA/modello_bib.txt")
+esegui("cap18", "python3 alc.py ../appA/modello_bib.txt --kb ../appA/biblioteche.txt")
+```
+
+**(c)**
+
+```{python}
+#| output: asis
+esegui("cap18", 'python3 verifica_owl.py ../appA/biblioteche.txt --conseguenza "BibliotecaStorica(b1)" "Archivista(eva)" "BibliotecaStorica(b2)" "not BibliotecaStorica(b2)"')
+```
+
+- $b1$ è una biblioteca e conserva il manoscritto $m1$: per la direzione
+  $\sqsupseteq$ dell'equivalenza è una biblioteca storica.
+- Allora il suo custode $eva$ è un archivista.
+- Su $b2$ la KB non dice nulla: non segue né
+  $\mathit{BibliotecaStorica}(b2)$ né la sua negazione. È l'ipotesi del
+  **mondo aperto**.
+
+**(d)**
+
+```{python}
+#| output: asis
+esegui("cap18", "python3 verifica_owl.py ../appA/biblioteche_c.txt")
+```
+
+$m1$ è un manoscritto, quindi non prestabile. $b1$ presta allora qualcosa di
+non prestabile, e appartiene al concetto vuoto: la KB diventa
+**inconsistente**.
+
+**(e)**
+
+```{python}
+#| output: asis
+esegui("cap18", 'python3 verifica_owl.py ../appA/biblioteche.txt --sussume "BibliotecaStorica" "some conserva.(not Prestabile)"')
+esegui("cap18", 'python3 verifica_owl.py ../appA/biblioteche.txt --sussume "some conserva.(not Prestabile)" "BibliotecaStorica"')
+```
+
+Una biblioteca storica conserva un manoscritto, che non è prestabile:
+l'inclusione vale. Il viceversa no. Un controesempio è un individuo che
+conserva un oggetto non prestabile ma non è una biblioteca, oppure una
+biblioteca che conserva un oggetto non prestabile che non è un manoscritto.
+
+**(f)**
+
+```{python}
+#| output: asis
+esegui("cap18", 'python3 verifica_owl.py ../appA/biblioteche.txt --concetto "some presta.Manoscritto" "BibliotecaStorica and some custode.(not Archivista)" "Biblioteca and all ha.bottom"')
+```
+
+Tutti e tre sono **inconsistenti** rispetto alla TBox:
+
+- chi presta un manoscritto presta qualcosa di non prestabile;
+- una biblioteca storica ha solo custodi archivisti;
+- una biblioteca deve avere almeno un catalogo, mentre
+  $\forall\mathit{ha}.\bot$ vieta di avere qualsiasi cosa.
+:::
+
+**Esercizio A.16.** Formalizzate in ALC le frasi: (a) «un vegetariano non
+mangia carne»; (b) «un ristorante vegano serve solo piatti senza ingredienti
+animali»; (c) «chi ha almeno un figlio medico è un genitore orgoglioso»;
+(d) «nessun piatto è sia dolce sia salato».
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+(a) $\mathit{Vegetariano} \sqsubseteq \neg\exists\mathit{mangia}.\mathit{Carne}$,
+equivalente a $\mathit{Vegetariano} \sqsubseteq
+\forall\mathit{mangia}.\neg\mathit{Carne}$.
+
+(b) $\mathit{RistoranteVegano} \sqsubseteq \mathit{Ristorante} \sqcap
+\forall\mathit{serve}.(\mathit{Piatto} \sqcap
+\forall\mathit{contiene}.\neg\mathit{IngredienteAnimale})$.
+
+(c) $\exists\mathit{haFiglio}.\mathit{Medico} \sqsubseteq
+\mathit{GenitoreOrgoglioso}$. È una GCI: a sinistra c'è un concetto
+complesso.
+
+(d) $\mathit{Piatto} \sqcap \mathit{Dolce} \sqcap \mathit{Salato}
+\sqsubseteq \bot$.
+
+L'errore tipico è usare $\exists$ al posto di $\forall$ in (b).
+$\exists\mathit{serve}.\mathit{PiattoVegano}$ dice solo che il ristorante
+serve **almeno un** piatto vegano, e non esclude gli altri piatti
+(@sec-alc-esercizi).
+:::
+
+## T9. Ereditarietà e default
+
+**Esercizio A.17.** Data la rete di ereditarietà
+
+```{python}
+#| output: asis
+mostra("appA/rete_a.txt")
+```
+
+calcolate le estensioni credule per $t1$ e per $e1$ e le conclusioni
+scettiche.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap21", "python3 rete.py ../appA/rete_a.txt t1")
+esegui("cap21", "python3 rete.py ../appA/rete_a.txt e1")
+```
+
+**Per $t1$.** Il link positivo $\mathit{tram} \rightarrow
+\mathit{elettrico}$ e quello negativo $\mathit{mezzo\_pubblico}
+\not\rightarrow \mathit{elettrico}$ sono in conflitto. Il secondo è
+**prelazionato**, perché $\mathit{tram}$ è più specifico di
+$\mathit{mezzo\_pubblico}$ (c'è il cammino $\mathit{tram} \rightarrow
+\mathit{mezzo\_pubblico}$). Ne viene una sola estensione, in cui $t1$ è
+elettrico e quindi targato.
+
+**Per $e1$.**
+
+- $\mathit{bici} \not\rightarrow \mathit{elettrico}$ è prelazionato da
+  $\mathit{ebike} \rightarrow \mathit{elettrico}$.
+- Su $\mathit{targa}$ invece $\mathit{elettrico} \rightarrow
+  \mathit{targa}$ e $\mathit{bici} \not\rightarrow \mathit{targa}$ sono in
+  conflitto, e nessuno dei due nodi è più specifico dell'altro.
+- La rete è ambigua: due estensioni, una con $\mathit{targa}$ e una con
+  $\neg\mathit{targa}$.
+
+Conclusioni scettiche: $\mathit{ebike}$, $\mathit{bici}$,
+$\mathit{elettrico}$.
+:::
+
+**Esercizio A.18.** Marta è medico ed è appassionata di montagna. La teoria
+di default è
+
+```{python}
+#| output: asis
+mostra("appA/default_a.txt")
+```
+
+dove `D: α : β, γ / δ` indica il default con prerequisito $\alpha$,
+giustificazione $\beta \land \gamma$ e conseguente $\delta$. (a) Quale
+default è semi-normale? (b) Costruite l'albero dei processi e trovate le
+estensioni. (c) Quali sono le conseguenze scettiche?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap22", "python3 default.py ../appA/default_a.txt")
+```
+
+(a) $\delta_3 = \mathit{medico} : \mathit{vicino} \land \mathit{reperibile}
+/ \mathit{vicino}$ è semi-normale: la giustificazione è il conseguente
+in congiunzione con un'altra condizione ($\beta = \gamma \land \eta$, con
+$\eta = \mathit{reperibile}$).
+
+(b) Ci sono tre rami.
+
+- Il ramo $\delta_1\delta_3$ chiude con l'estensione $E_1$.
+- Il ramo $\delta_2$ chiude con l'estensione $E_2$: dopo
+  $\neg\mathit{reperibile}$, $\delta_3$ non è più applicabile.
+- Il ramo $\delta_3\delta_2$ **fallisce**. Applicare $\delta_2$ introduce
+  $\neg\mathit{reperibile}$, che contraddice la giustificazione di
+  $\delta_3$, già usato (è nell'insieme $\mathit{Out}$). Un default
+  semi-normale può far fallire un processo, mentre uno normale no.
+
+Il ramo $\delta_3\delta_1$ ritrova $E_1$.
+
+(c) Conseguenze scettiche: solo $\mathit{medico}$ e $\mathit{montanara}$.
+$\mathit{reperibile}$ e $\mathit{vicino}$ sono conseguenze credule.
+:::
+
+## T10. LTL
+
+**Esercizio A.19.** Si consideri la traccia
+$\{r\}\,\{v\}\,\{g\}\,(\{r\}\,\{v, p\})^\omega$: tre stati di prefisso, poi
+un ciclo di due stati ripetuto per sempre. Dite se sono vere nella
+posizione iniziale:
+$\mathbf{G}(g \rightarrow \mathbf{X}r)$, $\mathbf{G}\mathbf{F}v$,
+$r\,\mathbf{U}\,v$, $\mathbf{F}p$, $\mathbf{G}(p \rightarrow \mathbf{F}r)$,
+$\mathbf{X}\mathbf{X}\mathbf{X}(r\,\mathbf{U}\,p)$, $\mathbf{F}\mathbf{G}r$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap27", 'python3 ltl.py --traccia "r ; v ; g ; r ; v,p" --ciclo 2 "G (g -> X r)" "G F v" "r U v" "F p" "G (p -> F r)" "X X X (r U p)" "F G r"')
+```
+
+- $\mathbf{G}(g \rightarrow \mathbf{X}r)$: $g$ vale solo nella posizione 2,
+  e la posizione 3 ha $r$.
+- $\mathbf{G}\mathbf{F}v$ e $\mathbf{F}p$: il ciclo contiene $v$ e $p$, che
+  quindi tornano infinite volte.
+- $r\,\mathbf{U}\,v$: $v$ arriva nella posizione 1, e $r$ vale nella 0.
+- $\mathbf{G}(p \rightarrow \mathbf{F}r)$: dopo ogni $p$ il ciclo torna su
+  $r$.
+- $\mathbf{X}\mathbf{X}\mathbf{X}(r\,\mathbf{U}\,p)$: dalla posizione 3 si
+  ha $r$ e poi, nella 4, $p$.
+- $\mathbf{F}\mathbf{G}r$ è **falsa**: nel ciclo $r$ si alterna con uno
+  stato senza $r$.
+:::
+
+## T11. EL e calcolo di materializzazione
+
+**Esercizio A.20.** L'ontologia
+
+$$
+\begin{aligned}
+\mathit{Cane} &\sqsubseteq \mathit{Animale} \sqcap \exists\mathit{ha}.\mathit{Coda} &
+\exists\mathit{ha}.\mathit{Coda} &\sqsubseteq \mathit{Codato}\\
+\mathit{Animale} \sqcap \mathit{Codato} &\sqsubseteq \mathit{Quadrupede} &
+\exists\mathit{viveCon}.\mathit{Quadrupede} &\sqsubseteq \mathit{Padrone}
+\end{aligned}
+$$
+
+con $\mathit{Cane}(fido)$ e $\mathit{viveCon}(ugo, fido)$. (a) Mettete gli
+assiomi in forma normale. (b) Applicate il calcolo di materializzazione e
+trovate le asserzioni derivate. (c) Quali sussunzioni tra nomi di concetto
+valgono?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+(a) Il primo assioma ha a destra una congiunzione e si divide in
+$\mathit{Cane} \sqsubseteq \mathit{Animale}$ e $\mathit{Cane} \sqsubseteq
+\exists\mathit{ha}.\mathit{Coda}$. Gli altri sono già in forma normale.
+
+```{python}
+#| output: asis
+mostra("appA/el_a.lp")
+clingo("cap20", "el.lp ../appA/el_a.lp mostra.lp")
+```
+
+(b) Le regole si applicano in quest'ordine:
+
+1. **subClass**: $\mathit{Animale}(fido)$.
+2. **supEx**: un individuo ausiliario $e1$ con $\mathit{ha}(fido, e1)$ e
+   $\mathit{Coda}(e1)$.
+3. **subEx**: $\mathit{Codato}(fido)$.
+4. **subConj**: $\mathit{Quadrupede}(fido)$.
+5. **subEx** sulla tripla $\mathit{viveCon}(ugo, fido)$:
+   $\mathit{Padrone}(ugo)$.
+
+(c) Si applica il calcolo a un individuo fittizio che appartiene solo a
+$\mathit{Cane}$: risultano $\mathit{Cane} \sqsubseteq \mathit{Animale}$,
+$\mathit{Cane} \sqsubseteq \mathit{Codato}$ e $\mathit{Cane} \sqsubseteq
+\mathit{Quadrupede}$.
+
+```{python}
+#| output: asis
+clingo("cap20", "el.lp ../appA/el_a.lp classifica.lp")
+```
+:::
+
+**Esercizio A.21.** Mettete in forma normale EL l'assioma
+$$
+\exists\mathit{scrive}.(\mathit{Articolo} \sqcap \exists\mathit{pubblicatoSu}.\mathit{Rivista}) \sqsubseteq \mathit{Ricercatore} \sqcap \mathit{Autore}.
+$$
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Si introducono nomi nuovi per i sottoconcetti complessi a sinistra, e si
+spezza la congiunzione a destra:
+
+$$
+\begin{aligned}
+\exists\mathit{pubblicatoSu}.\mathit{Rivista} &\sqsubseteq N_1\\
+\mathit{Articolo} \sqcap N_1 &\sqsubseteq N_2\\
+\exists\mathit{scrive}.N_2 &\sqsubseteq \mathit{Ricercatore}\\
+\exists\mathit{scrive}.N_2 &\sqsubseteq \mathit{Autore}
+\end{aligned}
+$$
+
+A sinistra di $\sqsubseteq$ basta l'inclusione «dal basso verso l'alto»
+($\exists\mathit{pubblicatoSu}.\mathit{Rivista} \sqsubseteq N_1$). Non
+serve l'equivalenza: il nome nuovo serve solo a propagare l'appartenenza
+verso la conclusione. Le due ultime righe si possono anche scrivere con un
+terzo nome, $\exists\mathit{scrive}.N_2 \sqsubseteq N_3$, più $N_3
+\sqsubseteq \mathit{Ricercatore}$ e $N_3 \sqsubseteq \mathit{Autore}$.
+:::
+
+## T12. Planning e SATPlan
+
+**Esercizio A.22.** Una porta chiusa a chiave va aperta.
+
+```{python}
+#| output: asis
+mostra("appA/porta.txt")
+```
+
+(a) Scrivete precondizioni ed effetti delle azioni in forma STRIPS. (b)
+Scrivete gli assiomi della codifica SATPlan per $T = 1$ relativi all'azione
+$\mathit{apri}$ e al fluente $\mathit{aperta}$. (c) Qual è il piano più
+corto?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+(a)
+
+| Azione | Precondizioni | Effetti |
+|---|---|---|
+| $\mathit{sblocca}$ | $\mathit{chiusa\_a\_chiave}$ | $\neg\mathit{chiusa\_a\_chiave}$ |
+| $\mathit{apri}$ | $\neg\mathit{chiusa\_a\_chiave}$, $\neg\mathit{aperta}$ | $\mathit{aperta}$ |
+| $\mathit{blocca}$ | $\neg\mathit{chiusa\_a\_chiave}$, $\neg\mathit{aperta}$ | $\mathit{chiusa\_a\_chiave}$ |
+
+(b) Con un pedice per l'istante:
+
+- **precondizioni**: $\mathit{apri}_0 \rightarrow
+  \neg\mathit{chiusa\_a\_chiave}_0 \land \neg\mathit{aperta}_0$;
+- **successor state axiom** di $\mathit{aperta}$: $\mathit{aperta}_1
+  \leftrightarrow \mathit{apri}_0 \lor \mathit{aperta}_0$, perché nessuna
+  azione la rende falsa;
+- **esclusione**: $\neg\mathit{apri}_0 \lor \neg\mathit{sblocca}_0$ e
+  $\neg\mathit{apri}_0 \lor \neg\mathit{blocca}_0$;
+- **stato iniziale** e **obiettivo**: $\mathit{chiusa\_a\_chiave}_0$,
+  $\neg\mathit{aperta}_0$ e $\mathit{aperta}_1$.
+
+(c)
+
+```{python}
+#| output: asis
+esegui("cap25", "python3 satplan.py ../appA/porta.txt")
+```
+
+Con $T = 1$ le clausole sono insoddisfacibili: per aprire serve la porta
+sbloccata già all'istante 0. Con $T = 2$ si trova $\mathit{sblocca},
+\mathit{apri}$. Le 12 variabili sono 2 fluenti per 3 istanti più 3 azioni
+per 2 passi.
+:::
+
+## Simulazione 1
+
+Tempo indicativo: due ore. Le domande coprono una prova completa.
+
+**1. (T1)** Dimostrate con la risoluzione che $\{A \lor B,\; A \rightarrow
+C,\; B \rightarrow C\} \models C$. Il ragionamento corrisponde a quale
+schema di prova per casi?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap02", 'python3 risoluzione.py "A | B" "A -> C" "B -> C" "?C"')
+```
+
+È il ragionamento **per casi**: se vale $A$ o vale $B$, e ciascuno dei due
+porta a $C$, allora vale $C$. Nella prova i passi 1–2 escludono il caso
+$B$ (che porterebbe a $C$) e lasciano $A$; i passi 3–4 mostrano che anche
+$A$ porta a $C$, e si arriva alla contraddizione.
+:::
+
+**2. (T2)** Applicate DPLL a $\{P \lor Q,\; \neg P \lor Q,\; \neg Q \lor
+R,\; \neg R \lor \neg P\}$, in ordine alfabetico e provando prima $V$.
+DPLL è completo? Perché?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap04", 'python3 dpll.py "P | Q" "~P | Q" "~Q | R" "~R | ~P"')
+```
+
+Il ramo $P = V$ fallisce attraverso le clausole unitarie: $\neg P \lor
+Q$ dà $Q = V$, $\neg R \lor \neg P$ dà $R = F$, e allora $\neg Q \lor R$
+è falsa. Il ramo $P = F$ trova un modello con i simboli puri.
+
+DPLL è completo perché esplora in modo sistematico tutti i valori di ogni
+simbolo, e le sue euristiche non scartano mai un modello. Un simbolo puro
+si può rendere vero senza perdere soddisfacibilità. Una clausola unitaria
+**deve** essere resa vera in ogni modello del ramo.
+:::
+
+**3. (T3)** Con
+
+```{python}
+#| output: asis
+mostra("appA/pari.pl")
+```
+
+prevedete le risposte di `pari(s(s(0)))`, `pari(s(0))` e `pari(X)`.
+Che cosa si può dire di $P \models \mathit{pari}(s(0))$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+prolog("appA", "pari.pl", ["pari(s(s(0)))", "pari(s(0))", ("pari(X)", 3)])
+```
+
+`pari(X)` ha infinite risposte: $0$, $s(s(0))$, $s^4(0)$, e così via. La
+query `pari(s(0))` fallisce in modo finito, quindi $P \not\models
+\mathit{pari}(s(0))$. Non vale però $P \models \neg\mathit{pari}(s(0))$:
+lo si ottiene solo con la negazione per fallimento.
+:::
+
+**4. (T5)** Con
+
+```{python}
+#| output: asis
+mostra("appA/clp_s1.pl")
+```
+
+prevedete le risposte di `q(X), {X > 5}`, `r(X, Y), {Y > 0}` e `r(X, 0)`.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+prolog("appA", "clp_s1.pl", ["q(X), {X > 5}", "r(X, Y), {Y > 0}", "r(X, 0)"])
+```
+
+- `q(X), {X > 5}`: la seconda clausola di `q` è incompatibile con $X > 5$;
+  la prima dà $X \ge 10$, che implica già $X > 5$.
+- `r(X, Y), {Y > 0}`: con $Y = X - 4 > 0$ resta solo il ramo $X \ge 10$.
+- `r(X, 0)`: forza $X = 4$, che non soddisfa nessuna delle due clausole di
+  `q`.
+:::
+
+**5. (T6)** Trovate i modelli stabili di
+
+```{python}
+#| output: asis
+mostra("appA/s1_asp.lp")
+```
+
+e dite che cosa cambia aggiungendo il vincolo `:- not c.`
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+clingo("appA", "s1_asp.lp 0")
+```
+
+- Se si sceglie $a$, la regola di $b$ è bloccata, quindi $c$ non vale: il
+  modello è $\{a\}$.
+- Se non si sceglie $a$, vale $b$, ma $c$ richiede anche $a$: il modello è
+  $\{b\}$.
+
+$c$ non è in nessun modello, perché richiede $a$ e $b$ insieme, e $b$ vale
+solo quando $a$ è falso. Il vincolo `:- not c.` elimina quindi entrambi i
+modelli, e il programma diventa insoddisfacibile:
+
+```{python}
+#| output: asis
+esegui("appA", "echo ':- not c.' | clingo s1_asp.lp - 0 | grep -E 'SATISFIABLE|UNSATISFIABLE|Models'")
+```
+:::
+
+**6. (T7)** Tre seminari ($s1, s2, s3$) vanno assegnati a due aule (grande,
+piccola) e due fasce orarie (mattina, pomeriggio). Un'aula ospita al più un
+seminario per fascia, e $s1$ deve stare nell'aula grande. Scrivete il
+programma e contate le soluzioni.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+mostra("appA/aule.lp")
+clingo("appA", "aule.lp 0 -q")
+```
+
+Le posizioni (aula, fascia) sono 4.
+
+- $s1$ ha 2 posizioni possibili: aula grande, mattina o pomeriggio.
+- $s2$ ha le 3 posizioni rimaste, e $s3$ le 2 che restano dopo.
+
+In tutto $2 \cdot 3 \cdot 2 = 12$ soluzioni.
+:::
+
+**7. (T8)** Si consideri la KB
+
+```{python}
+#| output: asis
+mostra("appA/auto.txt")
+```
+
+(a) È consistente? E se si aggiunge $\mathit{MotoreTermico}(m1)$?
+(b) Valgono $(\exists\mathit{ha}.\mathit{MotoreElettrico})(e1)$ e
+$\mathit{MotoreElettrico}(m1)$?
+(c) Vale $\mathit{Ibrida} \sqsubseteq \neg\mathit{Elettrica}$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap18", "python3 verifica_owl.py ../appA/auto.txt")
+esegui("cap18", "python3 verifica_owl.py ../appA/auto_c.txt")
+esegui("cap18", 'python3 verifica_owl.py ../appA/auto.txt --conseguenza "some ha.MotoreElettrico(e1)" "MotoreElettrico(m1)"')
+esegui("cap18", 'python3 verifica_owl.py ../appA/auto.txt --sussume "Ibrida" "not Elettrica"')
+```
+
+(a) Consistente. Con $\mathit{MotoreTermico}(m1)$ diventa inconsistente:
+$m1$ è anche $\mathit{MotoreElettrico}$, per la restrizione universale su
+$e1$, e i due concetti sono disgiunti.
+
+(b) Entrambe valgono. $\mathit{MotoreElettrico}(m1)$ discende dal
+$\forall$ di $\mathit{Elettrica}$ applicato a $\mathit{ha}(e1, m1)$, e da
+qui segue l'esistenziale.
+
+(c) Vale. Un'ibrida elettrica avrebbe un motore termico, che per il
+$\forall$ sarebbe anche elettrico: contraddizione. Quindi $\mathit{Ibrida}
+\sqcap \mathit{Elettrica}$ è inconsistente, cioè $\mathit{Ibrida}
+\sqsubseteq \neg\mathit{Elettrica}$.
+:::
+
+**8. (logiche modali)** Nel modello di Kripke
+
+```{python}
+#| output: asis
+mostra("appA/kripke_s1.txt")
+```
+
+dite in quali mondi valgono $\Box q$, $\Diamond\Box p$ e $\Box p
+\rightarrow p$. Quali proprietà ha la relazione di accessibilità?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap26", 'python3 kripke.py ../appA/kripke_s1.txt "[]q" "<>[]p" "[]p -> p"')
+esegui("cap26", "python3 kripke.py ../appA/kripke_s1.txt --proprieta")
+```
+
+- $\Box q$ vale in $w_0$ (entrambi i successori hanno $q$) e in $w_1$ (che
+  vede solo se stesso). Non vale in $w_2$ né in $w_3$.
+- $\Box p$ vale in $w_1$, $w_2$ e $w_3$. Ogni mondo vede almeno uno di
+  questi, quindi $\Diamond\Box p$ vale ovunque.
+- $\Box p \rightarrow p$ è falsa in $w_2$: $w_2$ vede solo $w_3$, dove vale
+  $p$, ma in $w_2$ $p$ è falso. Infatti la relazione non è riflessiva
+  ($w_2$ non vede se stesso), e lo schema T non è garantito.
+- La relazione è **seriale**, perché ogni mondo ha un successore, quindi
+  vale lo schema D: $\Box p \rightarrow \Diamond p$.
+:::
+
+## Simulazione 2
+
+**1. (T1)** Dimostrate con la risoluzione che $\{A \rightarrow B,\; B
+\rightarrow C,\; \neg C\} \models \neg A$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap02", 'python3 risoluzione.py "A -> B" "B -> C" "~C" "?~A"')
+```
+
+Negando la tesi si aggiunge $\{A\}$. Tre passi bastano. È il *modus
+tollens* applicato due volte.
+:::
+
+**2. (T2)** Con la KB
+
+```{python}
+#| output: asis
+mostra("appA/kb_s2.txt")
+```
+
+dite con il forward chaining se valgono $\mathit{bagno}$ e
+$\mathit{barca}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap03", "python3 chaining.py ../appA/kb_s2.txt bagno")
+esegui("cap03", "python3 chaining.py ../appA/kb_s2.txt barca")
+```
+
+$\mathit{bagno}$ si deriva attraverso $\mathit{spiaggia}$. $\mathit{barca}$
+no: richiede $\mathit{vela}$, che a sua volta richiede $\mathit{vento}$,
+che non è un fatto. Quando l'agenda si svuota, i simboli dedotti formano un
+modello in cui $\mathit{barca}$ è falso, quindi $\mathit{barca}$ non è
+conseguenza.
+:::
+
+**3. (T4)** Con
+
+```{python}
+#| output: asis
+mostra("appA/ultimo.pl")
+```
+
+disegnate l'albero SLD di `ultimo([a, b], U)`.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap06", """swipl -q -g 'albero("ultimo([a, b], U)")' -t halt albero_sld.pl ../appA/ultimo.pl""")
+```
+
+Dalla radice la prima clausola non si applica, perché `[a, b]` non unifica
+con `[X]`. La seconda porta a `ultimo([b], U)`. Da lì la prima clausola dà
+la risposta `U = b`, e la seconda porta a `ultimo([], U)`, che fallisce.
+:::
+
+**4. (T5)** Disegnate l'albero di derivazione CLP di `s(X)` per
+
+```{python}
+#| output: asis
+mostra("appA/clp_s2.pl")
+```
+
+e scrivete le risposte.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap10", """swipl -q -g 'albero_clp("s(X)", semplificato)' -t halt albero_clp.pl ../appA/clp_s2.pl""")
+```
+
+Due risposte: il valore $X = 2$ e il vincolo $5 \le X \le 6$. In ogni nodo
+il solver controlla che i vincoli raccolti siano soddisfacibili.
+:::
+
+**5. (T7)** Da un menu (lasagna 9 €, risotto 8 €, insalata 5 €, tofu 7 €,
+bistecca 12 €) si scelgono esattamente tre piatti, spendendo al massimo
+20 € e con almeno un piatto vegetariano (risotto, insalata, tofu). Scrivete
+il programma e trovate le soluzioni.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+mostra("appA/menu.lp")
+clingo("appA", "menu.lp 0")
+```
+
+L'unica terna di prezzo non superiore a 20 € è risotto, insalata e tofu
+(20 €). La terna successiva più economica, lasagna, insalata e tofu, costa
+21 €. In questo caso il vincolo vegetariano è ridondante, ma serve se i
+prezzi cambiano.
+:::
+
+**6. (T9)** Data la rete
+
+```{python}
+#| output: asis
+mostra("appA/rete_s2.txt")
+```
+
+$lia$ è mattiniera?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap21", "python3 rete.py ../appA/rete_s2.txt lia")
+```
+
+C'è un conflitto tra $\mathit{artista} \not\rightarrow
+\mathit{mattiniero}$ e $\mathit{pianista} \rightarrow
+\mathit{mattiniero}$. $\mathit{pianista}$ è più specifico di
+$\mathit{artista}$, perché c'è il cammino $\mathit{pianista} \rightarrow
+\mathit{musicista} \rightarrow \mathit{artista}$. Il link negativo è quindi
+prelazionato: una sola estensione, in cui $lia$ è mattiniera.
+:::
+
+**7. (T10)** Sulla traccia $\{a\}\,\{b\}\,(\{a, b\}\,\{c\})^\omega$ valutate
+$a\,\mathbf{U}\,b$, $\mathbf{G}(b \rightarrow \mathbf{F}c)$,
+$\mathbf{F}\mathbf{G}(a \lor b)$, $\mathbf{G}\mathbf{F}(a \land b)$ e
+$\mathbf{X}\mathbf{G}\neg a$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap27", 'python3 ltl.py --traccia "a ; b ; a,b ; c" --ciclo 2 "a U b" "G (b -> F c)" "F G (a | b)" "G F (a & b)" "X G ~a"')
+```
+
+- $\mathbf{F}\mathbf{G}(a \lor b)$ è falsa: lo stato $\{c\}$ del ciclo
+  ritorna per sempre.
+- $\mathbf{X}\mathbf{G}\neg a$ è falsa: $a$ torna nel ciclo.
+- Le altre tre sono vere.
+:::
+
+**8. (T11)** Mettete in forma normale
+$$
+\mathit{Tesi} \sqsubseteq \mathit{Documento} \sqcap \exists\mathit{haRelatore}.\mathit{Docente}, \qquad
+\mathit{Documento} \sqcap \exists\mathit{haRelatore}.\mathit{Docente} \sqsubseteq \mathit{Accademico}
+$$
+e, con $\mathit{Tesi}(t1)$, derivate le asserzioni.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+mostra("appA/el_s2.lp")
+clingo("cap20", "el.lp ../appA/el_s2.lp mostra.lp")
+clingo("cap20", "el.lp ../appA/el_s2.lp classifica.lp")
+```
+
+Il primo assioma si divide in due. Nel secondo l'esistenziale a sinistra
+riceve un nome nuovo, $\exists\mathit{haRelatore}.\mathit{Docente}
+\sqsubseteq N_1$, e resta $\mathit{Documento} \sqcap N_1 \sqsubseteq
+\mathit{Accademico}$.
+
+Su $t1$ le regole si applicano in quest'ordine:
+
+1. **subClass** dà $\mathit{Documento}(t1)$.
+2. **supEx** crea $e1$ con $\mathit{Docente}(e1)$.
+3. **subEx** dà $N_1(t1)$.
+4. **subConj** dà $\mathit{Accademico}(t1)$.
+
+Ne segue anche la sussunzione $\mathit{Tesi} \sqsubseteq
+\mathit{Accademico}$.
+:::
+
+## Punti chiave
+
+- Ogni tipologia ha un procedimento standard: imparatelo e scrivetelo per
+  intero, passo per passo.
+- «Non segue» si giustifica con un modello: un controesempio nella logica
+  proposizionale e in ALC, la saturazione nella risoluzione, il fallimento
+  finito o il modello minimo nei programmi logici.
+- Negli esercizi di ASP contate le soluzioni anche a mano: è il controllo
+  migliore che il programma sia giusto.
+- Nelle reti e nei default distinguete sempre tra conseguenze credule e
+  scettiche.
+
+## Da collegare
+
+- Le domande teoriche di ripasso sono in @sec-ripasso.
+- Come installare ed eseguire i programmi usati qui è spiegato in
+  @sec-strumenti.

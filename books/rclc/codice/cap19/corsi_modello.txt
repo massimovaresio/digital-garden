@@ -1,0 +1,11 @@
+# Un modello della KB dei corsi: b è il corso di base richiesto, non nominato.
+dominio: ia logica b p
+concetto Corso: ia logica
+concetto CorsoAvanzato: ia logica
+concetto CorsoBase: b
+concetto Studente: p
+ruolo richiede: ia,logica ia,b logica,b
+ruolo tenutoDa: logica,p
+individuo ia: ia
+individuo logica: logica
+individuo pia: p

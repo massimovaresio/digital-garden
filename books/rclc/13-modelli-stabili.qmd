@@ -1,0 +1,359 @@
+# Modelli stabili {#sec-modelli-stabili}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, clingo
+```
+
+::: {.in-breve}
+**In breve.** Un programma **positivo** (senza negazione) ha un unico
+modello minimo, $Cn(P)$, ottenuto applicando le regole fino al punto
+fisso. Con la negazione per default `not` si procede per tentativi: si
+**ipotizza** un insieme di atomi $X$, si calcola il **ridotto** $P^X$
+(cancellando le regole bloccate da $X$ e togliendo i `not` dalle altre) e
+si controlla se $Cn(P^X) = X$. Gli insiemi che superano il controllo sono
+i **modelli stabili** (*answer set*): un programma può averne zero, uno o
+molti. Vincoli d'integrità e regole di scelta servono a eliminare e a
+generare modelli.
+:::
+
+## Programmi positivi e loro modello minimo
+
+Un **programma normale** è un insieme di regole
+$$
+a \leftarrow b_1, \dots, b_m, \mathit{not}\ c_1, \dots, \mathit{not}\ c_n
+$$
+con $a, b_i, c_j$ atomi; in clingo si scrive
+`a :- b1, ..., bm, not c1, ..., not cn.` Se $n = 0$ per tutte le regole il
+programma è **positivo** (sono le clausole definite del @sec-chaining).
+
+::: {.definizione}
+**Definizione.** Un insieme di atomi $X$ è **chiuso** rispetto a un
+programma positivo $P$ se, per ogni regola, quando il corpo è contenuto in
+$X$ anche la testa sta in $X$ (cioè $X$ è un modello di $P$). Il più
+piccolo insieme chiuso si indica con $Cn(P)$: è il **modello minimo** di
+$P$ e, per un programma positivo, il suo unico **modello stabile**.
+:::
+
+$Cn(P)$ si calcola con l'**operatore di conseguenza immediata**
+$$
+T_P(X) = \{\, a \mid a \leftarrow b_1, \dots, b_m \in P,\ \{b_1, \dots, b_m\} \subseteq X \,\}
+$$
+partendo dall'insieme vuoto: $\emptyset \subseteq T_P(\emptyset) \subseteq
+T_P(T_P(\emptyset)) \subseteq \dots$ fino al punto fisso. È esattamente il
+forward chaining nella variante che deriva tutto (@sec-chaining).
+
+::: {.esempio-svolto}
+**Esempio.** $P = \{a \leftarrow;\ b \leftarrow a;\ c \leftarrow b, d;\ d
+\leftarrow e\}$. $T_P(\emptyset) = \{a\}$, $T_P(\{a\}) = \{a, b\}$,
+$T_P(\{a, b\}) = \{a, b\}$: punto fisso. $Cn(P) = \{a, b\}$: $c$ e $d$ non
+si possono derivare.
+:::
+
+## Il ridotto e la definizione di modello stabile
+
+Con la negazione il punto fisso non funziona più direttamente: per
+applicare `a :- not b` bisogna sapere se $b$ sarà vero, e questo può
+dipendere da regole che si applicano dopo. L'idea dei modelli stabili è di
+**indovinare** la risposta e poi verificarla.
+
+::: {.definizione}
+**Definizione (ridotto, modello stabile).** Sia $P$ un programma normale
+(senza variabili) e $X$ un insieme di atomi. Il **ridotto** $P^X$ si ottiene
+da $P$:
+
+1. cancellando ogni regola che contiene nel corpo un $\mathit{not}\ c$ con
+   $c \in X$ (la regola è *bloccata*: $X$ dice che $c$ è vero);
+2. togliendo tutti i letterali $\mathit{not}\ c$ dalle regole rimaste
+   (per esse $c \notin X$, quindi $\mathit{not}\ c$ è considerato vero).
+
+$P^X$ è un programma positivo. $X$ è un **modello stabile** di $P$ se
+$$
+Cn(P^X) = X .
+$$
+:::
+
+Il controllo dice che $X$ è *esattamente* ciò che si può derivare dal
+programma, una volta che le ipotesi negative fatte da $X$ sono fissate:
+nessun atomo di $X$ è "inventato" (senza una regola che lo giustifichi)
+e nessun atomo derivabile manca.
+
+### Calcolare i modelli stabili a mano
+
+Per programmi piccoli si provano tutti i candidati $X$, oppure (più
+furbo) solo quelli che contengono i fatti e atomi che compaiono in testa
+a qualche regola. Il programma seguente lo fa in modo sistematico e
+stampa la tabella $X$ / $P^X$ / $Cn(P^X)$ che si usa negli esercizi.
+
+```{python}
+#| output: asis
+mostra("cap13/stabili.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto: due modelli.** $P = \{a \leftarrow \mathit{not}\ b;\ b
+\leftarrow \mathit{not}\ a\}$.
+
+```{python}
+#| output: asis
+esegui("cap13", 'python3 stabili.py --traccia "a :- not b" "b :- not a"')
+```
+
+- $X = \emptyset$: nessuna regola è bloccata, il ridotto contiene i fatti
+  $a$ e $b$, quindi $Cn = \{a, b\} \ne \emptyset$.
+- $X = \{a\}$: la seconda regola ha $\mathit{not}\ a$ con $a \in X$ e viene
+  cancellata; la prima diventa il fatto $a$. $Cn = \{a\} = X$: **stabile**.
+- $X = \{b\}$: simmetrico, **stabile**.
+- $X = \{a, b\}$: entrambe le regole sono bloccate, $Cn = \emptyset \ne X$.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto: nessun modello.** $P = \{p \leftarrow \mathit{not}\ p\}$:
+se $p \notin X$ la regola diventa il fatto $p$ e $Cn = \{p\} \ne X$; se
+$p \in X$ la regola è bloccata e $Cn = \emptyset \ne X$.
+
+```{python}
+#| output: asis
+esegui("cap13", 'python3 stabili.py --traccia "p :- not p"')
+```
+
+Lo stesso accade con un ciclo dispari di negazioni, come
+$\{a \leftarrow \mathit{not}\ b;\ b \leftarrow \mathit{not}\ c;\ c
+\leftarrow \mathit{not}\ a\}$. Si confronti con il Prolog, che su
+`p :- \+ p.` non termina (@sec-naf): qui la risposta è netta, il programma
+non ha modelli.
+:::
+
+### Proprietà
+
+- Un programma può avere **zero, uno o più** modelli stabili; un
+  programma positivo ne ha esattamente uno.
+- Ogni modello stabile $X$ di $P$ è un **modello** di $P$ (classico, se si
+  legge $\mathit{not}$ come $\neg$), e ogni atomo di $X$ è **supportato**:
+  è la testa di una regola il cui corpo è vero in $X$.
+- I modelli stabili di un programma normale formano un'**anticatena**: se
+  $X$ e $Y$ sono stabili e $X \subseteq Y$, allora $X = Y$.
+- Non ogni modello minimo è stabile: $\{p\}$ è un modello minimo di
+  $p \leftarrow \mathit{not}\ p$ ma non è stabile, perché $p$ non è
+  supportato da nulla se non dalla propria assenza.
+
+## Negazione per default
+
+`not a` si legge "non c'è motivo di credere $a$". Permette di scrivere
+**regole con eccezioni** (*default*):
+
+```{python}
+#| output: asis
+mostra("cap13/negozi.lp")
+clingo("cap13", "negozi.lp")
+```
+
+Il forno è aperto perché nulla lo impedisce; per gli altri due negozi è
+derivabile `chiuso`, che blocca la regola. Se si aggiunge il fatto
+`in_ferie(forno)`, la conclusione `aperto(forno)` sparisce: il
+ragionamento è **non monotono**, come quello della negazione per
+fallimento, ma la semantica è dichiarativa.
+
+### Default in conflitto
+
+```{python}
+#| output: asis
+mostra("cap13/conflitto.lp")
+clingo("cap13", "conflitto.lp 0")
+```
+
+Per Ugo si applica solo il primo default. Per Lia, che studia e lavora, i
+due default si bloccano a vicenda (come nell'esempio $a$/$b$ sopra) e ci
+sono **due** modelli stabili, uno per ciascuna conclusione. Si possono
+leggere in due modi:
+
+- **ragionamento credulo** (*brave*): è vero ciò che vale in **almeno un**
+  modello stabile (Lia ha un reddito, ma anche non ce l'ha);
+- **ragionamento scettico** (*cautious*): è vero ciò che vale in **tutti**
+  i modelli stabili (Ugo non ha reddito; su Lia non si conclude nulla).
+
+clingo calcola le due nozioni con `--enum-mode=brave` e
+`--enum-mode=cautious`:
+
+```{python}
+#| output: asis
+clingo("cap13", "conflitto.lp --enum-mode=cautious")
+```
+
+L'ultimo modello mostrato in modalità scettica contiene solo ciò che è
+comune a tutti: `no_reddito(ugo)`. Ritroveremo queste due nozioni nella
+logica dei default (@sec-default) e nelle reti di ereditarietà
+(@sec-ereditarieta).
+
+## Vincoli d'integrità
+
+Un **vincolo d'integrità** è una regola senza testa:
+$$
+\leftarrow b_1, \dots, b_m, \mathit{not}\ c_1, \dots, \mathit{not}\ c_n
+$$
+Non deriva nulla: **elimina** i modelli stabili in cui il corpo è vero.
+Formalmente equivale a $f \leftarrow b_1, \dots, \mathit{not}\ f$ con $f$
+atomo nuovo, che rende impossibile ogni modello in cui il corpo vale (come
+$p \leftarrow \mathit{not}\ p$). Un vincolo non può mai aggiungere modelli
+né atomi ai modelli che restano.
+
+## Regole di scelta
+
+Una **regola di scelta** `{a} :- corpo.` dice: se il corpo è vero, $a$ può
+essere vero oppure no. Più in generale `{a1; ...; an} :- corpo.` permette
+di includere un sottoinsieme qualsiasi delle teste. Si può tradurre con la
+sola negazione introducendo un atomo nuovo $\bar a$ per ogni testa:
+$$
+a \leftarrow \mathit{corpo}, \mathit{not}\ \bar a \qquad
+\bar a \leftarrow \mathit{corpo}, \mathit{not}\ a
+$$
+che è il motivo a due modelli dell'esempio $a$/$b$.
+
+```{python}
+#| output: asis
+mostra("cap13/scelta.lp")
+clingo("cap13", "scelta.lp 0")
+```
+
+```{python}
+#| output: asis
+mostra("cap13/scelta_tradotta.lp")
+clingo("cap13", "scelta_tradotta.lp 0")
+```
+
+Gli stessi 6 modelli (l'ordine di stampa non conta): degli $2^3 = 8$
+sottoinsiemi di $\{q(1), q(2), q(3)\}$ il vincolo elimina i due che
+contengono sia $q(1)$ sia $q(3)$.
+
+Una scelta può avere **limiti di cardinalità**: `l {a1; ...; an} u`
+richiede che il numero di teste vere sia tra $l$ e $u$ (@sec-clingo).
+
+## Variabili e grounding
+
+I programmi ASP si scrivono con variabili, ma la semantica è definita sul
+programma **ground** $\mathit{ground}(P)$, ottenuto sostituendo le
+variabili con le costanti in tutti i modi possibili: $X$ è un modello
+stabile di $P$ se $Cn(\mathit{ground}(P)^X) = X$. Il **grounder** (in
+clingo, la sua parte *gringo*) produce un programma ground equivalente
+ma molto più piccolo, istanziando solo le regole che possono servire
+(@sec-grounding).
+
+Perché il grounding sia finito, ogni regola deve essere **sicura**
+(*safe*): ogni variabile della regola deve comparire in un letterale
+**positivo** del corpo. Per esempio
+
+```prolog
+aperto(N) :- not chiuso(N).          % non sicura: N compare solo sotto not
+aperto(N) :- negozio(N), not chiuso(N).   % sicura
+```
+
+È la stessa condizione che rende corretta la negazione per fallimento
+(@sec-naf), qui imposta dalla sintassi.
+
+## Punti chiave
+
+- Programma positivo: un unico modello stabile, $Cn(P)$, il punto fisso di
+  $T_P$ a partire da $\emptyset$.
+- Ridotto $P^X$: cancella le regole con $\mathit{not}\ c$, $c \in X$;
+  togli i $\mathit{not}$ dalle altre.
+- $X$ è stabile se $Cn(P^X) = X$. Zero, uno o più modelli; sono modelli
+  supportati e formano un'anticatena.
+- `not` = negazione per default; regole con eccezioni; ragionamento non
+  monotono.
+- Più modelli: conseguenza credula (almeno uno) e scettica (tutti).
+- Vincolo d'integrità: elimina modelli; regola di scelta: li genera (si
+  traduce con due regole e un atomo nuovo).
+- Semantica sul programma ground; regole sicure.
+
+## Da collegare
+
+- Forward chaining e modello minimo: @sec-chaining, @sec-fol.
+- Negazione per fallimento: @sec-naf.
+- Il linguaggio completo di clingo: @sec-clingo.
+- Come si calcolano i modelli: @sec-grounding.
+- Default e conseguenza scettica: @sec-default.
+- Esercizi della tipologia T6: appendice @sec-esercizi-esame.
+
+## Esercizi
+
+**Esercizio 13.1.** Trovate i modelli stabili di
+$P = \{p \leftarrow q;\ q \leftarrow p;\ r \leftarrow \mathit{not}\ p\}$,
+mostrando il ridotto per i candidati $\{r\}$ e $\{p, q\}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Con $X = \{r\}$: nessuna regola è bloccata ($p \notin X$), il ridotto è
+$\{p \leftarrow q;\ q \leftarrow p;\ r\}$ e $Cn = \{r\} = X$: stabile.
+Con $X = \{p, q\}$: la terza regola è bloccata, il ridotto è
+$\{p \leftarrow q;\ q \leftarrow p\}$ e $Cn = \emptyset$: non stabile, perché
+$p$ e $q$ si sostengono solo a vicenda (un "ciclo positivo" non giustifica
+nulla). Unico modello stabile: $\{r\}$.
+
+```{python}
+#| output: asis
+esegui("cap13", 'python3 stabili.py --traccia "p :- q" "q :- p" "r :- not p"')
+```
+:::
+
+**Esercizio 13.2 (tipo esame).** Quali modelli stabili ha il programma
+seguente?
+```prolog
+1 { x; y } 1.
+z :- x.
+{ w }.
+:- z, not w.
+```
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+La prima regola sceglie esattamente uno tra $x$ e $y$; $w$ è libero. Con
+$y$: $z$ non si deriva, il vincolo non si applica, $w$ può esserci o no:
+$\{y\}$ e $\{y, w\}$. Con $x$: si deriva $z$, e il vincolo richiede $w$:
+$\{x, z, w\}$. In tutto **3** modelli.
+
+```{python}
+#| output: asis
+clingo("cap13", "es_13_2.lp 0")
+```
+:::
+
+**Esercizio 13.3 (tipo esame).** Quali modelli stabili ha
+`{ a; b } 1. c :- not a. :- c, b.`?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+La scelta permette $\emptyset$, $\{a\}$ o $\{b\}$ (al più uno). Senza $a$
+si deriva $c$. Candidati: $\emptyset \Rightarrow \{c\}$, ammesso;
+$\{a\}$, ammesso; $\{b\} \Rightarrow \{b, c\}$, eliminato dal vincolo. I
+modelli sono $\{c\}$ e $\{a\}$.
+
+```{python}
+#| output: asis
+clingo("cap13", "es_13_3.lp 0")
+```
+:::
+
+**Esercizio 13.4.** Il programma
+$\{p \leftarrow \mathit{not}\ q;\ q \leftarrow \mathit{not}\ p;\ r
+\leftarrow p;\ r \leftarrow \mathit{not}\ r\}$ ha modelli stabili? Che
+ruolo ha l'ultima regola?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Le prime due regole generano due candidati, con $p$ o con $q$. L'ultima
+regola, $r \leftarrow \mathit{not}\ r$, si comporta come un vincolo
+"$r$ deve essere vero": un modello senza $r$ non è stabile (la regola
+deriverebbe $r$), e $r$ può stare nel modello solo se è derivato da
+un'altra regola, cioè da $r \leftarrow p$. Resta solo $\{p, r\}$.
+
+```{python}
+#| output: asis
+esegui("cap13", 'python3 stabili.py "p :- not q" "q :- not p" "r :- p" "r :- not r"')
+```
+
+È un modo "antico" di scrivere il vincolo $\leftarrow \mathit{not}\ r$.
+:::

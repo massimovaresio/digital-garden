@@ -1,0 +1,5 @@
+# Esercizio 25.1: una fotocamera da ricaricare.
+init:
+goal: foto
+azione ricarica: pre -carica ; add carica
+azione scatta: pre carica ; add foto ; del carica

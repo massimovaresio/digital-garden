@@ -1,0 +1,265 @@
+# Il linguaggio di clingo {#sec-clingo}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, clingo
+```
+
+::: {.in-breve}
+**In breve.** Oltre alle regole normali, il linguaggio di clingo offre
+costrutti che rendono i modelli compatti: **regole di scelta con limiti**
+(`l {…} u`), **letterali condizionali** (`a(X) : b(X)`), **aggregati**
+(`#count`, `#sum`, `#min`, `#max`), **ottimizzazione** con pesi e
+priorità (`#minimize`, `#maximize`), **negazione esplicita** (`-a`) e
+direttive come `#const` e `#show`. Gli aggregati lavorano su **insiemi di
+tuple**: dimenticarlo è l'errore più comune.
+:::
+
+## Termini, costanti, intervalli
+
+| Costrutto | Esempio | Significato |
+|---|---|---|
+| costante simbolica | `anna`, `lun` | inizia con minuscola |
+| variabile | `X`, `Giorno` | inizia con maiuscola; `_` è anonima |
+| intero e aritmetica | `X+1`, `X*2`, `X/2`, `X\2` | `/` divisione intera, `\` resto |
+| confronto | `X < Y`, `X != Y`, `X = Y+1` | nel corpo, tra termini |
+| intervallo | `num(1..5).` | cinque fatti `num(1)`, …, `num(5)` |
+| pooling | `colore(rosso; verde).` | due fatti |
+| costante del programma | `#const n = 4.` | si cambia da riga di comando con `-c n=6` |
+| proiezione dell'output | `#show turno/2.` | stampa solo quegli atomi |
+
+: Elementi di base del linguaggio. {#tbl-sintassi}
+
+```{python}
+#| output: asis
+mostra("cap14/sintassi.lp")
+clingo("cap14", "sintassi.lp")
+clingo("cap14", "sintassi.lp -c n=6")
+```
+
+Due osservazioni:
+
+- il pooling con `;` separa **tuple di argomenti**: `tupla(a; b, 1)` dà
+  `tupla(a)` e `tupla(b,1)`, non due fatti con due argomenti. Per
+  combinare argomenti si mettono le alternative tra parentesi;
+- `tutti_piccoli :- piccolo(X) : pari(X).` usa un **letterale
+  condizionale**: il corpo è vero se `piccolo(X)` vale per **ogni** `X`
+  tale che `pari(X)`. Con $n = 6$ il numero 6 è pari ma non piccolo, e
+  l'atomo sparisce.
+
+## Regole di scelta con limiti
+
+La forma generale è
+```prolog
+l { a(X) : b(X) } u :- corpo.
+```
+"se il corpo è vero, scegli un sottoinsieme degli atomi `a(X)` per cui vale
+`b(X)`, con un numero di elementi tra `l` e `u`". I limiti sono
+facoltativi. Casi tipici:
+
+- `{ a; b; c }.` qualsiasi sottoinsieme (8 possibilità);
+- `1 { a; b; c } 1.` esattamente uno;
+- `1 { colorata(R, C) : colore(C) } 1 :- regione(R).` una funzione: a ogni
+  regione un solo colore.
+
+Una scelta con limiti si può sempre riscrivere come scelta senza limiti
+più vincoli d'integrità con un aggregato `#count` (vedi sotto); clingo la
+gestisce però in modo più efficiente.
+
+Gli stessi limiti si possono usare **nel corpo** come condizione: la
+regola `a :- 2 { b; c; d }.` deriva $a$ se almeno due tra $b$, $c$, $d$
+sono veri.
+
+## Aggregati
+
+Un aggregato calcola un valore su un **insieme** di tuple:
+```prolog
+N = #count { X : spesa(X, _) }
+S = #sum   { P, X : spesa(X, P) }
+```
+Ogni elemento è una tupla di termini seguita da `:` e da una condizione;
+`#sum` somma il **primo** termine di ciascuna tupla distinta, `#count`
+conta le tuple distinte, `#min` e `#max` prendono il minimo e il massimo
+del primo termine.
+
+```{python}
+#| output: asis
+mostra("cap14/aggregati.lp")
+clingo("cap14", "aggregati.lp")
+```
+
+::: {.callout-warning}
+## La trappola delle tuple
+`#sum { P : spesa(_, P) }` lavora sull'insieme $\{3, 4\}$: il pane e il
+latte costano entrambi 3, e come insieme il 3 compare una volta sola. Il
+totale corretto si ottiene aggiungendo alla tupla qualcosa che distingue
+gli elementi, `#sum { P, X : spesa(X, P) }`, cioè sommando sulle coppie
+$(3, pane), (3, latte), (4, uova)$.
+:::
+
+Gli aggregati compaiono sia per **calcolare** un valore (`totale(S) :- S =
+#sum {…}.`) sia nei **vincoli**: `:- volontario(V), #count { G : turno(V,
+G) } > 2.` elimina i modelli in cui qualcuno ha più di due turni.
+
+## Ottimizzazione
+
+```prolog
+#minimize { Peso@Priorità, Tupla : condizione }.
+#maximize { … }.
+```
+
+Ogni modello riceve, per ogni livello di priorità, la somma dei pesi delle
+tuple (distinte!) la cui condizione è vera. I modelli si confrontano in
+ordine **lessicografico**: prima il livello di priorità più alto, poi, a
+parità, il successivo. Un esempio completo con i turni di una biblioteca:
+
+```{python}
+#| output: asis
+mostra("cap14/turni.lp")
+clingo("cap14", "turni.lp 3")
+clingo("cap14", "turni.lp 0 --quiet=2")
+```
+
+Ci sono 22 turnazioni ammissibili. Aggiungiamo le preferenze:
+
+```{python}
+#| output: asis
+mostra("cap14/turni_ottimo.lp")
+clingo("cap14", "turni.lp turni_ottimo.lp")
+```
+
+La riga `Optimization: 3 2` riporta i valori in ordine di priorità
+decrescente: 3 turni non preferiti (priorità 2) e un carico massimo di 2
+turni (priorità 1). Di default clingo si ferma al primo modello ottimo;
+per elencarli tutti si usa `--opt-mode=optN`:
+
+```{python}
+#| output: asis
+clingo("cap14", "turni.lp turni_ottimo.lp --opt-mode=optN --quiet=1 0")
+```
+
+Le soluzioni ottime sono 8 (riga `Optimal`); la riga `Models` conta anche
+i modelli non ottimi trovati durante la ricerca. Si noti come è scritto il
+secondo obiettivo: se il più occupato ha $N$ turni, le tuple $1, \dots, N$
+compaiono nell'insieme e la somma vale proprio $N$; un `#max` dentro una
+regola avrebbe funzionato, ma è più macchinoso. Infine,
+con `max = 1` il problema non ha soluzioni: servono 6 turni e i volontari
+sono 4.
+
+```{python}
+#| output: asis
+clingo("cap14", "turni.lp -c max=1")
+```
+
+## Negazione esplicita
+
+Accanto a `not a` (non c'è motivo di credere $a$) clingo ammette `-a`, la
+**negazione esplicita** (o "forte"): `-a` è un atomo a tutti gli effetti,
+che si deriva solo se c'è una regola o un fatto che lo dice. Un modello non
+può contenere sia `a` sia `-a`.
+
+```{python}
+#| output: asis
+mostra("cap14/negazioni.lp")
+clingo("cap14", "negazioni.lp")
+```
+
+Si distinguono così tre situazioni: si sa che il treno è in orario
+(`in_orario`), si sa che non lo è (`-in_orario`), non si sa nulla
+(`sconosciuto`). La regola `non_arrivato(T) :- treno(T), not in_orario(T).`
+applica l'ipotesi del mondo chiuso solo dove la si vuole.
+
+## Uso da riga di comando
+
+| Opzione | Effetto |
+|---|---|
+| `clingo f.lp` | primo modello |
+| `clingo f.lp 0` | tutti i modelli |
+| `clingo f.lp 3` | al più tre modelli |
+| `--quiet=2` (o `-q`) | non stampa i modelli, solo il riepilogo |
+| `-c n=6` | cambia una costante `#const` |
+| `--enum-mode=brave` / `cautious` | conseguenze credule / scettiche |
+| `--opt-mode=optN` | tutti i modelli ottimi |
+| `--text` | mostra il programma dopo il grounding |
+
+: Opzioni di clingo usate nel libro. {#tbl-opzioni}
+
+L'appendice @sec-strumenti spiega come installare clingo e leggere tutto
+l'output.
+
+## Punti chiave
+
+- `l { … } u` sceglie tra $l$ e $u$ atomi; senza limiti qualsiasi
+  sottoinsieme; nel corpo è una condizione.
+- `a(X) : b(X)` è un letterale condizionale: nella testa di una scelta
+  elenca le alternative, nel corpo significa "per ogni".
+- Aggregati su insiemi di **tuple**: per sommare valori ripetuti la tupla
+  deve distinguerli.
+- `#minimize { W@P, T : cond }`: pesi, priorità, tuple; confronto
+  lessicografico; `Optimization:` elenca i valori per priorità
+  decrescente.
+- `-a` è un atomo (negazione esplicita), `not a` è assenza di prove
+  (negazione per default).
+- Pooling `p(a; b)`: attenzione alle tuple di argomenti.
+
+## Da collegare
+
+- Semantica di scelte e vincoli: @sec-modelli-stabili.
+- Metodologia per scrivere programmi: @sec-modellare-asp.
+- Grounding e output `--text`: @sec-grounding.
+
+## Esercizi
+
+**Esercizio 14.1.** Che cosa calcolano `#count { X : p(X, Y) }` e
+`#count { X, Y : p(X, Y) }` con i fatti `p(a,1). p(a,2). p(b,1).`?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Il primo conta le $X$ distinte: $\{a, b\}$, quindi 2. Il secondo conta le
+coppie distinte: $(a,1), (a,2), (b,1)$, quindi 3.
+
+```{python}
+#| output: asis
+clingo("cap14", "es_14_1.lp")
+```
+:::
+
+**Esercizio 14.2.** Riscrivete `1 { a; b; c } 2.` con una scelta senza
+limiti e vincoli d'integrità, e verificate che i modelli coincidono.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```prolog
+{ a; b; c }.
+:- #count { a : a; b : b; c : c } < 1.
+:- #count { a : a; b : b; c : c } > 2.
+```
+
+L'aggregato conta quali tra $a$, $b$, $c$ sono veri (ogni elemento ha
+come tupla una costante diversa). I modelli sono i 6 sottoinsiemi con uno
+o due elementi:
+
+```{python}
+#| output: asis
+clingo("cap14", "es_14_2.lp 0 --quiet=2")
+```
+:::
+
+**Esercizio 14.3.** In `turni.lp`, aggiungete il vincolo che Anna e Dino
+non lavorano mai nello stesso giorno. Quante soluzioni restano?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Basta il vincolo `:- turno(anna, G), turno(dino, G).`
+
+```{python}
+#| output: asis
+clingo("cap14", "turni.lp es_14_3.lp 0 --quiet=2")
+```
+
+Restano 12 soluzioni. Dato che ogni giorno serve un esperto e gli esperti
+sono proprio Anna e Dino, ogni giorno lavora esattamente uno dei due.
+:::

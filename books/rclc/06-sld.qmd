@@ -1,0 +1,410 @@
+# Risoluzione SLD e unificazione {#sec-sld}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, prolog
+```
+
+::: {.in-breve}
+**In breve.** Un programma logico si esegue per refutazione: si nega la
+query e si cerca la clausola vuota con passi di **risoluzione SLD**, in
+cui un atomo del goal viene risolto con la testa di una clausola del
+programma. Con le variabili, "risolvere" richiede di rendere uguali due
+atomi con una sostituzione: l'**unificatore più generale** (mgu).
+Le sostituzioni accumulate lungo una derivazione di successo formano la
+**risposta calcolata**. La risoluzione SLD è corretta e completa, e questo
+permette di ragionare su che cosa *segue* da un programma a partire dalle
+sue risposte.
+:::
+
+## Sostituzioni
+
+::: {.definizione}
+**Definizione (sostituzione).** Una sostituzione è un insieme finito
+$\theta = \{X_1/t_1, \dots, X_n/t_n\}$ di coppie variabile/termine, con le
+$X_i$ distinte e $X_i \neq t_i$. Applicata a un'espressione $E$ (termine,
+atomo, goal) produce l'**istanza** $E\theta$, in cui ogni occorrenza di
+$X_i$ è sostituita *simultaneamente* da $t_i$.
+:::
+
+- Esempio: $p(X, f(Y))\{X/a,\ Y/g(X)\} = p(a, f(g(X)))$; la $X$ dentro
+  $g(X)$ non viene a sua volta sostituita (la sostituzione è simultanea).
+- La **composizione** $\theta\sigma$ è la sostituzione che ha lo stesso
+  effetto di applicare prima $\theta$ e poi $\sigma$:
+  $E(\theta\sigma) = (E\theta)\sigma$.
+- Una **ridenominazione** sostituisce variabili con variabili diverse tra
+  loro: prima di usare una clausola del programma la si ridenomina con
+  variabili nuove, perché le sue variabili sono universali e indipendenti
+  da quelle del goal.
+- $\theta$ è **più generale** di $\sigma$ se esiste $\gamma$ con
+  $\sigma = \theta\gamma$: per esempio $\{X/f(Y)\}$ è più generale di
+  $\{X/f(a),\ Y/a\}$.
+
+## Unificazione
+
+::: {.definizione}
+**Definizione (unificatore, mgu).** Un **unificatore** di due espressioni
+$E_1$ ed $E_2$ è una sostituzione $\theta$ tale che $E_1\theta =
+E_2\theta$. Un unificatore $\theta$ è **più generale** (mgu, *most general
+unifier*) se ogni altro unificatore $\sigma$ si ottiene da $\theta$
+componendo un'altra sostituzione: $\sigma = \theta\gamma$.
+:::
+
+Se due espressioni sono unificabili, il loro mgu esiste ed è unico a meno
+di ridenominazioni. Per esempio $p(X, b)$ e $p(a, Y)$ hanno l'mgu
+$\{X/a, Y/b\}$; $f(X)$ e $f(Y)$ hanno l'mgu $\{X/Y\}$ (oppure $\{Y/X\}$);
+$\{X/a, Y/a\}$ unifica $f(X)$ e $f(Y)$ ma non è il più generale.
+
+### L'algoritmo di Martelli e Montanari
+
+Si parte dall'insieme di equazioni $\{E_1 = E_2\}$ e si applicano, finché
+è possibile, sei regole di trasformazione:
+
+| | Equazione | Azione |
+|:-:|---|---|
+| 1 | $f(s_1,\dots,s_n) = f(t_1,\dots,t_n)$ | sostituirla con $s_1 = t_1, \dots, s_n = t_n$ (*decomposizione*) |
+| 2 | $f(\dots) = g(\dots)$ con $f \ne g$ o arità diverse | **fallimento** (*conflitto*) |
+| 3 | $X = X$ | cancellarla |
+| 4 | $t = X$ con $t$ non variabile | riscriverla come $X = t$ (*scambio*) |
+| 5 | $X = t$ con $X$ che compare in $t$, $t \ne X$ | **fallimento** (*occur check*) |
+| 6 | $X = t$, $X$ non in $t$, $X$ compare in altre equazioni | sostituire $X$ con $t$ nelle altre equazioni |
+
+: Le regole dell'algoritmo di unificazione. {#tbl-unifica}
+
+Quando nessuna regola è applicabile, l'insieme ha la forma
+$\{X_1 = t_1, \dots, X_n = t_n\}$ con variabili $X_i$ distinte che non
+compaiono altrove: è la **forma risolta**, e $\{X_1/t_1, \dots,
+X_n/t_n\}$ è l'mgu. L'algoritmo termina sempre.
+
+```{python}
+#| output: asis
+mostra("cap06/unifica.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.**
+
+```{python}
+#| output: asis
+esegui("cap06", 'python3 unifica.py "p(X, f(Y), a)" "p(g(Z), f(X), Z)"')
+```
+
+Due esempi di fallimento, per conflitto e per occur check:
+
+```{python}
+#| output: asis
+esegui("cap06", 'python3 unifica.py "f(X, X)" "f(a, b)"')
+esegui("cap06", 'python3 unifica.py "q(X, f(X))" "q(Y, Y)"')
+```
+:::
+
+Il Prolog, per efficienza, **omette l'occur check**: `X = f(X)` ha
+successo e crea un termine "infinito". È una delle ragioni per cui il
+Prolog non è, a rigore, corretto rispetto alla logica; nei programmi
+normali il caso non si presenta, e SWI-Prolog offre
+`unify_with_occurs_check/2` quando serve.
+
+## Risoluzione SLD
+
+Un **goal** è una congiunzione di atomi $\leftarrow A_1, \dots, A_m$
+(rappresenta la clausola $\neg A_1 \lor \dots \lor \neg A_m$); il goal
+vuoto si indica con $\square$.
+
+::: {.definizione}
+**Definizione (passo SLD).** Sia $G = \leftarrow A_1, \dots, A_m$ un goal e
+$C = H \leftarrow B_1, \dots, B_k$ una clausola del programma,
+**ridenominata** con variabili nuove. Se l'atomo **selezionato** $A_i$ e
+la testa $H$ sono unificabili con mgu $\theta$, il **risolvente** è
+$$
+G' = \leftarrow (A_1, \dots, A_{i-1}, B_1, \dots, B_k, A_{i+1}, \dots, A_m)\,\theta .
+$$
+:::
+
+Una **derivazione SLD** è una sequenza di passi $G_0, G_1, \dots$ con
+mgu $\theta_1, \theta_2, \dots$; se termina con $\square$ si chiama
+**refutazione SLD**, e la **risposta calcolata** è la composizione
+$\theta_1 \theta_2 \cdots \theta_n$ ristretta alle variabili della query.
+Una derivazione **fallisce** se arriva a un goal il cui atomo selezionato
+non unifica con nessuna testa.
+
+Il nome SLD riassume le scelte: risoluzione **L**ineare (ogni passo usa
+il risolvente precedente), con **S**elezione di un atomo, per clausole
+**D**efinite. Due scelte restano aperte:
+
+- la **regola di selezione** (quale atomo del goal risolvere): il Prolog
+  sceglie sempre il più a sinistra;
+- la **regola di ricerca** (in che ordine provare le clausole): il Prolog
+  le prova nell'ordine del programma, con una visita in profondità e
+  backtracking.
+
+### Alberi SLD
+
+Fissata la regola di selezione, tutte le derivazioni possibili formano
+l'**albero SLD**: la radice è la query, ogni nodo ha un figlio per ogni
+clausola la cui testa unifica con l'atomo selezionato, le foglie sono
+successi ($\square$) o fallimenti. Le risposte calcolate sono una per ogni
+foglia di successo. Rami diversi possono dare la stessa risposta; un ramo
+può anche essere **infinito**.
+
+Il programma seguente stampa l'albero SLD completo con la strategia del
+Prolog; nelle etichette dei rami, `[genitore/2 #2]` indica la seconda
+clausola di `genitore/2`, e `_1`, `_2`… sono variabili introdotte dalle
+ridenominazioni.
+
+```{python}
+#| output: asis
+mostra("cap06/albero_sld.pl")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto: un albero completo, con fallimenti.** Il programma:
+
+```{python}
+#| output: asis
+mostra("cap06/famiglia.pl")
+```
+
+La query chiede chi è figlio di Bruno e genitore di Gaia:
+
+```{python}
+#| output: asis
+esegui("cap06", """swipl -q -g 'albero("genitore(bruno, W), genitore(W, gaia)")' -t halt albero_sld.pl famiglia.pl""")
+```
+
+Lettura dell'albero, come lo si scrive all'esame:
+
+1. La radice seleziona `genitore(bruno, W)`. Le due clausole di
+   `genitore/2` unificano entrambe: due figli.
+2. Nel primo figlio `padre(bruno, W)` unifica con i fatti `padre(bruno,
+   dario)` (mgu $\{W/dario\}$) e `padre(bruno, elsa)` (mgu $\{W/elsa\}$);
+   il terzo fatto `padre(dario, gaia)` non unifica.
+3. Il ramo con $W = dario$ arriva a `padre(dario, gaia)`, che è un fatto:
+   **successo** con risposta $W = dario$. Gli altri rami falliscono perché
+   nessuna clausola ha la testa unificabile con l'atomo selezionato (per
+   esempio non c'è nessun fatto `madre(elsa, gaia)`).
+4. Il secondo figlio della radice fallisce subito: Bruno non compare come
+   madre.
+
+C'è dunque una sola risposta, $W = dario$, e l'albero è **finito**.
+:::
+
+Con regole ricorsive l'albero può avere molti rami, alcuni dei quali
+ripetono lo stesso lavoro:
+
+```{python}
+#| output: asis
+esegui("cap06", """swipl -q -g 'albero("antenato(anna, gaia)")' -t halt albero_sld.pl famiglia.pl""")
+```
+
+### Indipendenza dalla regola di selezione
+
+La scelta dell'atomo da risolvere cambia la forma dell'albero (anche
+molto: può renderlo finito o infinito) ma **non l'insieme delle risposte
+calcolate** (a meno di ridenominazioni): è il risultato noto come
+*indipendenza dalla regola di selezione*. La scelta della regola di
+ricerca, invece, decide in che ordine si visitano i rami e quindi se una
+risposta viene trovata *prima* di entrare in un ramo infinito.
+
+## Correttezza e completezza
+
+::: {.definizione}
+**Teorema (correttezza).** Se $\theta$ è una risposta calcolata per la
+query $Q$ con il programma $P$, allora $P \models \forall\, Q\theta$
+(la chiusura universale dell'istanza della query).
+
+**Teorema (completezza).** Se $P \models \forall\, Q\sigma$ (cioè $\sigma$
+è una *risposta corretta*), allora, per qualsiasi regola di selezione,
+esiste una risposta calcolata $\theta$ **più generale** di $\sigma$ (per
+le variabili di $Q$): $Q\sigma$ è un'istanza di $Q\theta$.
+:::
+
+La completezza riguarda l'albero SLD: le risposte stanno *da qualche parte*
+nell'albero. Il Prolog però lo visita in profondità, e se incontra un ramo
+infinito prima di una foglia di successo non arriva mai a quest'ultima: la
+strategia di ricerca del Prolog **non è completa**. Una visita in
+ampiezza lo sarebbe, ma sarebbe molto più costosa in memoria.
+
+## Che cosa si può concludere dalle risposte {#sec-conclusioni-risposte}
+
+Questa è una domanda presente in ogni prova d'esame (tipologia T3).
+Supponiamo che per la query $q(a, Y)$ il programma $P$ dia, con un albero
+SLD **finito**, esattamente le risposte $Y = b$ e $Y = c$, e che nel
+programma compaiano le costanti $a, b, c, d$.
+
+1. **$P \models q(a, b)$ e $P \models q(a, c)$**, per la correttezza.
+2. **$P \not\models q(a, d)$.** Se fosse $P \models q(a, d)$, per la
+   completezza ci sarebbe una risposta calcolata più generale di
+   $\{Y/d\}$, cioè $Y = d$ oppure una risposta con $Y$ non legata (che
+   vale per ogni $Y$). Non c'è nessuna delle due, e l'albero è finito, quindi
+   non ci sono altre risposte "nascoste".
+3. **Non si può concludere $P \models \neg q(a, d)$.** Un programma
+   definito non ha mai come conseguenza un letterale negativo: la base di
+   Herbrand, in cui tutti gli atomi sono veri, è un modello del programma
+   (@sec-fol) e in essa $q(a, d)$ è vero. Il fatto che $q(a, d)$ non sia
+   derivabile non lo rende falso in *tutti* i modelli, solo nel modello
+   minimo.
+
+::: {.callout-important}
+## Due errori frequenti
+- Confondere "$P \not\models A$" (non segue) con "$P \models \neg A$"
+  (segue la negazione). Il primo si può concludere da un albero finito
+  senza risposte per $A$; il secondo **mai**, con un programma definito.
+- Dimenticare la risposta *più generale*: se fra le risposte comparisse
+  una con $Y$ libera, allora $P \models \forall Y\, q(a, Y)$ e quindi
+  anche $P \models q(a, d)$.
+:::
+
+La negazione per fallimento del Prolog (@sec-naf) permette di *ottenere*
+`\+ q(a, d)` con successo, ma è un'altra nozione: corrisponde a "$q(a,d)$
+non è nel modello minimo" (ipotesi del mondo chiuso), non alla negazione
+della logica classica.
+
+### Domande inverse
+
+A volte si chiede il contrario: data una risposta, che query o che cosa
+ci si può aspettare per altre query. Per esempio, con il predicato
+`membro/2` definito come `member/2`:
+
+```{python}
+#| output: asis
+mostra("cap06/membro.pl")
+esegui("cap06", """swipl -q -g 'albero("membro(W, [p, q])")' -t halt albero_sld.pl membro.pl""")
+```
+
+La radice ha **due figli**, uno per clausola: il primo è subito la clausola
+vuota con $W = p$, il secondo è il goal `membro(W, [q])`. Per la query
+`membro(r, [p, q])` invece la prima clausola non unifica mai (la testa
+richiede che `r` sia il primo elemento):
+
+```{python}
+#| output: asis
+esegui("cap06", """swipl -q -g 'albero("membro(r, [p, q])")' -t halt albero_sld.pl membro.pl""")
+```
+
+L'albero è finito e senza successi, quindi $P \not\models membro(r, [p,
+q])$; e, come sempre, non $P \models \neg membro(r, [p, q])$.
+
+## Punti chiave
+
+- Sostituzione, istanza, composizione; si ridenominano le clausole prima
+  di usarle.
+- L'mgu esiste se le espressioni sono unificabili ed è unico a meno di
+  ridenominazioni; Martelli–Montanari: decomposizione, conflitto,
+  cancellazione, scambio, occur check, sostituzione.
+- Passo SLD: atomo selezionato del goal + testa di una clausola
+  ridenominata + mgu; il corpo prende il posto dell'atomo e si applica
+  l'mgu a tutto.
+- Albero SLD: un figlio per ogni clausola con testa unificabile; foglie di
+  successo (risposte) e di fallimento; rami eventualmente infiniti.
+- Correttezza: risposta calcolata $\Rightarrow$ conseguenza. Completezza:
+  ogni risposta corretta è istanza di una calcolata. La ricerca in
+  profondità del Prolog non è completa.
+- Dalle risposte di un albero finito: $P \models$ le istanze trovate;
+  $P \not\models$ le altre; **mai** $P \models \neg A$.
+
+## Da collegare
+
+- Risoluzione proposizionale e passi di programma logico:
+  @sec-risoluzione.
+- Herbrand e modello minimo: @sec-fol.
+- Strategia del Prolog e rami infiniti: @sec-prolog.
+- Negazione per fallimento: @sec-naf.
+- La stessa struttura con i vincoli: @sec-clp-semantica.
+
+## Esercizi
+
+**Esercizio 6.1.** Trovate l'mgu, se esiste:
+(a) $f(X, g(Y))$ e $f(g(Z), X)$;
+(b) $p(X, X)$ e $p(f(Y), Y)$;
+(c) $[X, Y | T]$ e $[a, b]$;
+(d) $h(a, X, f(X))$ e $h(Y, b, Z)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap06", 'python3 unifica.py "f(X, g(Y))" "f(g(Z), X)"')
+esegui("cap06", 'python3 unifica.py "p(X, X)" "p(f(Y), Y)"')
+esegui("cap06", 'python3 unifica.py "[X, Y | T]" "[a, b]"')
+esegui("cap06", 'python3 unifica.py "h(a, X, f(X))" "h(Y, b, Z)"')
+```
+
+(a) mgu $\{X/g(Z),\ Y/Z\}$: dopo la sostituzione di $X$ si ottiene $g(Y) = g(Z)$, che porta a $Y = Z$ (anche $\{X/g(Y),\ Z/Y\}$ è un mgu: differisce solo per una ridenominazione).
+(b) non unificabili per occur check ($Y = f(Y)$).
+(c) mgu $\{X/a,\ Y/b,\ T/[\,]\}$.
+(d) mgu $\{Y/a,\ X/b,\ Z/f(b)\}$.
+:::
+
+**Esercizio 6.2 (tipo esame).** Dato il programma
+
+```prolog
+parente(X, Y) :- fratello(X, Y).
+parente(X, Y) :- cugino(X, Y).
+fratello(leo, mia).
+fratello(mia, leo).
+cugino(leo, nora).
+cugino(nora, olga).
+```
+
+costruite l'albero SLD completo per la query `parente(leo, W), parente(W,
+olga)` e dite quali risposte si ottengono e che cosa si può concludere.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+mostra("cap06/parenti.pl", titolo=False)
+esegui("cap06", """swipl -q -g 'albero("parente(leo, W), parente(W, olga)")' -t halt albero_sld.pl parenti.pl""")
+```
+
+La radice ha due figli (le due clausole di `parente/2`). Nel ramo
+`fratello` si ottiene $W = mia$, ma poi `parente(mia, olga)` fallisce in
+entrambi i sotto-rami. Nel ramo `cugino` si ottiene $W = nora$ e poi
+`cugino(nora, olga)` ha successo. Unica risposta: $W = nora$. Si può
+concludere $P \models parente(leo, nora) \land parente(nora, olga)$; e,
+poiché l'albero è finito e non ha altre risposte, $P \not\models
+parente(leo, mia) \land parente(mia, olga)$ (ma non che ne segua la
+negazione).
+:::
+
+**Esercizio 6.3 (tipo esame).** Un programma $P$ in cui compaiono le
+costanti $\{a, b, c, d\}$ risponde alla query `r(X, b)` con le sole
+risposte $X = a$ e $X = c$, terminando. Si può concludere che
+$P \models r(c, b)$? Che $P \not\models r(d, b)$? Che
+$P \models \neg r(d, b)$? E se tra le risposte ci fosse anche quella con
+$X$ non legata?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Sì, $P \models r(c, b)$, per la correttezza della risoluzione SLD.
+Sì, $P \not\models r(d, b)$: per la completezza, se lo fosse, ci sarebbe
+una risposta calcolata più generale di $X = d$, cioè $X = d$ o $X$ libera,
+e non c'è (l'albero è finito, quindi conosciamo tutte le risposte). No,
+non si può concludere $P \models \neg r(d, b)$: con un programma definito
+nessun letterale negativo è conseguenza logica, perché l'interpretazione
+in cui tutti gli atomi ground sono veri è un modello del programma.
+
+Se ci fosse una risposta con $X$ libera, per la correttezza avremmo
+$P \models \forall X\, r(X, b)$ e quindi $P \models r(d, b)$: la risposta
+più generale "copre" anche $d$.
+:::
+
+**Esercizio 6.4.** Perché, prima di risolvere un atomo del goal con una
+clausola, la clausola va ridenominata? Fate un esempio in cui, senza
+ridenominazione, una risposta corretta va persa.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Le variabili di una clausola sono quantificate universalmente *nella
+clausola* e non hanno niente a che fare con le variabili omonime del goal.
+Con il programma `p(X, a).` e la query `p(b, X)`, la risposta corretta è
+$X = a$ (infatti $\forall X\, p(X, a)$ implica $p(b, a)$). Senza
+ridenominare si dovrebbe unificare $p(b, X)$ con $p(X, a)$: si ottiene
+$X = b$ e poi $b = a$, conflitto, quindi fallimento. Ridenominando la
+clausola in `p(X1, a)` si ottiene invece l'mgu $\{X1/b,\ X/a\}$ e la
+risposta $X = a$.
+:::

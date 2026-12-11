@@ -1,0 +1,40 @@
+---
+title: "Rappresentazione della conoscenza e logica computazionale"
+description: "Libro di studio per l'esame: dalla risoluzione e Prolog ad ASP, logiche descrittive, ragionamento non monotono, planning e LTL, con esercizi svolti e programmi eseguibili."
+date: 2026-12-11
+categories: [libri di studio, logica, intelligenza artificiale, programmazione logica]
+image: /public/assets/images/rclc-copertina.png
+aliases:
+  - sistemi-intelligenti/index.html
+---
+
+![](/public/assets/images/rclc-copertina.png){fig-alt="Copertina del libro: il titolo e un grafo di nodi con i simboli delle logiche trattate." fig-align="center" width="85%"}
+
+Un libro di studio che riorganizza il programma attorno a ciò che l'esame
+chiede: **definire** con precisione e **applicare** le definizioni a un
+caso concreto, spesso eseguendo un algoritmo a mano o scrivendo un piccolo
+programma. Sostituisce il vecchio libro «Sistemi Intelligenti».
+
+Ogni capitolo ha un riassunto iniziale, definizioni ed esempi svolti, i
+punti chiave, i collegamenti con gli altri capitoli ed esercizi con la
+soluzione nascosta. **Tutti gli output sono prodotti eseguendo davvero i
+programmi**: clingo e clingcon per l'ASP, SWI-Prolog con `clpr` e `clpfd`,
+il reasoner HermiT per le logiche descrittive e piccoli script Python per
+gli algoritmi. Ogni programma si può scaricare e rieseguire.
+
+::: {.text-center}
+[Apri il libro](../../../books/rclc/index.html){.btn .btn-primary .btn-lg role="button"}
+:::
+
+## Indice
+
+| Parte | Argomenti |
+|---|---|
+| I. Logica proposizionale e ragionamento automatico | conseguenza logica, risoluzione, forward e backward chaining, DPLL, WalkSAT |
+| II. Programmazione logica | primo ordine, risoluzione SLD e unificazione, Prolog, negazione per fallimento |
+| III. Programmazione logica a vincoli | vincoli e risolutori, semantica operazionale, CLP(R) e CLP(FD) |
+| IV. Answer Set Programming | modelli stabili, clingo, generate–define–test, grounding, Constraint ASP, Datalog |
+| V. Logiche descrittive e ontologie | ALC, TBox e ABox, servizi di ragionamento, OWL ed EL |
+| VI. Ragionamento non monotono | reti di ereditarietà, logica dei default, tipicità |
+| VII. Azioni, tempo e verifica | situation calculus, planning e SATPlan, logiche modali, LTL e model checking |
+| Appendici | esercizi d'esame per tipologia e due simulazioni, domande di ripasso, glossario, guida agli strumenti |

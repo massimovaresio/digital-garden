@@ -1,0 +1,409 @@
+# Ragionare in ALC: esercizi tipo esame {#sec-alc-esercizi}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui
+V = "python3 ../cap18/verifica_owl.py"
+A = "python3 ../cap18/alc.py"
+```
+
+::: {.in-breve}
+**In breve.** L'esercizio d'esame sulle DL dà una TBox e una ABox e chiede:
+il significato degli assiomi, se la KB è consistente (costruendo un
+modello), se certe asserzioni sono conseguenze, che cosa cambia
+aggiungendo un'asserzione, di formalizzare frasi, di confrontare concetti
+per sussunzione e di dire se un concetto è consistente. Ogni domanda ha un
+metodo preciso: **costruire un modello** per mostrare che qualcosa è
+possibile, **ragionare su tutti i modelli** (per casi o per assurdo) per
+mostrare che qualcosa è necessario.
+:::
+
+## Il metodo in breve
+
+| Domanda | Per rispondere **sì** | Per rispondere **no** |
+|---|---|---|
+| La KB è consistente? | costruire un modello | mostrare che ogni tentativo porta a una contraddizione |
+| $C(a)$ è conseguenza? | ragionare su un modello qualsiasi: $a$ deve stare in $C$ | costruire un modello in cui $a \notin C^{\mathcal{I}}$ |
+| $C \sqsubseteq D$? | preso $x \in C^{\mathcal{I}}$ qualsiasi, mostrare $x \in D^{\mathcal{I}}$ | un modello con un $x \in C^{\mathcal{I}} \setminus D^{\mathcal{I}}$ |
+| $C$ è consistente? | un modello con $C^{\mathcal{I}} \neq \emptyset$ | mostrare che un elemento di $C$ porta a contraddizione |
+
+: Che cosa serve per rispondere. {#tbl-metodo-dl}
+
+L'asimmetria è la chiave: un **esempio** basta per dire che qualcosa è
+possibile (consistenza, non conseguenza, non sussunzione); per dire che
+qualcosa è necessario serve un argomento che valga per **tutti** i modelli.
+
+### Costruire un modello
+
+1. Mettere nel dominio un elemento per ogni individuo della ABox e
+   soddisfare le asserzioni.
+2. Scorrere gli assiomi della TBox e, per ogni elemento che sta a
+   sinistra di un'inclusione, aggiungerlo a destra:
+   - per $\sqcup$ **scegliere** un disgiunto (e, se si arriva a una
+     contraddizione, tornare indietro e provare l'altro);
+   - per $\exists r.C$ aggiungere un $r$-successore in $C$: uno già
+     presente, se va bene, o un elemento nuovo;
+   - per $\forall r.C$ mettere in $C$ tutti gli $r$-successori esistenti;
+   - per $\neg C$ e $\bot$ controllare di non creare contraddizioni.
+3. Ripetere finché nessun assioma richiede altro, poi verificare tutti gli
+   assiomi uno per uno.
+
+Lasciare vuoti i concetti che nessun assioma obbliga a riempire rende il
+modello piccolo e facile da verificare. È il ragionamento che i reasoner
+a tableau automatizzano.
+
+## Esempio completo
+
+```{python}
+#| output: asis
+mostra("cap19/musei.txt")
+```
+
+### Significato degli assiomi
+
+1. Ogni museo è una pinacoteca o un museo scientifico (o entrambi, se
+   l'assioma 5 non lo vietasse).
+2. Ogni pinacoteca espone almeno un dipinto.
+3. In un museo scientifico tutti i curatori sono scienziati (un museo
+   scientifico senza curatori soddisfa l'assioma).
+4. Chi ha un planetario non è una pinacoteca. Si noti che il concetto
+   $\exists \mathit{haPlanetario}.\top$ non è un nome: è una GCI.
+5. Pinacoteche e musei scientifici sono disgiunti.
+
+Le asserzioni dicono che m1 è un museo con curatore Ugo e un planetario
+(senza nominarlo), e che m2 è un museo.
+
+### (a) La KB è consistente?
+
+Sì; costruiamo un modello.
+
+- **Dominio.** $m_1, m_2, u$ per gli individui.
+- **m1.** Ha un planetario: serve un successore $p$ con $(m_1, p) \in
+  \mathit{haPlanetario}$. Per l'assioma 4, m1 non è pinacoteca; per
+  l'assioma 1 è allora museo scientifico; per l'assioma 3 il curatore $u$
+  è scienziato.
+- **m2.** Non ha vincoli particolari: scegliamo (per esempio) pinacoteca.
+  Per l'assioma 2 serve un dipinto $d$ esposto.
+- **Controllo.** Nessun elemento è in entrambi i concetti disgiunti.
+
+```{python}
+#| output: asis
+mostra("cap19/musei_modello.txt")
+esegui("cap19", f"{A} musei_modello.txt --kb musei.txt")
+```
+
+Anche con m2 museo scientifico si otteneva un modello: la KB non decide
+che tipo di museo sia m2.
+
+### (b) Conseguenze
+
+$\mathit{MuseoScientifico}(m_1)$ **è** conseguenza: il ragionamento del
+punto (a) per m1 non ha fatto scelte. In ogni modello $m_1 \in (\exists
+\mathit{haPlanetario}.\top)^{\mathcal{I}}$, quindi $m_1 \notin
+\mathit{Pinacoteca}^{\mathcal{I}}$ (assioma 4); $m_1 \in
+\mathit{Museo}^{\mathcal{I}}$ e per l'assioma 1 $m_1 \in
+\mathit{MuseoScientifico}^{\mathcal{I}}$. Per lo stesso motivo
+$\mathit{Scienziato}(\mathit{ugo})$ è conseguenza (assioma 3).
+
+$\mathit{Pinacoteca}(m_2)$ **non** è conseguenza, e nemmeno
+$\mathit{MuseoScientifico}(m_2)$: basta un modello per ciascuno in cui
+non vale; il modello di (a) mostra la seconda, quello con m2 museo
+scientifico la prima.
+
+```{python}
+#| output: asis
+esegui("cap19", f'{V} musei.txt --conseguenza "MuseoScientifico(m1)"')
+esegui("cap19", f'{V} musei.txt --conseguenza "Scienziato(ugo)"')
+esegui("cap19", f'{V} musei.txt --conseguenza "Pinacoteca(m2)"')
+esegui("cap19", f'{V} musei.txt --conseguenza "MuseoScientifico(m2)"')
+```
+
+### (c) Aggiungere un'asserzione
+
+Si aggiunge $(\forall \mathit{espone}.\neg \mathit{Dipinto})(m_2)$: m2
+non espone dipinti. Se m2 fosse una pinacoteca esporrebbe un dipinto
+(assioma 2), che dovrebbe anche non essere un dipinto: contraddizione.
+Quindi in ogni modello m2 non è pinacoteca, dunque (assioma 1) è museo
+scientifico. La KB resta **consistente** (il modello di (a) con m2 museo
+scientifico e senza $d$), e $\neg\mathit{Pinacoteca}(m_2)$ diventa una
+conseguenza.
+
+```{python}
+#| output: asis
+esegui("cap19", f"{V} musei_c.txt")
+esegui("cap19", f'{V} musei_c.txt --conseguenza "not Pinacoteca(m2)"')
+```
+
+Se invece si aggiunge $\mathit{Pinacoteca}(m_1)$, la KB diventa
+**inconsistente**, perché abbiamo dimostrato che in ogni modello m1 non è
+pinacoteca:
+
+```{python}
+#| output: asis
+esegui("cap19", f"{V} musei_d.txt")
+```
+
+### (d) Formalizzare frasi
+
+Le frasi si traducono cercando le parole chiave della @tbl-formalizzare;
+spesso servono nomi nuovi, da dichiarare.
+
+- «Le pinacoteche civiche sono pinacoteche che espongono solo opere di
+  artisti italiani»: con i nomi nuovi *PinacotecaCivica*, *haAutore*,
+  *ArtistaItaliano*,
+  $$
+  \mathit{PinacotecaCivica} \sqsubseteq \mathit{Pinacoteca} \sqcap \forall \mathit{espone}.\exists \mathit{haAutore}.\mathit{ArtistaItaliano}.
+  $$
+  Se la frase vuole essere una definizione («sono *esattamente*…») si
+  usa $\equiv$.
+- «Chi cura un museo scientifico è un dipendente del museo»: la frase
+  parla di chi cura, cioè dell'inverso di *haCuratore*. In ALC non ci
+  sono ruoli inversi; si introduce il ruolo *cura* e si scrive
+  $\exists \mathit{cura}.\mathit{MuseoScientifico} \sqsubseteq
+  \mathit{Dipendente}$ (in una DL con inversi, @sec-dl-espressive, si
+  potrebbe legare *cura* a *haCuratore*).
+
+### (e) Sussunzione
+
+$\exists \mathit{espone}.\mathit{Dipinto}$ è sussunto da $\exists
+\mathit{espone}.(\mathit{Dipinto} \sqcup \mathit{Scultura})$, e non
+viceversa. Dimostrazione: se $x$ espone un dipinto $y$, allora $y \in
+(\mathit{Dipinto} \sqcup \mathit{Scultura})^{\mathcal{I}}$ e $x$ sta nel
+secondo concetto. Per il viceversa basta un $x$ che espone solo una
+scultura. Le sussunzioni di questo tipo, tra concetti con $\exists$,
+$\forall$, $\sqcap$, $\sqcup$, valgono in ogni KB (anche vuota) e
+conviene conoscerle: @sec-sussunzioni-tipiche.
+
+### (f) Consistenza di concetti
+
+$\mathit{Pinacoteca} \sqcap \exists \mathit{haPlanetario}.\top$ è
+**inconsistente** rispetto alla KB: un suo elemento sarebbe e non sarebbe
+pinacoteca (assioma 4). $\mathit{MuseoScientifico} \sqcap \exists
+\mathit{haPlanetario}.\top$ è **consistente**: m1 nel modello di (a) è un
+esempio. Più sottile: $\mathit{Museo} \sqcap \exists
+\mathit{haPlanetario}.\top \sqcap \exists \mathit{haCuratore}.\neg
+\mathit{Scienziato}$ è inconsistente, perché un museo con planetario è
+scientifico e i suoi curatori sono scienziati.
+
+```{python}
+#| output: asis
+esegui("cap19", f'{V} musei.txt --concetto "Pinacoteca and some haPlanetario.top"')
+esegui("cap19", f'{V} musei.txt --concetto "MuseoScientifico and some haPlanetario.top"')
+esegui("cap19", f'{V} musei.txt --concetto "Museo and some haPlanetario.top and some haCuratore.(not Scienziato)"')
+```
+
+## Sussunzioni tipiche {#sec-sussunzioni-tipiche}
+
+Queste relazioni valgono rispetto a qualsiasi TBox; il reasoner le
+verifica sulla KB vuota.
+
+| Sussunzione | Vale? | Perché / controesempio |
+|---|---|---|
+| $\exists r.C \sqsubseteq \exists r.(C \sqcup D)$ | sì | il successore in $C$ è in $C \sqcup D$ |
+| $\exists r.(C \sqcup D) \sqsubseteq \exists r.C \sqcup \exists r.D$ | sì, ed è un'equivalenza | per casi sul successore |
+| $\exists r.(C \sqcap D) \sqsubseteq \exists r.C \sqcap \exists r.D$ | sì | lo stesso successore serve per entrambi |
+| $\exists r.C \sqcap \exists r.D \sqsubseteq \exists r.(C \sqcap D)$ | **no** | due successori diversi, uno in $C$, uno in $D$ |
+| $\forall r.(C \sqcap D) \equiv \forall r.C \sqcap \forall r.D$ | sì | |
+| $\forall r.C \sqcup \forall r.D \sqsubseteq \forall r.(C \sqcup D)$ | sì | |
+| $\forall r.(C \sqcup D) \sqsubseteq \forall r.C \sqcup \forall r.D$ | **no** | un successore in $C$ e uno in $D$ |
+| $\forall r.C \sqcap \exists r.D \sqsubseteq \exists r.(C \sqcap D)$ | sì | il successore in $D$ è anche in $C$ |
+| $\forall r.C \sqsubseteq \exists r.C$ | **no** | un elemento senza successori |
+
+: Sussunzioni tra $\exists$, $\forall$, $\sqcap$ e $\sqcup$. {#tbl-sussunzioni}
+
+```{python}
+#| output: asis
+esegui("cap19", f'{V} vuota.txt --sussume "some r.C and some r.D" "some r.(C and D)"')
+esegui("cap19", f'{V} vuota.txt --sussume "all r.(C or D)" "all r.C or all r.D"')
+esegui("cap19", f'{V} vuota.txt --sussume "all r.C and some r.D" "some r.(C and D)"')
+```
+
+I controesempi si verificano con `alc.py`:
+
+```{python}
+#| output: asis
+mostra("cap19/contro_and.txt")
+esegui("cap19", f'{A} contro_and.txt "some r.C and some r.D" "some r.(C and D)"')
+mostra("cap19/contro_all.txt")
+esegui("cap19", f'{A} contro_all.txt "all r.(C or D)" "all r.C or all r.D"')
+```
+
+In entrambi l'elemento $x$ sta nel primo concetto e non nel secondo.
+
+## Formalizzare frasi
+
+| Nella frase | In ALC |
+|---|---|
+| «ogni A è B», «gli A sono B» | $A \sqsubseteq B$ |
+| «gli A sono esattamente i B che…» | $A \equiv B \sqcap \ldots$ |
+| «nessun A è B», «A e B sono disgiunti» | $A \sqcap B \sqsubseteq \bot$ (o $A \sqsubseteq \neg B$) |
+| «ha almeno un R che è C» | $\exists R.C$ |
+| «ha solo R che sono C», «tutti i suoi R sono C» | $\forall R.C$ |
+| «non ha nessun R che sia C» | $\neg \exists R.C$, cioè $\forall R.\neg C$ |
+| «chi ha un R è A» | $\exists R.\top \sqsubseteq A$ |
+| «ha solo R di tipo C, e almeno uno» | $\exists R.C \sqcap \forall R.C$ |
+| «a è un A», «a è legato a b da R» | $A(a)$, $R(a, b)$ |
+
+: Schemi per la formalizzazione. {#tbl-formalizzare}
+
+Due trappole frequenti: «solo» non implica «almeno uno» (serve anche
+$\exists$), e una frase su chi sta **all'altra estremità** di un ruolo
+richiede un ruolo inverso o un nome di ruolo nuovo.
+
+## Punti chiave
+
+- Possibile ⇒ un modello basta; necessario ⇒ argomento su tutti i modelli.
+- Costruire un modello: individui della ABox, poi assiomi uno per uno;
+  scelte per $\sqcup$, nuovi elementi per $\exists$, propagazione per
+  $\forall$.
+- Conseguenza per casi (eliminando i disgiunti impossibili) o per assurdo;
+  non conseguenza con un contromodello.
+- Aggiungere un'asserzione: verificare se contraddice una conseguenza.
+- Sussunzioni tipiche: $\exists$ distribuisce su $\sqcup$, $\forall$ su
+  $\sqcap$; non il contrario.
+- Formalizzare: «solo» = $\forall$, «almeno un» = $\exists$, «nessun» =
+  disgiunzione.
+
+## Da collegare
+
+- Sintassi, semantica e servizi: @sec-alc.
+- Costruttori oltre ALC (inversi, numeri): @sec-dl-espressive.
+- Esercizi d'esame di questa tipologia (T8): @sec-esercizi-esame.
+
+## Esercizi
+
+Gli esercizi 19.1–19.4 usano questa KB:
+
+```{python}
+#| output: asis
+mostra("cap19/corsi.txt")
+```
+
+**Esercizio 19.1.** Spiegate il significato degli assiomi. La KB è
+consistente? Se sì, costruite un modello.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+1) Ogni corso è di base o avanzato. 2) Un corso avanzato richiede almeno
+un corso di base. 3) I corsi di base sono tenuti solo da ricercatori.
+4) Chi richiede qualcosa non è un corso di base (i corsi di base non hanno
+prerequisiti). 5) Base e avanzato sono disgiunti. 6) Nessuno è ricercatore
+e studente.
+
+Costruzione: *logica* è un corso tenuto da Pia, che è studente. Se fosse
+di base Pia sarebbe ricercatrice (3), impossibile (6): quindi è avanzato
+e richiede un corso di base, che deve essere un elemento **nuovo** $b$
+(non può essere *logica*, che è avanzato, né *ia*, che richiede qualcosa
+ed è quindi non di base per l'assioma 4). *ia* richiede *logica*: per
+(4) non è di base, quindi è avanzato, e il suo corso di base richiesto può
+essere lo stesso $b$.
+
+```{python}
+#| output: asis
+mostra("cap19/corsi_modello.txt")
+esegui("cap19", f"{A} corsi_modello.txt --kb corsi.txt")
+```
+:::
+
+**Esercizio 19.2.** Sono conseguenze della KB
+$\mathit{CorsoAvanzato}(\mathit{logica})$, $\neg
+\mathit{Ricercatore}(\mathit{pia})$, $\mathit{CorsoAvanzato}(\mathit{ia})$?
+E $(\exists \mathit{richiede}.\exists
+\mathit{richiede}.\mathit{CorsoBase})(\mathit{ia})$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Tutte e quattro sono conseguenze.
+
+- $\neg\mathit{Ricercatore}(\mathit{pia})$ segue da 6.
+- *logica* avanzato: se fosse di base, Pia sarebbe ricercatrice (3);
+  dunque per 1 è avanzato.
+- *ia*: richiede qualcosa, quindi non è di base (4); per 1 è avanzato.
+- L'ultima: *ia* richiede *logica*, che è avanzato e quindi richiede un
+  corso di base (2).
+
+```{python}
+#| output: asis
+esegui("cap19", f'{V} corsi.txt --conseguenza "CorsoAvanzato(logica)"')
+esegui("cap19", f'{V} corsi.txt --conseguenza "not Ricercatore(pia)"')
+esegui("cap19", f'{V} corsi.txt --conseguenza "CorsoAvanzato(ia)"')
+esegui("cap19", f'{V} corsi.txt --conseguenza "some richiede.(some richiede.CorsoBase)(ia)"')
+```
+:::
+
+**Esercizio 19.3.** Si aggiunge $\mathit{CorsoBase}(\mathit{logica})$. La
+KB resta consistente?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+No. Le strade sono due e falliscono entrambe: per l'assioma 3 Pia sarebbe
+ricercatrice, contro 6; inoltre logica era già un corso avanzato in ogni
+modello, contro 5.
+
+```{python}
+#| output: asis
+esegui("cap19", f"{V} corsi_b.txt")
+```
+:::
+
+**Esercizio 19.4.** Il concetto $\mathit{CorsoBase} \sqcap \exists
+\mathit{tenutoDa}.\mathit{Studente}$ è consistente rispetto alla KB? E
+$\mathit{CorsoAvanzato} \sqcap \forall \mathit{richiede}.\bot$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Entrambi inconsistenti. Il primo: un corso di base è tenuto solo da
+ricercatori, e uno studente non lo è. Il secondo: un corso avanzato
+richiede almeno un corso di base, ma $\forall \mathit{richiede}.\bot$ vieta
+di richiedere qualsiasi cosa.
+
+```{python}
+#| output: asis
+esegui("cap19", f'{V} corsi.txt --concetto "CorsoBase and some tenutoDa.Studente"')
+esegui("cap19", f'{V} corsi.txt --concetto "CorsoAvanzato and all richiede.bottom"')
+```
+:::
+
+**Esercizio 19.5.** Formalizzate, introducendo i nomi necessari: (a) «i
+corsi di laboratorio sono corsi avanzati che richiedono solo corsi di
+programmazione»; (b) «chi tiene un corso avanzato è un docente»; (c)
+«nessun corso di base richiede un corso avanzato».
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+(a) $\mathit{CorsoLab} \sqsubseteq \mathit{CorsoAvanzato} \sqcap \forall
+\mathit{richiede}.\mathit{CorsoProgrammazione}$.
+
+(b) La frase parla di chi tiene il corso: con il ruolo nuovo *tiene*
+(inverso di *tenutoDa*), $\exists \mathit{tiene}.\mathit{CorsoAvanzato}
+\sqsubseteq \mathit{Docente}$.
+
+(c) $\mathit{CorsoBase} \sqsubseteq \neg \exists
+\mathit{richiede}.\mathit{CorsoAvanzato}$, oppure
+$\mathit{CorsoBase} \sqcap \exists \mathit{richiede}.\mathit{CorsoAvanzato}
+\sqsubseteq \bot$. Nella KB è già una conseguenza dell'assioma 4, che vieta
+ai corsi di base di richiedere qualsiasi cosa.
+:::
+
+**Esercizio 19.6.** $\forall \mathit{richiede}.\mathit{CorsoBase} \sqcap
+\exists \mathit{richiede}.\top$ è sussunto da $\exists
+\mathit{richiede}.\mathit{CorsoBase}$? E viceversa?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Il primo è sussunto dal secondo: c'è un successore, ed è di base perché
+tutti lo sono. Il viceversa no: un corso può richiedere un corso di base e
+uno avanzato.
+
+```{python}
+#| output: asis
+esegui("cap19", f'{V} vuota.txt --sussume "all richiede.CorsoBase and some richiede.top" "some richiede.CorsoBase"')
+esegui("cap19", f'{V} vuota.txt --sussume "some richiede.CorsoBase" "all richiede.CorsoBase and some richiede.top"')
+```
+:::

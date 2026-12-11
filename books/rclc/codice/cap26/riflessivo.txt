@@ -1,0 +1,4 @@
+# Una relazione riflessiva: ogni mondo vede se stesso.
+mondi: u v
+vero u: p
+R: u,u v,v u,v

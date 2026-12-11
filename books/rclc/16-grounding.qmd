@@ -1,0 +1,304 @@
+# Dal grounding alla soluzione; Constraint ASP {#sec-grounding}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, clingo
+```
+
+::: {.in-breve}
+**In breve.** Un sistema ASP lavora in due fasi. Il **grounder** sostituisce
+le variabili con le costanti, producendo un programma senza variabili ma
+il più piccolo possibile (valuta subito ciò che è già noto). Il
+**solver** cerca i modelli stabili: approssima ogni modello $X$ con due
+insiemi $L \subseteq X \subseteq U$, li restringe con l'operazione
+**expand** (una propagazione, come le clausole unitarie in DPLL) e, quando
+non basta, **sceglie** un atomo e prova le due possibilità. Il
+**Constraint ASP** (clingcon) affida le variabili numeriche a un
+risolutore di vincoli, evitando un grounding enorme.
+:::
+
+## Il grounding
+
+La semantica di un programma con variabili è definita sulla sua
+istanziazione completa $\mathit{ground}(P)$ (@sec-modelli-stabili), che è
+però enorme: ogni regola con $k$ variabili e $n$ costanti ha $n^k$
+istanze. Il grounder costruisce invece un programma ground **equivalente**
+(stessi modelli stabili) procedendo dalle regole i cui corpi sono già
+noti:
+
+- istanzia una regola solo con valori per cui i letterali positivi del
+  corpo **possono** essere veri (sono fatti o teste di regole già
+  istanziate);
+- **valuta** ciò che è già deciso: i fatti restano fatti, un letterale
+  sicuramente vero si toglie dal corpo, una regola con un letterale
+  sicuramente falso si scarta;
+- valuta l'aritmetica, i confronti e gli aggregati su fatti noti.
+
+L'opzione `--text` mostra il risultato:
+
+```{python}
+#| output: asis
+mostra("cap16/grounding.lp")
+clingo("cap16", "grounding.lp --text")
+```
+
+Si osservi:
+
+- `invitato(bo)` è diventato un **fatto**: Ada è invitata, Ada e Bo sono
+  amici, e non c'è nessuna regola per `litiga(bo)`, quindi `not
+  litiga(bo)` è sicuramente vero;
+- per Cy resta una regola, perché `litiga(cy)` dipende dalla scelta di
+  `tranquillo`;
+- non c'è nessuna istanza per coppie che non sono amiche: il grounder ha
+  usato i fatti `amico/2` per decidere che cosa istanziare.
+
+Il programma ha due modelli, a seconda della scelta:
+
+```{python}
+#| output: asis
+clingo("cap16", "grounding.lp 0")
+```
+
+La sicurezza delle regole (@sec-modelli-stabili) è esattamente ciò che
+permette questo procedimento: ogni variabile compare in un letterale
+positivo da cui il grounder può prendere i valori.
+
+### Quanto costa il grounding
+
+Il grounding può essere il collo di bottiglia, e dipende molto da come è
+scritto il modello. Un vincolo con molte variabili indipendenti, o
+variabili che rappresentano **numeri** (tempi, quantità), produce un numero
+di istanze che cresce come una potenza dell'intervallo dei valori. Lo si
+vede bene nel prossimo esempio.
+
+## Come si calcolano i modelli stabili
+
+### Approssimare un modello: $L$ e $U$
+
+Per definizione $X$ è stabile se $X = Cn(P^X)$. Il ridotto è **antimonotono**
+in $X$: se $X \subseteq Y$ allora $P^Y \subseteq P^X$ (un insieme più grande
+blocca più regole), e quindi $Cn(P^Y) \subseteq Cn(P^X)$. Ne seguono due
+fatti: se un modello stabile $X$ soddisfa $L \subseteq X \subseteq U$,
+allora
+
+- $Cn(P^U) \subseteq Cn(P^X) = X$: ciò che si deriva anche bloccando il
+  massimo delle regole è **sicuramente** in $X$;
+- $X = Cn(P^X) \subseteq Cn(P^L)$: ciò che non si deriva neanche bloccando
+  il minimo delle regole è **sicuramente fuori** da $X$.
+
+Quindi $L \cup Cn(P^U) \subseteq X \subseteq U \cap Cn(P^L)$: si possono
+restringere entrambe le approssimazioni.
+
+::: {.definizione}
+**expand.** Partendo da $L$ e $U$ (all'inizio $L = \emptyset$ e $U$ =
+tutti gli atomi), ripetere
+$$
+L \leftarrow L \cup Cn(P^U), \qquad U \leftarrow U \cap Cn(P^L)
+$$
+finché $L$ e $U$ non cambiano. Se a un certo punto $L \not\subseteq U$,
+non esiste nessun modello stabile tra $L$ e $U$ (**fallimento**). Se alla
+fine $L = U$, allora $L$ è un modello stabile.
+:::
+
+::: {.definizione}
+**solve.** Dopo `expand`, se si è falliti non ci sono modelli; se $L = U$
+si è trovato un modello. Altrimenti si **sceglie** un atomo $a \in U
+\setminus L$ e si risolvono due sottoproblemi: con $a$ aggiunto a $L$ (si
+assume $a$ vero) e con $a$ tolto da $U$ (si assume $a$ falso).
+:::
+
+È la stessa struttura di DPLL (@sec-dpll): `expand` corrisponde alla
+propagazione delle clausole unitarie (deduce valori senza scegliere), la
+scelta di un atomo corrisponde alla ramificazione su un simbolo. I
+risolutori reali come clasp usano gli stessi ingredienti dei risolutori
+SAT moderni: propagazione, apprendimento di vincoli dai conflitti,
+euristiche di scelta.
+
+```{python}
+#| output: asis
+mostra("cap16/expand.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** Il programma
+$$
+P = \{\, p \leftarrow;\ \ q \leftarrow p, \mathit{not}\ r;\ \ s \leftarrow q, \mathit{not}\ t;\ \ t \leftarrow \mathit{not}\ s \,\}
+$$
+
+```{python}
+#| output: asis
+esegui("cap16", 'python3 expand.py "p" "q :- p, not r" "s :- q, not t" "t :- not s"')
+```
+
+1. Prima riga: con $U$ = tutti gli atomi, il ridotto $P^U$ blocca le
+   ultime tre regole (contengono `not r`, `not t`, `not s` con $r, s, t
+   \in U$) e $Cn(P^U) = \{p\}$, quindi $L = \{p\}$. Il ridotto $P^L$ non
+   blocca nulla e $Cn(P^L) = \{p, q, s, t\}$: $r$ non è derivabile in
+   nessun caso ed esce da $U$.
+2. Seconda riga: ora $r \notin U$, la regola di $q$ non è più bloccata in
+   $P^U$ e $q$ entra in $L$.
+3. Nessun cambiamento: $L = \{p, q\}$, $U = \{p, q, s, t\}$. Gli atomi
+   incerti sono $s$ e $t$: si sceglie $s$.
+4. Con $s \in L$, $t$ esce da $U$ e si arriva a $L = U = \{p, q, s\}$;
+   con $s \notin U$, $t$ entra in $L$: $\{p, q, t\}$. Due modelli stabili.
+
+Il risultato coincide con la definizione:
+
+```{python}
+#| output: asis
+esegui("cap16", 'python3 ../cap13/stabili.py "p" "q :- p, not r" "s :- q, not t" "t :- not s"')
+```
+:::
+
+## Constraint ASP
+
+Molti problemi reali mescolano scelte discrete (chi fa che cosa, in che
+ordine) e grandezze numeriche (orari, quantità, costi). In ASP puro una
+variabile numerica diventa un insieme di atomi, uno per valore:
+`inizio(L, T)` per ogni istante $T$. Il **Constraint ASP** (CASP) aggiunge
+al linguaggio **vincoli su variabili intere** che non vengono istanziati
+dal grounder ma passati a un risolutore di vincoli, che collabora con il
+risolutore ASP come in un sistema SMT (@sec-problem-solving).
+
+In clingcon i vincoli si scrivono come *atomi di teoria*:
+
+| Costrutto | Significato |
+|---|---|
+| `&dom { 0..30 } = x.` | dominio della variabile intera `x` |
+| `&sum { x - y } <= -3.` | vincolo lineare: $x - y \le -3$, cioè $y \ge x + 3$ |
+| `&sum { … } <= k :- corpo.` | il vincolo vale nei modelli in cui vale il corpo |
+| `&minimize { x }.` | minimizzare il valore di `x` |
+
+: Vincoli di clingcon usati nel libro. {#tbl-clingcon}
+
+### Un cantiere
+
+Cinque lavori con durate e precedenze; due squadre; i lavori della stessa
+squadra non si sovrappongono. La parte ASP sceglie la squadra di ogni
+lavoro e l'ordine dei lavori di una stessa squadra; gli orari sono
+variabili intere.
+
+```{python}
+#| output: asis
+mostra("cap16/cantiere.lp")
+clingo("cap16", "cantiere.lp", programma="clingcon")
+```
+
+Il cantiere termina il giorno 8, la lunghezza della catena di precedenze
+più lunga (demolizione, impianti, intonaco, pittura: $2 + 3 + 2 + 1$). La
+riga `Assignment` riporta i valori delle variabili intere e `Cost` il valore
+dell'obiettivo. In generale clingcon stampa i modelli via via migliori; qui
+il primo è già ottimo. Per avere la certezza che non si possa fare meglio
+basta imporre una fine entro il giorno 7: il problema diventa
+insoddisfacibile.
+
+```{python}
+#| output: asis
+clingo("cap16", "cantiere.lp meno_di_8.lp", programma="clingcon")
+```
+
+### Lo stesso problema in ASP puro
+
+```{python}
+#| output: asis
+mostra("cap16/cantiere_asp.lp")
+esegui("cap16", "clingo cantiere_asp.lp --stats | grep -E '^(OPTIMUM|Optimization :|Rules )'")
+esegui("cap16", "clingcon cantiere.lp --stats | grep -E '^Rules '")
+```
+
+Stesso ottimo, ma il programma ground in ASP puro ha centinaia di migliaia
+di regole contro poco più di cento: il vincolo di non sovrapposizione ha
+quattro variabili temporali, e il grounder ne crea un'istanza per ogni
+combinazione di istanti. Raddoppiando l'orizzonte le cose peggiorano
+rapidamente:
+
+```{python}
+#| output: asis
+esegui("cap16", "clingo cantiere_asp.lp -c h=30 --stats | grep -E '^(Optimization :|Rules )'")
+```
+
+Con clingcon l'orizzonte entra solo nel dominio `&dom { 0..30 }` e la
+dimensione del programma ground non cambia.
+
+## Punti chiave
+
+- Grounder: istanzia solo ciò che può servire e semplifica ciò che è già
+  deciso; `--text` mostra il programma ground.
+- Il grounding può esplodere con variabili numeriche e vincoli con molte
+  variabili.
+- $X \subseteq Y \Rightarrow Cn(P^Y) \subseteq Cn(P^X)$; da qui
+  $L \cup Cn(P^U) \subseteq X \subseteq U \cap Cn(P^L)$.
+- expand: aggiornare $L$ e $U$ fino al punto fisso; fallisce se
+  $L \not\subseteq U$; $L = U$ è un modello stabile.
+- solve: expand + scelta di un atomo in $U \setminus L$ con due rami, come
+  DPLL.
+- CASP: scelte in ASP, numeri in un risolutore di vincoli; clingcon con
+  `&dom`, `&sum`, `&minimize`.
+
+## Da collegare
+
+- DPLL e propagazione unitaria: @sec-dpll.
+- Ridotto e $Cn$: @sec-modelli-stabili.
+- Risolutori di vincoli: @sec-vincoli.
+- Modelli che producono grounding grandi: @sec-modellare-asp.
+
+## Esercizi
+
+**Esercizio 16.1.** Applicate `expand` al programma
+$\{a \leftarrow \mathit{not}\ b;\ b \leftarrow \mathit{not}\ a;\ c
+\leftarrow a;\ c \leftarrow \mathit{not}\ c\}$. Che cosa si ottiene prima
+di qualsiasi scelta? Quanti modelli ha il programma?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap16", 'python3 expand.py "a :- not b" "b :- not a" "c :- a" "c :- not c"')
+```
+
+Prima della scelta `expand` non deduce nulla: $L = \emptyset$, $U = \{a, b,
+c\}$. Scegliendo $a$ vero, $b$ esce da $U$ e $c$ entra in $L$: modello
+$\{a, c\}$. Scegliendo $a$ falso, `expand` porta $b$ in $L$ ma non decide
+$c$, e serve una seconda scelta. Con $c$ vero, $c$ non è derivabile (la
+regola $c \leftarrow a$ ha il corpo falso e $c \leftarrow
+\mathit{not}\ c$ è bloccata), quindi esce da $U$: $L \not\subseteq U$.
+Con $c$ falso, la regola $c \leftarrow \mathit{not}\ c$ lo deriva e $c$
+entra in $L$: di nuovo $L \not\subseteq U$. Entrambi i rami falliscono:
+unico modello $\{a, c\}$. La regola $c \leftarrow \mathit{not}\ c$
+funziona come un vincolo che elimina i modelli senza $c$.
+:::
+
+**Esercizio 16.2.** Che cosa produce il grounder per la regola
+`invitato(Y) :- invitato(X), amico(X, Y), not litiga(Y).` se si aggiunge il
+fatto `litiga(bo)`?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Ora `litiga(bo)` è un fatto, quindi `not litiga(bo)` è sicuramente falso:
+l'istanza con $Y = bo$ viene scartata e `invitato(bo)` non si deriva. Di
+conseguenza nemmeno l'istanza con $X = bo$, $Y = cy$ viene prodotta,
+perché `invitato(bo)` non può essere vero.
+
+```{python}
+#| output: asis
+clingo("cap16", "grounding.lp es_16_2.lp --text")
+```
+:::
+
+**Esercizio 16.3.** Perché, nel modello ASP puro del cantiere, il numero
+di regole ground cresce così tanto con l'orizzonte $h$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Il vincolo di non sovrapposizione contiene le variabili `IA`, `FA`, `IB`,
+`FB` (inizio e fine di due lavori). Fissati due lavori, gli inizi possibili
+sono circa $h$ ciascuno, e la fine è determinata dall'inizio: il grounder
+crea un'istanza per ogni coppia di istanti, circa $h^2$ per coppia di
+lavori e per squadra, e analogamente per le precedenze. Con $h = 15$ le
+regole sono centinaia di migliaia, con $h = 30$ milioni. In clingcon gli
+orari non vengono istanziati: il vincolo `&sum { inizio(A) - inizio(B) }
+<= -D` è una sola regola per coppia di lavori.
+:::

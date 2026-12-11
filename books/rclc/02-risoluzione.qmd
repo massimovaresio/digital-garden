@@ -1,0 +1,396 @@
+# Soddisfacibilità e risoluzione {#sec-risoluzione}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui
+```
+
+::: {.in-breve}
+**In breve.** Decidere se $KB \models \alpha$ equivale a decidere se
+$KB \land \neg\alpha$ è insoddisfacibile. La **risoluzione** è un'unica
+regola di inferenza che, applicata a formule in forma a clausole (CNF),
+è corretta e *completa per refutazione*: se un insieme di clausole è
+insoddisfacibile, prima o poi produce la clausola vuota. È la base della
+programmazione logica, dove ogni passo di esecuzione è un passo di
+risoluzione tra un goal e una clausola del programma.
+:::
+
+## Validità, soddisfacibilità, deduzione
+
+Richiamiamo le nozioni introdotte nel @sec-logica-kr. Una formula è
+**valida** se è vera in ogni interpretazione e **soddisfacibile** se lo è
+in almeno una. Le due nozioni sono duali:
+$$
+\alpha \text{ è valida} \iff \neg\alpha \text{ è insoddisfacibile}.
+$$
+
+::: {.definizione}
+**Teorema di deduzione.** Per ogni coppia di formule
+$$
+\alpha \models \beta \iff (\alpha \rightarrow \beta) \text{ è valida}.
+$$
+:::
+
+*Dimostrazione.* $\alpha \rightarrow \beta$ è falsa solo in
+un'interpretazione che rende vera $\alpha$ e falsa $\beta$, cioè in un
+controesempio a $\alpha \models \beta$. Quindi non ci sono controesempi
+se e solo se l'implicazione non è mai falsa. $\square$
+
+Combinando le due equivalenze si ottiene il **principio di refutazione**:
+$$
+KB \models \alpha \iff KB \land \neg\alpha \text{ è insoddisfacibile}.
+$$
+Per dimostrare $\alpha$ si aggiunge alla KB la sua negazione e si mostra
+che si arriva a una contraddizione.
+
+### Il problema SAT
+
+Il problema di decidere se una formula proposizionale è soddisfacibile
+(**SAT**) è il primo problema dimostrato **NP-completo**. In pratica:
+nessun algoritmo noto lo risolve in tempo polinomiale nel caso peggiore, e
+quindi lo stesso vale per la conseguenza logica (che, per quanto visto, è
+il complemento di SAT: un problema co-NP-completo). Questo non impedisce
+che i risolutori moderni risolvano istanze con milioni di clausole: il caso
+peggiore è raro, come si vedrà con la transizione di fase in @sec-dpll.
+
+## Forma normale congiuntiva
+
+::: {.definizione}
+**Definizione (clausola, CNF).** Una **clausola** è una disgiunzione di
+letterali, per esempio $\neg P \lor Q \lor \neg R$; la si scrive anche come
+insieme, $\{\neg P, Q, \neg R\}$. Una formula è in **forma normale
+congiuntiva** (CNF) se è una congiunzione di clausole. La clausola senza
+letterali è la **clausola vuota**, indicata con $\square$: essendo una
+disgiunzione vuota, è sempre falsa.
+:::
+
+Ogni formula è equivalente a una formula in CNF, che si ottiene in
+quattro passi:
+
+1. eliminare $\leftrightarrow$: $\alpha \leftrightarrow \beta$ diventa
+   $(\alpha \rightarrow \beta) \land (\beta \rightarrow \alpha)$;
+2. eliminare $\rightarrow$: $\alpha \rightarrow \beta$ diventa
+   $\neg\alpha \lor \beta$;
+3. portare le negazioni sugli atomi con le leggi di De Morgan,
+   $\neg(\alpha\land\beta) \equiv \neg\alpha\lor\neg\beta$ e
+   $\neg(\alpha\lor\beta) \equiv \neg\alpha\land\neg\beta$, e con
+   $\neg\neg\alpha \equiv \alpha$;
+4. distribuire $\lor$ su $\land$:
+   $\alpha \lor (\beta \land \gamma) \equiv (\alpha\lor\beta) \land
+   (\alpha\lor\gamma)$.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Portiamo in CNF $A \leftrightarrow (B \lor C)$.
+
+1. $(A \rightarrow B \lor C) \land (B \lor C \rightarrow A)$
+2. $(\neg A \lor B \lor C) \land (\neg(B \lor C) \lor A)$
+3. $(\neg A \lor B \lor C) \land ((\neg B \land \neg C) \lor A)$
+4. $(\neg A \lor B \lor C) \land (\neg B \lor A) \land (\neg C \lor A)$
+
+Le clausole sono $\{\neg A, B, C\}$, $\{A, \neg B\}$, $\{A, \neg C\}$.
+:::
+
+L'ultimo passo può far crescere la formula in modo esponenziale (si pensi
+a $(P_1\land Q_1) \lor \dots \lor (P_n \land Q_n)$, che produce $2^n$
+clausole). I risolutori SAT usano allora la trasformazione di Tseitin,
+che introduce nuovi simboli e produce una formula non equivalente ma
+*equi-soddisfacibile* di dimensione lineare; per gli esercizi del corso
+basta la trasformazione diretta.
+
+## La regola di risoluzione
+
+::: {.definizione}
+**Regola di risoluzione (proposizionale).** Da due clausole che
+contengono una coppia di letterali complementari, $\ell$ nella prima e
+$\neg\ell$ nella seconda, si deriva la clausola formata da tutti gli altri
+letterali delle due:
+$$
+\frac{\ell_1 \lor \dots \lor \ell_{i-1} \lor \ell \lor \ell_{i+1} \lor \dots \lor \ell_k
+\qquad m_1 \lor \dots \lor m_{j-1} \lor \neg\ell \lor m_{j+1} \lor \dots \lor m_n}
+{\ell_1 \lor \dots \lor \ell_{i-1} \lor \ell_{i+1} \lor \dots \lor \ell_k \lor
+ m_1 \lor \dots \lor m_{j-1} \lor m_{j+1} \lor \dots \lor m_n}
+$$
+La clausola ottenuta si chiama **risolvente**. Nella notazione a insiemi:
+da $C_1 \ni \ell$ e $C_2 \ni \neg\ell$ si ricava
+$(C_1 \setminus \{\ell\}) \cup (C_2 \setminus \{\neg\ell\})$; i letterali
+ripetuti compaiono una volta sola (*fattorizzazione*).
+:::
+
+Casi particolari utili da riconoscere:
+
+- da $\{P\}$ e $\{\neg P, Q\}$ (cioè $P \rightarrow Q$) si ricava $\{Q\}$:
+  è il **modus ponens**;
+- da $\{\neg P, Q\}$ e $\{\neg Q, R\}$ si ricava $\{\neg P, R\}$: la
+  transitività dell'implicazione;
+- da $\{P\}$ e $\{\neg P\}$ si ricava la clausola vuota $\square$: la
+  contraddizione.
+
+::: {.callout-warning}
+## Un solo letterale alla volta
+Da $\{P, Q\}$ e $\{\neg P, \neg Q\}$ **non** si ricava $\square$
+eliminando insieme le due coppie: le due clausole sono soddisfatte
+entrambe da $P$ vero e $Q$ falso, e una regola corretta non può derivare
+una contraddizione da clausole soddisfacibili. Risolvendo su $P$ si
+ottiene $\{Q, \neg Q\}$, una tautologia, che non serve a nulla.
+:::
+
+### Correttezza della regola
+
+::: {.definizione}
+**Proposizione.** Il risolvente è conseguenza logica delle due clausole
+da cui è ottenuto.
+:::
+
+*Dimostrazione.* Sia $m$ un modello di $C_1 = A \lor \ell$ e di
+$C_2 = B \lor \neg\ell$, dove $A$ e $B$ sono le disgiunzioni degli altri
+letterali. Se $\ell$ è vero in $m$, allora $\neg\ell$ è falso e, perché
+$C_2$ sia vera, deve essere vera $B$. Se $\ell$ è falso, perché $C_1$ sia
+vera deve essere vera $A$. In entrambi i casi $A \lor B$, il risolvente, è
+vero in $m$. $\square$
+
+Da qui segue che ogni clausola derivata con una sequenza di passi di
+risoluzione è conseguenza logica dell'insieme di partenza: la risoluzione
+è un algoritmo di inferenza **corretto**.
+
+## Refutazione per risoluzione
+
+Per decidere se $KB \models \alpha$:
+
+1. trasformare in CNF $KB \land \neg\alpha$, ottenendo un insieme di
+   clausole $S$;
+2. applicare ripetutamente la risoluzione a coppie di clausole di $S$,
+   aggiungendo a $S$ i risolventi nuovi;
+3. se si ottiene $\square$, allora $S$ è insoddisfacibile e quindi
+   $KB \models \alpha$;
+4. se non si possono più ottenere clausole nuove (l'insieme è *saturo*)
+   senza aver ottenuto $\square$, allora $KB \not\models \alpha$.
+
+L'algoritmo termina sempre: con $n$ simboli le clausole possibili (senza
+ripetizioni) sono al più $3^n$, perché ogni simbolo può comparire
+positivo, negativo o non comparire.
+
+::: {.definizione}
+**Teorema (completezza per refutazione).** Se un insieme finito di
+clausole $S$ è insoddisfacibile, allora dalla sua chiusura per
+risoluzione $RC(S)$ (l'insieme di tutte le clausole derivabili) fa parte
+la clausola vuota.
+:::
+
+*Idea della dimostrazione.* Si mostra il contrapposto: se
+$\square \notin RC(S)$ allora $S$ ha un modello. Si ordinano i simboli
+$P_1, \dots, P_k$ e li si assegna uno alla volta con questa regola: $P_i$
+diventa **falso** se in $RC(S)$ c'è una clausola che contiene $\neg P_i$ e
+i cui altri letterali sono tutti falsi con i valori già scelti per
+$P_1,\dots,P_{i-1}$; altrimenti $P_i$ diventa **vero**. Supponiamo che,
+appena scelto $P_i$, una clausola $C$ di $RC(S)$ diventi falsa, e sia $i$
+il primo passo in cui succede. $C$ deve contenere $P_i$ o $\neg P_i$, con
+tutti gli altri letterali falsi; per come è stata fatta la scelta, ciò è
+possibile solo se in $RC(S)$ ci sono *entrambe* le clausole, una con
+$P_i$ e una con $\neg P_i$, ciascuna con gli altri letterali falsi. Ma
+allora il loro risolvente, che sta in $RC(S)$, ha solo letterali su
+$P_1,\dots,P_{i-1}$, tutti falsi: sarebbe già falso a un passo
+precedente (e per $i=1$ sarebbe proprio $\square$), contro la scelta di
+$i$. Dunque nessuna clausola di $RC(S)$, e in particolare di $S$, è falsa
+nell'assegnamento costruito. $\square$
+
+Si noti la forma dell'enunciato: la risoluzione **non** è completa nel
+senso di generare ogni conseguenza logica. Per esempio da $\{P\}$ non si
+deriva mai $\{P, Q\}$, che pure ne è conseguenza. È però completa *per
+refutazione*: per sapere se $\alpha$ segue basta negarla e cercare
+$\square$.
+
+### Un programma per la refutazione
+
+Il programma seguente trasforma in clausole la KB e la negazione di
+$\alpha$, satura l'insieme e, quando trova la clausola vuota, stampa solo
+i passi che servono a ottenerla.
+
+```{python}
+#| output: asis
+mostra("cap02/risoluzione.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** $KB = \{(P \land Q) \rightarrow R,\ S \rightarrow P,\
+S,\ Q\}$; vogliamo sapere se $KB \models R$.
+
+```{python}
+#| output: asis
+esegui("cap02", 'python3 risoluzione.py "(P & Q) -> R" "S -> P" "S" "Q" "?R"')
+```
+
+All'esame la derivazione si scrive in modo analogo, indicando per ogni
+passo le due clausole usate e il letterale su cui si risolve: per esempio
+al passo 2 si risolve su $Q$ tra $\{Q\}$ e $\{\neg P, \neg Q, R\}$.
+Quando la conseguenza non vale, il programma lo segnala dopo aver saturato
+l'insieme:
+
+```{python}
+#| output: asis
+esegui("cap02", 'python3 risoluzione.py "P | Q" "P -> R" "?R"')
+```
+:::
+
+## Risoluzione e programmazione logica
+
+Una clausola con **al più un letterale positivo** si chiama **clausola di
+Horn**. Le clausole di Horn si dividono in:
+
+| Tipo | Forma a clausola | Lettura come implicazione | Nome nei programmi logici |
+|---|---|---|---|
+| esattamente un positivo, almeno un negativo | $\{\neg B_1, \dots, \neg B_n, A\}$ | $B_1 \land \dots \land B_n \rightarrow A$ | regola |
+| esattamente un positivo, nessun negativo | $\{A\}$ | $A$ | fatto |
+| nessun positivo | $\{\neg B_1, \dots, \neg B_n\}$ | $B_1 \land \dots \land B_n \rightarrow \bot$ | goal (query negata) |
+
+: Le clausole di Horn. {#tbl-horn}
+
+Regole e fatti si chiamano **clausole definite**. Un programma logico è un
+insieme di clausole definite; una query $B_1 \land \dots \land B_n$ viene
+negata e diventa un goal, cioè una clausola tutta negativa. Un **passo di
+esecuzione** di un programma logico è un passo di risoluzione con due
+vincoli precisi:
+
+- una delle due clausole è il **goal corrente** (tutta negativa);
+- l'altra è una **clausola del programma** (definita), e si risolve un
+  letterale del goal con la *testa* (il letterale positivo) della
+  clausola.
+
+Il risolvente è di nuovo un goal: i letterali rimasti del goal più il
+corpo della clausola. Questa forma ristretta, la **risoluzione SLD**, è il
+tema del @sec-sld; nella versione proposizionale coincide con il backward
+chaining del @sec-chaining.
+
+::: {.esempio-svolto}
+**Esempio svolto: è un passo di programma logico?** Consideriamo le coppie
+di clausole
+
+(a) $\{\neg P, \neg Q\}$ e $\{P, \neg R\}$;
+(b) $\{P, \neg Q\}$ e $\{\neg P, S\}$;
+(c) $\{P, Q\}$ e $\{\neg P\}$.
+
+(a) Si può risolvere su $P$, ottenendo $\{\neg Q, \neg R\}$. La prima è un
+goal (nessun letterale positivo), la seconda una regola $R \rightarrow P$:
+è un **passo di programma logico**, e produce il nuovo goal "dimostra $Q$ e
+$R$".
+
+(b) Si può risolvere su $P$ ottenendo $\{\neg Q, S\}$, ma nessuna delle
+due clausole è un goal (entrambe hanno un letterale positivo): è un
+passo di risoluzione corretto ma **non** di un programma logico, che
+lavora solo all'indietro a partire da un goal.
+
+(c) Si risolve su $P$ e si ottiene $\{Q\}$. Il goal è $\{\neg P\}$, ma
+$\{P, Q\}$ ha due letterali positivi: non è una clausola di Horn e quindi
+non può stare in un programma logico. **Non** è un passo di programma
+logico.
+:::
+
+## Punti chiave
+
+- $KB \models \alpha$ se e solo se $KB \land \neg\alpha$ è insoddisfacibile
+  (refutazione); $\alpha \models \beta$ se e solo se
+  $\alpha \rightarrow \beta$ è valida (deduzione).
+- SAT è NP-completo; la conseguenza logica è co-NP-completa.
+- Ogni formula si porta in CNF: eliminare $\leftrightarrow$ e
+  $\rightarrow$, spingere le negazioni, distribuire $\lor$ su $\land$.
+- La regola di risoluzione elimina **una** coppia di letterali
+  complementari; il risolvente è conseguenza delle premesse (correttezza).
+- La risoluzione è **completa per refutazione**: un insieme
+  insoddisfacibile produce sempre $\square$. Non genera però tutte le
+  conseguenze.
+- Un passo di programma logico è un passo di risoluzione tra un goal (tutto
+  negativo) e una clausola definita, sulla testa di quest'ultima.
+
+## Da collegare
+
+- Il backward chaining come risoluzione su clausole definite:
+  @sec-chaining.
+- DPLL, che decide la soddisfacibilità di un insieme di clausole senza
+  generare risolventi: @sec-dpll.
+- La risoluzione con variabili e l'unificazione: @sec-sld.
+- Esercizi d'esame della tipologia T1: appendice @sec-esercizi-esame.
+
+## Esercizi
+
+**Esercizio 2.1.** Portate in CNF le formule
+(a) $\neg(P \rightarrow (Q \land R))$;
+(b) $(P \lor Q) \rightarrow (R \land S)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+(a) $\neg(\neg P \lor (Q \land R)) \equiv P \land \neg(Q \land R) \equiv
+P \land (\neg Q \lor \neg R)$. Clausole: $\{P\}$, $\{\neg Q, \neg R\}$.
+
+(b) $\neg(P \lor Q) \lor (R \land S) \equiv (\neg P \land \neg Q) \lor (R
+\land S)$; distribuendo si ottengono quattro clausole:
+$\{\neg P, R\}$, $\{\neg P, S\}$, $\{\neg Q, R\}$, $\{\neg Q, S\}$.
+Si possono leggere come "$P$ implica $R$ e $S$; $Q$ implica $R$ e $S$".
+:::
+
+**Esercizio 2.2 (tipo esame).** Descrivete la regola di risoluzione e
+come la si usa per dimostrare che $\alpha$ è conseguenza logica di una
+KB. Applicate il metodo per decidere se $T$ è conseguenza di
+$$
+KB = \{\, S \rightarrow T,\ \ \neg S \rightarrow U,\ \ U \rightarrow T \,\}.
+$$
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+La regola e il metodo sono quelli descritti in questo capitolo: si nega
+$T$, si porta tutto in clausole e si cerca la clausola vuota; la
+correttezza della regola garantisce che, se la si trova, la KB più $\neg
+T$ è insoddisfacibile e quindi $KB \models T$; la completezza per
+refutazione garantisce che, se $KB \models T$, la si trova. Le clausole
+sono $\{\neg S, T\}$, $\{S, U\}$ (da $\neg S \rightarrow U$), $\{\neg U,
+T\}$ e $\{\neg T\}$.
+
+```{python}
+#| output: asis
+esegui("cap02", 'python3 risoluzione.py "S -> T" "~S -> U" "U -> T" "?T"')
+```
+
+Quindi $KB \models T$. È di nuovo un ragionamento per casi: $S$ o $\neg
+S$, e in entrambi i casi si arriva a $T$.
+:::
+
+**Esercizio 2.3.** Con la risoluzione, mostrate che
+$\{P \lor Q,\ \neg P \lor R\} \not\models R$ e trovate un modello della KB
+in cui $R$ è falso.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Le clausole sono $\{P, Q\}$, $\{\neg P, R\}$, $\{\neg R\}$. I risolventi
+possibili sono $\{Q, R\}$ (dalle prime due, su $P$), $\{\neg P\}$ (dalla
+seconda e dalla terza, su $R$) e poi $\{Q\}$ (da $\{P,Q\}$ e $\{\neg P\}$
+oppure da $\{Q,R\}$ e $\{\neg R\}$). Nessuna coppia produce altro:
+l'insieme è saturo e non contiene $\square$, quindi la conseguenza non
+vale. Le clausole sature suggeriscono il modello: $\neg R$, $\neg P$, $Q$,
+cioè $P = F$, $Q = V$, $R = F$, che soddisfa la KB e rende falso $R$.
+:::
+
+**Esercizio 2.4 (tipo esame).** Per ciascuna coppia di clausole, dite se
+si può applicare la risoluzione, che cosa si ottiene, e se si tratta di un
+passo nell'esecuzione di un programma logico:
+(a) $\{\neg A, \neg B, \neg C\}$ e $\{B, \neg D, \neg E\}$;
+(b) $\{\neg A, B\}$ e $\{\neg B, \neg C\}$;
+(c) $\{A, \neg B\}$ e $\{\neg A, B\}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+(a) Sì, su $B$: si ottiene $\{\neg A, \neg C, \neg D, \neg E\}$. La prima
+è un goal ("$A$, $B$ e $C$?"), la seconda la regola $D \land E \rightarrow
+B$: è un passo di programma logico, che sostituisce $B$ nel goal con il
+corpo della regola.
+
+(b) Sì, su $B$: si ottiene $\{\neg A, \neg C\}$. La seconda è un goal, la
+prima la regola $A \rightarrow B$, e si risolve la testa $B$ con il
+letterale $\neg B$ del goal: anche questo è un passo di programma logico.
+
+(c) Si può risolvere su $A$ o su $B$, ma in entrambi i casi si ottiene
+una tautologia ($\{B, \neg B\}$ o $\{A, \neg A\}$); non si può risolvere
+su entrambe le coppie per ottenere $\square$. Non è un passo di programma
+logico: nessuna delle due clausole è un goal.
+:::

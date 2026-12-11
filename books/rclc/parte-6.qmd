@@ -1,0 +1,21 @@
+# Ragionamento non monotono {.unnumbered}
+
+Le regole del senso comune valgono «di solito»: gli uccelli volano, gli
+studenti non hanno un reddito alto, i treni partono in orario. Ammettono
+eccezioni, e una conclusione tratta in mancanza di informazioni contrarie
+deve poter essere ritirata quando quelle informazioni arrivano. La logica
+classica non lo permette: è **monotona**, aggiungere premesse non toglie
+mai conclusioni.
+
+Questa parte presenta tre risposte al problema: le reti di ereditarietà
+con eccezioni, dove le conclusioni sono cammini in un grafo; la logica dei
+default, che aggiunge regole d'inferenza con una condizione di
+consistenza ed è strettamente legata ai modelli stabili; le logiche
+descrittive con tipicità, che estendono le DL della Parte V con un
+operatore per le istanze «normali» di un concetto.
+
+| Capitolo | Che cosa serve per l'esame |
+|---|---|
+| @sec-ereditarieta | cammini, conflitti, prelazione, estensioni credule e conclusioni scettiche (T9) |
+| @sec-default | teorie di default, estensioni, default normali e semi-normali (T9) |
+| @sec-tipicita | operatore di tipicità, KB pesate, postulati KLM |

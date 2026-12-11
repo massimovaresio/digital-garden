@@ -1,0 +1,8 @@
+# La stessa ontologia nel formato di alc.py, per il controllo con HermiT.
+Polmonite sub Infezione and some colpisce.Polmone
+Polmone sub Organo
+some colpisce.Organo sub Malattia
+Infezione and some colpisce.Polmone sub MalattiaRespiratoria
+some haDiagnosi.MalattiaRespiratoria sub PazientePneumologia
+Polmonite(d1)
+haDiagnosi(paola, d1)

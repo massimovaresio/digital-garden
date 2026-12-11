@@ -1,0 +1,200 @@
+# Strumenti: clingo, clingcon, SWI-Prolog e i programmi del libro {#sec-strumenti}
+
+```{python}
+#| include: false
+import ast
+import os
+from rclc_helpers import esegui, clingo, CODICE
+```
+
+::: {.in-breve}
+**In breve.** Tutti gli output del libro sono prodotti da programmi
+eseguiti davvero. Questa appendice spiega come installare gli strumenti e
+come lanciarli da riga di comando. Spiega poi come leggere l'output di
+clingo e di clingcon e che cosa cambia tra ECLiPSe e SWI-Prolog. Chiude
+l'elenco dei programmi scaricabili, capitolo per capitolo.
+:::
+
+## Installazione
+
+| Strumento | A che cosa serve | Come installarlo |
+|---|---|---|
+| Python 3 | gli script `.py` del libro | già presente su Linux e macOS; su Windows da python.org |
+| clingo | ASP (parte IV, default, EL, planning) | `pip install clingo` |
+| clingcon | Constraint ASP (@sec-grounding) | `pip install clingcon` |
+| SWI-Prolog | Prolog e CLP con `clpr` e `clpfd` | pacchetto `swi-prolog` della distribuzione, o l'installatore di swi-prolog.org |
+| owlready2 + Java | il reasoner HermiT per ALC e OWL | `pip install owlready2`, più un JDK recente (Java 11 o successivo) |
+
+: Strumenti e installazione. {#tbl-strumenti}
+
+Le versioni usate per costruire il libro sono clingo 5.8, clingcon 5.2,
+SWI-Prolog 9.2, owlready2 0.51 e Java 21. Gli script Python usano solo la
+libreria standard, tranne `verifica_owl.py` ed `espressive.py`, che
+richiedono owlready2.
+
+Se `pip install clingo` installa il modulo ma non il comando `clingo`, lo
+si può lanciare come `python3 -m clingo`. Lo stesso vale per clingcon.
+
+## Riga di comando
+
+### clingo e clingcon
+
+```text
+clingo programma.lp            il primo modello stabile
+clingo programma.lp 0          tutti i modelli stabili
+clingo a.lp b.lp 0             più file insieme (come un unico programma)
+clingo programma.lp 0 -q       solo il riepilogo, senza i modelli
+clingo programma.lp -c n=5     dà il valore 5 alla costante n (#const n = …)
+clingo programma.lp --text     mostra il programma dopo il grounding
+gringo programma.lp --text     lo stesso, con il solo grounder
+clingcon programma.lp 0        come clingo, con i vincoli &sum, &dom, …
+```
+
+Esempio di output:
+
+```{python}
+#| output: asis
+clingo("appA", "es_a12.lp 0")
+```
+
+Come si legge:
+
+- `Answer: k` introduce il $k$-esimo modello stabile, e la riga successiva
+  ne elenca gli atomi, filtrati da `#show`.
+- `SATISFIABLE` vuol dire che c'è almeno un modello, `UNSATISFIABLE` che
+  non ce n'è nessuno.
+- `Models : 3` è il numero di modelli trovati. La forma `1+` indica che la
+  ricerca si è fermata al primo modello (manca lo `0` sulla riga di
+  comando), e potrebbero esisterne altri.
+- Con `#minimize` o `#maximize` compaiono `Optimization: c`, il costo di
+  ciascun modello (via via migliore), e `OPTIMUM FOUND` quando l'ottimo è
+  dimostrato.
+- Con clingcon, dopo gli atomi compare la riga `Assignment:` con i valori
+  delle variabili intere, per esempio `inizio(pittura)=7`.
+
+Le righe `info: atom does not occur in any rule head` segnalano un atomo
+usato nei corpi ma mai definito. Spesso è un errore di battitura. Se
+l'atomo è voluto, si dichiara con `#defined p/1.`
+
+### SWI-Prolog
+
+```text
+swipl file.pl                              apre l'interprete con il file caricato
+swipl -q -g 'goal' -t halt file.pl         esegue goal e termina (uso negli script)
+?- [file].                                 carica (o ricarica) file.pl dall'interprete
+?- trace, goal.                            esegue goal passo per passo
+```
+
+Le opzioni vanno scritte **prima** dei file. Nell'interprete:
+
+- `;` chiede la risposta successiva, Invio si ferma;
+- `false.` vuol dire che la query fallisce;
+- `true.` che ha successo senza legami.
+
+I vincoli residui di `clpr` compaiono tra graffe, come `{X >= 10.0}`.
+Quelli di `clpfd` compaiono come domini, per esempio `X in 1..3`.
+
+Gli alberi SLD e CLP del libro sono prodotti da due meta-interpreti,
+`albero_sld.pl` (@sec-sld) e `albero_clp.pl` (@sec-clp-semantica). Si
+usano caricando prima il meta-interprete e poi il programma:
+
+```{python}
+#| output: asis
+esegui("cap06", """swipl -q -g 'albero("ultimo([a, b], U)")' -t halt albero_sld.pl ../appA/ultimo.pl""")
+```
+
+### Gli script Python
+
+Lanciato senza argomenti, ogni script stampa le istruzioni d'uso oppure,
+se non ne ha bisogno, esegue un piccolo esempio dimostrativo. I file
+di dati (`.txt`) usano formati semplici, descritti nei capitoli e
+nell'intestazione di ogni script. Alcuni esempi:
+
+```text
+python3 risoluzione.py "P | Q" "Q -> R" "?P"           refutazione (@sec-risoluzione)
+python3 dpll.py "A | B" "~A | C"                         DPLL con traccia (@sec-dpll)
+python3 alc.py interpretazione.txt "some r.C"            estensioni ALC (@sec-alc)
+python3 verifica_owl.py kb.txt --conseguenza "C(a)"      HermiT (@sec-alc)
+python3 rete.py rete.txt individuo                       ereditarietà (@sec-ereditarieta)
+python3 default.py teoria.txt                            default (@sec-default)
+python3 satplan.py dominio.txt                           SATPlan (@sec-planning)
+python3 kripke.py modello.txt "[]p -> p"                 logica modale (@sec-modali)
+python3 ltl.py --traccia "p ; q" --ciclo 1 "G F q"       LTL (@sec-ltl)
+```
+
+## Da ECLiPSe a SWI-Prolog
+
+Nel corso alcuni esempi di programmazione con vincoli sono presentati in
+ECLiPSe; questo libro li riscrive per SWI-Prolog. Le differenze
+principali:
+
+| | ECLiPSe | SWI-Prolog |
+|---|---|---|
+| vincoli sui reali | `:- lib(clpr).` (o `lib(eplex)`) | `:- use_module(library(clpr)).` |
+| vincoli su domini finiti | `:- lib(ic).` o `lib(fd)` | `:- use_module(library(clpfd)).` |
+| dominio | `X :: 1..9`, `[X, Y] :: 1..9` | `X in 1..9`, `[X, Y] ins 1..9` |
+| vincoli | `#=`, `#\=`, `#<`, … | gli stessi |
+| ricerca | `labeling([X, Y])` | `label([X, Y])` o `labeling(Opzioni, [X, Y])` |
+| risposta con vincoli | `X = X`, `Yes`, `% Linear constraints: {X < 10.0}` | `{X < 10.0}` |
+| ottimizzazione | `minimize/2`, `bb_min/3` | `labeling([min(E)], Vs)` (`clpfd`); `minimize/1`, `inf/2`, `sup/2` (`clpr`) |
+
+: Corrispondenze tra ECLiPSe e SWI-Prolog. {#tbl-eclipse-swi}
+
+In ECLiPSe `X = X` indica che $X$ non ha ricevuto un valore. In
+SWI-Prolog la stessa situazione si riconosce perché la risposta mostra
+solo i vincoli residui (@tbl-ecl-swi). Il significato dei programmi non
+cambia: cambiano soltanto la sintassi delle librerie e il modo di
+stampare le risposte.
+
+## I programmi del libro
+
+Tutti i file stanno nella cartella `codice/`, divisa per capitolo. Ogni
+listato nel libro ha il suo link «scarica». La tabella elenca gli script
+Python, che sono gli strumenti riutilizzabili. Gli altri file (`.lp`,
+`.pl`, `.txt`) sono esempi ed esercizi del capitolo corrispondente.
+
+```{python}
+#| output: asis
+righe = ["| Capitolo | Script | Che cosa fa |", "|---|---|---|"]
+for cartella in sorted(os.listdir(CODICE)):
+    if not cartella.startswith("cap"):
+        continue
+    for nome in sorted(os.listdir(os.path.join(CODICE, cartella))):
+        if nome.endswith(".py"):
+            with open(os.path.join(CODICE, cartella, nome), encoding="utf-8") as f:
+                doc = ast.get_docstring(ast.parse(f.read())) or ""
+            riga = doc.splitlines()[0] if doc else ""
+            righe.append(f"| {int(cartella[3:])} | [`{nome}`](codice/{cartella}/{nome}){{download=\"{nome}\"}} | {riga} |")
+print("\n".join(righe))
+print("\n: Gli script Python del libro. {#tbl-script}\n")
+```
+
+```{python}
+#| output: asis
+righe = ["| Cartella | File di esempio e di esercizio |", "|---|---|"]
+for cartella in sorted(os.listdir(CODICE)):
+    percorso = os.path.join(CODICE, cartella)
+    if not os.path.isdir(percorso):
+        continue
+    file = [n for n in sorted(os.listdir(percorso))
+            if not n.endswith(".py") and not n.startswith(".")]
+    if file:
+        link = ", ".join(f"[`{n}`](codice/{cartella}/{n}){{download=\"{n}\"}}" for n in file)
+        righe.append(f"| `{cartella}` | {link} |")
+print("\n".join(righe))
+print("\n: Gli altri file, per cartella (`appA` contiene i dati dell'appendice A). {#tbl-file}\n")
+```
+
+## Punti chiave
+
+- clingo: `0` per avere tutti i modelli, `-q` per contarli, `--text` per
+  vedere il grounding.
+- SWI-Prolog: opzioni prima dei file. Le risposte con vincoli sono tra
+  graffe (`clpr`) o in forma di domini (`clpfd`).
+- La notazione ECLiPSe e quella di SWI-Prolog differiscono solo nella
+  sintassi delle librerie e nella stampa delle risposte.
+
+## Da collegare
+
+- Esercizi d'esame con i comandi già pronti: @sec-esercizi-esame.
+- Il linguaggio di clingo in dettaglio: @sec-clingo.

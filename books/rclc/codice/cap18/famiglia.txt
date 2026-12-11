@@ -1,0 +1,4 @@
+# Un'interpretazione finita: sei elementi, un concetto e un ruolo.
+dominio: a b c d e f
+concetto Medico: b e
+ruolo haFiglio: a,b a,c c,e d,f

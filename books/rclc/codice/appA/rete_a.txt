@@ -1,0 +1,12 @@
+# Esercizio A.17: veicoli.
+t1 -> tram
+tram -> mezzo_pubblico
+tram -> elettrico
+mezzo_pubblico -/-> elettrico
+mezzo_pubblico -> biglietto
+e1 -> ebike
+ebike -> bici
+ebike -> elettrico
+bici -/-> elettrico
+bici -/-> targa
+elettrico -> targa

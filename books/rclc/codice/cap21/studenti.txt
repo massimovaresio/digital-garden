@@ -1,0 +1,5 @@
+# Il rombo: Ada è studentessa e lavoratrice.
+ada -> studente
+ada -> lavoratore
+studente -/-> contribuente
+lavoratore -> contribuente

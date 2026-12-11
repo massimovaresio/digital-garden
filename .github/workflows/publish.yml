@@ -2,7 +2,7 @@ name: Render and Publish
 
 on:
   push:
-    branches: main # Verifica che il tuo ramo sia 'main' e attiva il server Github Actions
+    branches: main # Pubblica a ogni push sul ramo main
 
 # Concede i permessi necessari per leggere il codice e pubblicare su GitHub Pages
 permissions:
@@ -18,11 +18,21 @@ jobs:
         uses: actions/checkout@v4 # Scarica il codice dal ramo main
 
       - name: Set up Quarto
-        uses: quarto-dev/quarto-actions/setup@v2 # Installa l'ultima versione di Quarto sul server
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9 # la stessa versione usata in locale
 
-      - name: Render and Publish to GitHub Pages
+      # Sito e libri sono progetti Quarto separati: lo script li renderizza
+      # uno per volta e copia ogni libro in _site/books/<nome>/.
+      # I risultati dei programmi eseguiti nei libri sono in _freeze/
+      # (freeze: auto), quindi qui non servono clingo, SWI-Prolog o Java.
+      - name: Render site and books
+        run: bash scripts/render.sh
+
+      - name: Publish to GitHub Pages
         uses: quarto-dev/quarto-actions/publish@v2 # Esegue 'quarto publish gh-pages'
         with:
           target: gh-pages
+          render: false # già fatto dal passo precedente
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

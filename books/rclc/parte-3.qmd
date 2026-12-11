@@ -1,0 +1,18 @@
+# Programmazione logica a vincoli {.unnumbered}
+
+La terza parte sostituisce l'unificazione con un meccanismo più generale:
+un **risolutore di vincoli**. Un programma logico con vincoli (CLP) usa le
+stesse regole del Prolog, ma i suoi atomi possono essere vincoli
+aritmetici (o su domini finiti), che non si "eseguono" ma si accumulano e
+si fanno controllare dal risolutore.
+
+Il risultato è un linguaggio in cui l'aritmetica è **reversibile**, le
+risposte possono essere relazioni (come $X < 10$) e non solo valori, e i
+problemi di scelta si risolvono potando la ricerca appena i vincoli lo
+permettono.
+
+| Capitolo | Che cosa serve per l'esame |
+|---|---|
+| @sec-vincoli | vincolo primitivo, risolutore, completezza, proiezione |
+| @sec-clp-semantica | stati, figli di un nodo, risposte di `clpr` (T5) |
+| @sec-clp-modelli | modellare: vincola e genera, ricorsione, ottimizzazione, CLP(FD) |

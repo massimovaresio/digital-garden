@@ -1,0 +1,9 @@
+# Un modello con sei mondi.
+mondi: w0 w1 w2 w3 w4 w5
+vero w0: p
+vero w1: p q
+vero w2: p
+vero w3: q
+vero w4: p q
+vero w5: p
+R: w0,w1 w0,w2 w1,w3 w1,w4 w2,w5

@@ -1,0 +1,7 @@
+# Un'interpretazione preferenziale: a e b sono uccelli normali, c è un pinguino.
+dominio: a b c d
+concetto Uccello: a b c
+concetto Pinguino: c
+concetto Vola: a b
+concetto Ali: a b c
+rango: a=0 b=0 c=1 d=0

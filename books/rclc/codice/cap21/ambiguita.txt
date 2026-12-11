@@ -1,0 +1,7 @@
+# Propagare l'ambiguità? Il rombo di Ada prosegue.
+ada -> studente
+ada -> lavoratore
+studente -/-> contribuente
+lavoratore -> contribuente
+contribuente -/-> esente_bollo
+studente -> esente_bollo

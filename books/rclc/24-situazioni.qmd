@@ -1,0 +1,305 @@
+# Situation calculus {#sec-situazioni}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, prolog
+```
+
+::: {.in-breve}
+**In breve.** Il situation calculus descrive il cambiamento in logica del
+primo ordine: le **situazioni** sono termini ($s_0$, oppure
+$\mathit{result}(a, s)$, la situazione dopo l'azione $a$), i **fluenti**
+sono predicati il cui valore dipende dalla situazione, le **azioni** hanno
+precondizioni ed effetti. Dire che cosa cambia è facile; dire che tutto il
+resto non cambia è il **frame problem**, risolto dai **successor state
+axioms**, uno per fluente. Restano i problemi della **ramificazione**
+(effetti indiretti) e della **qualificazione** (precondizioni implicite).
+Con questi assiomi si risolvono la **proiezione** temporale e la
+**pianificazione**.
+:::
+
+## Situazioni, fluenti, azioni
+
+Un agente deve ragionare sugli effetti delle azioni, proprie o altrui. Il
+situation calculus fissa tre ingredienti:
+
+- **situazioni**: stati del mondo in un certo momento; $s_0$ è quella
+  iniziale e $\mathit{result}(a, s)$ è quella ottenuta eseguendo l'azione
+  $a$ in $s$. Il tempo non è esplicito e le azioni non hanno durata;
+- **fluenti**: proprietà che possono cambiare, scritte come predicati con
+  un argomento situazione, per esempio $\mathit{pieno}(s)$;
+- **azioni**: termini come $\mathit{riempi}$ o $\mathit{accendi}$, con un
+  predicato $\mathit{Poss}(a, s)$ che dice quando $a$ è eseguibile in $s$.
+
+Una sequenza di azioni $a_1, \ldots, a_k$ eseguita da $s_0$ porta alla
+situazione $\mathit{result}(a_k, \ldots \mathit{result}(a_1, s_0) \ldots)$:
+le situazioni sono **storie**, non solo stati. Due storie diverse possono
+dare gli stessi valori dei fluenti ed essere comunque situazioni diverse.
+
+### Un esempio: il bollitore
+
+Fluenti: $\mathit{pieno}$, $\mathit{acceso}$, $\mathit{bollente}$. Azioni:
+$\mathit{riempi}$, $\mathit{accendi}$, $\mathit{spegni}$, $\mathit{svuota}$.
+All'inizio il bollitore è vuoto, spento e freddo.
+
+**Assiomi di precondizione:**
+$$
+\begin{aligned}
+&\forall s.\ \neg\mathit{pieno}(s) \rightarrow \mathit{Poss}(\mathit{riempi}, s)\\
+&\forall s.\ \mathit{pieno}(s) \land \neg\mathit{acceso}(s) \rightarrow \mathit{Poss}(\mathit{accendi}, s)\\
+&\forall s.\ \mathit{acceso}(s) \rightarrow \mathit{Poss}(\mathit{spegni}, s)\\
+&\forall s.\ \mathit{pieno}(s) \land \neg\mathit{acceso}(s) \rightarrow \mathit{Poss}(\mathit{svuota}, s)
+\end{aligned}
+$$
+
+**Assiomi di effetto:**
+$$
+\begin{aligned}
+&\forall s.\ \mathit{Poss}(\mathit{riempi}, s) \rightarrow \mathit{pieno}(\mathit{result}(\mathit{riempi}, s))\\
+&\forall s.\ \mathit{Poss}(\mathit{accendi}, s) \rightarrow \mathit{acceso}(\mathit{result}(\mathit{accendi}, s)) \land \mathit{bollente}(\mathit{result}(\mathit{accendi}, s))\\
+&\forall s.\ \mathit{Poss}(\mathit{spegni}, s) \rightarrow \neg\mathit{acceso}(\mathit{result}(\mathit{spegni}, s))\\
+&\forall s.\ \mathit{Poss}(\mathit{svuota}, s) \rightarrow \neg\mathit{pieno}(\mathit{result}(\mathit{svuota}, s)) \land \neg\mathit{bollente}(\mathit{result}(\mathit{svuota}, s))
+\end{aligned}
+$$
+
+## Il frame problem
+
+Gli assiomi di effetto dicono che cosa cambia, ma non che cosa **resta
+uguale**. Dopo $\mathit{accendi}$ il bollitore è ancora pieno? Nessun
+assioma lo dice: esistono modelli in cui l'acqua sparisce accendendo. Il
+nome viene dal cinema: tra un fotogramma (*frame*) e il successivo quasi
+tutto resta com'è, e bisogna dirlo.
+
+La soluzione ingenua sono gli **assiomi di frame**, uno per ogni coppia
+(azione, fluente non toccato):
+$$
+\forall s.\ \mathit{Poss}(\mathit{accendi}, s) \land \mathit{pieno}(s) \rightarrow \mathit{pieno}(\mathit{result}(\mathit{accendi}, s)).
+$$
+Con $A$ azioni e $F$ fluenti servono $O(A \times F)$ assiomi, quasi tutti
+banali. Ma ogni azione tocca pochi fluenti (al più $E \ll F$): si vorrebbe
+una rappresentazione di dimensione $O(A \times E)$.
+
+### Successor state axioms
+
+::: {.definizione}
+**Successor state axiom.** Per ogni fluente $F$ un unico assioma
+$$
+\forall a, s.\ \mathit{Poss}(a, s) \rightarrow \bigl[\, F(\mathit{result}(a, s)) \leftrightarrow \gamma^+_F(a, s) \lor (F(s) \land \neg \gamma^-_F(a, s)) \,\bigr]
+$$
+dove $\gamma^+_F(a, s)$ elenca le azioni (con condizioni) che **rendono
+vero** $F$ e $\gamma^-_F(a, s)$ quelle che lo **rendono falso**.
+:::
+
+Si legge: $F$ vale dopo $a$ se e solo se $a$ lo rende vero, oppure valeva
+già e $a$ non lo rende falso. Il doppio verso dell'equivalenza esprime
+insieme gli effetti e la persistenza. Per il bollitore:
+$$
+\begin{aligned}
+\mathit{pieno}(\mathit{result}(a, s)) &\leftrightarrow a = \mathit{riempi} \lor (\mathit{pieno}(s) \land a \neq \mathit{svuota})\\
+\mathit{acceso}(\mathit{result}(a, s)) &\leftrightarrow a = \mathit{accendi} \lor (\mathit{acceso}(s) \land a \neq \mathit{spegni})\\
+\mathit{bollente}(\mathit{result}(a, s)) &\leftrightarrow a = \mathit{accendi} \lor (\mathit{bollente}(s) \land a \neq \mathit{svuota})
+\end{aligned}
+$$
+(tutti sotto l'ipotesi $\mathit{Poss}(a, s)$). Spegnere non raffredda
+subito l'acqua: $\mathit{bollente}$ persiste dopo $\mathit{spegni}$.
+Servono anche gli **assiomi dei nomi unici** per le azioni
+($\mathit{riempi} \neq \mathit{svuota}$, …), altrimenti $a \neq
+\mathit{svuota}$ non si potrebbe dimostrare.
+
+Gli assiomi in Prolog si scrivono quasi alla lettera. La negazione per
+fallimento fa da mondo chiuso sulla situazione iniziale (vale solo ciò
+che è elencato):
+
+```{python}
+#| output: asis
+mostra("cap24/situazioni.pl")
+```
+
+## Proiezione e pianificazione
+
+::: {.definizione}
+**Proiezione temporale.** Data la descrizione del dominio, lo stato
+iniziale e una sequenza $a_1, \ldots, a_k$, stabilire se il goal vale alla
+fine:
+$$
+\mathit{Holds}(\mathit{Goal}, \mathit{result}(a_k, \ldots \mathit{result}(a_1, s_0) \ldots)).
+$$
+**Pianificazione.** Trovare una sequenza che rende vero il goal:
+$$
+\exists a_1, \ldots, a_k.\ \mathit{Holds}(\mathit{Goal}, \mathit{result}(a_k, \ldots \mathit{result}(a_1, s_0) \ldots)).
+$$
+:::
+
+La pianificazione è una dimostrazione costruttiva: il piano si legge dal
+termine che rende vera la formula esistenziale, come le risposte calcolate
+nella risoluzione SLD (@sec-sld).
+
+```{python}
+#| output: asis
+prolog("cap24", "situazioni.pl", ["proiezione([riempi, accendi], bollente)", "proiezione([accendi], pieno)", "stato([riempi, accendi, spegni], L)", "result_seq([riempi, accendi], s0, S)", "piano([bollente, non(acceso)], P)"])
+```
+
+- $\mathit{accendi}$ da solo non è eseguibile in $s_0$ (il bollitore è
+  vuoto): la proiezione fallisce.
+- Dopo $\mathit{spegni}$ il bollitore è ancora pieno e bollente: è la
+  persistenza garantita dagli assiomi.
+- Il piano più corto per avere acqua bollente a bollitore spento è
+  $\mathit{riempi}, \mathit{accendi}, \mathit{spegni}$. Il predicato
+  `piano/2` prova le sequenze in ordine di lunghezza (approfondimento
+  iterativo): è corretto e trova il piano più corto, ma esplora un numero
+  di sequenze che cresce esponenzialmente.
+
+## Ramificazione e qualificazione
+
+### Effetti indiretti
+
+Le azioni hanno effetti diretti, e i fluenti possono dipendere l'uno
+dall'altro. Due valvole in serie: girare una valvola la apre o la chiude
+(effetto diretto); l'acqua scorre quando entrambe sono aperte (effetto
+**indiretto**). Il problema della **ramificazione** è rappresentare gli
+effetti indiretti senza elencarli in ogni azione.
+
+Se il fluente dipendente non ha una sua persistenza, basta un **vincolo
+di stato**:
+$$
+\forall s.\ \mathit{aperta}_1(s) \land \mathit{aperta}_2(s) \leftrightarrow \mathit{flusso}(s).
+$$
+Ma se il fluente causato **persiste** anche quando la causa sparisce, il
+vincolo non basta. Un allarme scatta quando parte il flusso e resta
+acceso finché non si ripristina: serve un successor state axiom anche per
+lui, scritto in termini delle cause.
+$$
+\begin{aligned}
+\mathit{allarme}(\mathit{result}(a, s)) \leftrightarrow\ & (a = \mathit{gira}_1 \land \neg\mathit{aperta}_1(s) \land \mathit{aperta}_2(s))\\
+\lor\ & (a = \mathit{gira}_2 \land \neg\mathit{aperta}_2(s) \land \mathit{aperta}_1(s))\\
+\lor\ & (\mathit{allarme}(s) \land a \neq \mathit{ripristina})
+\end{aligned}
+$$
+
+```{python}
+#| output: asis
+mostra("cap24/ramificazione.pl")
+prolog("cap24", "ramificazione.pl", ["stato([gira1], L)", "stato([gira1, gira2], L)", "stato([gira1, gira2, gira2, ripristina], L)"])
+```
+
+Chiudendo la seconda valvola il flusso si ferma (vincolo di stato) ma
+l'allarme resta (persistenza); solo `ripristina` lo spegne.
+
+### Altri problemi
+
+- **Qualificazione**: un'azione ha moltissime precondizioni implicite
+  (accendere il bollitore richiede che ci sia corrente, che la spina sia
+  inserita, che la resistenza funzioni…) che non si vogliono elencare. Si
+  assume per default che siano soddisfatte: è di nuovo ragionamento non
+  monotono (@sec-default).
+- **Azioni non deterministiche**: lanciare una moneta può dare testa o
+  croce; per quell'azione il fluente non ha un valore determinato e non va
+  trattato con la persistenza.
+
+## Punti chiave
+
+- Situazioni $s_0$ e $\mathit{result}(a, s)$; fluenti $F(s)$; azioni con
+  $\mathit{Poss}(a, s)$.
+- Assiomi di precondizione e di effetto.
+- Frame problem: dire che cosa non cambia; assiomi di frame $O(A \times
+  F)$.
+- Successor state axiom: $F(\mathit{result}(a,s)) \leftrightarrow
+  \gamma^+ \lor (F(s) \land \neg\gamma^-)$, uno per fluente; servono i
+  nomi unici delle azioni.
+- Ramificazione: vincoli di stato per i fluenti derivati, SSA per i
+  fluenti causati che persistono. Qualificazione: precondizioni
+  implicite.
+- Proiezione: verificare il goal dopo una sequenza; pianificazione:
+  trovarla.
+
+## Da collegare
+
+- Logica del primo ordine: @sec-fol.
+- Risposte come termini costruiti: @sec-sld, @sec-prolog.
+- Pianificazione classica e SATPlan: @sec-planning.
+- Default e qualificazione: @sec-default.
+
+## Esercizi
+
+**Esercizio 24.1.** Scrivete il successor state axiom di $\mathit{pieno}$
+e mostrate che da esso seguono sia l'assioma di effetto di
+$\mathit{riempi}$ sia l'assioma di frame «accendere non svuota».
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+$\mathit{Poss}(a, s) \rightarrow [\mathit{pieno}(\mathit{result}(a, s))
+\leftrightarrow a = \mathit{riempi} \lor (\mathit{pieno}(s) \land a \neq
+\mathit{svuota})]$.
+
+- Con $a = \mathit{riempi}$ il lato destro è vero: si ottiene l'assioma
+  di effetto.
+- Con $a = \mathit{accendi}$ e $\mathit{pieno}(s)$: per i nomi unici
+  $\mathit{accendi} \neq \mathit{svuota}$, quindi il secondo disgiunto è
+  vero e $\mathit{pieno}(\mathit{result}(\mathit{accendi}, s))$: è
+  l'assioma di frame.
+- Con $a = \mathit{svuota}$ entrambi i disgiunti sono falsi: si ottiene
+  $\neg\mathit{pieno}(\mathit{result}(\mathit{svuota}, s))$.
+:::
+
+**Esercizio 24.2.** Che cosa risponde la proiezione per la sequenza
+$\mathit{riempi}, \mathit{accendi}, \mathit{svuota}$? E per
+$\mathit{riempi}, \mathit{accendi}, \mathit{spegni}, \mathit{svuota},
+\mathit{riempi}$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+La prima sequenza non è eseguibile: $\mathit{svuota}$ richiede il
+bollitore spento. La seconda porta a un bollitore pieno di acqua fredda:
+$\mathit{svuota}$ ha tolto $\mathit{bollente}$ e $\mathit{riempi}$ non lo
+rimette.
+
+```{python}
+#| output: asis
+prolog("cap24", "situazioni.pl", ["stato([riempi, accendi, svuota], L)", "stato([riempi, accendi, spegni, svuota, riempi], L)"], mostra_comando=False)
+```
+:::
+
+**Esercizio 24.3.** Esiste un piano che porta a un bollitore pieno,
+acceso e **non** bollente? Perché?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+No. Il bollitore diventa acceso solo con $\mathit{accendi}$, che rende
+anche bollente; dopo, $\mathit{bollente}$ può diventare falso solo con
+$\mathit{svuota}$, che richiede il bollitore spento. Quindi in ogni
+situazione raggiungibile $\mathit{acceso}(s) \rightarrow
+\mathit{bollente}(s)$. La ricerca (fino a 6 azioni) lo conferma:
+
+```{python}
+#| output: asis
+prolog("cap24", "situazioni.pl", ["piano([pieno, acceso, non(bollente)], P)"], mostra_comando=False)
+```
+
+Il limite sulla lunghezza è necessario: senza, la ricerca di un piano
+inesistente non terminerebbe. La dimostrazione dell'invariante, invece,
+vale per piani di qualsiasi lunghezza (per induzione sulle azioni).
+:::
+
+**Esercizio 24.4.** Nell'esempio delle valvole, che cosa vale dopo
+$\mathit{gira}_1, \mathit{ripristina}, \mathit{gira}_1$? Perché il fluente
+$\mathit{allarme}$ non si può definire con un vincolo di stato come
+$\mathit{flusso}$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+prolog("cap24", "ramificazione.pl", ["stato([gira1, ripristina, gira1], L)"], mostra_comando=False)
+```
+
+Resta aperta solo la seconda valvola; non c'è flusso e l'allarme è spento.
+Un vincolo di stato lega il valore di un fluente ai valori degli altri
+**nella stessa situazione**. L'allarme invece dipende dalla storia: dopo
+$\mathit{gira}_1, \mathit{gira}_2$ le valvole non danno flusso, ma
+l'allarme è acceso perché il flusso c'è stato. Serve una persistenza
+propria, cioè un successor state axiom.
+:::

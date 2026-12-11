@@ -1,0 +1,4 @@
+# Una relazione non transitiva: u vede v, v vede z, u non vede z.
+mondi: u v z
+vero v: p
+R: u,v v,z

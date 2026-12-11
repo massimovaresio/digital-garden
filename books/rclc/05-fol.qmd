@@ -1,0 +1,280 @@
+# Logica del primo ordine: l'essenziale {#sec-fol}
+
+::: {.in-breve}
+**In breve.** La logica proposizionale non sa parlare di *oggetti* e delle
+loro *relazioni*: per dire "ogni genitore di un genitore è un nonno" serve
+la logica del primo ordine (FOL), con termini, predicati, variabili e
+quantificatori. Una formula è vera o falsa in un'interpretazione che fissa
+un dominio e il significato dei simboli. Per la programmazione logica
+basta un frammento: le **clausole** con variabili implicitamente
+quantificate universalmente, e le interpretazioni di **Herbrand**, in cui
+gli oggetti sono i termini stessi.
+:::
+
+## Sintassi
+
+Un linguaggio del primo ordine è dato da tre insiemi di simboli, ciascuno
+con la sua **arità** (numero di argomenti):
+
+- **costanti** (arità 0), per esempio `anna`, `0`;
+- **simboli di funzione**, per esempio `padre_di/1`, `s/1`, `+/2`;
+- **simboli di predicato**, per esempio `genitore/2`, `pari/1`;
+
+più un insieme infinito di **variabili** $X, Y, Z, \dots$
+
+::: {.definizione}
+**Definizione (termini e atomi).**
+
+- Ogni costante e ogni variabile è un **termine**; se $f$ ha arità $n$ e
+  $t_1, \dots, t_n$ sono termini, $f(t_1, \dots, t_n)$ è un termine.
+- Se $p$ è un predicato di arità $n$ e $t_1, \dots, t_n$ sono termini,
+  $p(t_1, \dots, t_n)$ è una **formula atomica** (atomo).
+- Le **formule** si costruiscono dagli atomi con i connettivi
+  ($\neg, \land, \lor, \rightarrow, \leftrightarrow$) e i quantificatori:
+  se $\varphi$ è una formula e $X$ una variabile, $\forall X\,\varphi$ e
+  $\exists X\,\varphi$ sono formule.
+:::
+
+Un termine o un atomo senza variabili si dice **ground** (chiuso). Una
+variabile è **libera** in una formula se non è nel campo d'azione di un
+quantificatore che la lega; una formula senza variabili libere è un
+**enunciato**.
+
+I termini denotano oggetti (`padre_di(anna)` è "il padre di Anna"), gli
+atomi affermano fatti (`genitore(bruno, anna)`). Non si confondano i
+simboli di funzione con i predicati: `padre_di(anna)` *non* è vero o
+falso, è un oggetto.
+
+## Semantica
+
+::: {.definizione}
+**Definizione (interpretazione).** Un'interpretazione $I$ è formata da un
+**dominio** non vuoto $D$ e da una funzione che associa
+
+- a ogni costante $c$ un elemento $c^I \in D$;
+- a ogni simbolo di funzione $f$ di arità $n$ una funzione
+  $f^I : D^n \to D$;
+- a ogni predicato $p$ di arità $n$ una relazione $p^I \subseteq D^n$.
+:::
+
+Il valore di un termine si calcola dalle sue parti, dopo aver fissato
+un'**assegnazione** $\sigma$ dei valori alle variabili. Un atomo
+$p(t_1,\dots,t_n)$ è vero se la tupla dei valori dei $t_i$ sta in $p^I$;
+i connettivi si comportano come nella logica proposizionale; infine
+
+- $\forall X\,\varphi$ è vera se $\varphi$ è vera per **ogni** valore di
+  $X$ in $D$;
+- $\exists X\,\varphi$ è vera se $\varphi$ è vera per **almeno un**
+  valore di $X$ in $D$.
+
+Un'interpretazione che rende vere tutte le formule di un insieme $\Gamma$
+è un **modello** di $\Gamma$; la conseguenza logica $\Gamma \models
+\varphi$ si definisce esattamente come nel @sec-logica-kr: $\varphi$ è
+vera in tutti i modelli di $\Gamma$. La differenza importante è che ora i
+modelli sono infiniti e di infinite forme: non si può più enumerarli.
+Infatti la conseguenza logica nella FOL è soltanto **semidecidibile**:
+esistono procedure (come la risoluzione) che, se $\Gamma \models
+\varphi$, lo scoprono in tempo finito, ma che possono non terminare
+quando la conseguenza non vale.
+
+::: {.esempio-svolto}
+**Esempio svolto: formalizzare frasi.** Con i predicati
+`studente/1`, `corso/1`, `segue/2`, `docente/1`, `insegna/2`:
+
+| Frase | Formula |
+|---|---|
+| ogni studente segue almeno un corso | $\forall X\,(studente(X) \rightarrow \exists C\,(corso(C) \land segue(X, C)))$ |
+| c'è un corso che tutti gli studenti seguono | $\exists C\,(corso(C) \land \forall X\,(studente(X) \rightarrow segue(X, C)))$ |
+| nessun docente segue un corso che insegna | $\neg \exists D\,\exists C\,(docente(D) \land insegna(D, C) \land segue(D, C))$ |
+| chi insegna un corso è un docente | $\forall D\,\forall C\,(insegna(D, C) \rightarrow docente(D))$ |
+
+Si noti la forma tipica: con $\forall$ si usa $\rightarrow$ ("per ogni
+$X$, *se* è uno studente *allora*…"), con $\exists$ si usa $\land$ ("esiste
+un $C$ che è un corso *e*…"). Le prime due frasi differiscono solo per
+l'ordine dei quantificatori, ma la seconda è molto più forte.
+:::
+
+## Clausole con variabili
+
+Una **clausola** del primo ordine è una disgiunzione di letterali (atomi o
+atomi negati) in cui tutte le variabili sono intese **quantificate
+universalmente** davanti alla clausola. Per esempio la regola
+$$
+nonno(X, Z) \leftarrow genitore(X, Y) \land genitore(Y, Z)
+$$
+sta per
+$$
+\forall X\,\forall Y\,\forall Z\,\big(genitore(X, Y) \land genitore(Y, Z) \rightarrow nonno(X, Z)\big)
+$$
+che equivale a
+$\forall X\,\forall Z\,\big(\exists Y\,(genitore(X, Y) \land genitore(Y, Z)) \rightarrow nonno(X, Z)\big)$:
+una variabile che compare solo nel corpo si può leggere come esistenziale
+dentro il corpo.
+
+Ogni formula si può trasformare in un insieme di clausole che è
+soddisfacibile se e solo se lo è la formula di partenza. Oltre ai passi
+della CNF proposizionale (@sec-risoluzione) servono:
+
+1. **rinominare** le variabili in modo che ogni quantificatore usi una
+   variabile diversa;
+2. **portare fuori** i quantificatori (forma prenessa);
+3. **skolemizzare**: eliminare ogni $\exists Y$ sostituendo $Y$ con un
+   termine nuovo $f(X_1,\dots,X_k)$, dove $X_1,\dots,X_k$ sono le
+   variabili universali che precedono $\exists Y$ (una nuova costante se
+   non ce ne sono);
+4. eliminare i $\forall$ (le variabili restano implicitamente universali).
+
+Per esempio $\forall X\,(studente(X) \rightarrow \exists C\,segue(X, C))$
+diventa la clausola $\neg studente(X) \lor segue(X, c(X))$, dove $c$ è un
+nuovo simbolo di funzione: "il corso seguito da $X$". La formula ottenuta
+non è equivalente a quella di partenza (contiene un simbolo nuovo), ma è
+soddisfacibile se e solo se lo è; e questo basta per la refutazione.
+
+### Clausole di Horn e programmi logici
+
+Come nel caso proposizionale (@tbl-horn), le clausole con al più un
+letterale positivo sono **clausole di Horn**; quelle con esattamente uno
+sono **clausole definite** e si scrivono nella sintassi del Prolog:
+
+```prolog
+nonno(X, Z) :- genitore(X, Y), genitore(Y, Z).   % regola
+genitore(bruno, dario).                          % fatto
+?- nonno(bruno, N).                              % query (goal)
+```
+
+Il goal `?- nonno(bruno, N).` rappresenta la clausola
+$\neg nonno(bruno, N)$, cioè $\forall N\,\neg nonno(bruno, N)$: dimostrare
+che è in contraddizione con il programma significa dimostrare
+$\exists N\,nonno(bruno, N)$, e la risoluzione restituisce anche *quale*
+$N$ va bene. È questa la base del @sec-sld.
+
+## Interpretazioni di Herbrand
+
+Per i programmi logici c'è un modo canonico di scegliere il dominio: usare
+i termini stessi.
+
+::: {.definizione}
+**Definizione.** Dato un programma $P$:
+
+- l'**universo di Herbrand** $U_P$ è l'insieme di tutti i termini ground
+  costruibili con le costanti e i simboli di funzione di $P$ (se $P$ non ha
+  costanti se ne aggiunge una);
+- la **base di Herbrand** $B_P$ è l'insieme di tutti gli atomi ground
+  costruibili con i predicati di $P$ e i termini di $U_P$;
+- un'**interpretazione di Herbrand** ha dominio $U_P$, interpreta ogni
+  termine come se stesso, e si identifica con il sottoinsieme di $B_P$
+  degli atomi veri.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto.** Il programma
+```prolog
+nat(0).
+nat(s(X)) :- nat(X).
+```
+ha $U_P = \{0, s(0), s(s(0)), \dots\}$ (infinito, per via di $s$) e
+$B_P = \{nat(0), nat(s(0)), \dots\}$. Le interpretazioni di Herbrand sono i
+sottoinsiemi di $B_P$; quelle che sono modelli devono contenere $nat(0)$ e,
+con ogni $nat(t)$, anche $nat(s(t))$: l'unico modello minimo è l'intera
+base $B_P$. Se aggiungiamo la costante `a` e il fatto `colore(a)`, il
+modello minimo contiene $colore(a)$ ma non $nat(a)$.
+:::
+
+Il risultato che rende utili queste interpretazioni è il seguente.
+
+::: {.definizione}
+**Teorema.** Un insieme di clausole è insoddisfacibile se e solo se non ha
+modelli di Herbrand. Per un programma definito $P$, l'intersezione di tutti
+i modelli di Herbrand è ancora un modello, il **modello minimo** $M_P$, e
+per ogni atomo ground $A$:
+$$
+P \models A \iff A \in M_P.
+$$
+:::
+
+Il modello minimo si ottiene come nel forward chaining (@sec-chaining):
+partendo dai fatti e applicando le regole, istanziate in tutti i modi
+possibili, fino al punto fisso. È la stessa costruzione che, con la
+negazione, darà i modelli stabili dell'ASP (@sec-modelli-stabili).
+
+Una conseguenza importante: in un programma definito **la base di Herbrand
+intera è sempre un modello** (rende vere tutte le teste). Quindi un
+programma definito non ha mai come conseguenza un letterale negativo:
+$P \not\models \neg A$ per ogni atomo $A$. Lo useremo nel @sec-sld per
+rispondere alle domande "che cosa si può concludere dalle risposte?".
+
+## Punti chiave
+
+- Termini (oggetti) e atomi (fatti) sono cose diverse; le funzioni
+  costruiscono termini, i predicati formano atomi.
+- Con $\forall$ si usa $\rightarrow$, con $\exists$ si usa $\land$;
+  l'ordine dei quantificatori conta.
+- Le variabili di una clausola sono universali; una variabile solo nel
+  corpo si legge come esistenziale nel corpo.
+- Skolemizzazione: $\exists$ diventa una funzione delle variabili
+  universali precedenti; preserva la soddisfacibilità.
+- Interpretazioni di Herbrand: dominio = termini ground; un programma
+  definito ha un **modello minimo** $M_P$ e $P \models A$ sse $A \in M_P$.
+- Un programma definito non implica mai un letterale negativo.
+
+## Da collegare
+
+- Clausole di Horn proposizionali e risoluzione: @sec-risoluzione.
+- Modello minimo e forward chaining: @sec-chaining.
+- Risoluzione con variabili: @sec-sld.
+- Traduzione delle logiche descrittive nella FOL: @sec-alc.
+
+## Esercizi
+
+**Esercizio 5.1.** Formalizzate: (a) "ogni corso ha un docente che lo
+insegna"; (b) "c'è un docente che insegna tutti i corsi"; (c) "ogni
+studente che segue un corso del primo anno ha un tutor".
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+(a) $\forall C\,(corso(C) \rightarrow \exists D\,(docente(D) \land insegna(D, C)))$.
+
+(b) $\exists D\,(docente(D) \land \forall C\,(corso(C) \rightarrow insegna(D, C)))$.
+
+(c) $\forall S\,\big(studente(S) \land \exists C\,(corso(C) \land
+anno(C, 1) \land segue(S, C)) \rightarrow \exists T\,tutor(T, S)\big)$,
+equivalente a
+$\forall S\,\forall C\,\big(studente(S) \land corso(C) \land anno(C,1) \land
+segue(S, C) \rightarrow \exists T\,tutor(T, S)\big)$.
+:::
+
+**Esercizio 5.2.** Trasformate in clausole la formula (a) dell'esercizio
+precedente.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Eliminando l'implicazione: $\forall C\,(\neg corso(C) \lor \exists D\,
+(docente(D) \land insegna(D, C)))$. Skolemizzando $D$, che dipende da
+$C$, con una funzione nuova $d$: $\forall C\,(\neg corso(C) \lor
+(docente(d(C)) \land insegna(d(C), C)))$. Distribuendo si ottengono due
+clausole:
+$$
+\{\neg corso(C),\ docente(d(C))\} \qquad \{\neg corso(C),\ insegna(d(C), C)\}.
+$$
+Sono entrambe clausole definite: in Prolog si scriverebbero
+`docente(d(C)) :- corso(C).` e `insegna(d(C), C) :- corso(C).`
+:::
+
+**Esercizio 5.3.** Per il programma
+```prolog
+p(a).
+q(f(X)) :- p(X).
+```
+scrivete l'universo e la base di Herbrand e il modello minimo.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+$U_P = \{a, f(a), f(f(a)), \dots\}$. $B_P$ contiene $p(t)$ e $q(t)$ per
+ogni $t \in U_P$. Il modello minimo è $M_P = \{p(a), q(f(a))\}$: il fatto
+dà $p(a)$, la regola con $X = a$ dà $q(f(a))$, e nient'altro si può
+derivare. Quindi per esempio $P \models q(f(a))$, $P \not\models q(a)$, e
+(come per ogni programma definito) $P \not\models \neg q(a)$.
+:::
