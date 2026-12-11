@@ -38,3 +38,6 @@ Thumbs.db
 !.vscode/settings.json
 /.quarto/
 **/*.quarto_ipynb
+
+# Libri Quarto: output generato (il sito lo copia in _site/books/)
+books/*/_book/

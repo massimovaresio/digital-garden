@@ -1,0 +1,65 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - codice/**
+
+lang: it
+
+book:
+  title: "Rappresentazione della conoscenza e logica computazionale"
+  subtitle: "Libro di studio per l'esame"
+  author: "Massimo Varesio"
+  date: last-modified
+  date-format: "D MMMM YYYY"
+  search: true
+  repo-actions: none
+  navbar:
+    background: primary
+    left:
+      - text: "← Digital garden"
+        href: ../../index.html
+      - text: "Informatica e IA"
+        href: ../../public/pkb/informatica-ia/index.html
+  page-footer:
+    left: "© 2026 Massimo Varesio"
+    center: |
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">
+        <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;">
+      </a>
+    right: "Rilasciato sotto licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it)"
+    border: true
+  chapters:
+    - index.qmd
+    - part: parte-1.qmd
+      chapters:
+        - 01-logica-kr.qmd
+        - 02-risoluzione.qmd
+        - 03-chaining.qmd
+        - 04-dpll-walksat.qmd
+
+crossref:
+  chapters: true
+
+execute:
+  freeze: auto
+  echo: false
+  warning: false
+
+format:
+  html:
+    theme:
+      light: [flatly, rclc.scss]
+      dark: [darkly, rclc.scss]
+    toc: true
+    toc-title: "In questo capitolo"
+    toc-depth: 3
+    number-sections: true
+    number-depth: 3
+    code-copy: true
+    code-overflow: wrap
+    lightbox: true
+    html-math-method: katex
+    callout-appearance: default
+    reference-location: margin
+    fig-align: center

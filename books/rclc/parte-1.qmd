@@ -1,0 +1,18 @@
+# Logica proposizionale e ragionamento automatico {.unnumbered}
+
+La prima parte costruisce il vocabolario che serve per tutto il resto del
+libro: che cosa vuol dire che una formula *segue* da una base di
+conoscenza, come si verifica meccanicamente e quanto costa farlo.
+
+Si parte dalla semantica (modelli e conseguenza logica), si passa alla
+regola di risoluzione, che è la base della programmazione logica, poi ai
+due algoritmi di inferenza per le clausole definite (forward e backward
+chaining) e infine ai due algoritmi per la soddisfacibilità che
+compaiono in ogni prova d'esame: DPLL, completo, e WalkSAT, che non lo è.
+
+| Capitolo | Che cosa serve per l'esame |
+|---|---|
+| @sec-logica-kr | definizioni di modello, conseguenza, correttezza e completezza |
+| @sec-risoluzione | regola di risoluzione, refutazione, completezza (tipologia T1) |
+| @sec-chaining | forward chaining e la sua completezza (T2) |
+| @sec-dpll | DPLL passo per passo, WalkSAT e (in)completezza (T2) |

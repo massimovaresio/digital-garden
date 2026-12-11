@@ -1,0 +1,26 @@
+/*-- scss:defaults --*/
+$font-size-root: 17px;
+
+/*-- scss:rules --*/
+// Definizioni, teoremi ed esempi: un filo di colore a sinistra.
+.definizione, .esempio-svolto {
+  border-left: 4px solid $primary;
+  padding: 0.4rem 1rem;
+  margin: 1rem 0;
+  background: rgba($primary, 0.05);
+}
+.esempio-svolto { border-left-color: $info; background: rgba($info, 0.05); }
+
+// "In breve" in apertura di capitolo.
+.in-breve {
+  font-size: 1.02rem;
+  border: 1px solid rgba($primary, 0.35);
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+// Uscite dei programmi: un po' più compatte.
+div.sourceCode pre code { font-size: 0.88em; }
+
+table { font-size: 0.95em; }
