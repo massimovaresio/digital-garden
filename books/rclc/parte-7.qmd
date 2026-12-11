@@ -1,0 +1,22 @@
+# Azioni, tempo e verifica {.unnumbered}
+
+Un agente che agisce deve prevedere gli effetti delle proprie azioni e
+trovare sequenze di azioni che raggiungono un obiettivo. Un sistema che
+evolve nel tempo deve rispettare proprietà come «non succede mai che…» o
+«prima o poi…». Questa parte tratta entrambe le cose con strumenti logici.
+
+Si parte dal situation calculus, che rappresenta azioni e cambiamento in
+logica del primo ordine e mette a fuoco il problema del frame. Il planning
+classico riprende le stesse idee con un linguaggio più semplice, e
+SATPlan riduce la ricerca di un piano a un problema di soddisfacibilità
+proposizionale, chiudendo il cerchio con la Parte I. Le logiche modali
+generalizzano la semantica a più mondi collegati; la logica temporale
+lineare ne è un caso particolare che si usa per specificare e verificare
+sistemi con il model checking.
+
+| Capitolo | Che cosa serve per l'esame |
+|---|---|
+| @sec-situazioni | fluenti, azioni, assiomi di effetto e di stato successore, frame problem |
+| @sec-planning | rappresentazione di un problema di planning, codifica di SATPlan (T12) |
+| @sec-modali | modelli di Kripke, assiomi e proprietà delle relazioni |
+| @sec-ltl | sintassi e semantica di LTL, esempi, model checking (T10) |

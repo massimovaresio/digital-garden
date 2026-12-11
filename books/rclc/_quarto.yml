@@ -66,6 +66,10 @@ book:
         - 21-ereditarieta.qmd
         - 22-default.qmd
         - 23-tipicita.qmd
+    - part: parte-7.qmd
+      chapters:
+        - 24-situazioni.qmd
+        - 25-planning.qmd
 
 crossref:
   chapters: true
