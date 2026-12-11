@@ -3,6 +3,15 @@
   "image": "mcr.microsoft.com/devcontainers/universal:2",
   "onCreateCommand": "curl -sLO https://quarto.org/download/latest/quarto-linux-amd64.deb && sudo dpkg -i quarto-linux-amd64.deb && rm quarto-linux-amd64.deb",
   "customizations": {
+    "codespaces": {
+      "repositories": {
+        "massimovaresio/materiali-rclc": {
+          "permissions": {
+            "contents": "write"
+          }
+        }
+      }
+    },
     "vscode": {
       "extensions": [
         "anthropic.claude-code",
@@ -15,7 +24,7 @@
     }
   },
   "postCreateCommand": {
-  "python": "pip install jupyter matplotlib plotly pandas",
-  "claude": "curl -fsSL https://claude.ai/install.sh | bash"
-}
+    "python": "pip install jupyter matplotlib plotly pandas clingo",
+    "claude": "curl -fsSL https://claude.ai/install.sh | bash"
+  }
 }
