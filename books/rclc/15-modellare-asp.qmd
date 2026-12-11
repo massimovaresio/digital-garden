@@ -68,8 +68,9 @@ efficiente.
 
 ## Assegnare un tutor
 
-Problema: a ogni studente va assegnato come tutor un docente che insegna
-un corso del primo anno in una sede **diversa** da quella dello studente.
+Problema: ogni studente riceve come tutor un docente di un corso del
+primo anno, scelto tra quelli che lavorano in una sede **diversa** dalla
+sua.
 
 ```{python}
 #| output: asis

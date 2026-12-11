@@ -189,7 +189,7 @@ grande.
 ## Parte IV. Answer set programming
 
 **B.14.** Definite il ridotto $P^X$ e il modello stabile. Perché un
-modello stabile è sempre minimale? (@sec-modelli-stabili)
+modello stabile di un programma normale è minimale? (@sec-modelli-stabili)
 
 ::: {.callout-tip collapse="true"}
 ## Risposta
@@ -198,10 +198,12 @@ $P^X$ si ottiene da $P$ in due passi:
 1. si tolgono le regole con `not a` nel corpo e $a \in X$;
 2. dalle altre si tolgono i letterali `not`.
 
-$X$ è **stabile** se coincide con il modello minimo di $P^X$. È minimale
-perché ogni atomo di $X$ dev'essere derivato nel ridotto: un modello di
-$P$ strettamente più piccolo sarebbe anche un modello di $P^X$, e
-contraddirebbe la minimalità del modello minimo.
+$X$ è **stabile** se coincide con il modello minimo di $P^X$. Per un
+programma normale (senza regole di scelta) è un modello minimale di $P$,
+perché un modello $Y \subsetneq X$ di $P$ sarebbe anche un modello di
+$P^X$: gli atomi negati nelle regole rimaste sono fuori da $X$, quindi
+anche fuori da $Y$. Questo contraddice il fatto che $X$ è il **minimo**
+modello di $P^X$.
 :::
 
 **B.15.** Che cosa sono le parti *generate*, *define* e *test* di un

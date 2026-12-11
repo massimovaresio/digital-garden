@@ -68,7 +68,7 @@ Datalog
 Default
 : Regola $\alpha : \beta / \gamma$: se vale $\alpha$ e $\beta$ è coerente
   con le credenze, si conclude $\gamma$. È **normale** se $\beta =
-  \gamma$ e **semi-normale** se $\beta$ implica $\gamma$. (@sec-default)
+  \gamma$ e **semi-normale** se $\beta = \gamma \land \eta$. (@sec-default)
 
 DPLL
 : Procedura completa per la soddisfacibilità: ricerca con backtracking,
@@ -219,3 +219,8 @@ Unificatore più generale
 
 WalkSAT
 : Ricerca locale randomizzata per SAT. Non è completa. (@sec-dpll)
+
+## Da collegare
+
+- Le domande di ripasso, che usano questi termini: @sec-ripasso.
+- Gli strumenti con cui sono eseguiti gli esempi: @sec-strumenti.

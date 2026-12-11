@@ -29,8 +29,8 @@ parte generale e di riusarla.
 
 - Un **vincolo definito dall'utente** è un atomo $p(t_1, \dots, t_n)$
   dove $p$ è un predicato del programma e i $t_i$ sono espressioni.
-- Un **letterale** è un vincolo primitivo o un vincolo definito
-  dall'utente; un **goal** è una sequenza di letterali $L_1, \dots, L_m$
+- I **letterali** sono di due tipi: vincoli primitivi e vincoli definiti
+  dall'utente. Un **goal** è una sequenza di letterali $L_1, \dots, L_m$
   (il goal vuoto si scrive $\square$).
 - Una **regola** ha la forma $A \texttt{ :- } B$ con $A$ vincolo definito
   dall'utente e $B$ un goal; un **programma** è una sequenza di regole.
@@ -310,8 +310,9 @@ regola ridenominata.
 :::
 
 **Esercizio 10.2 (tipo esame).** Il goal di un nodo è
-`{X + Y < 20}, q(Y)` e in un nodo antenato è già stato selezionato
-`{X = 10}`. Quanti figli ha il nodo? Che cosa contengono?
+`{X + Y < 20}, q(Y)`, e lungo il cammino dalla radice è già stato
+raccolto il vincolo `{X = 10}`. Quanti nodi figli si generano, e con quale
+contenuto?
 
 ::: {.callout-tip collapse="true"}
 ## Soluzione

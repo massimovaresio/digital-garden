@@ -154,13 +154,15 @@ puro o clausola unitaria.
 esegui("cap04", 'python3 dpll.py "A | B" "~A | C" "~B | C" "~C | D" "~D | ~A"')
 ```
 
-Con $A = V$ le clausole $A \lor B$ e $\neg D \lor \neg A$ cambiano. La prima
-è soddisfatta. La seconda si riduce a $\neg D$, ma per ora nessuna
-clausola è unitaria. $B$ compare solo come $\neg B$ nelle clausole non
-ancora soddisfatte, quindi è **puro** e si pone $B = F$.
+Con $A = V$ la clausola $A \lor B$ è soddisfatta. Restano $\neg A \lor C$
+(ridotta a $C$), $\neg B \lor C$, $\neg C \lor D$ e $\neg D \lor \neg A$
+(ridotta a $\neg D$). La versione di DPLL del libro cerca **prima** i
+simboli puri e poi le clausole unitarie (@sec-dpll). $B$ compare solo come
+$\neg B$ nelle clausole non ancora soddisfatte, quindi è **puro** e si pone
+$B = F$.
 
-Diventano unitarie $\neg A \lor C$ e $\neg D \lor \neg A$, da cui $C = V$
-e $D = F$, e a quel punto $\neg C \lor D$ è falsa. Si torna indietro e si
+Poi le clausole unitarie danno $C = V$ e $D = F$, e a quel punto
+$\neg C \lor D$ è falsa. Si torna indietro e si
 prova $A = F$: qui bastano i simboli puri, e il modello trovato è $A = F$,
 $B = C = D = V$.
 
@@ -377,9 +379,10 @@ La regola di scelta impone esattamente uno tra $a$ e $b$.
 - Con $b$: vale $d$, quindi $c$ è bloccato e $e$ non può essere scelto.
   Si ottiene il modello $\{b, d\}$.
 
-Per verificare $\{a, c, e\}$ con il ridotto: tolto `not d` (perché $d$ è
-falso), il programma ridotto ha come modello minimo proprio $\{a, c, e\}$,
-data la scelta di $a$ ed $e$.
+Verifica di $\{a, c, e\}$: ogni atomo ha una ragione. $a$ ed $e$ vengono
+dalle regole di scelta (quella di $e$ è applicabile perché vale $c$); $c$
+viene da `c :- a, not d`, applicabile perché $d$ non è derivabile quando
+$b$ è falso.
 :::
 
 **Esercizio A.13.** Trovate i modelli stabili del programma
@@ -397,8 +400,10 @@ mostra("appA/es_a13.lp")
 clingo("appA", "es_a13.lp 0")
 ```
 
-Senza il vincolo ci sono due candidati: $\{p, r\}$ e $\{q, s\}$, come nel
-ciclo pari di @sec-modelli-stabili. Il vincolo `:- r, not s.` elimina i
+Senza il vincolo ci sono due candidati, $\{p, r\}$ e $\{q, s\}$: le
+prime due regole sono il ciclo di due negazioni di @sec-modelli-stabili,
+con i due modelli $\{p\}$ e $\{q\}$, e le altre due regole aggiungono
+$r$ o $s$. Il vincolo `:- r, not s.` elimina i
 candidati in cui $r$ è vero e $s$ no, cioè $\{p, r\}$. Resta un solo
 modello stabile: $\{q, s\}$. Un vincolo non aggiunge mai modelli, li
 filtra soltanto.
@@ -622,8 +627,9 @@ esegui("cap22", "python3 default.py ../appA/default_a.txt")
 ```
 
 (a) $\delta_3 = \mathit{medico} : \mathit{vicino} \land \mathit{reperibile}
-/ \mathit{vicino}$ è semi-normale: la giustificazione implica il
-conseguente senza coincidere con esso.
+/ \mathit{vicino}$ è semi-normale: la giustificazione è il conseguente
+in congiunzione con un'altra condizione ($\beta = \gamma \land \eta$, con
+$\eta = \mathit{reperibile}$).
 
 (b) Ci sono tre rami.
 
@@ -710,7 +716,7 @@ clingo("cap20", "el.lp ../appA/el_a.lp mostra.lp")
    $\mathit{Coda}(e1)$.
 3. **subEx**: $\mathit{Codato}(fido)$.
 4. **subConj**: $\mathit{Quadrupede}(fido)$.
-5. **subEx** sul tripla $\mathit{viveCon}(ugo, fido)$:
+5. **subEx** sulla tripla $\mathit{viveCon}(ugo, fido)$:
    $\mathit{Padrone}(ugo)$.
 
 (c) Si applica il calcolo a un individuo fittizio che appartiene solo a
@@ -836,8 +842,9 @@ DPLL è completo? Perché?
 esegui("cap04", 'python3 dpll.py "P | Q" "~P | Q" "~Q | R" "~R | ~P"')
 ```
 
-Il ramo $P = V$ fallisce attraverso le clausole unitarie ($Q$, poi $R$, poi
-$\neg R$). Il ramo $P = F$ trova un modello con i simboli puri.
+Il ramo $P = V$ fallisce attraverso le clausole unitarie: $\neg P \lor
+Q$ dà $Q = V$, $\neg R \lor \neg P$ dà $R = F$, e allora $\neg Q \lor R$
+è falsa. Il ramo $P = F$ trova un modello con i simboli puri.
 
 DPLL è completo perché esplora in modo sistematico tutti i valori di ogni
 simbolo, e le sue euristiche non scartano mai un modello. Un simbolo puro

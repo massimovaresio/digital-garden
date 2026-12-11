@@ -157,9 +157,12 @@ In $u$ vale $\Box p$ (l'unico successore $v$ ha $p$) ma non $\Box\Box p$
 
 : Sistemi modali normali. {#tbl-sistemi-modali}
 
-La validità in questi sistemi è decidibile: PSPACE-completa in generale,
-NP-completa per S5 (in S5, sostanzialmente, ogni mondo vede tutti i mondi
-della propria classe, e la struttura si appiattisce).
+La validità in questi sistemi è decidibile. Per K, T e S4 è
+PSPACE-completa. Per S5 con un solo agente (e anche per KD45) la
+soddisfacibilità è NP-completa, quindi la validità è coNP-completa, come
+nella logica proposizionale. In S5, sostanzialmente, ogni mondo vede tutti
+i mondi della propria classe, e la struttura si appiattisce. Con due o più
+agenti anche S5 torna PSPACE-completa.
 
 ## Logica epistemica
 
@@ -243,7 +246,8 @@ l'argomento si ripete un livello più in alto.
 - K e necessitazione valgono sempre (logiche normali).
 - T riflessiva, D seriale, 4 transitiva, 5 euclidea; T = KT, S4 = KT4,
   S5 = KT45, S5 debole = KD45.
-- Validità PSPACE-completa (NP-completa per S5).
+- Validità PSPACE-completa per K, T, S4; coNP-completa per S5 con un
+  solo agente (la soddisfacibilità è NP-completa).
 - Epistemica: $K_a\varphi$, S5 per la conoscenza, KD45 per la credenza;
   onniscienza logica.
 - Dinamica $[p]\varphi$, deontica $O$ e $P$ (KD), temporale.

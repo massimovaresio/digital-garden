@@ -351,9 +351,9 @@ esegui("cap04", 'python3 dpll.py "A | B" "~A | B" "~B | C" "~C | ~A" "D | ~B"')
 Modello: $A = F$, $B = V$, $C = V$, $D = V$.
 :::
 
-**Esercizio 4.3 (tipo esame).** L'algoritmo WalkSAT garantisce di trovare
-un modello di una formula proposizionale, se ne esiste uno? E DPLL?
-Perché?
+**Esercizio 4.3 (tipo esame).** Se una formula proposizionale è
+soddisfacibile, WalkSAT ne trova sicuramente un modello? E DPLL? Motivate
+la risposta.
 
 ::: {.callout-tip collapse="true"}
 ## Soluzione

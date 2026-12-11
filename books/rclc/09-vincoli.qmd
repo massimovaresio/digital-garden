@@ -290,8 +290,8 @@ prolog("cap10", "clpr_base.pl", ["{X + Y =< 10, X >= 2, Y >= 1}, sup(X + 2*Y, M)
 
 ## Esercizi
 
-**Esercizio 9.1 (tipo esame).** Che cosa si intende per vincolo primitivo?
-Che cosa restituisce un risolutore e che cosa significa che è completo?
+**Esercizio 9.1 (tipo esame).** Definite il vincolo primitivo. Che cosa
+restituisce un risolutore di vincoli, e quando si dice completo?
 
 ::: {.callout-tip collapse="true"}
 ## Soluzione
