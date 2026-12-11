@@ -143,7 +143,7 @@ def opposto(l):
 
 
 def risolventi(c1, c2):
-    for l in c1:
+    for l in sorted(c1):
         if opposto(l) in c2:
             r = (c1 - {l}) | (c2 - {opposto(l)})
             if not tautologia(r):
@@ -154,14 +154,19 @@ def scrivi(c):
     return "{" + ", ".join(sorted(c, key=lambda l: (l.lstrip("~"), l))) + "}" if c else "[]  (clausola vuota)"
 
 
+def chiave(c):
+    """Ordine fisso delle clausole (più corte prima), così la prova è riproducibile."""
+    return (len(c), scrivi(c))
+
+
 def refuta(insieme):
     """Saturazione a livelli; restituisce i genitori di ogni clausola derivata."""
-    genitori = {c: None for c in insieme}
+    genitori = {c: None for c in sorted(insieme, key=chiave)}
     nuove = set(insieme)
     while True:
         prodotte = set()
         vecchie = list(genitori)
-        for c1 in nuove:
+        for c1 in sorted(nuove, key=chiave):
             for c2 in vecchie:
                 for r in risolventi(c1, c2):
                     if r not in genitori and r not in prodotte:

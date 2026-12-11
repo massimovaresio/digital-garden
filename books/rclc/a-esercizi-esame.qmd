@@ -819,8 +819,9 @@ esegui("cap02", 'python3 risoluzione.py "A | B" "A -> C" "B -> C" "?C"')
 ```
 
 È il ragionamento **per casi**: se vale $A$ o vale $B$, e ciascuno dei due
-porta a $C$, allora vale $C$. La risoluzione lo realizza rimuovendo $A$ e
-poi $B$ dalla disgiunzione.
+porta a $C$, allora vale $C$. Nella prova i passi 1–2 escludono il caso
+$B$ (che porterebbe a $C$) e lasciano $A$; i passi 3–4 mostrano che anche
+$A$ porta a $C$, e si arriva alla contraddizione.
 :::
 
 **2. (T2)** Applicate DPLL a $\{P \lor Q,\; \neg P \lor Q,\; \neg Q \lor

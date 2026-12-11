@@ -23,9 +23,10 @@ Il ragionamento non monotono si può studiare anche dal lato della
 relazione di conseguenza: invece di regole d'inferenza speciali, si
 chiede quali proprietà debba avere un condizionale
 $$
-A \mathrel{|\!\sim} B \qquad \text{«normalmente, se } A \text{ allora } B\text{»}
+A \mathrel{|\!\sim} B
 $$
-con $A$ e $B$ formule classiche. L'approccio KLM (dalle iniziali degli
+che si legge «normalmente, se $A$ allora $B$», con $A$ e $B$ formule
+classiche. L'approccio KLM (dalle iniziali degli
 autori che lo hanno proposto) fissa un insieme di postulati e una
 semantica che li soddisfa esattamente.
 

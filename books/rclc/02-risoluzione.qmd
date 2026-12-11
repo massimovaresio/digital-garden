@@ -221,7 +221,7 @@ esegui("cap02", 'python3 risoluzione.py "(P & Q) -> R" "S -> P" "S" "Q" "?R"')
 
 All'esame la derivazione si scrive in modo analogo, indicando per ogni
 passo le due clausole usate e il letterale su cui si risolve: per esempio
-al passo 2 si risolve su $R$ tra $\{\neg P, \neg Q, R\}$ e $\{\neg R\}$.
+al passo 2 si risolve su $Q$ tra $\{Q\}$ e $\{\neg P, \neg Q, R\}$.
 Quando la conseguenza non vale, il programma lo segnala dopo aver saturato
 l'insieme:
 

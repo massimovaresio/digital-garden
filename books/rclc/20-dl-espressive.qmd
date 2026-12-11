@@ -29,7 +29,7 @@ materializzazione**.
 | $\mathcal{S}$ | ALC con ruoli transitivi | $\mathrm{Trans}(\mathit{parteDi})$ | $r^{\mathcal{I}}$ transitiva |
 | $\mathcal{F}$ | ruoli funzionali | $\mathrm{Func}(\mathit{haSede})$ | ogni $x$ ha al più un successore |
 | $\mathcal{R}$ | inclusioni complesse di ruoli, ruoli riflessivi e disgiunti | $\mathit{haGenitore} \circ \mathit{haFratello} \sqsubseteq \mathit{haZio}$ | $r^{\mathcal{I}} \circ s^{\mathcal{I}} \subseteq t^{\mathcal{I}}$ |
-| $(\mathcal{D})$ | tipi di dati | $\exists \mathit{haEtà}.{\geq_{18}}$ | valori numerici, stringhe… |
+| $(\mathcal{D})$ | tipi di dati | $\exists \textit{haEtà}.{\geq_{18}}$ | valori numerici, stringhe… |
 
 : Estensioni di ALC. {#tbl-estensioni-dl}
 
