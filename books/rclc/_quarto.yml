@@ -53,6 +53,9 @@ book:
         - 12-problem-solving.qmd
         - 13-modelli-stabili.qmd
         - 14-clingo.qmd
+        - 15-modellare-asp.qmd
+        - 16-grounding.qmd
+        - 17-datalog.qmd
 
 crossref:
   chapters: true

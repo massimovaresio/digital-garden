@@ -1,0 +1,333 @@
+# Knowledge graph, Datalog e applicazioni {#sec-datalog}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, clingo
+```
+
+::: {.in-breve}
+**In breve.** Un **knowledge graph** (KG) è un grafo di entità e relazioni
+che contiene sia fatti sia conoscenza generale; per usarlo serve quindi
+inferenza. **Datalog** è il linguaggio di regole dei database deduttivi:
+fatti (EDB) e regole ricorsive (IDB) senza simboli di funzione, valutati
+dal basso verso l'alto fino al punto fisso. **Datalog±** aggiunge
+esistenziali nella testa, vincoli e uguaglianze, con restrizioni che
+mantengono il ragionamento decidibile. Il capitolo si chiude con una
+panoramica delle applicazioni di ASP e Datalog discusse nel corso.
+:::
+
+## Knowledge graph
+
+::: {.definizione}
+**Knowledge graph.** Un grafo etichettato in cui i nodi rappresentano
+entità del mondo reale (persone, luoghi, società, geni…) e gli archi le
+relazioni tra entità, di tipi anche molto diversi tra loro. Si distinguono
+KG **aperti**, pubblici e di dominio generale (come Wikidata o DBpedia), e
+KG **aziendali** (*enterprise*), costruiti da un'organizzazione sui propri
+dati.
+:::
+
+Un KG non è solo una base di dati in forma di grafo. Accanto ai fatti
+(*conoscenza estensionale*: «Roma è la capitale dell'Italia») contiene
+regole generali (*conoscenza intensionale*: «ogni capitale è una città»),
+e risposte come «Roma è una città» non sono scritte da nessuna parte ma
+vanno **dedotte**. Su un KG si fanno tre tipi di analisi: algoritmi sui
+grafi (centralità, comunità, cammini), apprendimento automatico (per
+esempio per prevedere archi mancanti) e **ragionamento logico**, che è ciò
+che interessa qui.
+
+### Triple, RDF, OWL e SPARQL
+
+Lo standard del Web semantico rappresenta un KG come un insieme di
+**triple** ⟨soggetto, predicato, oggetto⟩ (il modello **RDF**). Lo schema
+(classi, sottoclassi, domini delle relazioni) si descrive con RDFS o con
+**OWL**, che si basa sulle logiche descrittive (@sec-alc): un KG in OWL è
+una base di conoscenza DL. Le interrogazioni si scrivono in **SPARQL**, un
+linguaggio di query con pattern di triple.
+
+Su grandi quantità di dati si usano i **profili** di OWL di bassa
+complessità, in cui il ragionamento si riduce all'applicazione di regole.
+I sistemi che le applicano seguono una delle due strategie già viste per
+il chaining (@sec-chaining):
+
+- **materializzazione** (forward chaining): tutte le conseguenze vengono
+  calcolate e memorizzate in anticipo; le query sono veloci, ma serve
+  spazio e ogni aggiornamento dei dati richiede di ricalcolare;
+- **riscrittura** (backward chaining): le conseguenze si cercano al
+  momento della query; si risparmia spazio, ma ogni risposta costa di più.
+
+Il programma seguente scrive un piccolo KG come insieme di triple e
+aggiunge quattro regole che imitano il ragionamento di RDFS: transitività
+delle sottoclassi, ereditarietà dei tipi, tipi dedotti dal dominio e dal
+codominio delle relazioni.
+
+```{python}
+#| output: asis
+mostra("cap17/kg.lp")
+clingo("cap17", "kg.lp")
+```
+
+Parigi non è mai dichiarata città: lo diventa perché è capitale di qualcosa
+(dominio di `capitale_di`) e le capitali sono città. Il Po è un fiume
+perché attraversa qualcosa. È la materializzazione: il modello contiene
+tutte le triple deducibili.
+
+## Datalog
+
+::: {.definizione}
+**Programma Datalog.** Un insieme finito di clausole di Horn senza simboli
+di funzione,
+$$
+H \leftarrow B_1, \ldots, B_n,
+$$
+in cui ogni variabile della testa compare nel corpo (sicurezza). I
+predicati si dividono in **estensionali** (EDB), definiti solo da fatti
+memorizzati, e **intensionali** (IDB), definiti da regole, anche
+ricorsive.
+:::
+
+Senza simboli di funzione l'universo di Herbrand è l'insieme finito delle
+costanti, quindi il modello minimo è **finito** e si calcola sempre: è il
+minimo punto fisso dell'operatore $T_P$ (@sec-modelli-stabili), ottenuto
+applicando le regole a partire dai fatti finché non si aggiunge più nulla.
+La negazione nel corpo è esclusa oppure limitata (negazione
+**stratificata**: un predicato si può negare solo se è già calcolato del
+tutto), così il risultato resta unico. È esattamente il frammento di ASP
+con un solo modello stabile, ed è il modello di molti linguaggi di query
+ricorsive per basi di dati.
+
+```{python}
+#| output: asis
+mostra("cap17/raggiungibilita.lp")
+clingo("cap17", "raggiungibilita.lp")
+```
+
+### Valutazione bottom-up
+
+La valutazione **ingenua** applica a ogni round tutte le regole a tutti i
+fatti; ma un fatto nuovo, al round $i$, può nascere solo usando almeno un
+fatto trovato al round $i-1$. La valutazione **semi-ingenua** sfrutta
+questa osservazione e unisce solo i fatti nuovi (il *delta*) con il resto.
+
+```{python}
+#| output: asis
+mostra("cap17/bottom_up.py")
+esegui("cap17", "python3 bottom_up.py")
+```
+
+Stessi round e stesso risultato, ma meno di metà dei confronti. Le
+ottimizzazioni dei DBMS (indici, ordinamento dei join) si applicano
+direttamente, perché ogni round è una serie di join tra tabelle.
+
+## Datalog±
+
+Per rappresentare ontologie Datalog non basta: non può dire che
+**esiste** qualcosa di non nominato. Datalog± (dal 2010 circa) estende
+Datalog con:
+
+- **esistenziali nella testa** (regole dette *tuple-generating
+  dependencies*):
+  $$
+  \mathit{manager}(X) \rightarrow \exists Y\, \mathit{supervisiona}(X, Y) \land \mathit{dipendente}(Y),
+  $$
+  che corrisponde all'assioma DL $\mathit{Manager} \sqsubseteq
+  \exists \mathit{supervisiona}.\mathit{Dipendente}$;
+- **vincoli negativi**, con testa $\bot$:
+  $\mathit{manager}(X) \land \mathit{dipendente}(X) \rightarrow \bot$;
+- **dipendenze di uguaglianza** (*equality-generating dependencies*):
+  $\mathit{supervisiona}(X, Y) \land \mathit{supervisiona}(X', Y)
+  \rightarrow X = X'$, ogni dipendente ha un solo supervisore; servono a
+  riconoscere che due nomi indicano la stessa entità.
+
+Le regole esistenziali si applicano con la procedura di **chase**: quando
+il corpo è vero e la testa non è già soddisfatta, si introduce un nuovo
+individuo anonimo (un *null etichettato*). In ASP lo si può imitare con un
+termine che fa da nome per l'individuo ignoto:
+
+```{python}
+#| output: asis
+mostra("cap17/manager.lp")
+clingo("cap17", "manager.lp")
+```
+
+Per Bo la testa è già soddisfatta da Cy e non si inventa nessuno; per Ada
+compare il dipendente anonimo `supervisionato_da(ada)`.
+
+### Perché servono restrizioni
+
+Un esistenziale ricorsivo può generare infiniti individui nuovi: «ogni
+persona ha un genitore, che è una persona».
+
+```{python}
+#| output: asis
+mostra("cap17/genitori.lp")
+clingo("cap17", "genitori.lp", programma="timeout 3 clingo")
+```
+
+Il grounder produce `genitore_di(ada)`, `genitore_di(genitore_di(ada))` e
+così via senza fine, e va interrotto. In generale il ragionamento con
+esistenziali arbitrari è indecidibile; i sottolinguaggi di Datalog±
+impongono condizioni sintattiche (regole *guardate*, *lineari*, insiemi di
+regole *debolmente aciclici*…) che garantiscono la decidibilità e, spesso,
+una complessità polinomiale nella dimensione dei dati.
+
+### Aggregati ricorsivi: il controllo societario
+
+Nei KG aziendali una domanda tipica è chi controlla chi, anche
+indirettamente, attraverso catene di partecipazioni.
+
+::: {.definizione}
+**Controllo.** Ogni società controlla sé stessa; $X$ controlla $Z$ se le
+società controllate da $X$ possiedono, **sommando** le quote, più del 50%
+di $Z$:
+$$
+\mathit{controlla}(X, Z) \leftarrow \sum \{\, W : \mathit{controlla}(X, Y), \mathit{possiede}(Y, Z, W) \,\} > 50.
+$$
+:::
+
+La regola è ricorsiva **attraverso un aggregato**: per sapere se $X$
+controlla $Z$ bisogna sapere quali società $X$ controlla già. Poiché le
+quote sono positive, la somma cresce quando crescono i fatti
+`controlla`, e la valutazione bottom-up resta corretta.
+
+```{python}
+#| output: asis
+mostra("cap17/controllo.lp")
+clingo("cap17", "controllo.lp")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** Come si arriva a `controlla(alfa, delta)`?
+
+1. Alfa possiede il 60% di beta: controlla beta.
+2. Alfa (30%) e beta (25%) possiedono insieme il 55% di gamma: alfa
+   controlla gamma, anche se nessuna delle due ne ha la maggioranza da
+   sola.
+3. Gamma possiede il 51% di delta: gamma controlla delta, e quindi la
+   controlla anche alfa, che controlla gamma.
+4. Per zeta: alfa 10% + beta 30% + gamma 15% = 55%: alfa controlla zeta.
+
+Epsilon possiede quote importanti (49% di delta, 45% di zeta) ma non
+controlla nessuno: le quote non bastano senza la maggioranza. Si noti che
+nell'aggregato il termine `W, Y` mantiene distinte due quote uguali di
+società diverse (@sec-clingo).
+:::
+
+## Applicazioni
+
+Il corso presenta una serie di articoli su sistemi reali basati su ASP,
+CASP e Datalog±. Non servono nel dettaglio per l'esame, ma mostrano che i
+modelli di questa parte del libro si usano davvero. Per ognuno: il
+problema, la tecnica, l'idea da ricordare.
+
+| # | Problema | Tecnica | Idea da ricordare |
+|---|---|---|---|
+| 1 | Domande complesse su basi di dati biomediche (farmaci, geni, interazioni) | ASP | Le query diventano regole che integrano fonti diverse; ASP trova anche la **spiegazione più breve** di ogni risposta |
+| 2 | Problemi sul virus SARS-CoV-2: effetti delle varianti, mutazioni tipiche | Datalog± (Vadalog) | Domande di biologia scritte come regole ricorsive su un KG di mutazioni ed effetti |
+| 3 | Bioinformatica: aplotipi, filogenesi, struttura di RNA e proteine | ASP | Panoramica: molti problemi classici del settore sono di ricerca combinatoria e si modellano con generate & test |
+| 4 | Programmare la sala operatoria con posti letto in terapia intensiva e reparto | ASP con ottimizzazione | Priorità come livelli di `#minimize`; **rischedulazione** quando il piano non si può completare |
+| 5 | Turni del personale infermieristico in un ospedale | ASP | Vincoli rigidi e preferenze morbide; aggiustamenti interattivi; il modello evolve con chi lo usa |
+| 6 | Tentativi di scalata a società strategiche di un paese | KG + Datalog± | Controllo societario con aggregati ricorsivi su una rete reale di milioni di società |
+| 7 | Formare le squadre di lavoro in un grande porto di trasbordo | ASP | Competenze, carichi equi, rotazione dei ruoli pesanti; in produzione ogni giorno |
+| 8 | Durata del verde dei semafori in una rete urbana | CASP (clingcon) | Tempi come variabili intere; confronto con un pianificatore PDDL+ |
+| 9 | Orari ferroviari: percorsi, orari, ottimizzazione | ASP ibrido (vincoli di differenza) | Come il cantiere di @sec-grounding: i tempi fuori dal grounding |
+| 10 | Controllare in tempo reale che la guida autonoma rispetti il codice della strada | ASP | Monitoraggio continuo: rilevare le violazioni e **spiegarle** |
+| 11 | Sistema esperto sul codice della strada di un paese europeo | Programmazione logica | Ragionamento giuridico spiegabile; le conclusioni coincidono con quelle dei giudici in casi reali |
+
+: Applicazioni discusse nel corso. {#tbl-applicazioni}
+
+Alcuni temi ricorrono:
+
+- **pianificazione e turni** (4, 5, 7, 9): sono i problemi del
+  @sec-modellare-asp a scala reale; la difficoltà sta nella quantità di
+  vincoli e nell'ottimizzazione a più livelli;
+- **tempo e numeri** (8, 9): quando le grandezze numeriche sono tante si
+  passa a CASP o ad ASP ibrido, per evitare l'esplosione del grounding;
+- **spiegabilità** (1, 10, 11): una risposta derivata da regole si può
+  giustificare mostrando le regole usate, cosa che conta molto in medicina
+  e in diritto;
+- **KG e Datalog±** (2, 6): ragionamento su grandi basi di fatti, con
+  ricorsione e aggregati.
+
+## Punti chiave
+
+- KG: entità e relazioni; aperti o aziendali; fatti + conoscenza generale
+  ⇒ serve inferenza.
+- RDF (triple), RDFS/OWL (schema, logiche descrittive), SPARQL (query).
+- Materializzazione (forward, spazio) contro riscrittura (backward,
+  tempo).
+- Datalog: Horn senza funzioni, EDB + IDB, ricorsione, sicurezza; modello
+  minimo finito calcolato bottom-up; negazione assente o stratificata.
+- Valutazione semi-ingenua: a ogni round usare almeno un fatto nuovo.
+- Datalog±: esistenziali in testa, vincoli $\to \bot$, uguaglianze; chase;
+  restrizioni sintattiche per la decidibilità.
+- Controllo societario: ricorsione attraverso una somma di quote positive.
+
+## Da collegare
+
+- Forward e backward chaining: @sec-chaining.
+- Modello minimo e $T_P$: @sec-modelli-stabili.
+- Aggregati in clingo: @sec-clingo.
+- OWL e logiche descrittive: @sec-alc.
+
+## Esercizi
+
+**Esercizio 17.1.** Aggiungete al programma `raggiungibilita.lp` il
+collegamento `roma → torino`. Quanti fatti `raggiunge` ci sono ora? Perché
+la valutazione termina comunque, anche se il grafo ha un ciclo?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+mostra("cap17/es_17_1.lp")
+clingo("cap17", "raggiungibilita.lp es_17_1.lp")
+```
+
+Con il ciclo torino → milano → bologna → firenze → roma → torino, ognuna
+delle cinque città del ciclo raggiunge tutte e cinque (sé stessa
+compresa): 25 fatti; genova raggiunge le cinque città del ciclo: in tutto
+30 fatti. La valutazione termina perché i fatti possibili sono al più
+$6 \times 6 = 36$ (le coppie di costanti): ogni round aggiunge almeno un
+fatto, quindi i round sono finiti. È la conseguenza dell'assenza di
+simboli di funzione.
+:::
+
+**Esercizio 17.2.** Nel programma del controllo societario, beta vende a
+epsilon 10 punti della sua quota di zeta (beta passa al 20%, epsilon al
+55%). Chi controlla zeta?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Alfa arriva a $10 + 20 + 15 = 45\%$ e perde il controllo; epsilon, con il
+55%, lo ottiene.
+
+```{python}
+#| output: asis
+mostra("cap17/es_17_2.lp")
+clingo("cap17", "es_17_2.lp")
+```
+:::
+
+**Esercizio 17.3.** Scrivete in Datalog± la frase «ogni corso ha un
+docente responsabile, che è un docente» e dite se la regola può generare
+infiniti individui. E se si aggiunge «ogni docente tiene un corso»?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+$\mathit{corso}(X) \rightarrow \exists Y\, \mathit{responsabile}(X, Y)
+\land \mathit{docente}(Y)$. Da sola genera al più un individuo nuovo per
+ogni corso: il chase termina.
+
+Aggiungendo $\mathit{docente}(Y) \rightarrow \exists X\, \mathit{tiene}(Y,
+X) \land \mathit{corso}(X)$ si crea un ciclo tra le due regole attraverso
+posizioni esistenziali: un corso anonimo richiede un docente anonimo, che
+richiede un altro corso anonimo, e così via, come nell'esempio dei
+genitori. L'insieme di regole non è debolmente aciclico. Il chase
+*ristretto* (che non applica una regola se la testa è già soddisfatta) si
+ferma solo se i fatti presenti chiudono il ciclo; in generale la
+terminazione non è garantita.
+:::

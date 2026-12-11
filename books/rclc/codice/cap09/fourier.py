@@ -16,6 +16,7 @@ import re
 import sys
 from fractions import Fraction
 
+sys.dont_write_bytecode = True
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from gauss import leggi, scrivi_espr, frac  # noqa: E402
 
