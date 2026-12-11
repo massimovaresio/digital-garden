@@ -180,7 +180,7 @@ la strada): l'interprete le fornisce una alla volta.
 
 - Alberi SLD e completezza della ricerca: @sec-sld.
 - Negazione per fallimento e taglio: @sec-naf.
-- L'aritmetica fatta con i vincoli, che *è* reversibile: @sec-clp-programmi.
+- L'aritmetica fatta con i vincoli, che *è* reversibile: @sec-clp-semantica.
 
 ## Esercizi
 

@@ -43,6 +43,11 @@ book:
         - 06-sld.qmd
         - 07-prolog.qmd
         - 08-naf.qmd
+    - part: parte-3.qmd
+      chapters:
+        - 09-vincoli.qmd
+        - 10-clp-programmi.qmd
+        - 11-clp-modelli.qmd
 
 crossref:
   chapters: true

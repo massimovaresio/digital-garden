@@ -1,0 +1,371 @@
+# Programmi logici con vincoli {#sec-clp-semantica}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, prolog
+```
+
+::: {.in-breve}
+**In breve.** Un programma CLP è fatto di regole che definiscono **vincoli
+definiti dall'utente** in termini di vincoli primitivi e di altri vincoli
+definiti. L'esecuzione passa da uno **stato** $\langle G \mid C \rangle$
+al successivo: se il primo letterale di $G$ è un vincolo primitivo lo si
+aggiunge a $C$ e si interroga il **risolutore** (un solo figlio, che è lo
+stato di fallimento se il risolutore risponde *false*); se è un vincolo
+definito lo si **riscrive** con una regola del programma (un figlio per
+regola). La **risposta** è il vincolo finale semplificato sulle variabili
+della query, ed è corretta: $P, T_{\mathcal{D}} \models C \rightarrow G$.
+:::
+
+## Vincoli definiti dall'utente
+
+Nei modelli con i vincoli c'è quasi sempre una parte **generale** (come
+funziona un circuito, un prestito, un percorso) e una parte **specifica**
+(i valori del caso in esame). Le regole permettono di dare un nome alla
+parte generale e di riusarla.
+
+::: {.definizione}
+**Definizione.**
+
+- Un **vincolo definito dall'utente** è un atomo $p(t_1, \dots, t_n)$
+  dove $p$ è un predicato del programma e i $t_i$ sono espressioni.
+- Un **letterale** è un vincolo primitivo o un vincolo definito
+  dall'utente; un **goal** è una sequenza di letterali $L_1, \dots, L_m$
+  (il goal vuoto si scrive $\square$).
+- Una **regola** ha la forma $A \texttt{ :- } B$ con $A$ vincolo definito
+  dall'utente e $B$ un goal; un **programma** è una sequenza di regole.
+:::
+
+In `clpr` i vincoli primitivi si scrivono tra parentesi graffe:
+
+```prolog
+parallelo(V, I, R1, R2) :- {V = I1 * R1, V = I2 * R2, I1 + I2 = I}.
+```
+
+Si noti che `I1` e `I2` sono variabili **locali** della regola: due usi
+di `parallelo/4` nello stesso goal devono avere correnti interne
+distinte. Per questo la regola non è una "macro" da copiare così com'è,
+ma va **ridenominata** ogni volta che la si usa.
+
+## Riscrittura e stati
+
+::: {.definizione}
+**Riscrittura.** Sia $G = L_1, \dots, L_{i-1}, L_i, L_{i+1}, \dots, L_m$
+con $L_i = p(t_1, \dots, t_n)$, e sia $R = p(s_1, \dots, s_n)
+\texttt{ :- } B$ una regola, ridenominata con variabili che non compaiono
+in $G$. La riscrittura di $G$ in $L_i$ con $R$ è
+$$
+L_1, \dots, L_{i-1},\ t_1 = s_1, \dots, t_n = s_n,\ B,\ L_{i+1}, \dots, L_m .
+$$
+:::
+
+A differenza della risoluzione SLD (@sec-sld), qui non si calcola un mgu:
+le uguaglianze tra argomenti diventano **vincoli primitivi** come gli
+altri, e sarà il risolutore a dire se sono compatibili.
+
+::: {.definizione}
+**Stato e passo di derivazione.** Uno **stato** è una coppia
+$\langle G \mid C \rangle$, dove $G$ è un goal e $C$ un vincolo (la
+**memoria dei vincoli**, *constraint store*). Se $G = L_1, L_2, \dots,
+L_m$, un passo porta a $\langle G' \mid C' \rangle$ così:
+
+1. se $L_1$ è un **vincolo primitivo**: $C' = C \land L_1$; se
+   $\mathit{solv}(C') = \mathit{false}$ allora $G' = \square$ (stato di
+   fallimento), altrimenti $G' = L_2, \dots, L_m$;
+2. se $L_1$ è un **vincolo definito dall'utente**: $C' = C$ e $G'$ è la
+   riscrittura di $G$ in $L_1$ con una regola del programma.
+:::
+
+Una **derivazione** per il goal $G$ è una sequenza di passi che parte da
+$\langle G \mid \mathit{true} \rangle$. Lo stato finale
+$\langle \square \mid C \rangle$ è
+
+- di **successo** se $\mathit{solv}(C) \ne \mathit{false}$ (cioè *true* o
+  *unknown*); la **risposta** è $\mathit{simpl}(C, \mathit{vars}(G))$, il
+  vincolo semplificato e proiettato sulle variabili del goal iniziale;
+- di **fallimento** se $\mathit{solv}(C) = \mathit{false}$; per brevità si
+  scrive $\langle \square \mid \mathit{false} \rangle$.
+
+## Alberi di derivazione
+
+::: {.definizione}
+**Albero di derivazione.** La radice è $\langle G \mid \mathit{true}
+\rangle$; i figli di uno stato sono gli stati raggiungibili con un passo.
+Quindi:
+
+- se il primo letterale è un **vincolo primitivo**, lo stato ha
+  **esattamente un figlio** (lo stato con il vincolo aggiunto, oppure lo
+  stato di fallimento);
+- se il primo letterale è un **vincolo definito dall'utente**, lo stato
+  ha **un figlio per ogni regola** che definisce quel predicato,
+  nell'ordine del programma (anche se poi le uguaglianze tra gli argomenti
+  faranno fallire qualche ramo).
+:::
+
+È la domanda d'esame "quanti figli può avere un nodo, e perché?". Si
+confronti con l'albero SLD: lì i figli di un nodo sono solo le clausole la
+cui testa **unifica** con l'atomo selezionato, perché l'unificazione si fa
+subito; qui la riscrittura non controlla nulla e il controllo è rimandato
+al risolutore.
+
+Un albero è **finitamente fallito** se è finito e tutte le sue
+derivazioni falliscono; un albero può anche avere derivazioni infinite.
+L'esecuzione (come in Prolog) è una visita in profondità da sinistra a
+destra: a ogni stato di successo il sistema mostra la risposta e, se
+richiesto, continua.
+
+### Un programma per stampare gli alberi
+
+Il programma seguente stampa l'albero di derivazione di un goal, usando
+`clpr` come risolutore. In ogni stato il vincolo $C$ è mostrato già
+**semplificato**: proiettato sulle variabili della query e del goal
+corrente, con i valori sostituiti nel goal, come negli alberi semplificati
+del corso. Con l'opzione `semplificato` mostra solo gli **stati critici**:
+il primo, quelli finali e quelli il cui primo letterale è un vincolo
+definito dall'utente.
+
+```{python}
+#| output: asis
+mostra("cap10/albero_clp.pl")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto: un nodo con un vincolo primitivo.** Il programma:
+
+```{python}
+#| output: asis
+mostra("cap10/clpr_base.pl")
+```
+
+Albero completo per `p(X, 10)`:
+
+```{python}
+#| output: asis
+esegui("cap10", """swipl -q -g 'albero_clp("p(X, 10)")' -t halt albero_clp.pl clpr_base.pl""")
+```
+
+Lettura passo per passo:
+
+1. `p(X, 10)` è definito dall'utente con **una** regola: un figlio. La
+   riscrittura aggiunge le uguaglianze `X = _1` e `10 = _2` (le variabili
+   `_1`, `_2` sono quelle ridenominate della regola).
+2. Le due uguaglianze sono vincoli primitivi: un figlio ciascuna.
+   Nella forma semplificata le variabili della regola vengono sostituite
+   (`_1` diventa `X`, `_2` diventa `10`).
+3. Viene selezionato `{X+10<20}`: un figlio, con memoria
+   $X < 10$.
+4. `q(X)` ha una regola: un figlio; poi `{X > 5}` porta alla memoria
+   $X > 5 \land X < 10$ e al goal vuoto. Risposta: $5 < X < 10$.
+
+La versione semplificata dello stesso albero:
+
+```{python}
+#| output: asis
+esegui("cap10", """swipl -q -g 'albero_clp("p(X, 10)", semplificato)' -t halt albero_clp.pl clpr_base.pl""")
+```
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto: più regole e fallimenti.** Il predicato `r/1` ha due
+regole, quindi la radice di `r(X), {X < 5}` ha due figli. Il primo ramo
+fallisce perché $X \ge 10 \land X < 5$ è insoddisfacibile:
+
+```{python}
+#| output: asis
+esegui("cap10", """swipl -q -g 'albero_clp("r(X), {X < 5}")' -t halt albero_clp.pl clpr_base.pl""")
+```
+
+Un albero finitamente fallito: il vincolo di `t/1` contraddice quello già
+raccolto.
+
+```{python}
+#| output: asis
+esegui("cap10", """swipl -q -g 'albero_clp("s(X, 1)", semplificato)' -t halt albero_clp.pl clpr_base.pl""")
+```
+:::
+
+## Correttezza
+
+Nella risoluzione SLD una risposta è una sostituzione, per esempio
+$\{X/a\}$, e la correttezza dice $P \models q(a)$; con l'uguaglianza la si
+può scrivere $P \models X = a \rightarrow q(X)$. Nella CLP alcuni passi
+usano le regole del programma, altri il risolutore, che si basa sulla
+**teoria** $T_{\mathcal{D}}$ del dominio (per esempio gli assiomi dei
+numeri reali).
+
+::: {.definizione}
+**Teorema (correttezza).** Se $C$ è una risposta per il goal $G$ con il
+programma $P$, allora
+$$
+P, T_{\mathcal{D}} \models C \rightarrow G .
+$$
+:::
+
+Per esempio, se il goal `q(X)` dà la risposta $X < 10$, allora per ogni
+$X$ minore di 10 vale `q(X)` nel programma (con il significato usuale dei
+numeri reali). Esiste anche un risultato di completezza, che qui non
+serve.
+
+## Leggere le risposte di `clpr` {#sec-leggere-clpr}
+
+La stessa risposta ha aspetto diverso nei due sistemi usati nei
+materiali del corso:
+
+| Sistema | Risposta per un goal con risposta $X < 10$ |
+|---|---|
+| ECLiPSe con `lib(clpr)` | `X = X` `Yes` `% Linear constraints:` `{X < 10.0}` |
+| SWI-Prolog con `library(clpr)` | `{X<10.0}.` |
+
+: La stessa risposta in ECLiPSe e in SWI-Prolog. {#tbl-ecl-swi}
+
+In ECLiPSe `X = X` significa che $X$ non ha ricevuto un valore, `Yes` che
+la derivazione ha avuto successo, e il vincolo lineare che segue è la
+condizione su $X$. In SWI-Prolog si vede solo il vincolo. Quando la
+variabile ha un valore unico, entrambi lo mostrano come uguaglianza
+(`X = 6.0`).
+
+::: {.esempio-svolto}
+**Esempio svolto: prevedere altre risposte (tipologia T5).** Con il
+programma `clpr_base.pl`, la query `p2(X, 10)` dà:
+
+```{python}
+#| output: asis
+prolog("cap10", "clpr_base.pl", ["p2(X, 10)"])
+```
+
+Che cosa ci si può attendere per `p2(5, 10)` e per `p2(20, 10)`?
+
+- Per la correttezza, $X \ge -0{,}5 \land X < 10 \rightarrow p2(X, 10)$;
+  con $X = 5$ la premessa è vera, quindi `p2(5, 10)` è conseguenza del
+  programma e l'esecuzione ha successo (con risposta *true*).
+- Per `p2(20, 10)` si ripercorre lo stesso albero con $X = 20$: il vincolo
+  raccolto, che con $X$ libero era equivalente a $-0{,}5 \le X < 10$,
+  diventa insoddisfacibile e la derivazione fallisce. Poiché l'albero di
+  `p2(X, 10)` aveva **una sola** risposta, non ci sono altri rami che
+  potrebbero avere successo: la query fallisce.
+
+```{python}
+#| output: asis
+prolog("cap10", "clpr_base.pl", ["p2(5, 10)", "p2(20, 10)"])
+```
+:::
+
+Attenzione a una conseguenza pratica: un'uguaglianza tra numeri nella
+**testa** di una regola Prolog (`fatt(0, 1).`) è un confronto sintattico,
+e `0.0` non unifica con `0`. Nei programmi `clpr` si scrivono i casi con
+vincoli espliciti nel corpo, come nel fattoriale:
+
+```{python}
+#| output: asis
+mostra("cap10/fattoriale.pl")
+prolog("cap10", "fattoriale.pl", ["fatt(4, F)", ("fatt(N, 24)", 2), "fatt_is(N, 24)"], attesa=5)
+```
+
+La versione con i vincoli è **reversibile**: con $F = 24$ trova $N = 4$
+(il vincolo non lineare $F = N \times F_1$ diventa lineare man mano che i
+valori si propagano). Chiedendo altre risposte, però, l'esecuzione prova
+valori di $N$ sempre più grandi su un ramo infinito, fino a un errore
+numerico. La versione con `is` non è nemmeno in grado di partire con $N$
+libera.
+
+## Punti chiave
+
+- Regole = vincoli definiti dall'utente; si ridenominano a ogni uso.
+- Riscrittura: si sostituisce il letterale con le uguaglianze tra
+  argomenti e il corpo della regola (nessuna unificazione esplicita).
+- Stato $\langle G \mid C \rangle$; vincolo primitivo: $C \land c$ e
+  chiamata al risolutore, **un figlio**; vincolo definito: **un figlio
+  per regola**.
+- Successo: $\langle \square \mid C\rangle$ con $\mathit{solv}(C) \ne
+  \mathit{false}$; risposta = $C$ semplificato sulle variabili della query.
+- Correttezza: $P, T_{\mathcal{D}} \models C \rightarrow G$.
+- `X = X`, `Yes`, `% Linear constraints: {X < 10.0}` (ECLiPSe) e
+  `{X<10.0}` (SWI-Prolog) dicono la stessa cosa.
+
+## Da collegare
+
+- Alberi SLD e risposte: @sec-sld.
+- Risolutori, semplificazione e proiezione: @sec-vincoli.
+- Modellazione e programmi più grandi: @sec-clp-modelli.
+- Esercizi della tipologia T5: appendice @sec-esercizi-esame.
+
+## Esercizi
+
+**Esercizio 10.1 (tipo esame).** Nell'albero di derivazione di un
+programma CLP, quanti figli può avere un nodo? Perché? Che cosa avviene
+quando viene selezionato un vincolo primitivo?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Dipende dal primo letterale del goal nello stato. Se è un **vincolo
+primitivo**, lo stato ha un solo figlio: il vincolo viene aggiunto alla
+memoria e il risolutore viene interrogato sulla congiunzione; se risponde
+*false* il figlio è lo stato di fallimento $\langle \square \mid
+\mathit{false}\rangle$, altrimenti è lo stato con il resto del goal e la
+memoria aggiornata (eventualmente semplificata). Se è un **vincolo
+definito dall'utente**, lo stato ha tanti figli quante sono le regole che
+definiscono quel predicato: ciascuno è la riscrittura del goal con una
+regola ridenominata.
+:::
+
+**Esercizio 10.2 (tipo esame).** Il goal di un nodo è
+`{X + Y < 20}, q(Y)` e in un nodo antenato è già stato selezionato
+`{X = 10}`. Quanti figli ha il nodo? Che cosa contengono?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Il primo letterale è un vincolo primitivo, quindi c'è **un solo figlio**.
+Il risolutore viene interrogato su $X = 10 \land X + Y < 20$, che è
+soddisfacibile e si semplifica in $X = 10 \land Y < 10$. Il figlio ha goal
+`q(Y)` e questa memoria:
+
+```{python}
+#| output: asis
+esegui("cap10", """swipl -q -g 'albero_clp("{X = 10}, {X + Y < 20}, q(Y)")' -t halt albero_clp.pl clpr_base.pl""")
+```
+:::
+
+**Esercizio 10.3 (tipo esame).** Con il programma
+
+```prolog
+a(X, Y) :- {X + Y < 20}, b(X, Z), c(Z, Y).
+b(X, Z) :- {X > 15}.
+c(Z, Y) :- {Z = Y}.
+```
+
+che cosa risponde la query `a(X, 10)`, e perché?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Si ottiene un **fallimento**: con $Y = 10$ il primo vincolo dà $X < 10$, e
+quando `b(X, Z)` aggiunge $X > 15$ il risolutore trova la memoria
+insoddisfacibile. Il ramo è l'unico (ogni predicato ha una sola regola),
+quindi l'albero è finitamente fallito e `c` non viene mai raggiunto.
+
+```{python}
+#| output: asis
+mostra("cap10/es_10_3.pl", titolo=False)
+esegui("cap10", """swipl -q -g 'albero_clp("a(X, 10)", semplificato)' -t halt albero_clp.pl es_10_3.pl""")
+```
+:::
+
+**Esercizio 10.4 (tipo esame).** Per un programma, la query `m(X, 3)`
+produce in SWI-Prolog la risposta `{X>=1.0, X=<4.0}`. Come si legge? Che
+cosa ci si aspetta per `m(2.5, 3)` e per `m(0, 3)`, se quella è l'unica
+risposta? E che cosa si può dire in termini di conseguenza logica?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+La risposta dice che la derivazione ha avuto successo con il vincolo $1
+\le X \le 4$ su $X$ (non c'è un valore unico). Per la correttezza
+$P, T_{\mathbb{R}} \models 1 \le X \le 4 \rightarrow m(X, 3)$, quindi
+`m(2.5, 3)` ha successo. Con $X = 0$ lo stesso albero raccoglie un vincolo
+insoddisfacibile su quell'unico ramo di successo, e gli altri rami
+fallivano già con $X$ libera: `m(0, 3)` fallisce. In ECLiPSe la stessa
+risposta apparirebbe come `X = X`, `Yes` e `% Linear constraints: {X >=
+1.0, X =< 4.0}`.
+:::

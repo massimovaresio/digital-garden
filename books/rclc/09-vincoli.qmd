@@ -1,0 +1,354 @@
+# Vincoli e risolutori {#sec-vincoli}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, prolog
+```
+
+::: {.in-breve}
+**In breve.** Un **vincolo** è una condizione su variabili scritta con
+relazioni e funzioni che hanno un significato prefissato (per esempio
+$+$, $\times$, $<$ sui numeri reali). Il problema fondamentale è la
+**soddisfacibilità**: esiste un'assegnazione di valori che rende vero il
+vincolo? Lo risolve un **risolutore** (*solver*), una funzione che risponde
+*vero*, *falso* o *non so*; se non risponde mai *non so* è **completo**.
+Per i vincoli lineari sui reali si usano l'eliminazione di Gauss-Jordan
+(uguaglianze) e l'eliminazione di Fourier (disuguaglianze), che servono
+anche a **semplificare** e **proiettare** un vincolo sulle variabili di
+interesse.
+:::
+
+## Domini di vincoli
+
+::: {.definizione}
+**Definizione.** Un **dominio di vincoli** $\mathcal{D}$ fissa
+
+- un insieme di valori (per esempio i reali $\mathbb{R}$, gli interi in un
+  intervallo, i termini, i booleani);
+- un insieme di simboli di **funzione** e di **relazione** con
+  un'interpretazione fissata su quei valori (per esempio $+$, $\times$,
+  $=$, $<$, $\le$ sui reali).
+
+Un **vincolo primitivo** è una relazione applicata a espressioni, per
+esempio $X + 2Y \le 7$. Un **vincolo** è una congiunzione di vincoli
+primitivi $c_1 \land \dots \land c_n$; i vincoli $\mathit{true}$ e
+$\mathit{false}$ sono, rispettivamente, quello sempre e quello mai
+soddisfatto.
+:::
+
+Esempi di domini usati nel corso e nel libro:
+
+| Dominio | Valori | Vincoli primitivi | Risolutore |
+|---|---|---|---|
+| aritmetica reale | $\mathbb{R}$ | $=, <, \le, >, \ge$ tra espressioni con $+, -, \times, /$ | Gauss-Jordan + simplesso (es. `clpr`) |
+| domini finiti | interi con dominio finito | $=, \ne, <, \le$, vincoli globali | propagazione + ricerca (es. `clpfd`) |
+| alberi (termini) | termini del Prolog | $=$ tra termini | unificazione |
+| booleani | $\{0, 1\}$ | connettivi | un risolutore SAT (@sec-dpll) |
+
+: Alcuni domini di vincoli. {#tbl-domini}
+
+## Soddisfacibilità e soluzioni
+
+::: {.definizione}
+**Definizione.** Una **valutazione** $\theta$ assegna a ogni variabile un
+valore del dominio. È una **soluzione** del vincolo $C$ se $C$ diventa
+vero sostituendo i valori. $C$ è **soddisfacibile** se ha almeno una
+soluzione. Due vincoli sono **equivalenti** se hanno le stesse soluzioni.
+:::
+
+Per esempio $X + Y = 10 \land X - Y = 2$ ha come unica soluzione
+$X = 6, Y = 4$; $X \le 3 \land X > 3$ è insoddisfacibile; $X < Y \land Y <
+X + 1$ è soddisfacibile sui reali (per esempio $X = 0$, $Y = 0{,}5$) ma
+non sugli interi. Il dominio conta.
+
+Il modo più semplice di verificare la soddisfacibilità, se il dominio è
+finito, è provare tutte le valutazioni; non si può fare con i reali, e con
+i domini finiti è esponenziale. Servono algoritmi specifici.
+
+## Il risolutore
+
+::: {.definizione}
+**Definizione (risolutore).** Un risolutore per il dominio $\mathcal{D}$
+è una funzione $\mathit{solv}$ che, dato un vincolo $C$, restituisce
+$\mathit{true}$, $\mathit{false}$ o $\mathit{unknown}$, con le garanzie:
+
+- se $\mathit{solv}(C) = \mathit{true}$ allora $C$ è soddisfacibile;
+- se $\mathit{solv}(C) = \mathit{false}$ allora $C$ è insoddisfacibile.
+
+Il risolutore è **completo** se non risponde mai $\mathit{unknown}$.
+:::
+
+Si chiede di solito anche che il risolutore sia ben educato:
+
+- **indipendente dai nomi** delle variabili (ridenominando le variabili la
+  risposta non cambia);
+- **monotono**: se fallisce su $C_1$, fallisce anche su $C_1 \land C_2$
+  (aggiungere vincoli non può rendere soddisfacibile ciò che non lo era).
+
+Perché ammettere *unknown*? Perché ci sono domini in cui la
+soddisfacibilità è indecidibile o troppo costosa: i vincoli **non lineari**
+sui reali, per esempio $X \times Y = 6$, sono gestiti da `clpr` solo in
+parte. Il risolutore li tiene **in sospeso** e li tratta quando diventano
+lineari, cioè quando una delle variabili riceve un valore:
+
+```{python}
+#| output: asis
+prolog("cap10", "clpr_base.pl", ["{X*Y = 6}", "{X*Y = 6}, X = 2", "{X*Y = 6, X + Y = 1}", "{X*X < 0}"])
+```
+
+Nel primo caso il vincolo è soddisfacibile, ma il risolutore non lo sa
+dire: lo restituisce non risolto, come *risposta condizionata*. Negli
+ultimi due il vincolo è in realtà **insoddisfacibile** (da $Y = 1 - X$ si
+ottiene $X^2 - X + 6 = 0$, che non ha soluzioni reali; un quadrato non è
+mai negativo), ma `clpr` non se ne accorge e risponde comunque con un
+vincolo in sospeso. È esattamente il caso *unknown*: la risposta non va
+letta come "esiste una soluzione". Anche un risolutore volutamente incompleto può essere utile,
+per esempio uno che prova un numero fissato di valutazioni casuali e
+risponde *true* se ne trova una buona, *unknown* altrimenti (lo stesso
+spirito di WalkSAT, @sec-dpll).
+
+## Uguaglianze lineari: Gauss-Jordan
+
+Per una congiunzione di **equazioni lineari** il risolutore classico è
+l'eliminazione di Gauss-Jordan. Si mantiene il vincolo in **forma
+risolta**:
+$$
+X_1 = e_1 \land X_2 = e_2 \land \dots \land X_k = e_k
+$$
+dove le $X_i$ sono variabili distinte che **non compaiono** in nessuna
+espressione $e_j$. Una forma risolta è sempre soddisfacibile: basta dare
+un valore qualsiasi alle variabili libere (quelle nelle $e_j$) e calcolare
+le $X_i$. Per aggiungere un'equazione:
+
+1. si sostituiscono in essa le $X_i$ con le loro espressioni;
+2. se non restano variabili si ottiene $0 = 0$ (equazione ridondante, si
+   scarta) oppure $0 = c$ con $c \ne 0$ (**insoddisfacibile**);
+3. altrimenti la si risolve rispetto a una variabile $Y$ e si sostituisce
+   $Y$ nelle equazioni già risolte.
+
+```{python}
+#| output: asis
+mostra("cap09/gauss.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto: due resistenze in parallelo.** Con una tensione $V$ ai
+capi di due resistenze da $10\,\Omega$ e $5\,\Omega$ e una corrente totale
+di $3\,A$: $V = 10 I_1$, $V = 5 I_2$, $I_1 + I_2 = 3$.
+
+```{python}
+#| output: asis
+esegui("cap09", 'python3 gauss.py "V = 10*I1" "V = 5*I2" "I1 + I2 = 3"')
+```
+
+Con meno informazione la forma risolta lascia variabili libere:
+
+```{python}
+#| output: asis
+esegui("cap09", 'python3 gauss.py "X + 2*Y + Z = 4" "Y - Z = 1"')
+```
+
+Le soluzioni sono infinite, una per ogni valore di $Z$. Un insieme
+incoerente viene scoperto quando la sostituzione produce $0 = c$:
+
+```{python}
+#| output: asis
+esegui("cap09", 'python3 gauss.py "X + Y = 3" "2*X + 2*Y = 7"')
+```
+:::
+
+Il risolutore è **incrementale**: aggiungendo un vincolo non si riparte da
+capo ma si aggiorna la forma risolta. È ciò che serve nell'esecuzione dei
+programmi CLP, dove i vincoli arrivano uno alla volta (@sec-clp-semantica).
+
+### Vincoli sugli alberi
+
+Anche l'unificazione (@sec-sld) è un risolutore: il dominio sono i termini,
+i vincoli sono equazioni tra termini, e la forma risolta di
+Martelli–Montanari, $X_1 = t_1 \land \dots \land X_n = t_n$ con le $X_i$
+che non compaiono nei $t_j$, ha lo stesso ruolo di quella di Gauss-Jordan.
+L'algoritmo è completo e incrementale. Per questo un programma logico è un
+caso particolare di programma con vincoli, nel dominio degli alberi.
+
+## Disuguaglianze: semplificazione e proiezione
+
+Con le disuguaglianze la forma risolta non basta: i risolutori reali usano
+varianti del metodo del simplesso. Ci interessa però un'altra operazione,
+che compare nelle **risposte** dei programmi CLP.
+
+::: {.definizione}
+**Definizione (proiezione).** La proiezione di un vincolo $C$ sulle
+variabili $V$ è un vincolo $C'$ che contiene solo variabili di $V$ e ha
+esattamente le soluzioni che si ottengono restringendo a $V$ le soluzioni
+di $C$: $C' \equiv \exists \bar{Y}\, C$, dove $\bar{Y}$ sono le altre
+variabili.
+:::
+
+Per esempio, la proiezione di $X = Y + 1 \land Y \ge 3$ su $X$ è $X \ge
+4$. **Semplificare** un vincolo rispetto a un insieme di variabili
+significa trovarne una forma equivalente, sulle variabili che interessano,
+il più possibile leggibile: la risposta di un programma CLP è il vincolo
+finale semplificato sulle variabili della query.
+
+### L'eliminazione di Fourier
+
+Per proiettare un insieme di disuguaglianze lineari si eliminano le
+variabili una alla volta. Per eliminare $Y$:
+
+1. si riscrive ogni disuguaglianza che contiene $Y$ come **limite
+   superiore** ($Y \le e$) o **inferiore** ($e \le Y$);
+2. per ogni coppia (limite inferiore $l$, limite superiore $u$) si
+   aggiunge $l \le u$, che non contiene $Y$;
+3. si tolgono le disuguaglianze con $Y$ e si tengono le altre.
+
+Il vincolo ottenuto è la proiezione: se i valori delle altre variabili
+rispettano tutte le $l \le u$, esiste un $Y$ compreso tra il più grande
+limite inferiore e il più piccolo superiore. Il numero di disuguaglianze
+può crescere molto ($p \cdot q$ nuove da $p$ inferiori e $q$ superiori), e
+molte sono ridondanti; i sistemi reali le semplificano.
+
+```{python}
+#| output: asis
+mostra("cap09/fourier.py")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** Proiettiamo su $X$ il vincolo
+$X + Y \le 10 \land Y \ge 3 \land X - Y \le 1$.
+
+```{python}
+#| output: asis
+esegui("cap09", 'python3 fourier.py Y -- "X + Y <= 10" "Y >= 3" "X - Y <= 1"')
+```
+
+I limiti inferiori di $Y$ sono $3$ e $X - 1$, quello superiore è $10 -
+X$. Le due combinazioni danno $X \le 7$ e $X \le 11/2$; la prima è
+ridondante, quindi la proiezione semplificata è $X \le 5{,}5$. Il
+controllo con `clpr` conferma. Nel predicato `proj/1` la variabile $Y$ è
+locale alla regola, e la risposta è il vincolo proiettato sulla sola $X$:
+
+```{python}
+#| output: asis
+prolog("cap10", "clpr_base.pl", ["proj(X)"])
+```
+
+Il valore massimo $X = 5{,}5$ si ottiene con $Y = 4{,}5$.
+:::
+
+L'eliminazione di Fourier è anche un **risolutore completo** per le
+disuguaglianze lineari: eliminando tutte le variabili si ottengono
+disuguaglianze tra costanti, vere o false.
+
+```{python}
+#| output: asis
+esegui("cap09", 'python3 fourier.py Y X -- "X <= Y" "Y < 2" "X >= 2"')
+```
+
+## Ottimizzazione e implicazione
+
+Due altri problemi completano il quadro:
+
+- **ottimizzazione**: tra le soluzioni di $C$ trovare quella che rende
+  minima (o massima) una funzione obiettivo $f$. Per vincoli e obiettivo
+  lineari è la *programmazione lineare*; in `clpr` si usano `minimize/1`,
+  `maximize/1`, `inf/2`, `sup/2`:
+
+```{python}
+#| output: asis
+prolog("cap10", "clpr_base.pl", ["{X + Y =< 10, X >= 2, Y >= 1}, sup(X + 2*Y, M)", "{X + Y =< 10, X >= 2, Y >= 1}, maximize(X + 2*Y)"])
+```
+
+- **implicazione** (*entailment*): $C_1$ implica $C_2$ se ogni soluzione di
+  $C_1$ è soluzione di $C_2$. Si può decidere verificando che $C_1 \land
+  \neg C_2$ sia insoddisfacibile, come per la conseguenza logica
+  (@sec-logica-kr). Serve, per esempio, per sapere se un test è già
+  garantito dai vincoli raccolti.
+
+## Punti chiave
+
+- Dominio di vincoli: valori + funzioni e relazioni con significato fisso;
+  vincolo primitivo = relazione su espressioni; vincolo = congiunzione.
+- Soluzione = valutazione che rende vero il vincolo; soddisfacibile = ha
+  soluzioni.
+- Risolutore: $\mathit{solv}(C) \in \{\mathit{true}, \mathit{false},
+  \mathit{unknown}\}$, con *true* e *false* sempre affidabili; completo se
+  non dà mai *unknown*.
+- Gauss-Jordan mantiene una forma risolta; un'equazione che diventa
+  $0 = c$, $c \neq 0$, rivela l'insoddisfacibilità.
+- L'unificazione è un risolutore completo per il dominio degli alberi.
+- Proiezione = eliminare le variabili che non interessano ($\exists$);
+  Fourier elimina una variabile combinando limiti inferiori e superiori.
+- I vincoli non lineari restano in sospeso finché non diventano lineari
+  (risposta *unknown*).
+
+## Da collegare
+
+- Il risolutore dentro l'esecuzione di un programma: @sec-clp-semantica.
+- Modellare con i vincoli: @sec-clp-modelli.
+- Soddisfacibilità booleana: @sec-dpll.
+- Unificazione: @sec-sld.
+
+## Esercizi
+
+**Esercizio 9.1 (tipo esame).** Che cosa si intende per vincolo primitivo?
+Che cosa restituisce un risolutore e che cosa significa che è completo?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Un vincolo primitivo è una relazione del dominio di vincoli (con
+significato prefissato, per esempio $<$ sui reali) applicata a
+espressioni costruite con le funzioni del dominio, come $X + Y < 20$. Il
+risolutore riceve un vincolo (una congiunzione di vincoli primitivi) e
+risponde *true* se è sicuro che è soddisfacibile, *false* se è sicuro che
+non lo è, *unknown* se non sa decidere (per esempio con vincoli non
+lineari). È completo se risponde sempre *true* o *false*.
+:::
+
+**Esercizio 9.2.** Usate Gauss-Jordan per decidere se il vincolo
+$X + Y + Z = 6 \land X - Y = 0 \land 2X + Z = 6$ è soddisfacibile e
+scrivetene la forma risolta.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap09", 'python3 gauss.py "X + Y + Z = 6" "X - Y = 0" "2*X + Z = 6"')
+```
+
+La terza equazione, dopo le sostituzioni, diventa $0 = 0$: è ridondante
+(si ottiene dalle prime due). Il vincolo è soddisfacibile e ha infinite
+soluzioni, parametrizzate da $Z$: $X = Y = 3 - Z/2$.
+:::
+
+**Esercizio 9.3.** Proiettate su $X$ e $Z$ il vincolo
+$X \le Y \land Y \le Z \land Y \ge 1$ e interpretate il risultato.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+esegui("cap09", 'python3 fourier.py Y -- "X <= Y" "Y <= Z" "Y >= 1"')
+```
+
+I limiti inferiori di $Y$ sono $X$ e $1$, quello superiore è $Z$. La
+proiezione è $X \le Z \land Z \ge 1$: esiste un $Y$ "in mezzo" se e solo
+se $X$ non supera $Z$ e $Z$ è almeno 1.
+:::
+
+**Esercizio 9.4.** Un risolutore risponde *true* su ogni vincolo che
+contiene meno di tre variabili e *unknown* sugli altri. Rispetta la
+definizione di risolutore? È completo?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+No, non la rispetta: un vincolo con meno di tre variabili può essere
+insoddisfacibile (per esempio $X < 0 \land X > 0$), e rispondere *true*
+viola la garanzia "se *true* allora soddisfacibile". Un risolutore può
+rispondere *unknown* quando vuole, ma *true* e *false* devono essere
+sempre corretti. Comunque non sarebbe completo, perché risponde *unknown*
+sui vincoli con tre o più variabili.
+:::
