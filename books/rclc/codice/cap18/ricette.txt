@@ -1,0 +1,5 @@
+# Ragionare per casi: chi prescrive un farmaco è medico o veterinario.
+some prescrive.Farmaco sub Medico or Veterinario
+prescrive(lia, amoxicillina)
+Farmaco(amoxicillina)
+not Veterinario(lia)

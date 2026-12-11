@@ -1,0 +1,4 @@
+# ∃r.(C ⊔ D) non è sussunto da ∃r.C
+dominio: x y
+concetto D: y
+ruolo r: x,y

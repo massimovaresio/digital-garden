@@ -56,6 +56,11 @@ book:
         - 15-modellare-asp.qmd
         - 16-grounding.qmd
         - 17-datalog.qmd
+    - part: parte-5.qmd
+      chapters:
+        - 18-alc.qmd
+        - 19-alc-esercizi.qmd
+        - 20-dl-espressive.qmd
 
 crossref:
   chapters: true

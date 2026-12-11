@@ -1,0 +1,7 @@
+# Una piccola KB su uno studio professionale.
+Socio sub Professionista and some coordina.Progetto
+Praticante sub Professionista and all seguitoDa.Socio
+Socio and Praticante sub bottom
+Socio(eva)
+Praticante(leo)
+seguitoDa(leo, eva)

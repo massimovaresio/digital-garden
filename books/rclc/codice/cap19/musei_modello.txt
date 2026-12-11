@@ -1,0 +1,13 @@
+# Un modello della KB dei musei, costruito passo per passo.
+dominio: m1 m2 u p d
+concetto Museo: m1 m2
+concetto MuseoScientifico: m1
+concetto Pinacoteca: m2
+concetto Scienziato: u
+concetto Dipinto: d
+ruolo haCuratore: m1,u
+ruolo haPlanetario: m1,p
+ruolo espone: m2,d
+individuo m1: m1
+individuo m2: m2
+individuo ugo: u

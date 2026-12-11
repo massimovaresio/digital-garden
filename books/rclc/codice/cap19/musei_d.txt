@@ -1,0 +1,13 @@
+# KB di esempio in stile esame: musei.
+# TBox
+Museo sub Pinacoteca or MuseoScientifico
+Pinacoteca sub some espone.Dipinto
+MuseoScientifico sub all haCuratore.Scienziato
+some haPlanetario.top sub not Pinacoteca
+Pinacoteca and MuseoScientifico sub bottom
+# ABox
+Museo(m1)
+haCuratore(m1, ugo)
+some haPlanetario.top(m1)
+Museo(m2)
+Pinacoteca(m1)

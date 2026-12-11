@@ -1,0 +1,404 @@
+# DL espressive, OWL ed EL {#sec-dl-espressive}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, clingo
+```
+
+::: {.in-breve}
+**In breve.** ALC si estende con restrizioni numeriche, nominali,
+gerarchie di ruoli, ruoli inversi, transitivi e funzionali; ogni
+estensione ha una lettera, e i nomi come SHOIN o SROIQ elencano le
+estensioni presenti. OWL 2 DL corrisponde a SROIQ con tipi di dati. Più
+costruttori significano ragionamento più costoso; per ontologie molto
+grandi si usano **profili** leggeri. Il più importante è **EL** (solo
+$\sqcap$, $\exists$, $\top$), in cui la classificazione è polinomiale e si
+calcola applicando regole fino al punto fisso: il **calcolo di
+materializzazione**.
+:::
+
+## Oltre ALC
+
+| Lettera | Costruttore | Esempio | Semantica |
+|---|---|---|---|
+| $\mathcal{N}$ | restrizioni numeriche | $\geq 2\, \mathit{haFiglio}$ | $\lvert\{y \mid (x,y) \in r^{\mathcal{I}}\}\rvert \geq n$ |
+| $\mathcal{Q}$ | restrizioni numeriche qualificate | $\leq 1\, \mathit{haFiglio}.\mathit{Medico}$ | $\lvert\{y \mid (x,y) \in r^{\mathcal{I}},\ y \in C^{\mathcal{I}}\}\rvert \leq n$ |
+| $\mathcal{O}$ | nominali | $\{\mathit{italia}, \mathit{francia}\}$ | $\{a^{\mathcal{I}}, b^{\mathcal{I}}\}$ |
+| $\mathcal{I}$ | ruoli inversi | $\mathit{haCuratore}^-$ | $\{(y, x) \mid (x, y) \in r^{\mathcal{I}}\}$ |
+| $\mathcal{H}$ | gerarchie di ruoli | $\mathit{haFiglia} \sqsubseteq \mathit{haFiglio}$ | $r^{\mathcal{I}} \subseteq s^{\mathcal{I}}$ |
+| $\mathcal{S}$ | ALC con ruoli transitivi | $\mathrm{Trans}(\mathit{parteDi})$ | $r^{\mathcal{I}}$ transitiva |
+| $\mathcal{F}$ | ruoli funzionali | $\mathrm{Func}(\mathit{haSede})$ | ogni $x$ ha al più un successore |
+| $\mathcal{R}$ | inclusioni complesse di ruoli, ruoli riflessivi e disgiunti | $\mathit{haGenitore} \circ \mathit{haFratello} \sqsubseteq \mathit{haZio}$ | $r^{\mathcal{I}} \circ s^{\mathcal{I}} \subseteq t^{\mathcal{I}}$ |
+| $(\mathcal{D})$ | tipi di dati | $\exists \mathit{haEtà}.{\geq_{18}}$ | valori numerici, stringhe… |
+
+: Estensioni di ALC. {#tbl-estensioni-dl}
+
+Il nome di una DL si legge lettera per lettera: $\mathcal{SHOIN}$ è ALC
+con ruoli transitivi ($\mathcal{S}$), gerarchie ($\mathcal{H}$),
+nominali, inversi e restrizioni numeriche; è la base di OWL 1 DL.
+$\mathcal{SROIQ}$ è la base di **OWL 2 DL**. I ruoli funzionali sono un
+caso particolare: $\mathrm{Func}(r)$ equivale a $\top \sqsubseteq {\leq
+1\, r}$.
+
+Alcuni esempi di ciò che diventa esprimibile:
+
+- «un genitore con almeno tre figli»: $\mathit{Persona} \sqcap {\geq 3\,
+  \mathit{haFiglio}}$;
+- «le nazioni dell'Unione europea fondatrici»: $\{\mathit{italia},
+  \mathit{francia}, \mathit{germania}, \ldots\}$;
+- «chi cura un museo scientifico è un dipendente» (@sec-alc-esercizi):
+  $\exists \mathit{haCuratore}^-.\mathit{MuseoScientifico} \sqsubseteq
+  \mathit{Dipendente}$, senza introdurre un ruolo nuovo.
+
+Con un reasoner si osservano le conseguenze dei nuovi costruttori:
+
+```{python}
+#| output: asis
+mostra("cap20/espressive.py")
+esegui("cap20", "python3 espressive.py")
+```
+
+Il terzo caso merita attenzione. Dato che il ruolo è funzionale, Torino e
+«capoluogo» devono essere **lo stesso individuo**: le proprietà dell'uno
+passano all'altro. Se invece i due nomi sono dichiarati diversi, la KB è
+inconsistente. Senza l'ipotesi dei nomi unici (@sec-alc) un vincolo di
+cardinalità violato non causa un errore immediato: prima il reasoner prova
+a identificare gli individui.
+
+### Il prezzo dell'espressività
+
+| Logica | Complessità della consistenza di una KB |
+|---|---|
+| EL | polinomiale |
+| ALC con TBox generale | ExpTime-completa |
+| SHOIN (OWL 1 DL) | NExpTime-completa |
+| SROIQ (OWL 2 DL) | 2NExpTime-completa |
+| SROIQ senza le restrizioni sulle catene di ruoli | indecidibile |
+
+: Espressività e complessità. {#tbl-complessita-dl}
+
+I casi peggiori sono rari nella pratica, e i reasoner ottimizzati come
+HermiT lavorano bene su ontologie di dimensioni ragionevoli. Ma la
+progettazione di SROIQ impone vincoli precisi (per esempio sulle catene di
+ruoli e sui ruoli che possono comparire nelle restrizioni numeriche)
+proprio per restare decidibile.
+
+## OWL
+
+OWL (*Web Ontology Language*) è lo standard del W3C per le ontologie. Usa
+un vocabolario diverso da quello delle DL ma con lo stesso significato:
+
+| DL | OWL |
+|---|---|
+| concetto | classe (*class*) |
+| ruolo | proprietà di oggetto (*object property*) |
+| ruolo verso un tipo di dati | proprietà di dato (*data property*) |
+| individuo | individuo |
+| $\top$, $\bot$ | `owl:Thing`, `owl:Nothing` |
+
+: Corrispondenza tra DL e OWL. {#tbl-dl-owl}
+
+Un'ontologia OWL si può salvare in vari formati (RDF/XML, Turtle, la
+sintassi funzionale); la più leggibile è la **sintassi di Manchester**,
+usata dall'editor Protégé.
+
+| DL | Manchester |
+|---|---|
+| $C \sqcap D$, $C \sqcup D$, $\neg C$ | `C and D`, `C or D`, `not C` |
+| $\exists r.C$, $\forall r.C$ | `r some C`, `r only C` |
+| ${\geq n}\, r.C$, ${\leq n}\, r.C$, $= n\, r.C$ | `r min n C`, `r max n C`, `r exactly n C` |
+| $\exists r.\{a\}$ | `r value a` |
+| $r^-$ | `inverse r` |
+| $C \sqsubseteq D$, $C \equiv D$ | `Class: C SubClassOf: D`, `Class: C EquivalentTo: D` |
+| $C \sqcap D \sqsubseteq \bot$ | `Class: C DisjointWith: D` |
+
+: La sintassi di Manchester. {#tbl-manchester}
+
+La TBox dei musei del @sec-alc-esercizi in sintassi di Manchester:
+
+```text
+Class: Museo
+    SubClassOf: Pinacoteca or MuseoScientifico
+Class: Pinacoteca
+    SubClassOf: espone some Dipinto
+    DisjointWith: MuseoScientifico
+Class: MuseoScientifico
+    SubClassOf: haCuratore only Scienziato
+Class: ConPlanetario
+    EquivalentTo: haPlanetario some owl:Thing
+    SubClassOf: not Pinacoteca
+```
+
+L'ultimo assioma mostra un trucco già usato da `verifica_owl.py`: in un
+editor la GCI $\exists \mathit{haPlanetario}.\top \sqsubseteq \neg
+\mathit{Pinacoteca}$ si scrive dando un nome al concetto a sinistra.
+
+Protégé permette di scrivere l'ontologia, lanciare un reasoner (HermiT,
+Pellet, ELK…), vedere la tassonomia calcolata e le spiegazioni delle
+conseguenze; un tutorial classico usa un'ontologia di pizze.
+
+### Profili
+
+Per ontologie con milioni di assiomi o di fatti OWL 2 definisce tre
+**profili**, frammenti con ragionamento polinomiale:
+
+- **OWL 2 EL**, basato su EL: grandi terminologie (mediche, biologiche),
+  classificazione veloce;
+- **OWL 2 QL**, basato su DL-Lite: interrogare basi di dati attraverso
+  un'ontologia, riscrivendo le query in SQL;
+- **OWL 2 RL**: ragionamento con regole (tipo Datalog) su grandi quantità
+  di fatti, come nei knowledge graph (@sec-datalog).
+
+## La logica EL
+
+::: {.definizione}
+**EL.** I concetti di EL sono
+$$
+C, D \;::=\; A \mid \top \mid C \sqcap D \mid \exists r.C
+$$
+e gli assiomi sono inclusioni $C \sqsubseteq D$ ed equivalenze tra
+concetti EL, più asserzioni $C(a)$ e $r(a, b)$. Mancano $\neg$, $\sqcup$
+e $\forall$. L'estensione EL$^{++}$ (base di OWL 2 EL) aggiunge tra
+l'altro $\bot$, nominali e catene di ruoli.
+:::
+
+| Ammesso in EL | Non ammesso in EL |
+|---|---|
+| $\mathit{Polmonite} \sqsubseteq \mathit{Infezione} \sqcap \exists \mathit{colpisce}.\mathit{Polmone}$ | $\mathit{Museo} \sqsubseteq \mathit{Pinacoteca} \sqcup \mathit{MuseoScientifico}$ ($\sqcup$) |
+| $\exists \mathit{colpisce}.\mathit{Organo} \sqsubseteq \mathit{Malattia}$ | $\mathit{MuseoScientifico} \sqsubseteq \forall \mathit{haCuratore}.\mathit{Scienziato}$ ($\forall$) |
+| $\mathit{Genitore} \equiv \mathit{Persona} \sqcap \exists \mathit{haFiglio}.\top$ | $\mathit{Praticante} \sqsubseteq \neg\mathit{Socio}$ ($\neg$) |
+
+: Assiomi dentro e fuori da EL. {#tbl-el-ammessi}
+
+Senza negazione né $\bot$ una KB EL è **sempre consistente** (basta
+mettere tutto in tutti i concetti), e senza disgiunzione non c'è mai da
+ragionare per casi: esiste un unico modello «canonico» che si costruisce
+in modo deterministico. Per questo la classificazione è polinomiale. Le
+grandi terminologie mediche sono scritte in EL proprio per questo motivo.
+
+### Forma normale
+
+Ogni TBox EL si può trasformare, introducendo nomi nuovi, in una TBox con
+assiomi di soli quattro tipi ($A, A_1, A_2, B$ nomi di concetto o $\top$):
+$$
+A \sqsubseteq B, \qquad A_1 \sqcap A_2 \sqsubseteq B, \qquad \exists r.A \sqsubseteq B, \qquad A \sqsubseteq \exists r.B.
+$$
+Le regole sono semplici: una congiunzione a destra si spezza in più
+assiomi ($A \sqsubseteq B \sqcap C$ diventa $A \sqsubseteq B$ e $A
+\sqsubseteq C$); un concetto complesso dentro un altro si sostituisce con
+un nome nuovo $N$ ($\mathit{Infezione} \sqcap \exists
+\mathit{colpisce}.\mathit{Polmone} \sqsubseteq \mathit{MR}$ diventa
+$\exists \mathit{colpisce}.\mathit{Polmone} \sqsubseteq N$ e
+$\mathit{Infezione} \sqcap N \sqsubseteq \mathit{MR}$). Il risultato ha le
+stesse conseguenze sui nomi originali.
+
+## Il calcolo di materializzazione
+
+Il calcolo tratta la KB come una base di dati di fatti e la satura con
+regole, come il forward chaining (@sec-chaining) o Datalog
+(@sec-datalog). Due predicati descrivono il modello in costruzione:
+$\mathit{inst}(x, A)$, l'individuo $x$ appartiene al concetto $A$, e
+$\mathit{triple}(x, r, y)$, $x$ è in relazione $r$ con $y$.
+
+::: {.definizione}
+**Traduzione degli assiomi** (*input translation*):
+
+| Assioma | Fatto |
+|---|---|
+| $A(c)$ | $\mathit{inst}(c, A)$ |
+| $r(c, d)$ | $\mathit{triple}(c, r, d)$ |
+| $A \sqsubseteq C$ | $\mathit{subClass}(A, C)$ |
+| $A \sqcap B \sqsubseteq C$ | $\mathit{subConj}(A, B, C)$ |
+| $\exists r.A \sqsubseteq C$ | $\mathit{subEx}(r, A, C)$ |
+| $A \sqsubseteq \exists r.B$ | $\mathit{supEx}(A, r, B, e)$, con $e$ individuo ausiliario nuovo |
+
+**Regole d'inferenza:**
+$$
+\begin{aligned}
+\mathit{inst}(x, y) \land \mathit{subClass}(y, z) &\rightarrow \mathit{inst}(x, z)\\
+\mathit{subConj}(y_1, y_2, z) \land \mathit{inst}(x, y_1) \land \mathit{inst}(x, y_2) &\rightarrow \mathit{inst}(x, z)\\
+\mathit{subEx}(v, y, z) \land \mathit{triple}(x, v, x') \land \mathit{inst}(x', y) &\rightarrow \mathit{inst}(x, z)\\
+\mathit{supEx}(y, v, z, x') \land \mathit{inst}(x, y) &\rightarrow \mathit{triple}(x, v, x')\\
+\mathit{supEx}(y, v, z, x') \land \mathit{inst}(x, y) &\rightarrow \mathit{inst}(x', z)
+\end{aligned}
+$$
+:::
+
+La terza regola si legge: se $\exists v.y \sqsubseteq z$, e $x$ ha un
+$v$-successore $x'$ che sta in $y$, allora $x$ sta in $z$. Le ultime due
+creano il successore richiesto da $y \sqsubseteq \exists v.z$, ma
+**riusano** sempre lo stesso individuo ausiliario $e$ per lo stesso
+assioma, invece di crearne uno nuovo ogni volta: così il numero di
+individui resta finito e la saturazione termina in tempo polinomiale. In
+EL questo basta per ottenere tutte le appartenenze a nomi di concetto che
+sono conseguenza della KB.
+
+Le regole sono clausole di Horn senza funzioni: un programma ASP (o
+Datalog) le applica direttamente.
+
+```{python}
+#| output: asis
+mostra("cap20/el.lp")
+mostra("cap20/malattie.lp")
+mostra("cap20/mostra.lp")
+clingo("cap20", "el.lp malattie.lp mostra.lp")
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** La derivazione di $\mathit{inst}(\mathit{paola},
+\mathit{paziente\_pneumologia})$:
+
+1. $\mathit{inst}(d_1, \mathit{polmonite})$ e $\mathit{subClass}$ danno
+   $\mathit{inst}(d_1, \mathit{infezione})$.
+2. $\mathit{supEx}(\mathit{polmonite}, \mathit{colpisce}, \mathit{polmone},
+   e_1)$ dà $\mathit{triple}(d_1, \mathit{colpisce}, e_1)$ e
+   $\mathit{inst}(e_1, \mathit{polmone})$; poi $\mathit{inst}(e_1,
+   \mathit{organo})$.
+3. Con $\mathit{subEx}(\mathit{colpisce}, \mathit{polmone}, n_1)$ e la
+   tripla del passo 2: $\mathit{inst}(d_1, n_1)$; con
+   $\mathit{subEx}(\mathit{colpisce}, \mathit{organo}, \mathit{malattia})$:
+   $\mathit{inst}(d_1, \mathit{malattia})$.
+4. $\mathit{subConj}(\mathit{infezione}, n_1,
+   \mathit{malattia\_respiratoria})$: $\mathit{inst}(d_1,
+   \mathit{malattia\_respiratoria})$.
+5. $\mathit{triple}(\mathit{paola}, \mathit{ha\_diagnosi}, d_1)$ e
+   $\mathit{subEx}(\mathit{ha\_diagnosi}, \mathit{malattia\_respiratoria},
+   \mathit{paziente\_pneumologia})$: Paola è paziente di pneumologia.
+
+Il reasoner HermiT, sulla stessa ontologia scritta in ALC, conferma:
+
+```{python}
+#| output: asis
+mostra("cap20/malattie.txt")
+esegui("cap20", 'python3 ../cap18/verifica_owl.py malattie.txt --conseguenza "PazientePneumologia(paola)"')
+```
+:::
+
+### Classificazione
+
+Per classificare la TBox si aggiunge, per ogni nome di concetto $A$, un
+individuo **testimone** $c_A$ con $\mathit{inst}(c_A, A)$, e si satura:
+$A \sqsubseteq B$ vale se e solo se si deriva $\mathit{inst}(c_A, B)$.
+
+```{python}
+#| output: asis
+mostra("cap20/classifica.lp")
+clingo("cap20", "el.lp malattie.lp classifica.lp")
+```
+
+$\mathit{Polmonite} \sqsubseteq \mathit{Malattia}$ non è scritta da
+nessuna parte: segue dal fatto che ogni polmonite colpisce un polmone, che
+è un organo.
+
+### Inconsistenza in EL con $\bot$
+
+Con $\bot$ (in EL$^{++}$) una KB può essere inconsistente: basta derivare
+$\mathit{inst}(x, \bot)$ per qualche $x$. Nel programma, la regola
+`inconsistente :- inst(_, bottom).` lo segnala (@sec-esercizi-el).
+
+## Punti chiave
+
+- Lettere: $\mathcal{N}$, $\mathcal{Q}$ numeri; $\mathcal{O}$ nominali;
+  $\mathcal{I}$ inversi; $\mathcal{H}$ gerarchie di ruoli; $\mathcal{S}$
+  transitività; $\mathcal{F}$ funzionalità; $\mathcal{R}$ catene di ruoli.
+- OWL 1 DL ≈ SHOIN(D), OWL 2 DL ≈ SROIQ(D); più espressività, più costo.
+- OWL: classi, proprietà, individui; Manchester: `some`, `only`, `min`,
+  `max`, `value`, `SubClassOf`, `EquivalentTo`, `DisjointWith`.
+- Profili EL, QL, RL: polinomiali.
+- EL: $\sqcap$, $\exists$, $\top$; niente $\neg$, $\sqcup$, $\forall$; KB
+  sempre consistenti (senza $\bot$); classificazione polinomiale.
+- Forma normale: quattro tipi di assiomi, con nomi nuovi.
+- Calcolo di materializzazione: traduzione in fatti $\mathit{subClass}$,
+  $\mathit{subConj}$, $\mathit{subEx}$, $\mathit{supEx}$, $\mathit{inst}$,
+  $\mathit{triple}$; cinque regole; un individuo ausiliario per ogni
+  assioma esistenziale; testimoni per la classificazione.
+
+## Da collegare
+
+- ALC: @sec-alc; esercizi: @sec-alc-esercizi.
+- Forward chaining e punto fisso: @sec-chaining.
+- Datalog, knowledge graph, OWL RL: @sec-datalog.
+- Esercizi d'esame su EL (T11): @sec-esercizi-esame.
+
+## Esercizi {#sec-esercizi-el}
+
+**Esercizio 20.1.** Portate in forma normale la TBox EL
+$\{\mathit{Gatto} \sqsubseteq \mathit{Felino},\ \mathit{Felino}
+\sqsubseteq \mathit{Mammifero} \sqcap \exists
+\mathit{mangia}.\mathit{Carne},\ \mathit{Mammifero} \sqcap \exists
+\mathit{mangia}.\mathit{Carne} \sqsubseteq \mathit{Carnivoro}\}$, scrivete
+la traduzione con l'asserzione $\mathit{Gatto}(\mathit{tom})$ e
+applicate il calcolo. Tom è carnivoro? Vale $\mathit{Gatto} \sqsubseteq
+\mathit{Carnivoro}$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+La seconda inclusione si spezza in $\mathit{Felino} \sqsubseteq
+\mathit{Mammifero}$ e $\mathit{Felino} \sqsubseteq \exists
+\mathit{mangia}.\mathit{Carne}$; la terza richiede un nome nuovo $N_1$:
+$\exists \mathit{mangia}.\mathit{Carne} \sqsubseteq N_1$ e
+$\mathit{Mammifero} \sqcap N_1 \sqsubseteq \mathit{Carnivoro}$.
+
+```{python}
+#| output: asis
+mostra("cap20/es_20_1.lp")
+clingo("cap20", "el.lp es_20_1.lp mostra.lp")
+clingo("cap20", "el.lp es_20_1.lp classifica.lp")
+```
+
+Tom è felino, quindi mammifero; mangia l'individuo ausiliario $e_1$, che è
+carne; quindi è in $N_1$ e, con la congiunzione, carnivoro. La
+classificazione dà anche $\mathit{Gatto} \sqsubseteq \mathit{Carnivoro}$.
+:::
+
+**Esercizio 20.2.** Aggiungete $\mathit{Carnivoro} \sqcap
+\mathit{Erbivoro} \sqsubseteq \bot$ e $\mathit{Erbivoro}(\mathit{tom})$.
+Che cosa succede? È ancora una KB EL?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Non è più EL in senso stretto: $\bot$ appartiene a EL$^{++}$. Si deriva
+$\mathit{inst}(\mathit{tom}, \bot)$ e la KB è inconsistente.
+
+```{python}
+#| output: asis
+mostra("cap20/es_20_2.lp")
+clingo("cap20", "el.lp es_20_1.lp es_20_2.lp mostra.lp")
+```
+:::
+
+**Esercizio 20.3.** Scrivete in sintassi di Manchester: (a) «una squadra
+di calcio ha esattamente undici titolari»; (b) «un cittadino italiano è
+una persona che ha cittadinanza Italia»; (c) «chi è curato da qualcuno è
+un'opera».
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+(a) `Class: SquadraCalcio SubClassOf: haTitolare exactly 11 Giocatore`
+(DL: $\mathit{SquadraCalcio} \sqsubseteq {=11}\,
+\mathit{haTitolare}.\mathit{Giocatore}$, logica $\mathcal{Q}$).
+
+(b) `Class: CittadinoItaliano EquivalentTo: Persona and (haCittadinanza value italia)`
+(nominale, $\mathcal{O}$).
+
+(c) Nella lettura «chi è curato da qualcuno»: `Class: Curato EquivalentTo:
+(inverse cura) some owl:Thing` e `Curato SubClassOf: Opera`; in DL
+$\exists \mathit{cura}^-.\top \sqsubseteq \mathit{Opera}$, cioè il
+codominio di *cura* è *Opera* (ruoli inversi, $\mathcal{I}$).
+:::
+
+**Esercizio 20.4.** Perché in EL non si può dimostrare per casi, come
+nell'esempio di Lia del @sec-alc?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Il ragionamento per casi nasce da un $\sqcup$ (Lia è medico **o**
+veterinaria) e dall'eliminazione di un caso con una negazione (non è
+veterinaria). In EL non ci sono né $\sqcup$ né $\neg$: ogni regola
+d'inferenza aggiunge fatti in modo deterministico, e un'unica saturazione
+basta. È il motivo per cui EL è polinomiale e ALC no.
+:::

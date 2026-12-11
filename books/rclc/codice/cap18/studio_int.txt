@@ -1,0 +1,10 @@
+# Un candidato modello per studio_kb.txt.
+dominio: e l p
+concetto Professionista: e l
+concetto Socio: e
+concetto Praticante: l
+concetto Progetto: p
+ruolo coordina: e,p
+ruolo seguitoDa: l,e
+individuo eva: e
+individuo leo: l

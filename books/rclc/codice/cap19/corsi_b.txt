@@ -1,0 +1,13 @@
+# KB per gli esercizi: corsi universitari.
+Corso sub CorsoBase or CorsoAvanzato
+CorsoAvanzato sub some richiede.CorsoBase
+CorsoBase sub all tenutoDa.Ricercatore
+some richiede.top sub not CorsoBase
+CorsoBase and CorsoAvanzato sub bottom
+Ricercatore and Studente sub bottom
+Corso(ia)
+richiede(ia, logica)
+Corso(logica)
+tenutoDa(logica, pia)
+Studente(pia)
+CorsoBase(logica)
