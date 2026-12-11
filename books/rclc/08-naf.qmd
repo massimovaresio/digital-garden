@@ -1,0 +1,289 @@
+# Negazione per fallimento, taglio e metaprogrammazione {#sec-naf}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, prolog
+```
+
+::: {.in-breve}
+**In breve.** I programmi definiti non possono concludere nulla di
+negativo. Il Prolog aggiunge la **negazione per fallimento**: `\+ G` ha
+successo se il tentativo di dimostrare `G` fallisce in modo finito.
+Corrisponde all'**ipotesi del mondo chiuso** (ciò che non è derivabile è
+falso), non alla negazione classica, ed è corretta solo se `G` è
+**ground** quando viene selezionato. Il **taglio** `!` elimina punti di
+scelta e permette di scrivere if-then-else e la stessa negazione; la
+**metaprogrammazione** tratta i goal come termini, fino a scrivere un
+interprete del Prolog in Prolog.
+:::
+
+## Negazione per fallimento
+
+::: {.definizione}
+**Regola della negazione per fallimento (NAF).** Quando l'atomo
+selezionato è `\+ G` (si legge "non è dimostrabile G"):
+
+- se l'albero SLD di `G` è **finito e senza successi**, `\+ G` ha successo
+  (senza legare variabili);
+- se l'albero di `G` ha un successo, `\+ G` fallisce;
+- se l'albero di `G` è infinito senza successi, l'esecuzione non termina.
+:::
+
+```{python}
+#| output: asis
+mostra("cap08/negazione.pl")
+prolog("cap08", "negazione.pl", ["volo(X)", "\\+ volo(kiwi)"])
+```
+
+`volo(kiwi)` fallisce perché `eccezione(kiwi)` ha successo (è un
+pinguino); `volo(rondo)` fallisce perché è ferito. Il programma esprime
+in modo naturale una **regola con eccezioni**: "gli uccelli volano, salvo
+eccezioni note". Il tema delle eccezioni torna nella Parte VI.
+
+### Ipotesi del mondo chiuso
+
+La NAF realizza l'**ipotesi del mondo chiuso** (*closed world
+assumption*, CWA): un atomo ground che non segue dal programma si
+considera falso. È ragionevole per una base di dati (se un volo non è in
+orario, non esiste), non per una conoscenza incompleta.
+
+Si confronti con il @sec-conclusioni-risposte: dal fatto che
+`ferito(pio)` non sia derivabile, il Prolog conclude con successo
+`\+ ferito(pio)`; ma $P \not\models \neg ferito(pio)$ nella logica
+classica. La NAF è quindi una regola **non monotona**: aggiungendo il
+fatto `ferito(pio)` la conclusione `volo(pio)` scompare. Nella logica
+classica, aggiungere formule non toglie mai conseguenze.
+
+### Negazione e variabili: la sicurezza
+
+La NAF non lega variabili e, con variabili libere, ha un significato
+diverso da quello atteso:
+
+```{python}
+#| output: asis
+prolog("cap08", "negazione.pl", ["solo_studente1(X)", "solo_studente2(X)", "\\+ ferito(X)"])
+```
+
+- In `solo_studente1` la negazione arriva quando $X$ è già legata a uno
+  studente: si chiede, per ciascuno, se *quel* studente non lavora.
+  Risposta corretta: `lia`.
+- In `solo_studente2` la negazione arriva con $X$ libera: `lavoratore(X)`
+  ha successo (con $X = max$), quindi `\+ lavoratore(X)` **fallisce** e
+  la query non ha risposte, anche se `lia` andrebbe bene. Il goal
+  `\+ lavoratore(X)` significa "non esiste nessun lavoratore", non "$X$
+  non è un lavoratore".
+
+::: {.callout-important}
+## Regola di sicurezza
+Usate `\+ G` solo quando `G` è **ground** al momento della selezione. Si
+ottiene mettendo prima, nel corpo, gli atomi positivi che legano le
+variabili di `G`. Lo stesso requisito, scritto come vincolo sintattico,
+c'è nell'ASP (@sec-clingo).
+:::
+
+### Rami infiniti
+
+Se l'albero di `G` è infinito, `\+ G` non risponde:
+
+```{python}
+#| output: asis
+prolog("cap08", "negazione.pl", ["p"], attesa=3)
+```
+
+Il predicato `q` si richiama all'infinito, quindi non fallisce mai in modo
+finito e `p :- \+ q` resta senza risposta. Il programma ha però un
+significato chiaro: `q` non è derivabile, quindi `p` dovrebbe essere vero.
+Le semantiche dichiarative della negazione, e in particolare quella dei
+**modelli stabili** (@sec-modelli-stabili), danno a questi programmi il
+significato atteso senza dipendere dalla strategia di esecuzione.
+
+## Il taglio
+
+Il **taglio** `!` è un atomo che ha sempre successo, ma quando viene
+superato **elimina tutti i punti di scelta** creati
+
+- dagli atomi alla sua sinistra nel corpo della clausola, e
+- dalla scelta della clausola stessa (le clausole successive per lo stesso
+  atomo non saranno provate).
+
+In termini di albero SLD: taglia i rami ancora da visitare che
+partono dal nodo in cui la clausola con il taglio è stata scelta.
+
+```{python}
+#| output: asis
+mostra("cap08/taglio.pl")
+prolog("cap08", "taglio.pl", ["max1(3, 7, M)", "max2(7, 3, M)", "max3(2, 5, M)", "primo_colore(C)"])
+```
+
+### Tagli verdi e rossi
+
+- Un taglio è **verde** se non cambia le risposte del programma, solo
+  l'efficienza (elimina rami che fallirebbero comunque).
+- È **rosso** se cambia le risposte: il programma senza il taglio
+  significherebbe un'altra cosa.
+
+`max2` sembra una versione efficiente di `max1`: la seconda clausola non
+controlla più $X < Y$, tanto "ci si arriva solo se il test della prima è
+fallito". Ma il taglio è rosso, e il predicato è sbagliato quando il terzo
+argomento è dato:
+
+```{python}
+#| output: asis
+prolog("cap08", "taglio.pl", ["max2(7, 3, 3)"])
+```
+
+La prima clausola non unifica (il terzo argomento è 3, non 7), quindi il
+taglio non viene mai raggiunto e la seconda clausola risponde "sì": il
+massimo tra 7 e 3 sarebbe 3. La versione con **if-then-else**
+(`Cond -> Allora ; Altrimenti`), che usa internamente un taglio
+"locale", è più sicura: il test e la scelta stanno nella stessa clausola.
+
+### La negazione per fallimento con il taglio
+
+La NAF si può definire con il taglio e con `fail` (un atomo che fallisce
+sempre):
+
+```prolog
+non(G) :- call(G), !, fail.
+non(_).
+```
+
+Se `G` ha successo, il taglio elimina la seconda clausola e `fail` fa
+fallire `non(G)`; se `G` fallisce, si passa alla seconda clausola, che ha
+successo. È esattamente il comportamento di `\+`.
+
+## Metaprogrammazione
+
+In Prolog **programmi e dati hanno la stessa forma**: un goal è un
+termine. Alcuni predicati predefiniti permettono di sfruttarlo:
+
+| Predicato | Effetto |
+|---|---|
+| `call(G)` | esegue il termine `G` come goal |
+| `T =.. L` ("univ") | `f(a, b) =.. [f, a, b]`: converte un termine in lista e viceversa |
+| `functor(T, N, A)` | il termine `T` ha funtore `N` e arità `A` |
+| `arg(I, T, X)` | `X` è l'`I`-esimo argomento di `T` |
+| `clause(H, B)` | nel programma c'è una clausola con testa `H` e corpo `B` |
+| `assert(C)`, `retract(C)` | aggiunge / toglie una clausola durante l'esecuzione |
+
+: Alcuni predicati per la metaprogrammazione. {#tbl-meta}
+
+Il più importante esempio di metaprogramma è il **meta-interprete**:
+poche clausole che eseguono un programma Prolog come farebbe il Prolog
+stesso, lasciando però la possibilità di modificarne il comportamento
+(contare i passi, cambiare la regola di selezione, costruire la
+dimostrazione, aggiungere un controllo dei cicli…).
+
+```{python}
+#| output: asis
+mostra("cap08/meta.pl")
+prolog("cap08", "meta.pl", ["per_ogni(positivo, [3,1,4])", "per_ogni(positivo, [3,-1])", "risolvi(antenato(ugo, W))", "risolvi(antenato(ugo, zeno), D)", "T =.. [f, a, b], functor(T, N, A)"])
+```
+
+Il meta-interprete `risolvi/1` ricalca la definizione di risoluzione SLD:
+per risolvere una congiunzione si risolvono le parti, da sinistra; per
+risolvere un atomo si sceglie una clausola con `clause/2` (che fa anche
+l'unificazione con una copia ridenominata) e se ne risolve il corpo. Il
+programma che stampa gli alberi SLD nel @sec-sld è un meta-interprete
+dello stesso tipo.
+
+## Punti chiave
+
+- `\+ G` ha successo se `G` fallisce finitamente; non lega variabili.
+- NAF = ipotesi del mondo chiuso; è **non monotona**; non coincide con la
+  negazione classica ($P \not\models A$ non dà $P \models \neg A$).
+- Sicurezza: `G` deve essere ground quando `\+ G` viene selezionato;
+  altrimenti significa "non esiste alcun…".
+- Il taglio elimina i punti di scelta della clausola e degli atomi alla
+  sua sinistra; verde = solo efficienza, rosso = cambia le risposte.
+- If-then-else e `\+` si possono definire con il taglio.
+- `call`, `=..`, `functor`, `clause`: i goal sono termini; un
+  meta-interprete ricostruisce la risoluzione SLD in poche righe.
+
+## Da collegare
+
+- Che cosa si può concludere dalle risposte: @sec-conclusioni-risposte.
+- Una semantica dichiarativa per la negazione: @sec-modelli-stabili.
+- Eccezioni e ragionamento non monotono: @sec-ereditarieta e
+  @sec-default.
+
+## Esercizi
+
+**Esercizio 8.1.** Con il programma `negazione.pl`, che cosa risponde il
+Prolog a `\+ uccello(X)` e a `uccello(X), \+ pinguino(X)`? Spiegate la
+differenza.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+prolog("cap08", "negazione.pl", ["\\+ uccello(X)", "uccello(X), \\+ pinguino(X)"])
+```
+
+Nel primo caso `uccello(X)` con $X$ libera ha successo, quindi la
+negazione fallisce: la query chiede "è vero che non esiste alcun
+uccello?". Nel secondo $X$ è legata da `uccello(X)` prima della negazione,
+e si ottengono gli uccelli che non sono pinguini.
+:::
+
+**Esercizio 8.2.** Il programma
+```prolog
+sposato(X) :- \+ celibe(X).
+celibe(X) :- \+ sposato(X).
+```
+che cosa risponde alla query `sposato(anna)`? Che cosa ci si aspetterebbe
+"logicamente"?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+Per `sposato(anna)` si deve dimostrare che `celibe(anna)` fallisce; per
+questo si deve dimostrare che `sposato(anna)` fallisce, e così via:
+l'esecuzione non termina. Logicamente ci sono due situazioni coerenti
+(Anna sposata e non celibe, oppure celibe e non sposata) e nessuna delle
+due è "preferibile": la semantica dei modelli stabili (@sec-modelli-stabili)
+assegna al programma proprio **due** modelli, uno per ciascuna situazione.
+:::
+
+**Esercizio 8.3.** Dite se il taglio nella clausola seguente è verde o
+rosso, e perché:
+```prolog
+segno(X, positivo) :- X > 0, !.
+segno(X, zero)     :- X =:= 0, !.
+segno(X, negativo) :- X < 0.
+```
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+È **verde**: ogni clausola contiene il proprio test completo, e i test
+sono mutuamente esclusivi, quindi togliendo i tagli le risposte non
+cambiano (si provano solo inutilmente le clausole successive, che
+fallirebbero). Anche con il secondo argomento dato, per esempio
+`segno(5, zero)`, la risposta è corretta: la prima testa non unifica, la
+seconda fallisce sul test, la terza pure. Diventerebbe rosso se si
+togliesse il test `X < 0` dall'ultima clausola: allora `segno(5, negativo)`
+avrebbe successo.
+:::
+
+**Esercizio 8.4.** Modificate il meta-interprete `risolvi/1` in modo che
+fallisca (invece di andare in ciclo) quando la profondità supera un
+limite dato.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```prolog
+risolvi_lim(true, _) :- !.
+risolvi_lim((A, B), L) :- !, risolvi_lim(A, L), risolvi_lim(B, L).
+risolvi_lim(H, _) :- predicate_property(H, built_in), !, call(H).
+risolvi_lim(H, L) :- L > 0, L1 is L - 1,
+                     clause(H, Corpo), risolvi_lim(Corpo, L1).
+```
+A ogni uso di una clausola il limite diminuisce; quando arriva a 0 il
+ramo fallisce. Così un programma con ricorsione a sinistra come
+`cammino3` del @sec-prolog dà le risposte che si trovano entro il limite
+e poi termina. Ripetendo la ricerca con limiti crescenti si ottiene
+l'*iterative deepening*, che è completo.
+:::

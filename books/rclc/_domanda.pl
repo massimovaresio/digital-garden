@@ -1,32 +1,30 @@
 % Strumento usato solo per generare le pagine del libro:
-% carica un file, esegue una domanda e stampa tutte le risposte
+% carica un file, esegue una domanda e stampa le risposte, una alla volta,
 % in un formato simile a quello dell'interprete interattivo.
 %
-% Uso: swipl -q _domanda.pl -- <file.pl> "<domanda>"
+% Uso: swipl -q _domanda.pl -- <file.pl> "<domanda>" [<max risposte>]
 
 :- initialization(main, main).
 
 main :-
-    current_prolog_flag(argv, [File, Testo|_]),
+    current_prolog_flag(argv, [File, Testo|Altri]),
+    ( Altri = [M|_] -> atom_number(M, Max) ; Max = 50 ),
     consult(File),
     term_string(Goal, Testo, [variable_names(Nomi)]),
-    (   catch(risposte(Goal, Nomi, N), E, (print_message(error, E), N = errore))
-    ->  true
-    ;   N = 0
+    nb_setval(conta, 0),
+    catch(forall(call_nth(Goal, K),
+                 ( testo(Nomi, S),
+                   ( K > 1 -> format(" ;~n") ; true ),
+                   format("~w", [S]), flush_output,
+                   nb_setval(conta, K),
+                   ( K >= Max -> format(" ;~n% (le altre risposte non sono mostrate)"), throw(basta) ; true ) )),
+          E, ( E == basta -> true ; nl, print_message(error, E) )),
+    nb_getval(conta, N),
+    (   N == 0 -> writeln('false.')
+    ;   N < Max -> writeln('.')
+    ;   nl
     ),
-    (   N == 0 -> writeln('false.') ; true ),
     halt.
-
-risposte(Goal, Nomi, N) :-
-    findall(S, (limite(Goal), testo(Nomi, S)), L),
-    length(L, N),
-    stampa_tutte(L).
-
-stampa_tutte([]).
-stampa_tutte([S]) :- !, format("~w.~n", [S]).
-stampa_tutte([S|T]) :- format("~w ;~n", [S]), stampa_tutte(T).
-
-limite(Goal) :- call_nth(Goal, K), ( K > 50 -> !, fail ; true ).
 
 testo(Nomi, Testo) :-
     include(visibile, Nomi, Vis),

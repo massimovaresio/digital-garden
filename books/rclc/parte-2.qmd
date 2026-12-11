@@ -1,0 +1,21 @@
+# Programmazione logica {.unnumbered}
+
+La seconda parte passa dalle proposizioni agli oggetti e alle relazioni.
+Un programma logico è un insieme di clausole definite del primo ordine;
+eseguirlo significa cercare una refutazione della query con la
+risoluzione SLD, e le sostituzioni trovate lungo la strada sono le
+risposte.
+
+Il filo conduttore è la distanza tra due letture dello stesso programma:
+quella **dichiarativa** (che cosa è conseguenza logica del programma) e
+quella **procedurale** (che cosa fa il Prolog, con le sue scelte di
+selezione e ricerca, il taglio e la negazione per fallimento). Saperle
+tenere distinte è ciò che serve per rispondere alle domande d'esame del
+tipo "date queste risposte, che cosa si può concludere?".
+
+| Capitolo | Che cosa serve per l'esame |
+|---|---|
+| @sec-fol | linguaggio, interpretazioni, clausole, modello minimo |
+| @sec-sld | unificazione, alberi SLD, risposte e conseguenza logica (T3, T4) |
+| @sec-prolog | strategia del Prolog, ordine, liste, reversibilità |
+| @sec-naf | negazione per fallimento, mondo chiuso, taglio |

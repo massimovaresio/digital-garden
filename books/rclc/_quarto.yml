@@ -37,6 +37,12 @@ book:
         - 02-risoluzione.qmd
         - 03-chaining.qmd
         - 04-dpll-walksat.qmd
+    - part: parte-2.qmd
+      chapters:
+        - 05-fol.qmd
+        - 06-sld.qmd
+        - 07-prolog.qmd
+        - 08-naf.qmd
 
 crossref:
   chapters: true

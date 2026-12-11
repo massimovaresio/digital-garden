@@ -1,0 +1,249 @@
+# Prolog: interpretazione procedurale e liste {#sec-prolog}
+
+```{python}
+#| include: false
+from rclc_helpers import mostra, esegui, prolog
+```
+
+::: {.in-breve}
+**In breve.** Un programma Prolog si legge in due modi: in modo
+**dichiarativo**, come un insieme di formule, e in modo **procedurale**,
+come procedure che si chiamano a vicenda. Il Prolog seleziona sempre
+l'atomo più a sinistra e prova le clausole dall'alto in basso, con
+backtracking: per questo l'ordine di clausole e atomi, che non cambia il
+significato logico, può cambiare l'ordine delle risposte o far entrare
+l'esecuzione in un ramo infinito. Le liste e l'aritmetica di Peano mostrano
+la **reversibilità** dei predicati; l'aritmetica predefinita (`is`) invece
+non è reversibile.
+:::
+
+## Lettura dichiarativa e procedurale
+
+La clausola
+```prolog
+nonno(X, Z) :- genitore(X, Y), genitore(Y, Z).
+```
+ha due letture:
+
+- **dichiarativa**: per ogni $X, Y, Z$, se $X$ è genitore di $Y$ e $Y$ è
+  genitore di $Z$ allora $X$ è nonno di $Z$;
+- **procedurale**: *per risolvere* `nonno(X, Z)`, risolvi prima
+  `genitore(X, Y)` e poi `genitore(Y, Z)`.
+
+L'esecuzione del Prolog è la visita in profondità, da sinistra a destra,
+dell'albero SLD (@sec-sld) con:
+
+- **regola di selezione**: l'atomo più a sinistra del goal;
+- **regola di ricerca**: le clausole nell'ordine in cui compaiono; quando
+  un ramo fallisce si torna all'ultimo punto di scelta (**backtracking**)
+  e si prova la clausola successiva.
+
+Il modello mentale da tenere è quello di una **pila di goal** e di una
+pila di **punti di scelta**: un punto di scelta resta aperto finché per
+l'atomo che l'ha creato ci sono ancora clausole da provare. Quando
+l'interprete mostra una risposta e l'utente digita `;`, si torna all'ultimo
+punto di scelta come se ci fosse stato un fallimento.
+
+## Ordine delle clausole e degli atomi
+
+Il significato logico di un programma (il suo modello minimo, @sec-fol) non
+dipende dall'ordine di clausole e atomi. Il comportamento sì:
+
+```{python}
+#| output: asis
+mostra("cap07/ricorsione.pl")
+prolog("cap07", "ricorsione.pl", ["cammino1(a, Y)", "cammino2(a, Y)", "cammino3(a, Y)"], attesa=5)
+```
+
+- `cammino1` e `cammino2` hanno lo stesso significato e danno le stesse
+  risposte, ma in ordine opposto: in `cammino2` la clausola ricorsiva viene
+  provata per prima e le risposte "lontane" arrivano prima.
+- `cammino3` ha *ancora* lo stesso significato logico, ma la ricorsione è
+  il primo atomo del corpo e non lega nessuna variabile prima di
+  richiamarsi: il ramo più a sinistra dell'albero è
+  `cammino3(a,Y)` → `cammino3(Z1,Y), arco(a,Z1)` →
+  `cammino3(Z2,Y), arco(Z1,Z2), arco(a,Z1)` → … ed è **infinito**. Visto
+  che la visita è in profondità, il Prolog non arriva mai alle foglie di
+  successo che pure ci sono (in SWI-Prolog l'esecuzione finisce con un
+  errore di memoria esaurita).
+
+::: {.callout-note}
+## Regole pratiche
+- Nelle definizioni ricorsive mettere prima il **caso base**, poi il caso
+  ricorsivo.
+- Evitare la **ricorsione a sinistra**: prima di richiamare il predicato,
+  fare un passo che "consuma" qualcosa (un arco, un elemento di lista).
+- Mettere prima gli atomi che **legano** le variabili e poi quelli che le
+  controllano (vale in particolare per i test aritmetici e la negazione,
+  @sec-naf).
+:::
+
+## Liste
+
+Una lista è un termine costruito con la costante `[]` (lista vuota) e con
+il funtore binario che il Prolog scrive `[Testa|Coda]`. La notazione
+`[a, b, c]` abbrevia `[a|[b|[c|[]]]]`. Grazie all'unificazione, la
+scomposizione di una lista avviene "gratis" nella testa delle clausole:
+`[X|T] = [a, b, c]` dà $X = a$, $T = [b, c]$ (@sec-sld).
+
+```{python}
+#| output: asis
+mostra("cap07/liste.pl")
+```
+
+Il predicato `mio_member/2` si legge: "$X$ è elemento della lista se è la
+testa, oppure se è elemento della coda". `mia_append/3` dice: "attaccare
+una lista a `[]` dà la lista stessa; attaccare $L$ a `[H|T]` dà `[H|R]`
+dove $R$ è $T$ attaccata a $L$".
+
+### Reversibilità
+
+Un predicato definito senza aritmetica predefinita né controlli
+procedurali si può usare **in tutte le direzioni**: qualunque argomento
+può essere dato o richiesto.
+
+```{python}
+#| output: asis
+prolog("cap07", "liste.pl", ["mio_member(X, [a,b,c])", "mia_append(X, Y, [1,2])", "ultimo(X, [p,q,r])", "permutazione([1,2,3], P)"])
+```
+
+La stessa `mia_append/3` concatena, divide una lista in tutti i modi
+possibili e, usata così come in `ultimo/2`, trova l'ultimo elemento: un
+solo predicato, molti usi.
+
+### Liste e aritmetica predefinita
+
+L'aritmetica del Prolog si fa con `is/2`: `N is Espr` valuta l'espressione
+`Espr`, che deve essere **completamente istanziata**, e unifica il
+risultato con `N`. Per questo i predicati che la usano **non sono
+reversibili**:
+
+```{python}
+#| output: asis
+prolog("cap07", "liste.pl", ["mia_lunghezza([a,b,c], N)", "somma([4,1,5], S)", "mia_lunghezza(L, 2)"], attesa=3)
+```
+
+La prima risposta di `mia_lunghezza(L, 2)` è giusta (una lista con due
+elementi qualsiasi), ma chiedendone altre l'esecuzione prova liste sempre
+più lunghe e non si ferma, perché il controllo `N is N0 + 1` arriva solo
+dopo la chiamata ricorsiva.
+
+Si noti anche la differenza tra:
+
+- `X = 3 + 4` (unificazione: $X$ diventa il *termine* `3+4`);
+- `X is 3 + 4` (valutazione: $X$ diventa `7`);
+- `X =:= Y`, `X < Y` e simili (confronto numerico tra espressioni già
+  istanziate: altrimenti si ha un errore, non un fallimento).
+
+### Inversione con accumulatore
+
+`inversa/2` usa `mia_append/3` a ogni passo e costa un tempo quadratico;
+`inversa_acc/3` porta con sé un **accumulatore** in cui costruisce il
+risultato e costa un tempo lineare. È lo schema tipico per rendere
+iterativa una ricorsione:
+
+```{python}
+#| output: asis
+prolog("cap07", "liste.pl", ["inversa([1,2,3], R)", "inversa_acc([1,2,3], R)"])
+```
+
+## Aritmetica di Peano
+
+Senza aritmetica predefinita i numeri naturali si possono rappresentare
+come termini: `0`, `s(0)`, `s(s(0))`, … dove `s` è il "successore". Le
+operazioni diventano relazioni definite per ricorsione sul primo
+argomento.
+
+```{python}
+#| output: asis
+mostra("cap07/peano.pl")
+prolog("cap07", "peano.pl", ["somma(s(0), s(s(0)), Z)", "somma(X, Y, s(s(0)))", "prodotto(s(s(0)), s(s(s(0))), Z)", ("nat(X)", 4)])
+```
+
+Qui `somma/3` è reversibile: con la terza posizione data trova tutte le
+coppie la cui somma è 2. La query `nat(X)` invece ha infinite risposte
+(l'albero ha un ramo infinito, ma con infinite foglie di successo lungo
+la strada): l'interprete le fornisce una alla volta.
+
+## Punti chiave
+
+- Lettura dichiarativa (formule) e procedurale (procedure): il Prolog
+  realizza la seconda con selezione dell'atomo più a sinistra, clausole
+  dall'alto in basso, backtracking.
+- L'ordine non cambia il significato logico ma cambia ordine delle
+  risposte e terminazione; la ricorsione a sinistra crea rami infiniti.
+- Liste: `[]` e `[H|T]`; si scompongono per unificazione.
+- I predicati puramente logici sono reversibili; quelli con `is` no.
+- `=` unifica, `is` valuta, `=:=`, `<` confrontano espressioni istanziate.
+
+## Da collegare
+
+- Alberi SLD e completezza della ricerca: @sec-sld.
+- Negazione per fallimento e taglio: @sec-naf.
+- L'aritmetica fatta con i vincoli, che *è* reversibile: @sec-clp-programmi.
+
+## Esercizi
+
+**Esercizio 7.1.** Scrivete `ultimi_due(L, X, Y)` vero se $X$ e $Y$ sono
+gli ultimi due elementi di $L$, usando solo `mia_append/3`.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```prolog
+ultimi_due(L, X, Y) :- mia_append(_, [X, Y], L).
+```
+Dichiarativamente: $L$ è una lista qualsiasi seguita da `[X, Y]`. Per
+esempio `ultimi_due([a,b,c,d], X, Y)` dà $X = c$, $Y = d$. È lo stesso
+schema di `ultimo/2`.
+:::
+
+**Esercizio 7.2.** Che cosa risponde il Prolog alla query
+`mio_member(b, L)`? Quante risposte ci sono?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```{python}
+#| output: asis
+prolog("cap07", "liste.pl", [("mio_member(b, L)", 3)])
+```
+
+Infinite risposte: tutte le liste "parzialmente note" che contengono `b`
+in prima, seconda, terza… posizione, con gli altri elementi e la coda
+liberi. Ogni risposta ha variabili libere: per esempio la seconda dice che
+**per ogni** $A$ e $T$, `b` è elemento di `[A, b | T]`.
+:::
+
+**Esercizio 7.3.** Definite `minore(X, Y)` per i numeri di Peano (vero se
+$X < Y$) e usatelo per trovare tutti i numeri minori di `s(s(0))`.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+```prolog
+minore(0, s(_)).
+minore(s(X), s(Y)) :- minore(X, Y).
+```
+La query `minore(X, s(s(0)))` dà `X = 0` e poi `X = s(0)`: la prima
+clausola richiede che il secondo argomento sia un successore, la seconda
+riduce entrambi di uno. Dopo due passi il secondo argomento diventa `0`,
+che non unifica con nessuna testa: l'albero è finito.
+:::
+
+**Esercizio 7.4.** Perché la query `X > 2, X = 5` dà un errore mentre
+`X = 5, X > 2` ha successo? Che cosa dice questo sulla regola di
+selezione?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+
+`>` valuta i suoi argomenti, che devono essere numeri o espressioni
+istanziate. Con la selezione da sinistra, nel primo caso `X > 2` viene
+eseguito con $X$ libera e genera un errore di istanziazione. Nel secondo
+$X$ è già 5 e il confronto riesce. Logicamente le due congiunzioni sono
+equivalenti: è la parte "non logica" del Prolog (l'aritmetica
+predefinita) a dipendere dall'ordine. I vincoli della Parte III risolvono
+proprio questo problema: `{X > 2}` diventa un vincolo da ricordare, non un
+test da eseguire subito.
+:::

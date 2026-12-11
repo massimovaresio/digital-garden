@@ -68,23 +68,32 @@ def clingo(cartella, argomenti, mostra_comando=True, programma="clingo"):
     print(out)
 
 
-def prolog(cartella, file, domande, mostra_comando=True):
-    """Esegue con SWI-Prolog le domande indicate e stampa tutte le risposte.
+def prolog(cartella, file, domande, mostra_comando=True, attesa=10):
+    """Esegue con SWI-Prolog le domande indicate e stampa le risposte.
 
-    Il formato imita quello dell'interprete: una risposta per riga,
-    con gli eventuali vincoli residui; ``false.`` se non ci sono risposte.
+    Il formato imita quello dell'interprete: le risposte sono separate da
+    ``;`` con gli eventuali vincoli residui; ``false.`` se non ce ne sono.
+    Una domanda può essere una coppia ``(testo, n)`` per mostrare solo le
+    prime ``n`` risposte. Se l'esecuzione non termina entro ``attesa``
+    secondi, lo si segnala dopo le risposte già ottenute.
     """
     cwd = os.path.join(CODICE, cartella)
     righe_out = []
     for d in domande:
+        d, n = (d if isinstance(d, tuple) else (d, 50))
         d = d.strip().rstrip(".")
-        p = subprocess.run(
-            ["swipl", "-q", os.path.join(BASE, "_domanda.pl"), "--", file, d],
-            cwd=cwd, capture_output=True, text=True, timeout=60)
+        cmd = ["swipl", "-q", os.path.join(BASE, "_domanda.pl"), "--", file, d, str(n)]
         righe_out.append(f"?- {d}.")
-        risposta = p.stdout.rstrip()
-        if not risposta:
-            risposta = "ERRORE: " + p.stderr.strip()
+        try:
+            p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=attesa)
+            risposta = p.stdout.rstrip()
+            if not risposta:
+                risposta = "ERRORE: " + p.stderr.strip()
+        except subprocess.TimeoutExpired as e:
+            parziale = (e.stdout or b"")
+            parziale = parziale.decode() if isinstance(parziale, bytes) else parziale
+            risposta = (parziale.rstrip() + " ;\n" if parziale.strip() else "")
+            risposta += f"% ... nessun'altra risposta dopo {attesa} secondi: l'esecuzione non termina"
         righe_out.append(risposta)
         righe_out.append("")
     out = ""
