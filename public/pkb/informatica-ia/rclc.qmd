@@ -2,7 +2,7 @@
 title: "Rappresentazione della conoscenza e logica computazionale"
 description: "Libro di studio per l'esame: dalla risoluzione e Prolog ad ASP, logiche descrittive, ragionamento non monotono, planning e LTL, con esercizi svolti e programmi eseguibili."
 date: 2026-12-11
-categories: [libri di studio, logica, intelligenza artificiale, programmazione logica]
+categories: [libri, logica, intelligenza artificiale, programmazione logica]
 image: /public/assets/images/rclc-copertina.png
 aliases:
   - sistemi-intelligenti/index.html
