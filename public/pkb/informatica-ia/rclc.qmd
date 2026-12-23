@@ -10,17 +10,14 @@ aliases:
 
 ![](/public/assets/images/rclc-copertina.png){fig-alt="Copertina del libro: il titolo e un grafo di nodi con i simboli delle logiche trattate." fig-align="center" width="85%"}
 
-Un libro di studio che riorganizza il programma attorno a ciò che l'esame
-chiede: **definire** con precisione e **applicare** le definizioni a un
-caso concreto, spesso eseguendo un algoritmo a mano o scrivendo un piccolo
-programma. Sostituisce il vecchio libro «Sistemi Intelligenti».
+Questo libro è una mia rielaborazione e sintesi dei contenuti del corso di **Rappresentazione della conoscenza e logica computazionale**, del corso di laurea magistrale in *Intelligenza Artificiale e Innovazione Digitale* dell'**Università del Piemonte Orientale**. Il programma è riorganizzato attorno a ciò che l'esame chiede: definire con precisione e applicare le definizioni a un caso concreto, spesso eseguendo un algoritmo a mano o scrivendo un piccolo programma.
 
-Ogni capitolo ha un riassunto iniziale, definizioni ed esempi svolti, i
-punti chiave, i collegamenti con gli altri capitoli ed esercizi con la
-soluzione nascosta. **Tutti gli output sono prodotti eseguendo davvero i
-programmi**: clingo e clingcon per l'ASP, SWI-Prolog con `clpr` e `clpfd`,
-il reasoner HermiT per le logiche descrittive e piccoli script Python per
-gli algoritmi. Ogni programma si può scaricare e rieseguire.
+Ogni capitolo ha un riassunto iniziale, definizioni ed esempi svolti, i punti chiave, i collegamenti con gli altri capitoli ed esercizi con la soluzione nascosta. Tutti gli output sono prodotti eseguendo davvero i programmi: clingo e clingcon per l'ASP, SWI-Prolog con `clpr` e `clpfd`, il reasoner HermiT per le logiche descrittive e piccoli script Python per gli algoritmi. Ogni programma si può scaricare e rieseguire.
+
+:::{.callout-warning}
+## Avvertenza
+Questi sono, in fondo, i miei appunti: belli ordinati, con le formule al posto giusto, ma pur sempre appunti di uno studente. Sono una mia reinterpretazione e non sostituiscono in alcun modo i materiali dei docenti, che restano il riferimento ufficiale per lezioni ed esame. Se trovi un errore, un'imprecisione o una dimostrazione che zoppica, la responsabilità è tutta della mia penna, anzi della mia tastiera, e declino ogni responsabilità per esami andati storti. Segnalazioni e correzioni sono più che benvenute!
+:::
 
 ::: {.text-center}
 [Apri il libro](../../../books/rclc/index.html){.btn .btn-primary .btn-lg role="button"}
