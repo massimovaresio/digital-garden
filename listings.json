@@ -1,14 +1,14 @@
 [
   {
-    "listing": "/public/pkb/neuroscienze/index.html",
-    "items": [
-      "/public/pkb/neuroscienze/dieci-stanze-del-cervello.html"
-    ]
-  },
-  {
     "listing": "/public/pkb/informatica-ia/index.html",
     "items": [
       "/public/pkb/informatica-ia/rclc.html"
+    ]
+  },
+  {
+    "listing": "/public/pkb/neuroscienze/index.html",
+    "items": [
+      "/public/pkb/neuroscienze/dieci-stanze-del-cervello.html"
     ]
   }
 ]
