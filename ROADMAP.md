@@ -6,46 +6,36 @@ sua pull request. Questo file sta nella repo ma non viene pubblicato nel sito.
 
 Le voci segnate con *(proposta)* sono suggerimenti ancora da confermare.
 
-## 1. Libro: fondamenti di matematica per l'IA e l'informatica
+## 1. Libro: fondamenti di matematica per l'informatica
 
-**Obiettivo:** un libro ampio e approfondito, costruito una sezione alla volta.
-Non si apre una sezione finché la precedente non è conclusa.
+**Obiettivo:** un libro unico con gli argomenti matematici utili a capire
+l'informatica, da usare anche come ripasso veloce. Livello da corso
+universitario introduttivo, senza divagare sulla teoria.
 
-- [ ] Impianto del libro: indice generale, notazione comune, progetto Quarto
-      in `books/`
-- [ ] Logica e matematica discreta
-- [ ] Analisi
-- [ ] Algebra lineare
-- [ ] Probabilità e statistica
+I 5 grandi capitoli si scrivono e si pubblicano uno alla volta, ciascuno con
+il suo branch e la sua pull request:
 
-Per ogni sezione valgono le regole di `CLAUDE.md`: prima l'analisi dei
-materiali e la proposta di struttura, poi la scrittura a blocchi di capitoli
-dopo l'ok.
+- [x] Esame dei materiali e impostazione del lavoro
+- [ ] 1. Logica e matematica discreta (con l'impianto del libro: progetto
+      Quarto in `books/matematica/`, notazione comune, scheda nel sito)
+- [ ] 2. Analisi
+- [ ] 3. Algebra lineare
+- [ ] 4. Probabilità e statistica
+- [ ] 5. Cenni di calcolo numerico
+
+**Come si procede:** Massimo dà un prompt con i contenuti del capitolo, Claude
+lo realizza, il merge si fa solo dopo l'ok di Massimo. Le regole sono in
+`CLAUDE.md`, sezione "Libro di matematica".
 
 **Materiali:** repo privata
 `massimovaresio/materiali-matematica-per-informatica`, da clonare in
 `_sources/matematica/` (ignorata da git). I file li carica e li organizza
-Massimo: non vanno spostati né rinominati. Sono solo tracce, che Claude amplia
-con la propria conoscenza.
-
-**Da dove ripartire** (il lavoro prosegue nel Codespace):
-
-1. Leggere i materiali in `_sources/matematica/`, così come sono organizzati.
-   *(proposta)* Si comincia da logica e matematica discreta, che dà il
-   linguaggio usato nelle altre sezioni.
-2. Chiedere a Massimo a cosa gli serve il libro (esame, ripasso o basi per
-   l'IA) e da che livello parte.
-3. Fase di analisi: scrivere `INVENTARIO.md` e `REPORT.md` nella repo dei
-   materiali, con la proposta dei capitoli della sola prima sezione e
-   dell'impianto comune (indice generale, notazione).
-4. Fermarsi e aspettare l'ok. Prima non si crea nulla in `books/`.
-5. Costruire a blocchi di capitoli, su un branch dedicato. Per l'impostazione
-   tecnica si può prendere a modello `books/rclc/`.
+Massimo: non vanno spostati né rinominati. Sono solo una parte dei
+riferimenti: si integrano con la conoscenza di Claude e con risorse online
+affidabili. L'elenco ragionato è in `INVENTARIO.md`, nella stessa repo.
 
 *(proposta)* Il libro `books/rclc/` tratta già la logica proposizionale e del
 primo ordine: qui tenere le basi e rimandare a quei capitoli per il resto.
-
-**Da decidere:** l'ordine definitivo delle sezioni ed eventuali altre sezioni.
 
 ## 2. Bio e CV
 
