@@ -5,6 +5,8 @@ project:
     - codice/**
 
 lang: it
+language:
+  title-block-author-single: "Autore"
 
 book:
   title: "Rappresentazione della conoscenza e logica computazionale"
