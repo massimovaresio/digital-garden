@@ -1,7 +1,23 @@
 # Parte IV. Probabilità e statistica {.unnumbered}
 
-::: {.callout-note}
-## In preparazione
-Questa parte del libro non è ancora disponibile. Nel frattempo si può
-leggere la [prima parte](parte-1.qmd).
-:::
+Probabilità e statistica guardano lo stesso problema da due lati. La **probabilità** parte da un modello e chiede che dati produrrà: se una moneta è equilibrata, quante teste escono in 100 lanci? La **statistica** parte dai dati e chiede quale modello li ha prodotti: 60 teste su 100, la moneta è truccata?
+
+In informatica servono entrambe: per analizzare algoritmi che usano il caso, stimare tempi e guasti, confrontare due versioni di un sito, addestrare e valutare un modello di intelligenza artificiale.
+
+| Capitolo | A che cosa serve in informatica |
+|---|---|
+| @sec-probabilita | contare i casi, collisioni |
+| @sec-bayes | filtri antispam, valutare un classificatore |
+| @sec-variabili-aleatorie | costo medio di un algoritmo |
+| @sec-distribuzioni | guasti, attese, traffico |
+| @sec-congiunte | legami tra due grandezze |
+| @sec-grandi-numeri | perché le medie funzionano |
+| @sec-descrittiva | riassumere dati senza farsi ingannare |
+| @sec-verosimiglianza | addestrare un modello |
+| @sec-test | A/B test, incertezza di una misura |
+| @sec-anova | confrontare più alternative, prevedere |
+| @sec-simulazione | risolvere con il computer ciò che non si risolve a mano |
+| @sec-markov | testi, navigazione, sistemi che cambiano stato |
+| @sec-ripasso-probabilita | formule e concetti in una sola pagina |
+
+I primi sei capitoli sono di probabilità, i quattro successivi di statistica, gli ultimi due uniscono le due cose usando la simulazione.

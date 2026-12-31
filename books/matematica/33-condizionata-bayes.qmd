@@ -1,0 +1,159 @@
+# Probabilità condizionata e Bayes {#sec-bayes}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** Una nuova informazione cambia le probabilità: la **probabilità condizionata** restringe l'attenzione ai soli casi compatibili con ciò che si sa. Il **teorema di Bayes** permette di invertire la domanda: da "quanto spesso un malato è positivo?" a "se sono positivo, quanto è probabile che sia malato?". Le due risposte possono essere molto diverse.
+:::
+
+## Probabilità condizionata
+
+::: {.definizione}
+**Definizione.** Se $P(B)>0$, la probabilità di $A$ **dato** $B$ è
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)} .
+$$
+:::
+
+$B$ diventa il nuovo spazio campionario. Con un dado: la probabilità di 2 è $\frac16$; sapendo che è uscito un pari, è $\frac13$.
+
+Ne segue la **regola del prodotto**: $P(A\cap B)=P(B)\,P(A\mid B)$. Per più eventi si continua a catena: $P(A\cap B\cap C)=P(A)\,P(B\mid A)\,P(C\mid A\cap B)$. Un modello linguistico calcola proprio così la probabilità di una frase: una parola alla volta, ciascuna data quelle precedenti.
+
+::: {.callout-warning}
+## $P(A\mid B)$ non è $P(B\mid A)$
+Quasi tutti i cani hanno quattro zampe, ma pochi animali a quattro zampe sono cani.
+:::
+
+## Indipendenza
+
+::: {.definizione}
+**Definizione.** $A$ e $B$ sono **indipendenti** se $P(A\cap B)=P(A)\,P(B)$. Se $P(B)>0$, equivale a $P(A\mid B)=P(A)$: sapere $B$ non cambia nulla.
+:::
+
+Indipendenti **non** vuol dire incompatibili. Due eventi incompatibili con probabilità positiva sono anzi molto dipendenti: se accade uno, l'altro è escluso.
+
+::: {.esempio-svolto}
+**Esempio svolto: ridondanza.** Un disco si guasta in un anno con probabilità $0{,}03$. Con due copie su dischi indipendenti si perde tutto con probabilità $0{,}03^2=0{,}0009$. L'indipendenza va però meritata: due dischi dello stesso lotto, nella stessa stanza, possono guastarsi insieme.
+:::
+
+## Probabilità totale
+
+Se $B_1,\dots,B_n$ dividono $\Omega$ in casi incompatibili che coprono tutto, con probabilità positive:
+$$
+P(A)=\sum_{i=1}^nP(B_i)\,P(A\mid B_i) .
+$$
+È una media pesata: si calcola $A$ in ogni caso, e si pesa ogni caso con la sua probabilità.
+
+## Il teorema di Bayes
+
+::: {.definizione}
+**Teorema di Bayes.** Se $P(A),P(B)>0$:
+$$
+P(A\mid B)=\frac{P(B\mid A)\,P(A)}{P(B)},\qquad P(B)=P(B\mid A)P(A)+P(B\mid A^c)P(A^c).
+$$
+:::
+
+I termini hanno un nome: $P(A)$ è la probabilità **a priori**, prima di vedere il dato $B$; $P(B\mid A)$ è la **verosimiglianza** del dato; $P(A\mid B)$ è la probabilità **a posteriori**.
+
+::: {.esempio-svolto}
+**Esempio svolto: il test positivo.** Una malattia colpisce l'1% delle persone. Il test è positivo sul 95% dei malati, ma anche sul 10% dei sani. Se il test è positivo, qual è la probabilità di essere malati?
+
+Su 10 000 persone: 100 malati, di cui 95 positivi; 9900 sani, di cui 990 positivi. I positivi sono $1085$, e solo 95 sono malati:
+$$
+P(\text{malato}\mid\text{positivo})=\frac{95}{1085}\approx8{,}8\% .
+$$
+I sani sono così tanti che i loro falsi positivi superano di molto i veri positivi. Trascurare la probabilità a priori è un errore frequentissimo.
+:::
+
+```{python}
+#| label: fig-bayes
+#| fig-cap: "Lo stesso test su 10 000 persone. Muovete il cursore per cambiare quanto è diffusa la malattia: la composizione dei positivi cambia completamente."
+fig = go.Figure(); prev = [.1, .5, 1, 2, 5, 10, 20, 50]; tit = []
+for q in prev:
+    m = 10000*q/100; vp, fp = .95*m, .10*(10000 - m)
+    fig.add_bar(x=[vp, fp], y=["malati", "sani"], orientation="h", marker=dict(color=[ARANCIO, BLU]), width=.5,
+                text=[f"{round(vp, 1):g}".replace(".", ","), f"{round(fp, 1):g}".replace(".", ",")], textposition="outside", cliponaxis=False, hoverinfo="skip")
+    tit.append(f"Positivo: malato al {100*vp/(vp + fp):.1f}%".replace(".", ","))
+cursore(fig, [1]*len(prev), [f"{q:g}%".replace(".", ",") for q in prev], tit, attivo=2, prefisso="malati nella popolazione: ")
+fig.update_xaxes(range=[0, 5600], fixedrange=True, title="persone positive al test"); fig.update_yaxes(fixedrange=True)
+fig.layout.sliders[0].pad.t = 70
+interattivo(fig, 410)
+```
+
+Con un secondo test positivo, indipendente dal primo a parità di stato di salute, la nuova probabilità a priori è $8{,}8\%$, e quella a posteriori sale a circa $48\%$. Ogni dato aggiorna la convinzione precedente.
+
+### Valutare un classificatore
+
+Un programma che riconosce frodi, spam o malattie si giudica con la stessa tabella:
+
+| | in realtà sì | in realtà no |
+|---|---|---|
+| **il programma dice sì** | veri positivi (VP) | falsi positivi (FP) |
+| **il programma dice no** | falsi negativi (FN) | veri negativi (VN) |
+
+- **Precisione** $=\frac{VP}{VP+FP}$: quanti allarmi sono giusti? È $P(\text{sì}\mid\text{allarme})$.
+- **Richiamo** (*recall*) $=\frac{VP}{VP+FN}$: quanti casi veri vengono trovati? È $P(\text{allarme}\mid\text{sì})$.
+- **Accuratezza** $=\frac{VP+VN}{\text{totale}}$: inganna se una classe è rara. Con l'1% di malati, dire sempre "sano" è accurato al 99% e inutile.
+
+### Un filtro antispam
+
+::: {.esempio-svolto}
+**Esempio svolto: Bayes ingenuo.** Il 40% dei messaggi è spam. La parola "gratis" compare nel 50% dello spam e nel 5% del resto; "riunione" nel 10% dello spam e nel 30% del resto.
+
+*Solo "gratis":* $\frac{0{,}4\cdot0{,}5}{0{,}4\cdot0{,}5+0{,}6\cdot0{,}05}=\frac{0{,}20}{0{,}23}\approx87\%$.
+
+*Entrambe le parole*, supponendole indipendenti dentro ciascuna classe:
+$$
+\frac{0{,}4\cdot0{,}5\cdot0{,}1}{0{,}4\cdot0{,}5\cdot0{,}1+0{,}6\cdot0{,}05\cdot0{,}3}=\frac{0{,}020}{0{,}029}\approx69\% .
+$$
+:::
+
+Il metodo si chiama "ingenuo" (*naive Bayes*) perché l'indipendenza tra parole è quasi sempre falsa; spesso classifica bene lo stesso. Con molte parole si sommano i logaritmi, per non moltiplicare numeri minuscoli.
+
+## Punti chiave
+
+- $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$: si guarda solo dentro $B$.
+- Indipendenti: $P(A\cap B)=P(A)P(B)$. Non significa incompatibili.
+- Bayes inverte il condizionamento; la probabilità a priori conta.
+- Con eventi rari, anche un buon test produce molti falsi allarmi.
+- Precisione e richiamo sono due probabilità condizionate opposte.
+
+## Da collegare
+
+- Regole di base: @sec-probabilita.
+- Bayes per stimare un parametro: @sec-verosimiglianza.
+- Fonte: @gs.
+
+## Esercizi
+
+**Esercizio 33.1.** Da un mazzo di 40 carte con 4 assi se ne pescano due senza rimetterle. Probabilità di due assi?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\frac4{40}\cdot\frac3{39}=\frac1{130}\approx0{,}8\%$.
+:::
+
+**Esercizio 33.2.** Il server A gestisce il 70% delle richieste e sbaglia l'1% delle volte; B gestisce il resto e sbaglia il 4%. Qual è la percentuale totale di errori? Dato un errore, con che probabilità viene da B?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$0{,}7\cdot0{,}01+0{,}3\cdot0{,}04=0{,}019$, cioè l'1,9%. $\frac{0{,}012}{0{,}019}\approx63\%$.
+:::
+
+**Esercizio 33.3.** Dietro una di tre porte c'è un premio. Ne scegliete una; il conduttore, che sa dov'è il premio, ne apre sempre un'altra vuota e vi propone di cambiare. Conviene?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Sì. La prima scelta è giusta con probabilità $\frac13$, e in quel caso cambiare fa perdere. Negli altri casi, con probabilità $\frac23$, la porta rimasta contiene il premio. Il conduttore non apre a caso: la sua scelta porta informazione.
+:::
+
+**Esercizio 33.4.** Un rilevatore ha segnalato 50 frodi, di cui 40 vere. Le frodi totali erano 80. Calcolate precisione e richiamo.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Precisione $\frac{40}{50}=80\%$; richiamo $\frac{40}{80}=50\%$.
+:::

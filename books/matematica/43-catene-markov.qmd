@@ -1,0 +1,185 @@
+# Catene di Markov {#sec-markov}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+import networkx as nx
+```
+
+::: {.in-breve}
+**In breve.** Una catena di Markov passa da uno stato all'altro a caso, e il prossimo passo dipende solo dallo stato presente. Basta una matrice per descriverla. Sotto condizioni semplici dimentica il punto di partenza e raggiunge un **equilibrio**. Questa proprietà si può usare al contrario: si costruisce una catena il cui equilibrio è la distribuzione che interessa. È il metodo **MCMC**.
+:::
+
+## La proprietà di Markov
+
+::: {.definizione}
+**Definizione.** Una successione di variabili $X_0,X_1,X_2,\dots$ con valori in un insieme finito di **stati** è una **catena di Markov** se
+$$
+P(X_{t+1}=i\mid X_t=j,\ \text{tutto il passato})=P(X_{t+1}=i\mid X_t=j)=p_{ij},
+$$
+con probabilità che non cambiano nel tempo. La matrice $P=(p_{ij})$ è la **matrice di transizione**.
+:::
+
+Come in @sec-autovalori, la **colonna** $j$ contiene le probabilità di uscita dallo stato $j$, e ogni colonna somma a 1. Molti testi usano le righe: prima di applicare una formula conviene controllare.
+
+Se $\mathbf p_t$ è il vettore delle probabilità dei vari stati al tempo $t$:
+$$
+\mathbf p_{t+1}=P\,\mathbf p_t,\qquad\mathbf p_t=P^t\,\mathbf p_0 .
+$$
+
+::: {.esempio-svolto}
+**Esempio svolto: lo stato di un server.** Ogni ora un server è attivo, degradato o fermo. Le colonne sono lo stato attuale, le righe il successivo:
+$$
+P=\begin{pmatrix}0{,}90&0{,}50&0{,}60\\0{,}08&0{,}30&0\\0{,}02&0{,}20&0{,}40\end{pmatrix}.
+$$
+Partendo da attivo, dopo un'ora $\mathbf p_1=(0{,}90;\ 0{,}08;\ 0{,}02)$. Dopo due ore la probabilità di essere attivo è $0{,}9\cdot0{,}9+0{,}5\cdot0{,}08+0{,}6\cdot0{,}02=0{,}862$.
+:::
+
+```{python}
+#| label: fig-server
+#| fig-cap: "La catena del server e la probabilità che sia attivo, partendo da tre stati diversi. Dopo poche ore il punto di partenza è dimenticato: l'equilibrio è circa 84%."
+P = np.array([[.9, .5, .6], [.08, .3, 0], [.02, .2, .4]]); nomi = ["attivo", "degradato", "fermo"]
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.6, 3.5))
+G = nx.DiGraph(); pos = {"attivo": (0, 0), "degradato": (1, 1), "fermo": (2, 0)}
+et = {}
+for j in range(3):
+    for i in range(3):
+        if P[i, j] and i != j: G.add_edge(nomi[j], nomi[i]); et[(nomi[j], nomi[i])] = f"{P[i, j]:g}".replace(".", ",")
+kw = dict(node_size=2600, connectionstyle="arc3,rad=0.16")
+nx.draw_networkx_edges(G, pos, ax=a1, edge_color="#7a7a7a", width=1.4, arrowsize=15, **kw)
+nx.draw_networkx_nodes(G, pos, ax=a1, node_color=CHIARO, edgecolors=BLU, linewidths=1.5, node_size=2600)
+nx.draw_networkx_labels(G, pos, {n: f"{n}\n({P[k, k]:g})".replace(".", ",") for k, n in enumerate(nomi)}, ax=a1, font_size=8, font_color=TESTO)
+nx.draw_networkx_edge_labels(G, pos, et, ax=a1, font_size=9, rotate=False, connectionstyle="arc3,rad=0.16", bbox=dict(fc="white", ec="none", pad=.8))
+a1.set_axis_off(); a1.margins(.2)
+for k, c in enumerate((BLU, ARANCIO, VERDE)):
+    p = np.eye(3)[k]; y = [p[0]]
+    for _ in range(10): p = P @ p; y.append(p[0])
+    a2.plot(range(11), y, "o-", ms=4, color=c, label=f"da {nomi[k]}")
+a2.axhline(70/83, color=TENUE, ls="--", lw=1); a2.legend(frameon=False, loc="lower right")
+a2.set(xlabel="ore", ylabel="probabilità di essere attivo", ylim=(-.03, 1.05)); fig.tight_layout()
+plt.show()
+```
+
+Il numero tra parentesi è la probabilità di restare nello stesso stato.
+
+## L'equilibrio
+
+::: {.definizione}
+**Definizione.** Una distribuzione $\boldsymbol\pi$ è **stazionaria** se $P\boldsymbol\pi=\boldsymbol\pi$: un autovettore di autovalore 1, con componenti non negative di somma 1.
+
+**Teorema.** Con un numero finito di stati, se da ogni stato si può arrivare a ogni altro (**irriducibile**) e i ritorni non avvengono a intervalli fissi (**aperiodica**), la distribuzione stazionaria è unica e $\mathbf p_t\to\boldsymbol\pi$ da qualunque partenza. Inoltre $\pi_i$ è la frazione di tempo che la catena passa, alla lunga, nello stato $i$.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto.** Per il server si risolve $P\boldsymbol\pi=\boldsymbol\pi$ con $a+d+f=1$. Dalla seconda riga $0{,}7d=0{,}08a$; dalla terza $0{,}6f=0{,}02a+0{,}2d$. Si trova
+$$
+\boldsymbol\pi=\left(\tfrac{70}{83},\ \tfrac8{83},\ \tfrac5{83}\right)\approx(0{,}843;\ 0{,}096;\ 0{,}060).
+$$
+Il server è fermo circa il 6% del tempo.
+:::
+
+Le condizioni servono. Una catena che alterna sempre A, B, A, B ha una distribuzione stazionaria $\left(\frac12,\frac12\right)$, ma non vi converge: è periodica.
+
+## Dove si usano
+
+- **PageRank**: la catena è un navigatore che clicca a caso (@sec-autovalori).
+- **Testo**: contando quale parola segue quale, si ottiene un generatore di frasi elementare (*bigrammi*). I modelli linguistici moderni tengono conto di un contesto molto più lungo, ma generano allo stesso modo, una parola alla volta.
+- **Code e affidabilità**: numero di richieste in attesa, stati di guasto.
+- **Decisioni**: aggiungendo azioni e ricompense si ottengono i *processi decisionali di Markov*, base dell'apprendimento per rinforzo.
+
+### Una passeggiata casuale
+
+Il caso più semplice: a ogni passo $+1$ o $-1$ con probabilità $\frac12$. Dopo $n$ passi la posizione media è 0 e la deviazione standard è $\sqrt n$. In media quindi non ci si sposta, ma tipicamente ci si trova a distanza dell'ordine di $\sqrt n$: dopo 10 000 passi, circa 100. (Qui gli stati sono infiniti, e un equilibrio non esiste.)
+
+## MCMC: campionare con una catena
+
+In statistica bayesiana la distribuzione a posteriori è spesso nota solo a meno di una costante: $f(\theta)\propto L(\theta)\cdot\text{a priori}$. Calcolare la costante richiederebbe un integrale intrattabile. L'idea di **Markov chain Monte Carlo** è costruire una catena la cui distribuzione stazionaria sia proprio quella cercata, farla correre e usare gli stati visitati come campione.
+
+::: {.definizione}
+**Algoritmo di Metropolis.** Per campionare da una densità proporzionale a $f$, partendo da un $x$ con $f(x)>0$:
+
+1. si propone $x'=x+$ un piccolo spostamento casuale **simmetrico**;
+2. si accetta con probabilità $\min\left(1,\ \dfrac{f(x')}{f(x)}\right)$; altrimenti si resta in $x$, che viene contato di nuovo;
+3. si ripete.
+:::
+
+Se la proposta porta dove la densità è maggiore si va sempre; altrimenti solo a volte. Nel rapporto la costante ignota **si semplifica**: è il trucco che fa funzionare tutto.
+
+```python
+def metropolis(log_f, x, passi, ampiezza, rng):
+    campione = []
+    for _ in range(passi):
+        nuovo = x + rng.normal(0, ampiezza)
+        if np.log(1 - rng.random()) < log_f(nuovo) - log_f(x):
+            x = nuovo
+        campione.append(x)        # anche se la proposta è stata rifiutata
+    return np.array(campione)
+```
+
+```{python}
+#| label: fig-metropolis
+#| fig-cap: "Metropolis su una densità a due gobbe, partendo da x = 8, lontano da entrambe. A sinistra i primi 1000 passi: dopo un tratto iniziale, da scartare, la catena esplora le due zone. A destra l'istogramma di 60 000 passi e la densità vera."
+def metropolis(log_f, x, passi, ampiezza, rng):
+    out = np.empty(passi); fx = log_f(x)
+    for i in range(passi):
+        n = x + rng.normal(0, ampiezza); fn = log_f(n)
+        if np.log(1 - rng.random()) < fn - fx: x, fx = n, fn
+        out[i] = x
+    return out
+f = lambda x: .6*np.exp(-(x + 1.5)**2/2/.49) + .4*np.exp(-(x - 1.5)**2/2/.49)*1.
+c = metropolis(lambda x: np.log(f(x)), 8., 60000, 1.2, np.random.default_rng(5)); u = np.linspace(-5, 5, 400)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.4, 3.1), width_ratios=[1.5, 1])
+a1.plot(np.r_[8, c[:1000]], color=BLU, lw=.9); a1.set(xlabel="passo", ylabel="x", xlim=(0, 1000))
+a2.hist(c[1000:], bins=60, density=True, color=CHIARO); a2.plot(u, f(u)/(.7*np.sqrt(2*np.pi)), color=ARANCIO)
+a2.set(xlabel="x", yticks=[], xlim=(-5, 5)); a2.spines["left"].set_visible(False)
+fig.tight_layout()
+plt.show()
+```
+
+**Attenzioni pratiche:**
+
+- si scarta il tratto iniziale (*burn-in*), che dipende dalla partenza;
+- i valori successivi sono **correlati**: 60 000 passi valgono molti meno campioni indipendenti;
+- con passi troppo piccoli si esplora lentamente, con passi troppo grandi quasi tutto viene rifiutato;
+- si lanciano più catene da punti diversi e si controlla che concordino.
+
+Nella pratica si usano librerie come PyMC o Stan, con varianti più efficienti.
+
+## Punti chiave
+
+- Il futuro dipende solo dal presente.
+- $\mathbf p_{t+1}=P\mathbf p_t$, con le colonne di $P$ di somma 1.
+- Stazionaria: $P\boldsymbol\pi=\boldsymbol\pi$.
+- Irriducibile e aperiodica (stati finiti): converge sempre allo stesso equilibrio.
+- Passeggiata casuale: distanza tipica $\sqrt n$.
+- MCMC: una catena il cui equilibrio è la distribuzione voluta; bastano i rapporti $\frac{f(x')}{f(x)}$.
+
+## Da collegare
+
+- Matrici stocastiche e metodo delle potenze: @sec-autovalori; cammini nei grafi: @sec-grafi.
+- Distribuzione a posteriori: @sec-verosimiglianza; Monte Carlo: @sec-simulazione.
+- Fonti: @gs per le catene di Markov, @wikimh per Metropolis.
+
+## Esercizi
+
+**Esercizio 43.1.** Dopo un giorno di sole il successivo è di sole con probabilità $0{,}8$; dopo la pioggia, con $0{,}4$. Oggi c'è il sole: qual è la probabilità di sole dopodomani? E a lungo termine?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Dopodomani: $0{,}8\cdot0{,}8+0{,}4\cdot0{,}2=0{,}72$. A lungo termine i flussi si compensano: $0{,}2s=0{,}4p$ con $s+p=1$, quindi $s=\frac23$.
+:::
+
+**Esercizio 43.2.** Una catena ha uno stato da cui non si esce (**assorbente**) e che si può raggiungere da tutti gli altri. Qual è la distribuzione stazionaria?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Tutta la probabilità finisce nello stato assorbente: vale 1 lì e 0 altrove. La catena non è irriducibile, ma con stati finiti la convergenza c'è lo stesso.
+:::
+
+**Esercizio 43.3.** In Metropolis $f(x)=0{,}2$ e $f(x')=0{,}05$. Con che probabilità si accetta? E se fosse $f(x')=0{,}3$? Cambia qualcosa se si moltiplica $f$ per 10?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\frac{0{,}05}{0{,}2}=0{,}25$. Con $0{,}3$ si accetta sempre. Moltiplicare per 10 non cambia nulla: conta solo il rapporto.
+:::

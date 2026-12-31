@@ -1,0 +1,129 @@
+# Legge dei grandi numeri e limite centrale {#sec-grandi-numeri}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** Un singolo risultato è imprevedibile, la media di tanti no. La **legge dei grandi numeri** dice che la media dei dati si avvicina al valore atteso. Il **teorema del limite centrale** dice anche come: gli errori seguono una curva normale, e si riducono come $\frac1{\sqrt n}$. Su questi due risultati si regge tutta la statistica.
+:::
+
+## La media campionaria
+
+Siano $X_1,\dots,X_n$ osservazioni **indipendenti e con la stessa distribuzione** (in breve *i.i.d.*), di media $\mu$ e varianza $\sigma^2$ finita. La loro media $\bar X=\frac1n\sum X_i$ è a sua volta una variabile aleatoria: con altri dati sarebbe diversa. Dalle regole di @sec-variabili-aleatorie:
+
+$$
+E[\bar X]=\mu,\qquad\operatorname{Var}(\bar X)=\frac{\sigma^2}n,\qquad\sigma_{\bar X}=\frac\sigma{\sqrt n} .
+$$
+
+::: {.definizione}
+**Definizione.** $\dfrac\sigma{\sqrt n}$ è l'**errore standard** della media: quanto la media di un campione si discosta tipicamente da $\mu$.
+:::
+
+La radice ha una conseguenza pratica: per **dimezzare** l'errore servono **quattro volte** più dati; per una cifra decimale in più, cento volte.
+
+## Legge dei grandi numeri
+
+::: {.definizione}
+**Legge (debole) dei grandi numeri.** Per ogni $\varepsilon>0$: $\ \displaystyle\lim_{n\to\infty}P\big(|\bar X-\mu|\geq\varepsilon\big)=0$.
+:::
+
+**Perché.** Per Chebyshev questa probabilità è al massimo $\frac{\sigma^2}{n\varepsilon^2}$, che tende a zero.
+
+Se le $X_i$ sono indicatori di un evento, $\bar X$ è la frequenza con cui accade: la frequenza si avvicina alla probabilità.
+
+```{python}
+#| label: fig-lgn
+#| fig-cap: "Tre simulazioni della media di n lanci di un dado. All'inizio oscillano, poi si stringono attorno a 3,5. La scala orizzontale è logaritmica."
+rng = np.random.default_rng(11); n = np.arange(1, 10001)
+fig, ax = plt.subplots(figsize=(7, 3.2))
+for c in (BLU, ARANCIO, VERDE):
+    ax.plot(n, rng.integers(1, 7, 10000).cumsum()/n, color=c, lw=1.5)
+ax.axhline(3.5, color=TESTO, lw=1, ls="--")
+ax.set(xscale="log", xlim=(1, 10000), ylim=(1, 6), xlabel="lanci", ylabel="media")
+ax.set_xticks([1, 10, 100, 1000, 10000], ["1", "10", "100", "1000", "10 000"])
+plt.show()
+```
+
+::: {.callout-warning}
+## Il caso non recupera
+Dopo 10 teste di fila la probabilità della prossima testa è ancora $\frac12$. La frequenza torna vicina a $\frac12$ perché quelle 10 teste **pesano sempre meno** tra migliaia di lanci, non perché escano più croci.
+:::
+
+## Teorema del limite centrale
+
+::: {.definizione}
+**Teorema.** Se le $X_i$ sono i.i.d. con media $\mu$ e varianza $\sigma^2$ finita e positiva, la distribuzione di
+$$
+\frac{\bar X-\mu}{\sigma/\sqrt n}
+$$
+si avvicina a $\mathcal N(0,1)$ quando $n\to\infty$. In pratica, per $n$ abbastanza grande, $\bar X$ è circa $\mathcal N\left(\mu,\frac{\sigma^2}n\right)$ e la somma è circa $\mathcal N(n\mu,n\sigma^2)$.
+:::
+
+La cosa sorprendente è che **non importa la forma di partenza**: dadi, sì o no, tempi di attesa. Sommando, tutto diventa una campana.
+
+```{python}
+#| label: fig-tlc
+#| fig-cap: "Probabilità esatta della media di n lanci di un dado truccato, in cui 1 e 6 sono più frequenti. Muovete il cursore: per n = 1 la forma è a due punte, poi diventa una campana sempre più stretta attorno alla media."
+p1 = np.array([.35, .05, .05, .05, .1, .4]); mu = (p1*np.arange(1, 7)).sum()
+fig = go.Figure(); nn = [1, 2, 3, 5, 10, 20, 40]; p = np.array([1.]); fatto = 0; tit = []
+for n in nn:
+    while fatto < n: p = np.convolve(p, p1); fatto += 1
+    x = np.arange(n, 6*n + 1)/n
+    fig.add_bar(x=x, y=p*n/ (p*n).max(), width=.85/n, marker_color=BLU, hoverinfo="skip")
+    tit.append(f"Media di {n} lanci" if n > 1 else "Un solo lancio")
+cursore(fig, [1]*len(nn), [str(n) for n in nn], tit, prefisso="n = ")
+fig.update_xaxes(range=[.4, 6.6], fixedrange=True, title="media"); fig.update_yaxes(range=[0, 1.08], fixedrange=True, showticklabels=False, title="probabilità (in scala)")
+fig.layout.sliders[0].pad.t = 70
+interattivo(fig, 450)
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** Le richieste a un servizio durano in media $200$ ms con $\sigma=80$ ms; la forma della distribuzione è ignota. Su 100 richieste indipendenti, qual è la probabilità che la durata **media** superi 216 ms?
+
+L'errore standard è $\frac{80}{\sqrt{100}}=8$ ms. Quindi $P(\bar X>216)\approx P\left(Z>\frac{16}8\right)=P(Z>2)\approx2{,}3\%$.
+:::
+
+Quanto grande dev'essere $n$? Spesso 30 è sufficiente. Con distribuzioni molto asimmetriche ne servono molte di più. Se la varianza è infinita, come in certe distribuzioni a coda lunga, il teorema non vale.
+
+Il teorema riguarda la **media**, non i singoli dati: raccogliere più tempi di risposta non li rende normali.
+
+## Punti chiave
+
+- $\bar X$ è una variabile aleatoria con media $\mu$ e deviazione standard $\frac\sigma{\sqrt n}$.
+- Grandi numeri: $\bar X\to\mu$.
+- Limite centrale: $\bar X$ è circa normale, qualunque sia la distribuzione di partenza con varianza finita.
+- Errore dimezzato = quattro volte i dati.
+- Il caso non ha memoria e non compensa.
+
+## Da collegare
+
+- Limiti: @sec-successioni; Chebyshev: @sec-variabili-aleatorie.
+- Intervalli e test usano il limite centrale: @sec-test.
+- Fonte: @gs.
+
+## Esercizi
+
+**Esercizio 37.1.** Una misura ha $\sigma=6$. Quante misure indipendenti servono perché l'errore standard della media sia $0{,}5$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\frac6{\sqrt n}=0{,}5$, quindi $\sqrt n=12$ e $n=144$.
+:::
+
+**Esercizio 37.2.** Si lancia una moneta equilibrata 400 volte. Usando la normale, tra quali valori cade il numero di teste circa nel 95% dei casi?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Media $200$, $\sigma=\sqrt{400\cdot\frac14}=10$: circa $200\pm20$, cioè tra 180 e 220.
+:::
+
+**Esercizio 37.3.** È più probabile avere almeno il 60% di teste in 10 lanci o in 1000?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+In 10: la frequenza oscilla molto di più, e la probabilità è circa il 38%. In 1000 lanci, il 60% dista più di 6 deviazioni standard dal 50%: praticamente impossibile. I campioni piccoli danno facilmente risultati estremi.
+:::

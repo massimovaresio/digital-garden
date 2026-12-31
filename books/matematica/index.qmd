@@ -19,7 +19,7 @@ due modi:
 | I. Logica e matematica discreta | algebra elementare, insiemi, relazioni e funzioni, logica, dimostrazioni, combinatoria, numeri interi, grafi | disponibile |
 | II. Analisi | geometria analitica, trigonometria, funzioni, successioni, limiti, derivate, integrali, funzioni di due variabili | disponibile |
 | III. Algebra lineare | vettori, matrici, trasformazioni, sistemi, determinante, basi e rango, autovalori, minimi quadrati | disponibile |
-| IV. Probabilità e statistica | | in preparazione |
+| IV. Probabilità e statistica | probabilità, Bayes, variabili aleatorie, distribuzioni, statistica descrittiva, verosimiglianza, test, ANOVA, Monte Carlo, bootstrap, catene di Markov | disponibile |
 | V. Cenni di calcolo numerico | | in preparazione |
 
 ## Come è fatto ogni capitolo
@@ -47,6 +47,8 @@ due modi:
 | $\partial f/\partial x$, $\nabla f$, $H_f$ | derivata parziale, gradiente, matrice hessiana |
 | $\mathbf{v}$, $\lVert\mathbf{v}\rVert$, $\mathbf{u}\cdot\mathbf{v}$ | vettore, sua lunghezza, prodotto scalare |
 | $A^T$, $A^{-1}$, $\det A$ | trasposta, inversa, determinante di una matrice |
+| $P(A)$, $P(A\mid B)$ | probabilità di $A$; probabilità di $A$ sapendo $B$ |
+| $E[X]$, $\operatorname{Var}(X)$, $X\sim\dots$ | valore atteso, varianza, "$X$ ha distribuzione…" |
 | $\log_2 x$, $\ln x$ | logaritmo in base 2, logaritmo naturale (base $e$) |
 | $a \mid b$, $a \equiv b \pmod n$ | $a$ divide $b$; $a$ e $b$ sono congruenti modulo $n$ |
 

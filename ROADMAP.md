@@ -20,7 +20,7 @@ il suo branch e la sua pull request:
       Quarto in `books/matematica/`, notazione comune, scheda nel sito)
 - [x] 2. Analisi
 - [x] 3. Algebra lineare
-- [ ] 4. Probabilità e statistica
+- [x] 4. Probabilità e statistica
 - [ ] 5. Cenni di calcolo numerico
 
 **Come si procede:** Massimo dà un prompt con i contenuti del capitolo, Claude

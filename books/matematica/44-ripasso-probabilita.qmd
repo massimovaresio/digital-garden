@@ -1,0 +1,113 @@
+# Ripasso: probabilità e statistica {#sec-ripasso-probabilita}
+
+Formule e concetti della quarta parte in una sola pagina. Le spiegazioni sono nei capitoli indicati.
+
+## Probabilità {.unnumbered}
+
+→ @sec-probabilita, @sec-bayes
+
+$$
+P(A^c)=1-P(A)\qquad P(A\cup B)=P(A)+P(B)-P(A\cap B)
+$$
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}\qquad P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B\mid A)P(A)+P(B\mid A^c)P(A^c)}
+$$
+
+- "Almeno uno" $=1-$ "nessuno".
+- Indipendenti: $P(A\cap B)=P(A)P(B)$.
+- Precisione $=\frac{VP}{VP+FP}$; richiamo $=\frac{VP}{VP+FN}$.
+
+## Variabili aleatorie {.unnumbered}
+
+→ @sec-variabili-aleatorie, @sec-congiunte
+
+$$
+E[X]=\sum_xx\,p(x)\ \text{ oppure }\int x f(x)\,dx\qquad\operatorname{Var}(X)=E[X^2]-E[X]^2
+$$
+$$
+E[aX+bY]=aE[X]+bE[Y]\qquad\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)
+$$
+$$
+\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]\qquad\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)
+$$
+
+## Distribuzioni {.unnumbered}
+
+→ @sec-distribuzioni
+
+| | Probabilità o densità | $E[X]$ | $\operatorname{Var}(X)$ |
+|---|---|:-:|:-:|
+| binomiale | $\binom nkp^k(1-p)^{n-k}$ | $np$ | $np(1-p)$ |
+| geometrica | $(1-p)^{k-1}p$ | $\frac1p$ | $\frac{1-p}{p^2}$ |
+| Poisson | $e^{-\lambda}\frac{\lambda^k}{k!}$ | $\lambda$ | $\lambda$ |
+| esponenziale | $\lambda e^{-\lambda x}$ | $\frac1\lambda$ | $\frac1{\lambda^2}$ |
+| normale | $\frac1{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}$ | $\mu$ | $\sigma^2$ |
+
+Normale: 68%, 95%, 99,7% entro 1, 2, 3 deviazioni standard.
+
+## Medie di molti dati {.unnumbered}
+
+→ @sec-grandi-numeri
+
+$$
+\bar X\to\mu\qquad\text{errore standard}=\frac\sigma{\sqrt n}\qquad\frac{\bar X-\mu}{\sigma/\sqrt n}\approx\mathcal N(0,1)
+$$
+
+## Statistica descrittiva {.unnumbered}
+
+→ @sec-descrittiva
+
+$$
+s^2=\frac1{n-1}\sum(x_i-\bar x)^2\qquad IQR=Q_3-Q_1\qquad r=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum(x_i-\bar x)^2\sum(y_i-\bar y)^2}}
+$$
+
+## Inferenza {.unnumbered}
+
+→ @sec-verosimiglianza, @sec-test, @sec-anova
+
+$$
+\ell(\theta)=\sum\ln f(x_i\mid\theta)\ \text{ da massimizzare}\qquad\bar x\pm t^*\frac s{\sqrt n}\qquad\hat p\pm1{,}96\sqrt{\frac{\hat p(1-\hat p)}n}
+$$
+$$
+t=\frac{\bar x-\mu_0}{s/\sqrt n}\qquad\chi^2=\sum\frac{(O-E)^2}E\qquad F=\frac{SS_{\text{tra}}/(k-1)}{SS_{\text{dentro}}/(N-k)}
+$$
+
+- A posteriori ∝ verosimiglianza × a priori.
+- p-value: probabilità di dati così estremi **se** $H_0$ è vera.
+- Errore quadratico medio = distorsione² + varianza.
+
+## Metodi al computer {.unnumbered}
+
+→ @sec-simulazione, @sec-markov
+
+| Metodo | In una riga |
+|---|---|
+| Monte Carlo | si simula molte volte e si fa la media |
+| bootstrap | si ricampiona con ripetizione |
+| jackknife | si toglie un dato alla volta |
+| permutazioni | si mescolano le etichette dei gruppi |
+| validazione incrociata | a turno, una parte dei dati fa da prova |
+| catena di Markov | $\mathbf p_{t+1}=P\mathbf p_t$, equilibrio $P\boldsymbol\pi=\boldsymbol\pi$ |
+| Metropolis | si accetta con probabilità $\min\left(1,\frac{f(x')}{f(x)}\right)$ |
+
+## Mettetevi alla prova {.unnumbered}
+
+1. Che differenza c'è tra eventi incompatibili e indipendenti?
+2. Perché un test accurato può dare quasi solo falsi allarmi?
+3. Per dimezzare l'errore di una media, quanti dati servono?
+4. Che cosa significa "intervallo di confidenza al 95%"?
+5. Un p-value di $0{,}4$ dimostra che non c'è effetto?
+6. Quando si preferisce la mediana alla media?
+7. Perché nel bootstrap si estrae con ripetizione?
+
+::: {.callout-tip collapse="true"}
+## Risposte
+
+1. Incompatibili: non possono accadere insieme. Indipendenti: uno non dà informazione sull'altro.
+2. Se ciò che si cerca è raro, i pochi errori sui moltissimi casi negativi superano i veri positivi.
+3. Quattro volte tanti.
+4. Che il metodo, ripetuto su molti campioni, produce intervalli contenenti il valore vero circa nel 95% dei casi.
+5. No: i dati sono compatibili con l'assenza di effetto, ma forse sono troppo pochi per vederlo.
+6. Quando ci sono valori estremi o la distribuzione è asimmetrica, e interessa il caso tipico.
+7. Senza ripetizione, estraendone $n$ su $n$, si otterrebbe sempre lo stesso campione.
+:::
