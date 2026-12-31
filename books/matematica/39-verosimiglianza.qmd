@@ -1,0 +1,150 @@
+# Stima e verosimiglianza {#sec-verosimiglianza}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+from scipy import stats
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** La statistica inferenziale ricava dai dati informazioni su ciò che non si vede. Il primo passo è **stimare** i parametri di un modello. Il metodo della **massima verosimiglianza** sceglie i valori che rendono più probabili i dati osservati. È anche il modo in cui si addestrano i modelli di intelligenza artificiale: minimizzare l'errore equivale spesso a massimizzare una verosimiglianza.
+:::
+
+## Stimatori
+
+::: {.definizione}
+**Definizione.** Uno **stimatore** $\hat\theta$ è una funzione dei dati che approssima un parametro ignoto $\theta$. Dipende dal campione, quindi è una variabile aleatoria.
+
+- **Distorsione** (*bias*): $E[\hat\theta]-\theta$. Se è zero lo stimatore è **corretto**.
+- **Errore standard**: la deviazione standard di $\hat\theta$.
+- **Errore quadratico medio**: la media di $(\hat\theta-\theta)^2$. Vale
+$$
+E\big[(\hat\theta-\theta)^2\big]=\text{distorsione}^2+\operatorname{Var}(\hat\theta).
+$$
+:::
+
+$\bar X$ è uno stimatore corretto di $\mu$, e $s^2$ lo è di $\sigma^2$. Dividendo per $n$ si otterrebbe in media $\frac{n-1}n\sigma^2$: troppo poco.
+
+L'ultima formula contiene un compromesso centrale nell'apprendimento automatico. Un modello troppo rigido sbaglia sempre nello stesso modo (distorsione); uno troppo flessibile cambia molto da un campione all'altro (varianza) e impara anche il rumore: è il **sovradattamento**.
+
+## La verosimiglianza
+
+Una moneta dà 7 teste su 10 lanci. Quale $p$ spiega meglio questo risultato? Si fissa il dato e si fa variare il parametro:
+$$
+L(p)=p^7(1-p)^3 .
+$$
+
+::: {.definizione}
+**Definizione.** Per dati indipendenti $x_1,\dots,x_n$ con probabilità (o densità) $f(x\mid\theta)$, la **verosimiglianza** è
+$$
+L(\theta)=\prod_{i=1}^nf(x_i\mid\theta).
+$$
+La stima di **massima verosimiglianza** (MLE) è il valore $\hat\theta$ che la rende massima.
+:::
+
+$L(\theta)$ è la probabilità dei **dati** dato il parametro, vista come funzione del parametro. **Non** è la probabilità del parametro.
+
+Il prodotto di molti numeri piccoli è scomodo. Poiché il logaritmo è crescente, il massimo resta nello stesso punto se si usa la **log-verosimiglianza**, che trasforma il prodotto in somma: $\ell(\theta)=\sum\ln f(x_i\mid\theta)$.
+
+::: {.esempio-svolto}
+**Esempio svolto: la moneta.** $\ell(p)=7\ln p+3\ln(1-p)$. Si annulla la derivata (@sec-studio):
+$$
+\frac7p-\frac3{1-p}=0\ \Rightarrow\ 7(1-p)=3p\ \Rightarrow\ \hat p=\frac7{10} .
+$$
+$\ell''(p)=-\frac7{p^2}-\frac3{(1-p)^2}<0$: è un massimo. In generale $\hat p=\frac kn$, la frequenza osservata.
+:::
+
+| Modello | Stima di massima verosimiglianza |
+|---|---|
+| Bernoulli $(p)$ | frequenza $\frac kn$ |
+| Poisson $(\lambda)$ | $\bar x$ |
+| esponenziale $(\lambda)$ | $\frac1{\bar x}$ |
+| normale $(\mu,\sigma^2)$ | $\bar x$ e $\frac1n\sum(x_i-\bar x)^2$ |
+
+L'ultima divide per $n$: la massima verosimiglianza può essere distorta. Con molti dati, sotto ipotesi generali, la distorsione scompare e lo stimatore è circa normale.
+
+## Errore quadratico ed entropia incrociata
+
+**Regressione.** Se $y_i=mx_i+q+$ errore, con errori normali indipendenti di varianza $\sigma^2$ costante:
+$$
+\ell(m,q)=\text{costante}-\frac1{2\sigma^2}\sum_{i=1}^n(y_i-mx_i-q)^2 .
+$$
+Massimizzarla equivale a minimizzare la somma dei quadrati: i **minimi quadrati** di @sec-proiezioni sono una stima di massima verosimiglianza.
+
+**Classificazione.** Se il modello assegna probabilità $\hat p_i$ alla risposta sì e la risposta vera è $y_i$ (1 o 0), l'opposto della log-verosimiglianza media è
+$$
+-\frac1n\sum_{i=1}^n\big[y_i\ln\hat p_i+(1-y_i)\ln(1-\hat p_i)\big] .
+$$
+È l'**entropia incrociata** (*cross-entropy*), l'errore che si minimizza addestrando un classificatore, e con più classi un modello linguistico. Punisce molto chi è sicuro e sbaglia: se la risposta è sì, $\hat p=0{,}9$ costa $0{,}11$, $\hat p=0{,}01$ costa $4{,}6$.
+
+::: {.callout-note}
+## Entropia e bit
+L'**entropia** di una distribuzione discreta è $H=-\sum_xp(x)\log_2p(x)$, con $0\log_20=0$. Misura l'incertezza in **bit**: 1 per una moneta equilibrata, $0{,}47$ per una che dà testa il 90% delle volte, 0 per un risultato certo. È anche il limite sotto cui non si può scendere, in media, comprimendo dati senza perdite.
+:::
+
+## La stima bayesiana
+
+Con pochi dati la massima verosimiglianza può essere estrema: 3 teste su 3 danno $\hat p=1$. L'approccio bayesiano tratta il parametro come incerto e applica Bayes (@sec-bayes):
+$$
+\underbrace{f(\theta\mid\text{dati})}_{\text{a posteriori}}\ \propto\ \underbrace{L(\theta)}_{\text{verosimiglianza}}\cdot\underbrace{f(\theta)}_{\text{a priori}}
+$$
+Il simbolo $\propto$ significa "proporzionale a": la costante si trova imponendo area 1.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Se all'inizio tutti i $p$ sono ugualmente plausibili e si osservano $k$ successi su $n$, la distribuzione a posteriori è una **Beta** $(k+1,\,n-k+1)$, di media $\frac{k+1}{n+2}$. Con 7 su 10: $\frac8{12}\approx0{,}67$. Con 3 su 3: $\frac45$, e non 1.
+:::
+
+```{python}
+#| label: fig-posteriori
+#| fig-cap: "Che cosa si crede di p dopo n lanci, partendo da nessuna preferenza. Muovete il cursore per aggiungere dati (simulati): la curva si stringe attorno al valore vero, 0,7."
+x = np.linspace(0, 1, 401); casi = [(0, 0), (1, 1), (3, 3), (10, 7), (20, 13), (50, 36), (200, 138)]
+fig = go.Figure(); fig.add_scatter(x=[.7, .7], y=[0, 14], mode="lines", line=dict(color=TENUE, width=1.5, dash="dash"), hoverinfo="skip")
+for n, k in casi:
+    fig.add_scatter(x=x, y=stats.beta.pdf(x, k + 1, n - k + 1), mode="lines", fill="tozeroy", fillcolor="rgba(37,125,224,.18)", line=dict(color=BLU, width=3), hoverinfo="skip")
+cursore(fig, [1]*len(casi), [str(n) for n, _ in casi], [f"{k} teste su {n} lanci" for n, k in casi], attivo=3, prefisso="lanci: ", fissi=1)
+fig.update_xaxes(range=[0, 1], fixedrange=True, title="p"); fig.update_yaxes(range=[0, 13], fixedrange=True, title="densità")
+fig.layout.sliders[0].pad.t = 70
+interattivo(fig, 450)
+```
+
+La probabilità a priori pesa molto con pochi dati e quasi nulla con tanti. Nell'apprendimento automatico, penalizzare i pesi grandi (**regolarizzazione**) corrisponde a un a priori che li preferisce vicini a zero.
+
+## Punti chiave
+
+- Uno stimatore è una variabile aleatoria: ha distorsione e varianza.
+- Errore quadratico medio = distorsione² + varianza.
+- Massima verosimiglianza: il parametro che rende i dati più probabili.
+- Si massimizza il logaritmo: i prodotti diventano somme.
+- Errori normali → minimi quadrati; sì o no → entropia incrociata.
+- Bayes: a posteriori ∝ verosimiglianza × a priori.
+
+## Da collegare
+
+- Massimi con le derivate: @sec-studio; discesa del gradiente: @sec-hessiana.
+- Quanto è precisa una stima: @sec-test e @sec-simulazione.
+- Fonti: @mml e @osstat.
+
+## Esercizi
+
+**Esercizio 39.1.** I tempi tra richieste, in secondi, sono $0{,}5$, $1{,}2$, $0{,}3$, $2{,}0$. Con il modello esponenziale, qual è la stima di massima verosimiglianza di $\lambda$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\bar x=1$, quindi $\hat\lambda=1$ richiesta al secondo.
+:::
+
+**Esercizio 39.2.** Ricavate la formula di $\hat\lambda$ per l'esponenziale.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\ell(\lambda)=n\ln\lambda-\lambda\sum x_i$; $\ell'=\frac n\lambda-\sum x_i=0$ dà $\hat\lambda=\frac n{\sum x_i}=\frac1{\bar x}$. $\ell''=-\frac n{\lambda^2}<0$: massimo.
+:::
+
+**Esercizio 39.3.** Un nuovo prodotto ha 2 recensioni, entrambe positive; un altro 90 positive su 100. Confrontateli con la media a posteriori $\frac{k+1}{n+2}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\frac34=75\%$ contro $\frac{91}{102}\approx89\%$. Il secondo è preferibile, anche se il primo ha il 100% di recensioni positive.
+:::

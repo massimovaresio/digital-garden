@@ -1,0 +1,132 @@
+# Due variabili aleatorie {#sec-congiunte}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Quando due grandezze variano insieme interessa il loro legame. La **distribuzione congiunta** dà la probabilità di ogni coppia di valori; da essa si ricavano le distribuzioni di ciascuna variabile e quelle condizionate. **Covarianza** e **correlazione** riassumono il legame in un numero, ma vedono solo quello lineare, e non dicono nulla sulla causa.
+:::
+
+## Congiunta, marginali, condizionate
+
+::: {.definizione}
+**Definizione.** La **distribuzione congiunta** di $X$ e $Y$ discrete è $p(x,y)=P(X=x,\,Y=y)$.
+
+- **Marginale**: $\ p_X(x)=\sum_yp(x,y)$. Si somma sull'altra variabile.
+- **Condizionata**: $\ P(Y=y\mid X=x)=\dfrac{p(x,y)}{p_X(x)}$, se $p_X(x)>0$.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto.** Visite a un negozio online: $X$ indica il dispositivo (0 telefono, 1 computer), $Y$ se c'è un acquisto.
+
+| | $Y=0$ | $Y=1$ | totale |
+|---|:-:|:-:|:-:|
+| $X=0$ | 0,54 | 0,06 | **0,60** |
+| $X=1$ | 0,32 | 0,08 | **0,40** |
+| totale | **0,86** | **0,14** | 1 |
+
+Le marginali stanno, appunto, sul margine. $P(Y=1\mid X=1)=\frac{0{,}08}{0{,}40}=20\%$, mentre $P(Y=1\mid X=0)=\frac{0{,}06}{0{,}60}=10\%$: da computer si acquista il doppio delle volte.
+:::
+
+**Caso continuo.** Al posto della tabella c'è una densità $f(x,y)\geq0$, con integrale doppio 1 (@sec-impropri-doppi). Le probabilità sono volumi, e le marginali si ottengono integrando: $f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,dy$.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $f(x,y)=x+y$ sul quadrato $[0,1]\times[0,1]$. Marginale: $f_X(x)=\int_0^1(x+y)\,dy=x+\frac12$. Inoltre
+$$
+P(X+Y\leq1)=\int_0^1\left(\int_0^{1-x}(x+y)\,dy\right)dx=\int_0^1\frac{1-x^2}2\,dx=\frac13 .
+$$
+:::
+
+## Indipendenza
+
+::: {.definizione}
+**Definizione.** $X$ e $Y$ sono **indipendenti** se la congiunta è il prodotto delle marginali: $p(x,y)=p_X(x)\,p_Y(y)$ per tutti i valori. Nel caso continuo lo stesso vale per le densità.
+:::
+
+Nella tabella: $0{,}40\cdot0{,}14=0{,}056\neq0{,}08$, quindi dispositivo e acquisto sono dipendenti. Se le variabili sono indipendenti, $E[XY]=E[X]\,E[Y]$.
+
+## Covarianza e correlazione
+
+::: {.definizione}
+**Definizione.**
+$$
+\operatorname{Cov}(X,Y)=E\big[(X-\mu_X)(Y-\mu_Y)\big]=E[XY]-E[X]E[Y],\qquad
+\rho=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\,\sigma_Y} .
+$$
+La **correlazione** $\rho$ (con $\sigma_X,\sigma_Y>0$) è sempre tra $-1$ e $1$.
+:::
+
+La covarianza è positiva se le variabili tendono a crescere insieme, ma dipende dalle unità di misura. La correlazione no. Vale $\pm1$ solo se i punti stanno su una retta.
+
+Per la tabella: $E[XY]=0{,}08$, quindi $\operatorname{Cov}=0{,}08-0{,}40\cdot0{,}14=0{,}024$ e $\rho\approx0{,}14$: legame positivo ma debole.
+
+::: {.definizione}
+**Varianza di una somma.** $\ \operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$.
+:::
+
+Se le variabili sono indipendenti la covarianza è zero e le varianze si sommano. Se sono correlate negativamente la somma oscilla **meno**: è il principio della diversificazione.
+
+```{python}
+#| label: fig-correlazione
+#| fig-cap: "Dati simulati. Nei primi tre casi la correlazione descrive bene il legame. Nell'ultimo le due variabili sono legatissime, ma la correlazione è quasi zero perché il legame non è lineare."
+rng = np.random.default_rng(7); n = 150; z, w = rng.normal(size=(2, n))
+u = np.linspace(-2, 2, n)
+dati = [(z, .95*z + .31*w), (z, w), (z, -.7*z + .71*w), (u, u**2 - 1.4 + .15*w)]
+fig, assi = plt.subplots(1, 4, figsize=(8.6, 2.5))
+for ax, (a, b) in zip(assi, dati):
+    ax.plot(a, b, "o", ms=3.5, color=BLU, alpha=.6, mew=0)
+    r = np.corrcoef(a, b)[0, 1]
+    ax.set_title(f"correlazione {r:.2f}".replace("-0.00", "0.00").replace(".", ",").replace("-", "−"), fontsize=9.5)
+    ax.set(xticks=[], yticks=[], xlim=(-3.2, 3.2), ylim=(-3.2, 3.2))
+fig.tight_layout()
+plt.show()
+```
+
+::: {.callout-warning}
+## Due errori da evitare
+**Correlazione zero non significa indipendenza**, come mostra l'ultimo grafico. Il viceversa è vero.
+
+**Correlazione non significa causa.** Gelati venduti e annegamenti crescono insieme perché dipendono entrambi dal caldo. Per parlare di causa serve un esperimento in cui si assegna a caso il trattamento, come in un A/B test (@sec-test).
+:::
+
+Con molte variabili le covarianze formano la **matrice di covarianza**, simmetrica: è il punto di partenza della PCA (@sec-proiezioni).
+
+## Punti chiave
+
+- Marginale: si somma (o si integra) sull'altra variabile.
+- Indipendenti: congiunta = prodotto delle marginali, **ovunque**.
+- $\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]$; $-1\leq\rho\leq1$.
+- $\operatorname{Var}(X+Y)$ contiene $2\operatorname{Cov}(X,Y)$.
+- Correlazione: solo legame lineare, e nessuna causa.
+
+## Da collegare
+
+- Integrali doppi: @sec-impropri-doppi; condizionamento: @sec-bayes.
+- Correlazione calcolata sui dati: @sec-descrittiva.
+- Fonti: @gs e @mml.
+
+## Esercizi
+
+**Esercizio 36.1.** $p(0,0)=0{,}3$, $p(0,1)=0{,}2$, $p(1,0)=0{,}3$, $p(1,1)=0{,}2$. $X$ e $Y$ sono indipendenti?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$p_X=(0{,}5;\,0{,}5)$, $p_Y=(0{,}6;\,0{,}4)$. I quattro prodotti coincidono con la tabella: sì.
+:::
+
+**Esercizio 36.2.** $\operatorname{Var}(X)=4$, $\operatorname{Var}(Y)=9$, $\rho=-0{,}5$. Quanto vale $\operatorname{Var}(X+Y)$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\operatorname{Cov}=-0{,}5\cdot2\cdot3=-3$; $4+9-6=7$.
+:::
+
+**Esercizio 36.3.** $X$ vale $-1$, $0$, $1$ con probabilità $\frac13$ ciascuno, e $Y=X^2$. Calcolate la covarianza. Sono indipendenti?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$E[X]=0$ e $E[XY]=E[X^3]=0$: covarianza nulla. Ma $Y$ è determinata da $X$: sono dipendenti. Infatti $P(Y=0\mid X=0)=1\neq\frac13$.
+:::

@@ -152,7 +152,7 @@ La PCA si calcola proprio così: con la SVD dei dati centrati, le componenti pri
 
 - Proiezione su un vettore: @sec-vettori; rango: @sec-basi; autovettori: @sec-autovalori.
 - La stessa retta cercata con il gradiente: @sec-due-variabili e @sec-hessiana.
-- Varianza e regressione saranno riprese nella parte di probabilità e statistica.
+- Varianza e correlazione: @sec-descrittiva; regressione come modello statistico: @sec-anova.
 - Fonti: @ila per i minimi quadrati, @mml per PCA e SVD.
 
 ## Esercizi

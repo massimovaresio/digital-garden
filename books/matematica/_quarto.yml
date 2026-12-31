@@ -68,8 +68,22 @@ book:
         - 29-autovalori.qmd
         - 30-minimi-quadrati.qmd
         - 31-ripasso-algebra-lineare.qmd
+    - part: parte-4.qmd
+      chapters:
+        - 32-probabilita.qmd
+        - 33-condizionata-bayes.qmd
+        - 34-variabili-aleatorie.qmd
+        - 35-distribuzioni.qmd
+        - 36-due-variabili-aleatorie.qmd
+        - 37-grandi-numeri.qmd
+        - 38-descrittiva.qmd
+        - 39-verosimiglianza.qmd
+        - 40-intervalli-test.qmd
+        - 41-anova-regressione.qmd
+        - 42-monte-carlo-bootstrap.qmd
+        - 43-catene-markov.qmd
+        - 44-ripasso-probabilita.qmd
     # Parti in preparazione: diventano "part:" quando arrivano i capitoli.
-    - parte-4.qmd
     - parte-5.qmd
     - fonti.qmd
 

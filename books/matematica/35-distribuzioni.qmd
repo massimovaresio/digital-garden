@@ -1,0 +1,175 @@
+# Le distribuzioni più usate {#sec-distribuzioni}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+from scipy import stats
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** Poche distribuzioni descrivono la maggior parte dei fenomeni. Conta riconoscere la situazione: successi su un numero fisso di prove (binomiale), prove fino al primo successo (geometrica), eventi in un intervallo di tempo (Poisson), attesa fino al prossimo evento (esponenziale), somma di molti piccoli effetti (normale).
+:::
+
+## Quadro d'insieme
+
+| Distribuzione | Che cosa descrive | $E[X]$ | $\operatorname{Var}(X)$ |
+|---|---|:-:|:-:|
+| Bernoulli $(p)$ | un sì o no | $p$ | $p(1-p)$ |
+| binomiale $(n,p)$ | successi in $n$ prove | $np$ | $np(1-p)$ |
+| geometrica $(p)$ | prove fino al primo successo | $\frac1p$ | $\frac{1-p}{p^2}$ |
+| Poisson $(\lambda)$ | eventi in un intervallo | $\lambda$ | $\lambda$ |
+| uniforme $[a,b]$ | un punto a caso | $\frac{a+b}2$ | $\frac{(b-a)^2}{12}$ |
+| esponenziale $(\lambda)$ | attesa del prossimo evento | $\frac1\lambda$ | $\frac1{\lambda^2}$ |
+| normale $(\mu,\sigma^2)$ | somma di molti effetti | $\mu$ | $\sigma^2$ |
+
+Il simbolo $X\sim\mathcal N(\mu,\sigma^2)$ si legge "$X$ ha distribuzione normale di media $\mu$ e varianza $\sigma^2$".
+
+## Discrete
+
+### Bernoulli e binomiale
+
+Una prova di **Bernoulli** vale 1 (successo) con probabilità $p$ e 0 altrimenti. Sommando $n$ prove **indipendenti** con la **stessa** $p$ si ottiene la **binomiale**:
+$$
+P(X=k)=\binom nkp^k(1-p)^{n-k},\qquad k=0,1,\dots,n .
+$$
+$\binom nk$ conta in quali prove cadono i successi; il resto è la probabilità di ciascuna sequenza.
+
+```{python}
+#| label: fig-binomiale
+#| fig-cap: "Numero di successi in 20 prove. Muovete il cursore per cambiare la probabilità p: il centro si sposta in 20p e la dispersione è massima per p = 0,5."
+k = np.arange(21); pp = [.05, .1, .2, .3, .5, .7, .8, .9, .95]; fig = go.Figure(); tit = []
+v = lambda z, d=2: f"{z:.{d}f}".rstrip("0").rstrip(".").replace(".", ",")
+for p in pp:
+    fig.add_bar(x=k, y=stats.binom.pmf(k, 20, p), marker_color=BLU, width=.75, hovertemplate="P(X = %{x}) = %{y:.3f}<extra></extra>")
+    tit.append(f"p = {v(p)}   media {v(20*p)}   σ = {v((20*p*(1 - p))**.5)}")
+cursore(fig, [1]*len(pp), [v(p) for p in pp], tit, attivo=3, prefisso="p = ")
+fig.update_xaxes(range=[-.7, 20.7], fixedrange=True, title="successi"); fig.update_yaxes(range=[0, .4], fixedrange=True)
+fig.layout.sliders[0].pad.t = 70
+interattivo(fig, 450)
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** Un sistema ha 10 dischi, ciascuno guasto in un anno con probabilità $0{,}02$, in modo indipendente. Tollera un guasto. Probabilità che regga:
+$$
+P(X\leq1)=0{,}98^{10}+10\cdot0{,}02\cdot0{,}98^9\approx0{,}817+0{,}167=0{,}984 .
+$$
+:::
+
+### Geometrica
+
+Numero di prove indipendenti fino al primo successo, compreso:
+$$
+P(X=k)=(1-p)^{k-1}p,\qquad k=1,2,\dots
+$$
+Se un tentativo riesce con probabilità $\frac14$, in media ne servono 4. La geometrica è **senza memoria**: dopo 10 fallimenti l'attesa media è ancora 4. Una moneta non "deve" recuperare.
+
+### Poisson
+
+Eventi indipendenti che arrivano a ritmo medio costante, $\lambda$ per intervallo:
+$$
+P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\qquad k=0,1,2,\dots
+$$
+Approssima bene la binomiale quando $n$ è grande e $p$ piccola, con $\lambda=np$.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Un servizio riceve in media 3 richieste al secondo. Probabilità di un secondo senza richieste: $e^{-3}\approx5\%$. Probabilità di più di 5: circa $8{,}4\%$. Dimensionare il servizio sulla media, quindi, non basta.
+:::
+
+## Continue
+
+### Uniforme
+
+Tutti gli intervalli della stessa lunghezza in $[a,b]$ hanno la stessa probabilità: $f(x)=\frac1{b-a}$. È ciò che produce `random()`, su $[0,1)$, e da cui si costruiscono tutte le altre (@sec-simulazione).
+
+### Esponenziale
+
+Se gli eventi seguono Poisson con ritmo $\lambda$, il tempo fino al prossimo è esponenziale:
+$$
+f(x)=\lambda e^{-\lambda x}\ (x\geq0),\qquad P(X>x)=e^{-\lambda x} .
+$$
+È l'analogo continuo della geometrica, anch'essa senza memoria. Con 3 richieste al secondo l'attesa media è $\frac13$ di secondo.
+
+### Normale
+
+$$
+f(x)=\frac1{\sigma\sqrt{2\pi}}\;e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+$$
+È la curva a campana, simmetrica attorno a $\mu$. Compare quando si sommano molti piccoli effetti indipendenti, e il motivo è in @sec-grandi-numeri. L'area non ha una formula elementare: si usano tabelle o il computer.
+
+```{python}
+#| label: fig-normale
+#| fig-cap: "Entro 1, 2 e 3 deviazioni standard dalla media cadono circa il 68%, il 95% e il 99,7% dei valori."
+x = np.linspace(-4, 4, 500); f = stats.norm.pdf(x)
+fig, ax = plt.subplots(figsize=(7, 3.3))
+for k, c in ((3, "#e8f2fe"), (2, CHIARO), (1, "#9dc8f7")):
+    m = abs(x) <= k; ax.fill_between(x[m], f[m], color=c)
+ax.plot(x, f, color=BLU)
+for k, t, h in ((1, "68%", .17), (2, "95%", .025), (3, "99,7%", -1)):
+    if h > 0: ax.text(0 if k == 1 else 1.45, h if k == 1 else .05, t, ha="center", fontsize=11)
+ax.annotate("99,7%", (2.35, .012), xytext=(2.6, .1), arrowprops=dict(arrowstyle="-", color=TENUE), fontsize=11)
+ax.set_xticks(range(-3, 4), ["μ−3σ", "μ−2σ", "μ−σ", "μ", "μ+σ", "μ+2σ", "μ+3σ"]); ax.set_yticks([]); ax.spines["left"].set_visible(False)
+ax.set(ylim=(0, .43), xlim=(-4, 4))
+plt.show()
+```
+
+**Standardizzare**: se $X\sim\mathcal N(\mu,\sigma^2)$, allora $Z=\frac{X-\mu}\sigma\sim\mathcal N(0,1)$. $Z$ dice a quante deviazioni standard dalla media ci si trova, e permette di confrontare grandezze diverse.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Un tempo di elaborazione è normale con $\mu=200$ ms e $\sigma=20$ ms. $P(X>240)=P(Z>2)\approx2{,}3\%$.
+:::
+
+**La somma** di variabili normali indipendenti è ancora normale: medie e varianze si sommano.
+
+::: {.callout-warning}
+## Non tutto è normale
+Tempi di risposta, dimensioni dei file, redditi e visite ai siti hanno spesso **code lunghe**: pochi valori enormi. Usare la normale porta a sottovalutarli. Prima di scegliere un modello si guardano i dati (@sec-descrittiva).
+:::
+
+## Nel codice
+
+```python
+from scipy import stats
+stats.binom.pmf(3, n=20, p=0.1)     # P(X = 3)
+stats.poisson.sf(5, mu=3)           # P(X > 5)
+stats.norm.cdf(240, 200, 20)        # P(X <= 240): attenzione, si passa sigma
+stats.expon.rvs(scale=1/3, size=5)  # 5 valori casuali: scale = 1/lambda
+```
+
+## Punti chiave
+
+- Numero fisso di prove: binomiale. Fino al primo successo: geometrica.
+- Conteggi nel tempo: Poisson. Attese: esponenziale.
+- Poisson: media e varianza sono uguali.
+- Normale: 68%, 95%, 99,7% entro 1, 2, 3 deviazioni standard.
+- $Z=\frac{X-\mu}\sigma$.
+- Code lunghe: la normale non va bene.
+
+## Da collegare
+
+- Coefficienti binomiali: @sec-combinatoria; integrale della campana: @sec-impropri-doppi.
+- Fonti: @gs e @osstat.
+
+## Esercizi
+
+**Esercizio 35.1.** Un test a crocette ha 8 domande con 4 risposte ciascuna. Rispondendo a caso, qual è la media delle risposte giuste? E la probabilità di indovinarne almeno una?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Binomiale $(8,\frac14)$: media 2. $1-0{,}75^8\approx0{,}90$.
+:::
+
+**Esercizio 35.2.** Un programma ha in media 2 errori ogni 1000 righe. Con il modello di Poisson, qual è la probabilità che 500 righe siano senza errori?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Per 500 righe $\lambda=1$: $e^{-1}\approx37\%$.
+:::
+
+**Esercizio 35.3.** $X\sim\mathcal N(50,100)$. Calcolate $P(40<X<60)$ e il valore superato solo dal 2,5% dei casi.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\sigma=10$: è l'intervallo $\mu\pm\sigma$, circa $68\%$. Il valore è $50+1{,}96\cdot10=69{,}6$.
+:::

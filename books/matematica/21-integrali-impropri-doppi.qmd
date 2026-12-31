@@ -156,7 +156,7 @@ Il fattore $r$ è proprio ciò che serve per la sostituzione $u=r^2$. Quindi $I=
 
 - Integrali ordinari: @sec-integrali; serie: @sec-successioni.
 - Coordinate polari: @sec-trigonometria.
-- Le distribuzioni saranno riprese nella parte di probabilità e statistica.
+- Le densità più usate: @sec-distribuzioni.
 - Fonti: @calcolo2 per gli impropri, @calcolo3 per i doppi.
 
 ## Esercizi

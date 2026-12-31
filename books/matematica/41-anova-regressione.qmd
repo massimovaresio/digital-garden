@@ -1,0 +1,143 @@
+# ANOVA e regressione {#sec-anova}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+from scipy import stats
+```
+
+::: {.in-breve}
+**In breve.** L'**ANOVA** confronta le medie di più gruppi con un solo test, chiedendosi se le differenze **tra** i gruppi sono grandi rispetto alla variabilità **dentro** i gruppi. La **regressione** descrive come una grandezza cambia al variare di altre, e serve a prevedere. Si basano sulla stessa idea: dividere la variabilità in una parte spiegata e una residua.
+:::
+
+## ANOVA a un fattore
+
+Per confrontare tre gruppi si potrebbero fare tre test $t$, ma i falsi allarmi si accumulerebbero. L'ANOVA (*analisi della varianza*) fa una sola domanda, $H_0:\mu_1=\mu_2=\dots=\mu_k$.
+
+::: {.definizione}
+**Scomposizione.** Con $k$ gruppi, $N$ dati in tutto, $n_j$ dati e media $\bar x_j$ nel gruppo $j$, e media generale $\bar x$:
+$$
+\underbrace{\sum_{j,i}(x_{ij}-\bar x)^2}_{\text{totale}}=\underbrace{\sum_jn_j(\bar x_j-\bar x)^2}_{SS_{\text{tra}}}+\underbrace{\sum_{j,i}(x_{ij}-\bar x_j)^2}_{SS_{\text{dentro}}}
+$$
+La statistica del test è
+$$
+F=\frac{SS_{\text{tra}}/(k-1)}{SS_{\text{dentro}}/(N-k)} .
+$$
+:::
+
+Se $H_0$ è vera, numeratore e denominatore stimano la stessa varianza e $F$ è vicino a 1. Un valore molto più grande indica che le medie non sono tutte uguali. Il p-value si legge sulla distribuzione $F$ con $k-1$ e $N-k$ gradi di libertà.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Tempi, in secondi, di tre algoritmi su tre prove ciascuno:
+
+| Algoritmo | Tempi | Media |
+|---|---|:-:|
+| A | 10, 12, 11 | 11 |
+| B | 14, 15, 16 | 15 |
+| C | 11, 13, 12 | 12 |
+
+Media generale $\frac{38}3\approx12{,}67$.
+
+- $SS_{\text{tra}}=3\big[(11-12{,}67)^2+(15-12{,}67)^2+(12-12{,}67)^2\big]=26$, con 2 gradi di libertà.
+- $SS_{\text{dentro}}=2+2+2=6$, con $9-3=6$ gradi di libertà.
+
+$F=\frac{26/2}{6/6}=13$ e $p\approx0{,}007$: almeno una media è diversa.
+:::
+
+```{python}
+#| label: fig-anova
+#| fig-cap: "L'idea dell'ANOVA. Le medie dei tre gruppi (linee) sono le stesse nei due casi; a sinistra i dati sono compatti e le differenze evidenti, a destra la dispersione interna le rende compatibili con il caso."
+base = np.array([-1, 0, 1.]); med = [11, 15, 12]
+fig, assi = plt.subplots(1, 2, figsize=(8, 3.1), sharey=True)
+for ax, s in zip(assi, (1, 4)):
+    g = [m + s*base for m in med]; F, p = stats.f_oneway(*g)
+    for i, d in enumerate(g):
+        ax.plot([i + 1 + .12*z for z in base], d, "o", color=BLU, ms=7); ax.plot([i + .7, i + 1.3], [d.mean()]*2, color=ARANCIO, lw=2.5)
+    ax.set_xticks([1, 2, 3], ["A", "B", "C"]); ax.grid(axis="y"); ax.set_xlim(.5, 3.5)
+    ax.set_title(f"F = {F:.1f}, p = {p:.3f}".replace(".", ","), fontsize=10)
+assi[0].set_ylabel("secondi"); fig.tight_layout()
+plt.show()
+```
+
+L'ANOVA dice che **qualcosa** differisce, non che cosa. Per scoprirlo si confrontano poi le coppie con una correzione per i test multipli, per esempio il metodo di **Tukey** (`scipy.stats.tukey_hsd`).
+
+**Ipotesi**: dati indipendenti, circa normali in ogni gruppo, con varianze simili. Se non sono credibili si può usare un test di permutazione o quello di Kruskal–Wallis, basato sulle posizioni in classifica. Con due gruppi l'ANOVA equivale al test $t$ a varianze uguali: $F=t^2$.
+
+## Regressione lineare
+
+In @sec-proiezioni la retta dei minimi quadrati era un calcolo. Qui diventa un modello:
+$$
+Y=mx+q+\varepsilon,\qquad\varepsilon\sim\mathcal N(0,\sigma^2)\ \text{ indipendenti.}
+$$
+
+::: {.definizione}
+**Stime.** $\displaystyle\ \hat m=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad\hat q=\bar y-\hat m\,\bar x .$
+
+**Coefficiente di determinazione:**
+$$
+R^2=1-\frac{\sum(y_i-\hat y_i)^2}{\sum(y_i-\bar y)^2} .
+$$
+È la quota di variabilità di $y$ spiegata dalla retta. Con una sola variabile $R^2=r^2$.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto.** Con $x=1,2,3,4,5$ e $y=2,4,5,4,5$ (@sec-descrittiva): $\hat m=\frac6{10}=0{,}6$, $\hat q=4-1{,}8=2{,}2$, $R^2=0{,}6$.
+
+La pendenza è diversa da zero? La somma dei quadrati dei residui è $2{,}4$, con $5-2=3$ gradi di libertà. L'errore standard di $\hat m$ è $\sqrt{\frac{2{,}4/3}{10}}\approx0{,}28$, quindi $t\approx2{,}1$ e $p\approx0{,}12$: con cinque punti non si può escludere il caso.
+:::
+
+**Più variabili**: $Y=\beta_0+\beta_1x_1+\dots+\beta_px_p+\varepsilon$. $\beta_1$ è l'effetto medio di $x_1$ **a parità delle altre**. È una lettura causale solo se i dati lo permettono, per esempio in un esperimento.
+
+**Tre controlli:**
+
+- i **residui** contro i valori previsti devono sembrare rumore: una curva indica un modello sbagliato, un ventaglio una varianza che cambia;
+- prevedere **fuori** dall'intervallo dei dati è rischioso;
+- $R^2$ sui dati usati per la stima non diminuisce mai aggiungendo variabili, nemmeno inutili: la qualità si misura su dati nuovi (@sec-simulazione).
+
+## Regressione logistica
+
+Per una risposta sì o no una retta non va bene, perché uscirebbe da $[0,1]$. Si fa passare il punteggio nella sigmoide (@sec-funzioni):
+$$
+P(Y=1\mid x)=\sigma(mx+q)=\frac1{1+e^{-(mx+q)}} .
+$$
+I parametri si stimano con la massima verosimiglianza, cioè minimizzando l'entropia incrociata (@sec-verosimiglianza). Non c'è una formula chiusa: si usa un metodo iterativo, come la discesa del gradiente. È un solo neurone con uscita sigmoide.
+
+Aumentando $x$ di 1, il rapporto $\frac{P}{1-P}$ (*odds*) si moltiplica per $e^m$.
+
+## Punti chiave
+
+- ANOVA: variabilità tra i gruppi contro variabilità dentro i gruppi.
+- $F$ vicino a 1: nessuna prova di differenze. $F$ grande: almeno una media diversa.
+- Dopo l'ANOVA, confronti a coppie con correzione.
+- $R^2$: quota di variabilità spiegata.
+- I residui dicono se il modello è adatto.
+- Risposta sì o no: regressione logistica.
+
+## Da collegare
+
+- Minimi quadrati: @sec-proiezioni; test e p-value: @sec-test.
+- Fonti: @nisthb per l'ANOVA, @osstat e @mml per la regressione.
+
+## Esercizi
+
+**Esercizio 41.1.** Quattro gruppi di 6 dati ciascuno, $SS_{\text{tra}}=30$, $SS_{\text{dentro}}=80$. Calcolate $F$ e i gradi di libertà.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Gradi di libertà $3$ e $24-4=20$. $F=\frac{30/3}{80/20}=\frac{10}4=2{,}5$. Il p-value è circa $0{,}09$: non si rifiuta $H_0$ al 5%.
+:::
+
+**Esercizio 41.2.** Una regressione dà $\text{tempo}=0{,}2+0{,}05\cdot\text{MB}$ (in secondi), stimata su file da 1 a 100 MB. Prevedete il tempo per 40 MB. Vi fidereste della previsione per 10 000 MB?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$0{,}2+2=2{,}2$ secondi. Per 10 000 MB no: è lontanissimo dai dati, e possono comparire altri effetti, come la memoria piena.
+:::
+
+**Esercizio 41.3.** In una regressione logistica $m=0{,}7$. Che cosa succede agli odds se $x$ aumenta di 1? Se la probabilità era 50%, quanto diventa?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Si moltiplicano per $e^{0{,}7}\approx2{,}01$. Gli odds passano da $1$ a $2{,}01$, e la probabilità a $\frac{2{,}01}{3{,}01}\approx67\%$.
+:::

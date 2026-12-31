@@ -1,0 +1,140 @@
+# Variabili aleatorie, valore atteso e varianza {#sec-variabili-aleatorie}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Una variabile aleatoria è un numero che dipende dal caso. La sua **distribuzione** dice quali valori può assumere e con che probabilità. Due numeri la riassumono: il **valore atteso**, cioè la media a lungo termine, e la **varianza**, che misura quanto ci si allontana dalla media. Il valore atteso di una somma è la somma dei valori attesi, sempre: è una
+delle proprietà più utili di tutta la probabilità.
+:::
+
+## Variabili aleatorie
+
+::: {.definizione}
+**Definizione.** Una **variabile aleatoria** $X$ associa un numero a ogni esito di $\Omega$.
+
+- È **discreta** se i suoi valori si possono elencare. La descrive la **funzione di probabilità** $p(x)=P(X=x)$, con $\sum_xp(x)=1$.
+- È **continua** se la descrive una **densità** $f\geq0$, con $\int_{-\infty}^{+\infty}f(x)\,dx=1$ e
+$$
+P(a\leq X\leq b)=\int_a^bf(x)\,dx .
+$$
+:::
+
+Le lettere maiuscole indicano la variabile, le minuscole i valori. Per una variabile continua ogni singolo valore ha probabilità zero: contano solo gli intervalli. La densità **non** è una probabilità, e può superare 1.
+
+La **funzione di ripartizione** $F(x)=P(X\leq x)$ vale in entrambi i casi. Non decresce mai, va da 0 a 1, e $P(a<X\leq b)=F(b)-F(a)$.
+
+```{python}
+#| label: fig-discreta-continua
+#| fig-cap: "A sinistra una variabile discreta, la somma di due dadi: le probabilità sono altezze. A destra una continua: la probabilità di un intervallo è un'area."
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 3))
+s = np.arange(2, 13); a1.bar(s, (6 - abs(s - 7))/36, color=BLU, width=.7)
+a1.set(xlabel="somma di due dadi", ylabel="probabilità", xticks=s)
+x = np.linspace(0, 8, 400); f = x*np.exp(-x); m = (x >= 1) & (x <= 3)
+a2.plot(x, f, color=BLU); a2.fill_between(x[m], f[m], color=CHIARO)
+a2.set(xlabel="x", ylabel="densità", ylim=(0, .42), xlim=(0, 8)); a2.annotate("P(1 ≤ X ≤ 3)", (2.3, .16), xytext=(3.9, .29), arrowprops=dict(arrowstyle="-", color=TENUE))
+fig.tight_layout()
+plt.show()
+```
+
+## Valore atteso
+
+::: {.definizione}
+**Definizione.** Il **valore atteso** (o media) di $X$, quando la somma o l'integrale converge assolutamente, è
+$$
+E[X]=\sum_xx\,p(x)\quad\text{(discreta)},\qquad E[X]=\int_{-\infty}^{+\infty}x\,f(x)\,dx\quad\text{(continua)}.
+$$
+:::
+
+È la media dei valori pesata con le probabilità: il punto di equilibrio della distribuzione. Per un dado $E[X]=\frac{1+2+\dots+6}6=3{,}5$: non è un valore possibile, ma è la media di molti lanci.
+
+Per una funzione di $X$ basta sostituire: $E[g(X)]=\sum_xg(x)\,p(x)$. Attenzione: in generale $E[g(X)]\neq g(E[X])$.
+
+::: {.definizione}
+**Linearità.** Per costanti $a,b$ e variabili $X,Y$ **qualsiasi, anche dipendenti**, che hanno valore atteso:
+$$
+E[aX+b]=aE[X]+b,\qquad E[X+Y]=E[X]+E[Y].
+$$
+:::
+
+### Il trucco degli indicatori
+
+L'**indicatore** di un evento vale 1 se accade e 0 altrimenti; il suo valore atteso è $P(A)$. Per contare in media "quante volte succede" si sommano gli indicatori.
+
+::: {.esempio-svolto}
+**Esempio svolto: caselle vuote.** 100 chiavi finiscono a caso, in modo indipendente, in una tabella hash di 100 caselle. Quante restano vuote in media?
+
+Una data casella resta vuota se tutte le chiavi la evitano: $\left(\frac{99}{100}\right)^{100}\approx0{,}366$. Per linearità il numero medio è $100\cdot0{,}366\approx36{,}6$. Le caselle non sono indipendenti, ma non importa.
+:::
+
+Con lo stesso metodo si dimostra che quicksort con pivot casuale fa in media $O(n\log n)$ confronti su **qualunque** ingresso.
+
+## Varianza
+
+::: {.definizione}
+**Definizione.** Con $\mu=E[X]$, la **varianza** è la media dei quadrati degli scarti:
+$$
+\operatorname{Var}(X)=E\big[(X-\mu)^2\big]=E[X^2]-\mu^2 .
+$$
+La **deviazione standard** è $\sigma=\sqrt{\operatorname{Var}(X)}$, e ha la stessa unità di misura di $X$.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto.** Per un dado $E[X^2]=\frac{1+4+9+16+25+36}6=\frac{91}6$. Quindi $\operatorname{Var}(X)=\frac{91}6-\frac{49}4=\frac{35}{12}\approx2{,}92$ e $\sigma\approx1{,}71$.
+:::
+
+**Regole.**
+
+- $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$: spostare non cambia la dispersione, scalare la cambia con il quadrato.
+- Se $X$ e $Y$ sono **indipendenti**: $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$. Qui l'indipendenza serve, a differenza del valore atteso (@sec-congiunte).
+
+Anche nella differenza le varianze si **sommano**: $\operatorname{Var}(X-Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$ se indipendenti.
+
+### Quanto si può essere lontani dalla media?
+
+::: {.definizione}
+**Disuguaglianza di Chebyshev.** Se $X$ ha varianza finita e positiva, per ogni $k>0$: $\ P(|X-\mu|\geq k\sigma)\leq\dfrac1{k^2}$.
+:::
+
+Vale per **ogni** distribuzione con varianza finita. Oltre 3 deviazioni standard dalla media cade al massimo l'11% dei casi; per la distribuzione normale molto meno, lo 0,3%.
+
+## Punti chiave
+
+- Discreta: somma di probabilità. Continua: area sotto la densità.
+- $E[X+Y]=E[X]+E[Y]$ sempre.
+- $\operatorname{Var}(X)=E[X^2]-E[X]^2$; $\sigma$ ha l'unità di $X$.
+- $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$.
+- Le varianze si sommano se le variabili sono indipendenti.
+- Per contare in media: indicatori e linearità.
+
+## Da collegare
+
+- Integrali e densità: @sec-impropri-doppi.
+- Le distribuzioni più comuni: @sec-distribuzioni.
+- Fonte: @gs.
+
+## Esercizi
+
+**Esercizio 34.1.** Un gioco costa 2 euro. Con probabilità $0{,}1$ se ne vincono 15, altrimenti nulla. Calcolate valore atteso e deviazione standard del guadagno.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Vincita $V$: $E[V]=1{,}5$, quindi il guadagno medio è $-0{,}5$ euro. $E[V^2]=22{,}5$, $\operatorname{Var}=22{,}5-2{,}25=20{,}25$, $\sigma=4{,}5$. Sottrarre il costo non cambia la varianza.
+:::
+
+**Esercizio 34.2.** $X$ ha densità $f(x)=2x$ su $[0,1]$. Trovate $E[X]$, $\operatorname{Var}(X)$ e $P(X>\frac12)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$E[X]=\int_0^12x^2dx=\frac23$; $E[X^2]=\int_0^12x^3dx=\frac12$; $\operatorname{Var}=\frac12-\frac49=\frac1{18}$; $P(X>\frac12)=1-\frac14=\frac34$.
+:::
+
+**Esercizio 34.3.** In una lista casuale di $n$ numeri distinti, quante volte in media un ciclo che cerca il massimo aggiorna il valore, contando anche il primo?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+L'elemento $i$ provoca un aggiornamento se è il massimo dei primi $i$: probabilità $\frac1i$. Per linearità la media è $1+\frac12+\dots+\frac1n\approx\ln n+0{,}577$. Con un milione di elementi, circa 14.
+:::

@@ -1,0 +1,163 @@
+# Intervalli di confidenza e test {#sec-test}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+from scipy import stats
+```
+
+::: {.in-breve}
+**In breve.** Una stima senza incertezza dice poco. L'**intervallo di confidenza** la accompagna con un margine di errore. Il **test di ipotesi** chiede se un effetto osservato si spiega con il solo caso: il **p-value** è la probabilità di dati almeno così estremi se l'effetto non esistesse. È uno strumento utile e molto frainteso: conta sapere che cosa **non** dice.
+:::
+
+## Intervalli di confidenza
+
+Per il limite centrale $\bar X$ cade entro $1{,}96$ errori standard da $\mu$ circa nel 95% dei casi. Se $\sigma$ è ignota la si sostituisce con $s$, e per compensare si usa la distribuzione **$t$ di Student**, un po' più larga della normale, con $n-1$ **gradi di libertà**.
+
+::: {.definizione}
+**Intervallo di confidenza al 95% per la media:**
+$$
+\bar x\pm t^*\cdot\frac s{\sqrt n},
+$$
+dove $t^*$ lascia il 2,5% in ciascuna coda. Vale con dati indipendenti e circa normali, oppure con $n$ grande; in quel caso $t^*\approx1{,}96$.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto.** Otto misure in ms: $52,48,50,55,47,51,49,56$. $\bar x=51$; la somma dei quadrati degli scarti è $72$, quindi $s=\sqrt{72/7}\approx3{,}21$. L'errore standard è $\frac{3{,}21}{\sqrt8}\approx1{,}13$. Con 7 gradi di libertà $t^*=2{,}365$:
+$$
+51\pm2{,}365\cdot1{,}13\approx51\pm2{,}7\quad\to\quad(48{,}3;\ 53{,}7).
+$$
+:::
+
+**Per una proporzione** $\hat p$ con molti dati: $\ \hat p\pm1{,}96\sqrt{\dfrac{\hat p(1-\hat p)}n}$. Un sondaggio su 1000 persone con $\hat p$ vicino a $0{,}5$ ha un margine di circa $\pm3$ punti.
+
+```{python}
+#| label: fig-intervalli
+#| fig-cap: "Cinquanta campioni simulati dalla stessa popolazione di media 50 (linea tratteggiata), ognuno con il suo intervallo al 95%. In arancione quelli che non contengono la media vera."
+rng = np.random.default_rng(21); fig, ax = plt.subplots(figsize=(7, 3.3)); fuori = 0
+for i in range(50):
+    d = rng.normal(50, 10, 20); m = d.mean(); h = stats.t.ppf(.975, 19)*d.std(ddof=1)/20**.5
+    ok = abs(m - 50) <= h; fuori += not ok
+    ax.plot([i, i], [m - h, m + h], color=BLU if ok else ARANCIO, lw=2); ax.plot(i, m, "o", ms=3.5, color=BLU if ok else ARANCIO)
+ax.axhline(50, color=TESTO, ls="--", lw=1); ax.set(xlabel="campione", ylabel="media stimata", xlim=(-1, 50))
+ax.set_title(f"{fuori} intervalli su 50 mancano il bersaglio", fontsize=10)
+plt.show()
+```
+
+**Come si legge.** "95%" descrive il **metodo**: ripetendo l'esperimento, circa il 95% degli intervalli così costruiti contiene $\mu$. Il singolo intervallo la contiene oppure no. Una frase come "la probabilità che $\mu$ sia qui dentro è il 95%" appartiene all'approccio bayesiano (intervallo di **credibilità**).
+
+## Test di ipotesi
+
+La logica somiglia a una dimostrazione per assurdo, ma con le probabilità.
+
+1. **Ipotesi nulla** $H_0$: non c'è effetto. **Alternativa** $H_1$: c'è.
+2. Si sceglie **prima** una soglia $\alpha$, spesso $0{,}05$.
+3. Si calcola una statistica che misura quanto i dati si allontanano da $H_0$.
+4. Si calcola il **p-value**.
+5. Se il p-value è $\leq\alpha$ si **rifiuta** $H_0$; altrimenti **non la si rifiuta**.
+
+::: {.definizione}
+**Definizione.** Il **p-value** è la probabilità, **supponendo vera $H_0$** (e il resto del modello), di ottenere dati almeno così lontani da $H_0$ quanto quelli osservati.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto: test $t$ su una media.** Con le otto misure di prima: la media vera può essere 48? $H_0:\mu=48$.
+$$
+t=\frac{51-48}{1{,}13}\approx2{,}65,\qquad\text{gradi di libertà }7,\qquad p\approx0{,}033 .
+$$
+Con $\alpha=0{,}05$ si rifiuta $H_0$. È coerente con l'intervallo al 95%, che non contiene 48: i due metodi danno sempre la stessa risposta.
+:::
+
+### Che cosa il p-value non dice
+
+- **Non** è la probabilità che $H_0$ sia vera.
+- **Non** misura quanto è grande l'effetto: con milioni di dati anche una differenza inutile diventa "significativa". Si riporta sempre anche la stima, con il suo intervallo.
+- "Non rifiuto $H_0$" **non** significa "$H_0$ è vera": forse i dati sono pochi.
+
+### Due modi di sbagliare
+
+| | $H_0$ vera | $H_0$ falsa |
+|---|---|---|
+| **rifiuto** | errore di I tipo (falso allarme), probabilità $\alpha$ | corretto: la probabilità è la **potenza** $1-\beta$ |
+| **non rifiuto** | corretto | errore di II tipo (effetto mancato), probabilità $\beta$ |
+
+Riducendo $\alpha$ si riduce anche la potenza. Per diminuire entrambi gli errori servono più dati.
+
+## A/B test
+
+Si mostrano due versioni di una pagina a utenti assegnati **a caso**, e si confrontano le percentuali di successo.
+
+::: {.esempio-svolto}
+**Esempio svolto.** A: 200 acquisti su 2000 (10%). B: 250 su 2000 (12,5%). $H_0$: le due probabilità sono uguali.
+
+Sotto $H_0$ la stima comune è $\hat p=\frac{450}{4000}=0{,}1125$. L'errore standard della differenza è
+$$
+\sqrt{0{,}1125\cdot0{,}8875\cdot\left(\tfrac1{2000}+\tfrac1{2000}\right)}\approx0{,}0100,
+$$
+quindi $z=\frac{0{,}025}{0{,}0100}\approx2{,}5$ e $p\approx0{,}012$: si rifiuta $H_0$. L'intervallo al 95% per la differenza è circa $2{,}5\pm2{,}0$ punti: l'effetto c'è, ma la sua dimensione resta incerta.
+:::
+
+**Quanti dati servono?** Va deciso prima. Per scoprire una differenza $\delta$ tra due proporzioni vicine a $p$, con $\alpha=0{,}05$ e potenza 80%, servono circa $\frac{16\,p(1-p)}{\delta^2}$ utenti **per gruppo**. Passare dal 10% all'11%: circa 15 000 per gruppo.
+
+::: {.callout-warning}
+## Come ottenere risultati falsi senza accorgersene
+**Molti test.** Con 20 test su effetti inesistenti, indipendenti e con $\alpha=0{,}05$, la probabilità di almeno un falso allarme è $1-0{,}95^{20}\approx64\%$. Rimedio semplice (Bonferroni): usare $\frac\alpha m$ con $m$ test.
+
+**Sbirciare.** Controllare ogni giorno e fermarsi appena $p<0{,}05$ moltiplica i falsi allarmi. La durata si fissa prima.
+:::
+
+## Quale test?
+
+| Domanda | Test | Nel codice (`scipy.stats`) |
+|---|---|---|
+| la media vale $\mu_0$? | $t$ a un campione | `ttest_1samp` |
+| due gruppi hanno la stessa media? | $t$ di Welch | `ttest_ind(…, equal_var=False)` |
+| prima e dopo, sugli stessi soggetti? | $t$ per dati appaiati | `ttest_rel` |
+| due variabili qualitative sono indipendenti? | chi quadrato | `chi2_contingency` |
+| più di due medie? | ANOVA (@sec-anova) | `f_oneway` |
+| nessuna ipotesi di normalità? | permutazioni (@sec-simulazione) | `permutation_test` |
+
+Il **chi quadrato** confronta i conteggi osservati $O$ con quelli attesi $E$ in caso di indipendenza:
+$$
+\chi^2=\sum\frac{(O-E)^2}E,\qquad E=\frac{\text{totale riga}\cdot\text{totale colonna}}{\text{totale}} .
+$$
+I gradi di libertà sono (righe $-1$)(colonne $-1$). È affidabile se i valori attesi sono almeno 5.
+
+## Punti chiave
+
+- Intervallo: stima $\pm$ margine; il margine si riduce come $\frac1{\sqrt n}$.
+- Il 95% riguarda il metodo, non il singolo intervallo.
+- p-value: probabilità di dati così estremi **se** $H_0$ è vera.
+- Significativo non vuol dire importante.
+- Soglia, dimensione del campione e durata si decidono prima.
+- Molti test: va corretta la soglia.
+
+## Da collegare
+
+- Limite centrale: @sec-grandi-numeri; dimostrazioni per assurdo: @sec-dimostrazioni.
+- Condizionare al contrario è lo stesso errore visto in @sec-bayes.
+- Fonti: @osstat e @nisthb.
+
+## Esercizi
+
+**Esercizio 40.1.** 400 utenti, 80 convertiti. Calcolate l'intervallo al 95% per la proporzione.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\hat p=0{,}2$; errore standard $\sqrt{\frac{0{,}16}{400}}=0{,}02$; intervallo $0{,}2\pm0{,}039$, cioè dal $16{,}1\%$ al $23{,}9\%$.
+:::
+
+**Esercizio 40.2.** Vero o falso: "$p=0{,}03$ significa che l'effetto è reale con probabilità del 97%".
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Falso. Significa che, se l'effetto non esistesse, dati così estremi comparirebbero nel 3% dei casi. La probabilità che l'effetto sia reale dipende anche da quanto era plausibile prima.
+:::
+
+**Esercizio 40.3.** Calcolate $\chi^2$ per la tabella dell'A/B test. Che relazione ha con $z$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Attesi: 225 acquisti e 1775 mancati acquisti per gruppo. $\chi^2=2\cdot\frac{25^2}{225}+2\cdot\frac{25^2}{1775}\approx6{,}26$, con 1 grado di libertà. È $z^2$: per due proporzioni i due test coincidono.
+:::

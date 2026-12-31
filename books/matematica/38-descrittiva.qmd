@@ -1,0 +1,147 @@
+# Statistica descrittiva {#sec-descrittiva}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Prima di qualunque analisi si guardano i dati: dove sta il centro, quanto sono dispersi, che forma hanno, se ci sono valori strani. La **media** è sensibile ai valori estremi, la **mediana** no. Un numero solo può nascondere molto: un grafico serve sempre.
+:::
+
+## I tipi di dati
+
+| Tipo | Esempi | Che cosa ha senso |
+|---|---|---|
+| **qualitativi** | browser, paese | conteggi, moda |
+| **ordinali** | voto da 1 a 5 stelle | anche mediana |
+| **quantitativi** | tempo, prezzo | anche media e varianza |
+
+La **popolazione** è l'insieme di tutto ciò che interessa, il **campione** la parte osservata. I valori calcolati sul campione si chiamano **statistiche** e servono a stimare i **parametri** della popolazione.
+
+## Il centro
+
+::: {.definizione}
+**Definizioni.**
+
+- **Media**: $\bar x=\frac1n\sum_{i=1}^nx_i$.
+- **Mediana**: il valore centrale dei dati ordinati; con $n$ pari, la media dei due centrali.
+- **Moda**: il valore più frequente.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto.** Sette tempi di risposta in ms, già ordinati: $10,12,14,14,15,18,95$.
+
+Media $\frac{178}7\approx25{,}4$; mediana $14$; moda $14$. Sei richieste su sette sono più veloci della media: un solo valore l'ha trascinata in alto. Senza il 95 la media sarebbe $13{,}8$, e la mediana ancora $14$.
+:::
+
+La media usa tutti i dati ed è legata al totale; la mediana descrive il caso tipico. Se sono molto diverse, la distribuzione è asimmetrica.
+
+## La dispersione
+
+::: {.definizione}
+**Definizione.** La **varianza campionaria** e la **deviazione standard campionaria** sono
+$$
+s^2=\frac1{n-1}\sum_{i=1}^n(x_i-\bar x)^2,\qquad s=\sqrt{s^2} .
+$$
+:::
+
+**Perché $n-1$?** Gli scarti si misurano da $\bar x$, calcolata sugli stessi dati e quindi un po' troppo vicina a essi. Dividere per $n$ sottostimerebbe la varianza; $n-1$ corregge (@sec-verosimiglianza). In NumPy il default divide per $n$: per $s$ si scrive `np.std(x, ddof=1)`. Pandas invece usa già $n-1$.
+
+**Quartili e percentili.** Il percentile $p$ è il valore sotto cui sta circa il $p\%$ dei dati. Il primo quartile $Q_1$ è il 25º, la mediana il 50º, il terzo quartile $Q_3$ il 75º. L'**intervallo interquartile** $IQR=Q_3-Q_1$ contiene la metà centrale dei dati e ignora gli estremi.
+
+Le prestazioni di un servizio si descrivono con i percentili alti: "p99 = 800 ms" significa che una richiesta su 100 supera 800 ms. La media nasconderebbe proprio gli utenti scontenti.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Con i sette tempi (e la convenzione di NumPy) $Q_1=13$, $Q_3=16{,}5$, $IQR=3{,}5$. Una regola diffusa segnala i valori oltre $Q_3+1{,}5\,IQR=21{,}75$ o sotto $Q_1-1{,}5\,IQR=7{,}75$: il 95 è un **valore anomalo**. La deviazione standard, con quel dato, è $30{,}8$; senza, $2{,}7$.
+:::
+
+Un valore anomalo va **capito**, non cancellato in automatico: può essere un errore di misura oppure l'informazione più importante.
+
+## Guardare i dati
+
+```{python}
+#| label: fig-forme
+#| fig-cap: "Tempi di risposta simulati: istogramma e diagramma a scatola degli stessi dati. La scatola va dal primo al terzo quartile, la linea interna è la mediana, i punti sono i valori oltre 1,5 volte l'intervallo interquartile. La coda a destra trascina la media oltre la mediana."
+rng = np.random.default_rng(4); d = rng.lognormal(4.6, .55, 600)
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(7, 4), sharex=True, height_ratios=[3, 1])
+a1.hist(d, bins=45, color=BLU, edgecolor="white", lw=.6)
+for v, t, c, dx in ((np.median(d), "mediana", VERDE, -6), (d.mean(), "media", ARANCIO, 6)):
+    a1.axvline(v, color=c, lw=2); a1.annotate(t, (v, 72), xytext=(dx, 0), textcoords="offset points", ha="right" if dx < 0 else "left")
+a1.set_ylim(0, 80); a1.set_ylabel("richieste")
+a2.boxplot(d, vert=False, widths=.55, patch_artist=True, boxprops=dict(facecolor=CHIARO, edgecolor=BLU), medianprops=dict(color=VERDE, lw=2),
+           whiskerprops=dict(color=BLU), capprops=dict(color=BLU), flierprops=dict(marker="o", ms=3.5, mfc=BLU, mec="none", alpha=.5))
+a2.set_yticks([]); a2.spines["left"].set_visible(False); a2.set_xlabel("millisecondi")
+fig.tight_layout()
+plt.show()
+```
+
+| Domanda | Grafico |
+|---|---|
+| com'è distribuita una grandezza? | istogramma |
+| come si confrontano più gruppi? | scatole affiancate |
+| due grandezze sono legate? | diagramma a dispersione |
+| come cambia nel tempo? | linea |
+| quanto valgono le categorie? | barre, con asse che parte da zero |
+
+## Due variabili
+
+La **correlazione campionaria** (di Pearson) è la versione sui dati di quella di @sec-congiunte:
+$$
+r=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum(x_i-\bar x)^2}\,\sqrt{\sum(y_i-\bar y)^2}} .
+$$
+È il coseno dell'angolo tra i due vettori di dati centrati (@sec-vettori). Se il legame è crescente ma non lineare, o ci sono valori anomali, è più adatta quella di **Spearman**, calcolata sulle posizioni in classifica.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Per $x=1,2,3,4,5$ e $y=2,4,5,4,5$: medie $3$ e $4$. La somma dei prodotti degli scarti è $6$, quelle dei quadrati $10$ e $6$. Quindi $r=\frac6{\sqrt{60}}\approx0{,}77$.
+:::
+
+### Il paradosso di Simpson
+
+Due algoritmi risolvono problemi facili e difficili:
+
+| | facili | difficili | **totale** |
+|---|:-:|:-:|:-:|
+| A | 18 su 20 (90%) | 48 su 80 (60%) | 66 su 100 (**66%**) |
+| B | 64 su 80 (80%) | 8 su 20 (40%) | 72 su 100 (**72%**) |
+
+A è migliore in **entrambe** le categorie, eppure B vince nel totale: ha affrontato soprattutto problemi facili. Prima di confrontare due percentuali ci si chiede sempre se i gruppi sono comparabili.
+
+## Punti chiave
+
+- Media: sensibile agli estremi. Mediana: robusta.
+- $s^2$ si divide per $n-1$; controllate che cosa fa la vostra libreria.
+- $IQR=Q_3-Q_1$: ampiezza della metà centrale.
+- Per i tempi di risposta: percentili, non la media.
+- Prima il grafico, poi i numeri.
+- Un totale può invertire il risultato dei singoli gruppi.
+
+## Da collegare
+
+- Valore atteso e varianza teorici: @sec-variabili-aleatorie.
+- Dal campione alla popolazione: @sec-verosimiglianza e @sec-test.
+- Fonte: @osstat.
+
+## Esercizi
+
+**Esercizio 38.1.** Per $3,5,7,8,10$ calcolate media, mediana, varianza campionaria.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Media $6{,}6$; mediana $7$; quadrati degli scarti: $12{,}96+2{,}56+0{,}16+1{,}96+11{,}56=29{,}2$; $s^2=\frac{29{,}2}4=7{,}3$.
+:::
+
+**Esercizio 38.2.** Tutti gli stipendi aumentano di 100 euro. Come cambiano media, mediana e deviazione standard? E se aumentano del 10%?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Con $+100$: media e mediana crescono di 100, $s$ non cambia. Con $+10\%$: tutte e tre si moltiplicano per $1{,}1$.
+:::
+
+**Esercizio 38.3.** Un sito ha tempo medio di 120 ms e mediano di 60 ms. Che cosa se ne deduce?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Una distribuzione con coda a destra: la maggior parte delle richieste è veloce, alcune sono molto lente. Conviene guardare i percentili 95 e 99.
+:::

@@ -1,8 +1,8 @@
 ---
 title: "Fondamenti di matematica per l'informatica"
-description: "La matematica che serve per capire l'informatica, spiegata in modo semplice e pronta da ripassare. Disponibili le prime tre parti: logica e matematica discreta, analisi, algebra lineare."
+description: "La matematica che serve per capire l'informatica, spiegata in modo semplice e pronta da ripassare. Disponibili le prime quattro parti: logica e matematica discreta, analisi, algebra lineare, probabilità e statistica."
 date: 2026-12-31
-categories: [libri, matematica, logica, matematica discreta, analisi, algebra lineare]
+categories: [libri, matematica, logica, matematica discreta, analisi, algebra lineare, probabilità, statistica]
 image: /public/assets/images/matematica-copertina.png
 ---
 
@@ -14,7 +14,7 @@ Ogni capitolo ha un riassunto iniziale, definizioni ed esempi svolti, grafici (a
 
 :::{.callout-note}
 ## Un libro in crescita
-Le parti vengono pubblicate una alla volta. Per ora sono disponibili le prime tre.
+Le parti vengono pubblicate una alla volta. Per ora sono disponibili le prime quattro.
 :::
 
 ::: {.text-center}
@@ -28,5 +28,5 @@ Le parti vengono pubblicate una alla volta. Per ora sono disponibili le prime tr
 | I. Logica e matematica discreta | algebra elementare, insiemi e insiemi numerici, relazioni e funzioni, logica proposizionale e dei predicati, dimostrazioni, combinatoria, teoria dei numeri, grafi |
 | II. Analisi | geometria analitica, trigonometria, funzioni, successioni e ordini di crescita, limiti, derivate, studio di funzione, integrali, funzioni di due variabili, matrice hessiana |
 | III. Algebra lineare | vettori, matrici, trasformazioni lineari, sistemi, determinante e inversa, basi e rango, autovalori, proiezioni e minimi quadrati |
-| IV. Probabilità e statistica | in preparazione |
+| IV. Probabilità e statistica | probabilità e teorema di Bayes, variabili aleatorie, distribuzioni, statistica descrittiva, verosimiglianza, intervalli e test, ANOVA e regressione, Monte Carlo, bootstrap, catene di Markov |
 | V. Cenni di calcolo numerico | in preparazione |
