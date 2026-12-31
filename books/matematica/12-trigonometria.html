@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Trigonometria – Fondamenti di matematica per l'informatica</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./13-funzioni.html" rel="next">
+<link href="./11-geometria.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-7f560217d364b1115557d08c6227a46a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e96acd8ea4b5ed41a7bc133b50c237cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7f560217d364b1115557d08c6227a46a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Fondamenti di matematica per l’informatica</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../../index.html"> 
+<span class="menu-text">← Digital garden</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./../../public/pkb/informatica-ia/index.html"> 
+<span class="menu-text">Informatica e IA</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra degli strumenti">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-2.html">Parte II. Analisi</a></li><li class="breadcrumb-item"><a href="./12-trigonometria.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Trigonometria</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benvenuti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I. Logica e matematica discreta</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Attiva/disattiva sezione: Parte I. Logica e matematica discreta">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Algebra elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-insiemi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Insiemi e insiemi numerici</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-relazioni-funzioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Relazioni e funzioni</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-logica-proposizionale.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Logica proposizionale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-logica-predicati.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Logica dei predicati</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-dimostrazioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dimostrazioni, induzione e ricorsione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-combinatoria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Calcolo combinatorio</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-numeri.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Teoria dei numeri elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-grafi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Teoria dei grafi elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-ripasso-discreta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ripasso: logica e matematica discreta</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II. Analisi</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Attiva/disattiva sezione: Parte II. Analisi">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-geometria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Geometria analitica del piano</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-trigonometria.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Trigonometria</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-funzioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Funzioni elementari e studio qualitativo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-successioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Successioni, serie e ordini di crescita</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-limiti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Limiti e continuità</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-derivate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Derivate</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-studio-funzione.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Studio di funzione e derivata seconda</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-integrali.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Integrali</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-due-variabili.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Funzioni di due variabili e derivate parziali</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-hessiana.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Matrice hessiana e ottimizzazione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-integrali-impropri-doppi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Integrali impropri e doppi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-ripasso-analisi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ripasso: analisi</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte III. Algebra lineare</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte IV. Probabilità e statistica</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte V. Cenni di calcolo numerico</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fonti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fonti</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questo capitolo</h2>
+   
+  <ul>
+  <li><a href="#angoli-in-radianti" id="toc-angoli-in-radianti" class="nav-link active" data-scroll-target="#angoli-in-radianti"><span class="header-section-number">12.1</span> Angoli in radianti</a></li>
+  <li><a href="#seno-coseno-e-tangente" id="toc-seno-coseno-e-tangente" class="nav-link" data-scroll-target="#seno-coseno-e-tangente"><span class="header-section-number">12.2</span> Seno, coseno e tangente</a></li>
+  <li><a href="#triangoli" id="toc-triangoli" class="nav-link" data-scroll-target="#triangoli"><span class="header-section-number">12.3</span> Triangoli</a></li>
+  <li><a href="#formule-da-ricordare" id="toc-formule-da-ricordare" class="nav-link" data-scroll-target="#formule-da-ricordare"><span class="header-section-number">12.4</span> Formule da ricordare</a></li>
+  <li><a href="#dalle-coordinate-allangolo" id="toc-dalle-coordinate-allangolo" class="nav-link" data-scroll-target="#dalle-coordinate-allangolo"><span class="header-section-number">12.5</span> Dalle coordinate all’angolo</a></li>
+  <li><a href="#onde-e-segnali" id="toc-onde-e-segnali" class="nav-link" data-scroll-target="#onde-e-segnali"><span class="header-section-number">12.6</span> Onde e segnali</a></li>
+  <li><a href="#punti-chiave" id="toc-punti-chiave" class="nav-link" data-scroll-target="#punti-chiave"><span class="header-section-number">12.7</span> Punti chiave</a></li>
+  <li><a href="#da-collegare" id="toc-da-collegare" class="nav-link" data-scroll-target="#da-collegare"><span class="header-section-number">12.8</span> Da collegare</a></li>
+  <li><a href="#esercizi" id="toc-esercizi" class="nav-link" data-scroll-target="#esercizi"><span class="header-section-number">12.9</span> Esercizi</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-2.html">Parte II. Analisi</a></li><li class="breadcrumb-item"><a href="./12-trigonometria.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Trigonometria</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-trigonometria" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Trigonometria</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="in-breve">
+<p><strong>In breve.</strong> Seno e coseno sono le coordinate di un punto che gira su una circonferenza di raggio 1. Da questa sola idea seguono valori, segni, formule e grafici. Servono a due cose: passare da angoli a coordinate (rotazioni, grafica, robotica) e descrivere tutto ciò che si ripete (suoni, onde, stagionalità).</p>
+</div>
+<section id="angoli-in-radianti" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="angoli-in-radianti"><span class="header-section-number">12.1</span> Angoli in radianti</h2>
+<div class="definizione">
+<p><strong>Definizione.</strong> La misura in <strong>radianti</strong> di un angolo è la lunghezza dell’arco che esso taglia su una circonferenza di raggio 1. Il giro completo è <span class="math inline">2\pi</span>, quindi <span class="math display">
+180^\circ=\pi\ \text{rad},\qquad \alpha_{\text{rad}}=\alpha_{\text{gradi}}\cdot\frac{\pi}{180}.
+</span></p>
+</div>
+<p>Con i radianti le formule dell’analisi sono più semplici, per esempio la derivata del seno (<a href="16-derivate.html" class="quarto-xref"><span>Capitolo 16</span></a>). Le funzioni <code>sin</code> e <code>cos</code> di quasi tutti i linguaggi li <strong>pretendono</strong>: <code>math.sin(90)</code> non vale 1. Bisogna scrivere <code>math.sin(math.radians(90))</code>.</p>
+</section>
+<section id="seno-coseno-e-tangente" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="seno-coseno-e-tangente"><span class="header-section-number">12.2</span> Seno, coseno e tangente</h2>
+<div class="definizione">
+<p><strong>Definizione.</strong> Si parte dal punto <span class="math inline">(1,0)</span> e si percorre la circonferenza unitaria in senso antiorario per un angolo <span class="math inline">\alpha</span>. Le coordinate del punto di arrivo sono <span class="math inline">(\cos\alpha,\sin\alpha)</span>. La <strong>tangente</strong> è <span class="math inline">\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}</span>, quando <span class="math inline">\cos\alpha\neq0</span>.</p>
+</div>
+<div id="cell-fig-circonferenza" class="cell" data-execution_count="2">
+<div id="fig-circonferenza" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-circonferenza-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="grafico-interattivo"><div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="43ff22bf-27c2-47a5-a234-010de7f78dc1" class="plotly-graph-div" style="height:420px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("43ff22bf-27c2-47a5-a234-010de7f78dc1")) {                    Plotly.newPlot(                        "43ff22bf-27c2-47a5-a234-010de7f78dc1",                        [{"hoverinfo":"skip","line":{"color":"#666666","width":1.5},"mode":"lines","x":{"dtype":"f8","bdata":"AAAAAAAA8D9nBb94AvvvP\u002fb\u002fcHEL7O8\u002fxmf4lB\u002fT7z96lDCpRrDvPxccgYyLg+8\u002fgAB6MvxM7z8lunmfqQzvP4B7XuOnwu4\u002f\u002f1REEw5v7j8cLVJC9hHuP1jLl3l9q+0\u002flX\u002f\u002frsM77T\u002fKOFa768LsPwgnbU8bQew\u002fq0xY6Hq26z9Fqc3CNSPrP6TuqM15h+o\u002fqPSXm3fj6T\u002fRY\u002fRTYjfpPzlQz6Jvg+g\u002fwr4zqNfH5z85TaXm1ATnPxBz4DCkOuY\u002f2AviloRp5T8dFjxSt5HkPznJvbF\u002fs+M\u002fXlp1BCPP4j8S\u002fRGE6OThPyrdrD4Z9eA\u002fAQAAAAAA4D96UCR00gveP8kFvtpFDtw\u002f0RoGIfkH2j+AluXujfnXP\u002fcLinSo49U\u002fUOkvN+\u002fG0z8pjjLdCqTRPxu55PJL984\u002f+lhCrNmcyj+Mcwt+GjrGPxqejZZs0ME\u002fa1c8m2DCuj8jUWptj9uxPzfc98lY3qE\u002fB1wUMyamkTwl3PfJWN6hvypRam2P27G\u002fclc8m2DCur8Wno2WbNDBv4hzC34aOsa\u002f9lhCrNmcyr8fueTyS\u002ffOvyeOMt0KpNG\u002fTukvN+\u002fG07\u002f1C4p0qOPVv4KW5e6N+de\u002f0hoGIfkH2r\u002fKBb7aRQ7cv3tQJHTSC96\u002f\u002fP\u002f\u002f\u002f\u002f\u002f\u002f378p3aw+GfXgvxH9EYTo5OG\u002fXVp1BCPP4r85yb2xf7Pjvx0WPFK3keS\u002f2AviloRp5b8Rc+AwpDrmvzlNpebUBOe\u002fwL4zqNfH5784UM+ib4Pov9Fj9FNiN+m\u002fp\u002fSXm3fj6b+k7qjNeYfqv0WpzcI1I+u\u002fq0xY6Hq2678IJ21PG0Hsv8o4Vrvrwuy\u002flH\u002f\u002frsM77b9Xy5d5favtvxstUkL2Ee6\u002f\u002f1REEw5v7r+Ae17jp8LuvyW6eZ+pDO+\u002fgAB6MvxM778XHIGMi4Pvv3qUMKlGsO+\u002fxmf4lB\u002fT77\u002f2\u002f3BxC+zvv2cFv3gC+++\u002fAAAAAAAA8L9nBb94Avvvv\u002fb\u002fcHEL7O+\u002fxmf4lB\u002fT7795lDCpRrDvvxccgYyLg++\u002ffwB6MvxM778lunmfqQzvv4B7XuOnwu6\u002fAFVEEw5v7r8cLVJC9hHuv1jLl3l9q+2\u002flX\u002f\u002frsM77b\u002fJOFa768LsvwcnbU8bQey\u002fqkxY6Hq2679Gqc3CNSPrv6buqM15h+q\u002fqfSXm3fj6b\u002fSY\u002fRTYjfpvzlQz6Jvg+i\u002fwr4zqNfH5784TaXm1ATnvxBz4DCkOua\u002f1wviloRp5b8eFjxSt5HkvzfJvbF\u002fs+O\u002fX1p1BCPP4r8Q\u002fRGE6OThvyvdrD4Z9eC\u002fBAAAAAAA4L94UCR00gvev84FvtpFDty\u002fzxoGIfkH2r+GluXujfnXv\u002fILinSo49W\u002fUukvN+\u002fG078kjjLdCqTRvx+55PJL986\u002fBllCrNmcyr+Jcwt+GjrGvyeejZZs0MG\u002fZFc8m2DCur88UWptj9uxvwnc98lY3qG\u002fCoqeTDl5qrxU3PfJWN6hPyJRam2P27E\u002fSVc8m2DCuj8ano2WbNDBP3xzC34aOsY\u002f+VhCrNmcyj8TueTyS\u002ffOPy2OMt0KpNE\u002fTOkvN+\u002fG0z\u002f6C4p0qOPVP4CW5e6N+dc\u002fyRoGIfkH2j\u002fIBb7aRQ7cP3JQJHTSC94\u002fAQAAAAAA4D8o3aw+GfXgPxT9EYTo5OE\u002fXFp1BCPP4j87yb2xf7PjPxwWPFK3keQ\u002f1AviloRp5T8Qc+AwpDrmPzZNpebUBOc\u002fwr4zqNfH5z83UM+ib4PoP9Jj9FNiN+k\u002fp\u002fSXm3fj6T+m7qjNeYfqP0WpzcI1I+s\u002fqExY6Hq26z8HJ21PG0HsP8g4Vrvrwuw\u002fln\u002f\u002frsM77T9Xy5d5favtPxwtUkL2Ee4\u002f\u002f1REEw5v7j+Ae17jp8LuPyW6eZ+pDO8\u002ffwB6MvxM7z8XHIGMi4PvP3mUMKlGsO8\u002fxmf4lB\u002fT7z\u002f2\u002f3BxC+zvP2cFv3gC++8\u002fAAAAAAAA8D8="},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAn3PfJWN6hPyhRam2P27E\u002fbFc8m2DCuj8Zno2WbNDBP4lzC34aOsY\u002f9lhCrNmcyj8dueTyS\u002ffOPymOMt0KpNE\u002fT+kvN+\u002fG0z\u002f1C4p0qOPVP4GW5e6N+dc\u002f0RoGIfkH2j\u002fIBb7aRQ7cP3lQJHTSC94\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002f3z8q3aw+GfXgPxP9EYTo5OE\u002fXlp1BCPP4j85yb2xf7PjPxwWPFK3keQ\u002f2AviloRp5T8Qc+AwpDrmPzhNpebUBOc\u002fwr4zqNfH5z85UM+ib4PoP9Jj9FNiN+k\u002fqPSXm3fj6T+l7qjNeYfqP0WpzcI1I+s\u002fqkxY6Hq26z8HJ21PG0HsP8o4Vrvrwuw\u002flX\u002f\u002frsM77T9Yy5d5favtPxstUkL2Ee4\u002f\u002f1REEw5v7j+Ae17jp8LuPyW6eZ+pDO8\u002ffwB6MvxM7z8XHIGMi4PvP3qUMKlGsO8\u002fxmf4lB\u002fT7z\u002f2\u002f3BxC+zvP2cFv3gC++8\u002fAAAAAAAA8D9nBb94AvvvP\u002fb\u002fcHEL7O8\u002fxmf4lB\u002fT7z96lDCpRrDvPxccgYyLg+8\u002fgAB6MvxM7z8lunmfqQzvP4B7XuOnwu4\u002fAFVEEw5v7j8cLVJC9hHuP1jLl3l9q+0\u002flX\u002f\u002frsM77T\u002fJOFa768LsPwcnbU8bQew\u002fq0xY6Hq26z9Gqc3CNSPrP6XuqM15h+o\u002fqPSXm3fj6T\u002fSY\u002fRTYjfpPzlQz6Jvg+g\u002fwr4zqNfH5z84TaXm1ATnPw9z4DCkOuY\u002f2QviloRp5T8eFjxSt5HkPzrJvbF\u002fs+M\u002fX1p1BCPP4j8T\u002fRGE6OThPyrdrD4Z9eA\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002f3z93UCR00gveP8YFvtpFDtw\u002f1RoGIfkH2j+FluXujfnXP\u002fgLinSo49U\u002fUekvN+\u002fG0z8qjjLdCqTRPx255PJL984\u002f9VhCrNmcyj+Hcwt+GjrGPxWejZZs0ME\u002ff1c8m2DCuj84UWptj9uxP0Dc98lY3qE\u002fB1wUMyamoTwd3PfJWN6hvyZRam2P27G\u002fblc8m2DCur8cno2WbNDBv45zC34aOsa\u002f\u002fFhCrNmcyr8VueTyS\u002ffOvyaOMt0KpNG\u002fTekvN+\u002fG07\u002f0C4p0qOPVv4GW5e6N+de\u002f0RoGIfkH2r\u002fJBb7aRQ7cv3pQJHTSC96\u002fAQAAAAAA4L8p3aw+GfXgvxH9EYTo5OG\u002fXVp1BCPP4r84yb2xf7PjvxwWPFK3keS\u002f2AviloRp5b8Rc+AwpDrmvzlNpebUBOe\u002fw74zqNfH5784UM+ib4Pov9Nj9FNiN+m\u002fp\u002fSXm3fj6b+m7qjNeYfqv0WpzcI1I+u\u002fqExY6Hq2678IJ21PG0Hsv8g4Vrvrwuy\u002fln\u002f\u002frsM77b9Xy5d5favtvxwtUkL2Ee6\u002f\u002f1REEw5v7r+Be17jp8LuvyW6eZ+pDO+\u002ffwB6MvxM778XHIGMi4Pvv3mUMKlGsO+\u002fx2f4lB\u002fT77\u002f2\u002f3BxC+zvv2cFv3gC+++\u002fAAAAAAAA8L9nBb94Avvvv\u002ff\u002fcHEL7O+\u002fx2f4lB\u002fT7796lDCpRrDvvxgcgYyLg++\u002ffwB6MvxM778munmfqQzvv397XuOnwu6\u002fAFVEEw5v7r8bLVJC9hHuv1jLl3l9q+2\u002fl3\u002f\u002frsM77b\u002fKOFa768LsvwknbU8bQey\u002fqkxY6Hq2679Hqc3CNSPrv6TuqM15h+q\u002fqfSXm3fj6b\u002fQY\u002fRTYjfpvzpQz6Jvg+i\u002fxb4zqNfH5785TaXm1ATnvxNz4DCkOua\u002f1wviloRp5b8fFjxSt5HkvzjJvbF\u002fs+O\u002fYFp1BCPP4r8Q\u002fRGE6OThvyvdrD4Z9eC\u002fBAAAAAAA4L95UCR00gvev88FvtpFDty\u002f0BoGIfkH2r+HluXujfnXv\u002fMLinSo49W\u002fU+kvN+\u002fG078ljjLdCqTRvyK55PJL986\u002fCVlCrNmcyr+Lcwt+GjrGvymejZZs0MG\u002faFc8m2DCur9AUWptj9uxvxLc98lY3qG\u002fB1wUMyamsbw="},"type":"scatter","xaxis":"x","yaxis":"y","visible":true},{"hoverinfo":"skip","line":{"color":"#9dc8f7","width":2},"mode":"lines","x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAQAAAAAAAABBAAQAAAAAAGEAAAAAAAAAgQAAAAAAAACRAAQAAAAAAKEAAAAAAAAAsQAAAAAAAADBAAAAAAAAAMkAAAAAAAAA0QAAAAAAAADZAAQAAAAAAOEAAAAAAAAA6QAAAAAAAADxA\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fPUAAAAAAAABAQAAAAAAAAEFAAAAAAAAAQkAAAAAAAABDQAAAAAAAAERAAAAAAAAARUAAAAAAAABGQAAAAAAAAEdAAQAAAAAASEAAAAAAAABJQAAAAAAAAEpAAAAAAAAAS0AAAAAAAABMQAEAAAAAAE1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fTUAAAAAAAABPQAAAAAAAAFBAAAAAAACAUEAAAAAAAABRQAAAAAAAgFFAAAAAAAAAUkAAAAAAAIBSQAAAAAAAAFNAAAAAAACAU0AAAAAAAABUQAAAAAAAgFRAAAAAAAAAVUAAAAAAAIBVQAAAAAAAAFZAAAAAAACAVkAAAAAAAABXQAAAAAAAgFdAAQAAAAAAWEAAAAAAAIBYQAAAAAAAAFlAAAAAAACAWUAAAAAAAABaQAAAAAAAgFpAAAAAAAAAW0AAAAAAAIBbQAAAAAAAAFxAAQAAAACAXEABAAAAAABdQAEAAAAAgF1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fXUAAAAAAAIBeQAAAAAAAAF9AAAAAAACAX0AAAAAAAABgQAAAAAAAQGBAAAAAAACAYEAAAAAAAMBgQAAAAAAAAGFAAAAAAABAYUAAAAAAAIBhQAAAAAAAwGFAAAAAAAAAYkAAAAAAAEBiQAAAAAAAgGJAAAAAAADAYkAAAAAAAABjQAAAAAAAQGNAAAAAAACAY0AAAAAAAMBjQAAAAAAAAGRAAAAAAABAZEAAAAAAAIBkQAAAAAAAwGRAAAAAAAAAZUAAAAAAAEBlQAAAAAAAgGVAAAAAAADAZUAAAAAAAABmQAAAAAAAQGZAAAAAAACAZkAAAAAAAMBmQAAAAAAAAGdAAAAAAABAZ0AAAAAAAIBnQAAAAAAAwGdAAQAAAAAAaEAAAAAAAEBoQAAAAAAAgGhAAAAAAADAaEAAAAAAAABpQAAAAAAAQGlAAAAAAACAaUAAAAAAAMBpQAAAAAAAAGpAAQAAAABAakAAAAAAAIBqQAAAAAAAwGpAAAAAAAAAa0AAAAAAAEBrQAAAAAAAgGtAAAAAAADAa0AAAAAAAABsQAAAAAAAQGxAAQAAAACAbEAAAAAAAMBsQAEAAAAAAG1AAAAAAABAbUABAAAAAIBtQAAAAAAAwG1A\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002fbUAAAAAAAEBuQAAAAAAAgG5AAQAAAADAbkAAAAAAAABvQAEAAAAAQG9AAAAAAACAb0ABAAAAAMBvQAAAAAAAAHBAAAAAAAAgcEAAAAAAAEBwQAAAAAAAYHBAAAAAAACAcEAAAAAAAKBwQAAAAAAAwHBAAAAAAADgcEAAAAAAAABxQAAAAAAAIHFAAAAAAABAcUAAAAAAAGBxQAAAAAAAgHFAAAAAAACgcUAAAAAAAMBxQAAAAAAA4HFAAAAAAAAAckAAAAAAACByQAAAAAAAQHJAAAAAAABgckAAAAAAAIByQAAAAAAAoHJAAAAAAADAckAAAAAAAOByQAAAAAAAAHNAAAAAAAAgc0AAAAAAAEBzQAAAAAAAYHNAAAAAAACAc0AAAAAAAKBzQAAAAAAAwHNAAAAAAADgc0AAAAAAAAB0QAAAAAAAIHRAAAAAAABAdEAAAAAAAGB0QAAAAAAAgHRAAAAAAACgdEAAAAAAAMB0QAAAAAAA4HRAAAAAAAAAdUAAAAAAACB1QAAAAAAAQHVAAAAAAABgdUAAAAAAAIB1QAAAAAAAoHVAAAAAAADAdUAAAAAAAOB1QAAAAAAAAHZAAAAAAAAgdkAAAAAAAEB2QAAAAAAAYHZAAAAAAACAdkA="},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAn3PfJWN6hPyhRam2P27E\u002fbFc8m2DCuj8Zno2WbNDBP4lzC34aOsY\u002f9lhCrNmcyj8dueTyS\u002ffOPymOMt0KpNE\u002fT+kvN+\u002fG0z\u002f1C4p0qOPVP4GW5e6N+dc\u002f0RoGIfkH2j\u002fIBb7aRQ7cP3lQJHTSC94\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002f3z8q3aw+GfXgPxP9EYTo5OE\u002fXlp1BCPP4j85yb2xf7PjPxwWPFK3keQ\u002f2AviloRp5T8Qc+AwpDrmPzhNpebUBOc\u002fwr4zqNfH5z85UM+ib4PoP9Jj9FNiN+k\u002fqPSXm3fj6T+l7qjNeYfqP0WpzcI1I+s\u002fqkxY6Hq26z8HJ21PG0HsP8o4Vrvrwuw\u002flX\u002f\u002frsM77T9Yy5d5favtPxstUkL2Ee4\u002f\u002f1REEw5v7j+Ae17jp8LuPyW6eZ+pDO8\u002ffwB6MvxM7z8XHIGMi4PvP3qUMKlGsO8\u002fxmf4lB\u002fT7z\u002f2\u002f3BxC+zvP2cFv3gC++8\u002fAAAAAAAA8D9nBb94AvvvP\u002fb\u002fcHEL7O8\u002fxmf4lB\u002fT7z96lDCpRrDvPxccgYyLg+8\u002fgAB6MvxM7z8lunmfqQzvP4B7XuOnwu4\u002fAFVEEw5v7j8cLVJC9hHuP1jLl3l9q+0\u002flX\u002f\u002frsM77T\u002fJOFa768LsPwcnbU8bQew\u002fq0xY6Hq26z9Gqc3CNSPrP6XuqM15h+o\u002fqPSXm3fj6T\u002fSY\u002fRTYjfpPzlQz6Jvg+g\u002fwr4zqNfH5z84TaXm1ATnPw9z4DCkOuY\u002f2QviloRp5T8eFjxSt5HkPzrJvbF\u002fs+M\u002fX1p1BCPP4j8T\u002fRGE6OThPyrdrD4Z9eA\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002f\u002f3z93UCR00gveP8YFvtpFDtw\u002f1RoGIfkH2j+FluXujfnXP\u002fgLinSo49U\u002fUekvN+\u002fG0z8qjjLdCqTRPx255PJL984\u002f9VhCrNmcyj+Hcwt+GjrGPxWejZZs0ME\u002ff1c8m2DCuj84UWptj9uxP0Dc98lY3qE\u002fB1wUMyamoTwd3PfJWN6hvyZRam2P27G\u002fblc8m2DCur8cno2WbNDBv45zC34aOsa\u002f\u002fFhCrNmcyr8VueTyS\u002ffOvyaOMt0KpNG\u002fTekvN+\u002fG07\u002f0C4p0qOPVv4GW5e6N+de\u002f0RoGIfkH2r\u002fJBb7aRQ7cv3pQJHTSC96\u002fAQAAAAAA4L8p3aw+GfXgvxH9EYTo5OG\u002fXVp1BCPP4r84yb2xf7PjvxwWPFK3keS\u002f2AviloRp5b8Rc+AwpDrmvzlNpebUBOe\u002fw74zqNfH5784UM+ib4Pov9Nj9FNiN+m\u002fp\u002fSXm3fj6b+m7qjNeYfqv0WpzcI1I+u\u002fqExY6Hq2678IJ21PG0Hsv8g4Vrvrwuy\u002fln\u002f\u002frsM77b9Xy5d5favtvxwtUkL2Ee6\u002f\u002f1REEw5v7r+Be17jp8LuvyW6eZ+pDO+\u002ffwB6MvxM778XHIGMi4Pvv3mUMKlGsO+\u002fx2f4lB\u002fT77\u002f2\u002f3BxC+zvv2cFv3gC+++\u002fAAAAAAAA8L9nBb94Avvvv\u002ff\u002fcHEL7O+\u002fx2f4lB\u002fT7796lDCpRrDvvxgcgYyLg++\u002ffwB6MvxM778munmfqQzvv397XuOnwu6\u002fAFVEEw5v7r8bLVJC9hHuv1jLl3l9q+2\u002fl3\u002f\u002frsM77b\u002fKOFa768LsvwknbU8bQey\u002fqkxY6Hq2679Hqc3CNSPrv6TuqM15h+q\u002fqfSXm3fj6b\u002fQY\u002fRTYjfpvzpQz6Jvg+i\u002fxb4zqNfH5785TaXm1ATnvxNz4DCkOua\u002f1wviloRp5b8fFjxSt5HkvzjJvbF\u002fs+O\u002fYFp1BCPP4r8Q\u002fRGE6OThvyvdrD4Z9eC\u002fBAAAAAAA4L95UCR00gvev88FvtpFDty\u002f0BoGIfkH2r+HluXujfnXv\u002fMLinSo49W\u002fU+kvN+\u002fG078ljjLdCqTRvyK55PJL986\u002fCVlCrNmcyr+Lcwt+GjrGvymejZZs0MG\u002faFc8m2DCur9AUWptj9uxvxLc98lY3qG\u002fB1wUMyamsbw="},"type":"scatter","xaxis":"x2","yaxis":"y2","visible":true},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,1.0],"y":[0,0.0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,1.0],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[1.0,1.0],"y":[0,0.0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[0,0],"y":[0,0.0],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,0.9659258262890683],"y":[0,0.25881904510252074],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,0.9659258262890683],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[0.9659258262890683,0.9659258262890683],"y":[0,0.25881904510252074],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[15,15],"y":[0,0.25881904510252074],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,0.8660254037844387],"y":[0,0.49999999999999994],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,0.8660254037844387],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[0.8660254037844387,0.8660254037844387],"y":[0,0.49999999999999994],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[30,30],"y":[0,0.49999999999999994],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,0.7071067811865476],"y":[0,0.7071067811865475],"type":"scatter","xaxis":"x","yaxis":"y","visible":true},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,0.7071067811865476],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":true},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[0.7071067811865476,0.7071067811865476],"y":[0,0.7071067811865475],"type":"scatter","xaxis":"x","yaxis":"y","visible":true},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[45,45],"y":[0,0.7071067811865475],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":true},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,0.5000000000000001],"y":[0,0.8660254037844386],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,0.5000000000000001],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[0.5000000000000001,0.5000000000000001],"y":[0,0.8660254037844386],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[60,60],"y":[0,0.8660254037844386],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,0.25881904510252074],"y":[0,0.9659258262890683],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,0.25881904510252074],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[0.25881904510252074,0.25881904510252074],"y":[0,0.9659258262890683],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[75,75],"y":[0,0.9659258262890683],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,6.123233995736766e-17],"y":[0,1.0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,6.123233995736766e-17],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[6.123233995736766e-17,6.123233995736766e-17],"y":[0,1.0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[90,90],"y":[0,1.0],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-0.25881904510252085],"y":[0,0.9659258262890683],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-0.25881904510252085],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-0.25881904510252085,-0.25881904510252085],"y":[0,0.9659258262890683],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[105,105],"y":[0,0.9659258262890683],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-0.4999999999999998],"y":[0,0.8660254037844387],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-0.4999999999999998],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-0.4999999999999998,-0.4999999999999998],"y":[0,0.8660254037844387],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[120,120],"y":[0,0.8660254037844387],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-0.7071067811865475],"y":[0,0.7071067811865476],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-0.7071067811865475],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-0.7071067811865475,-0.7071067811865475],"y":[0,0.7071067811865476],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[135,135],"y":[0,0.7071067811865476],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-0.8660254037844387],"y":[0,0.49999999999999994],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-0.8660254037844387],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-0.8660254037844387,-0.8660254037844387],"y":[0,0.49999999999999994],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[150,150],"y":[0,0.49999999999999994],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-0.9659258262890682],"y":[0,0.258819045102521],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-0.9659258262890682],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-0.9659258262890682,-0.9659258262890682],"y":[0,0.258819045102521],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[165,165],"y":[0,0.258819045102521],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-1.0],"y":[0,1.2246467991473532e-16],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-1.0],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-1.0,-1.0],"y":[0,1.2246467991473532e-16],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[180,180],"y":[0,1.2246467991473532e-16],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-0.9659258262890683],"y":[0,-0.2588190451025208],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-0.9659258262890683],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-0.9659258262890683,-0.9659258262890683],"y":[0,-0.2588190451025208],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[195,195],"y":[0,-0.2588190451025208],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-0.8660254037844386],"y":[0,-0.5000000000000001],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-0.8660254037844386],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-0.8660254037844386,-0.8660254037844386],"y":[0,-0.5000000000000001],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[210,210],"y":[0,-0.5000000000000001],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-0.7071067811865477],"y":[0,-0.7071067811865475],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-0.7071067811865477],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-0.7071067811865477,-0.7071067811865477],"y":[0,-0.7071067811865475],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[225,225],"y":[0,-0.7071067811865475],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-0.5000000000000004],"y":[0,-0.8660254037844384],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-0.5000000000000004],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-0.5000000000000004,-0.5000000000000004],"y":[0,-0.8660254037844384],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[240,240],"y":[0,-0.8660254037844384],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-0.25881904510252063],"y":[0,-0.9659258262890683],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-0.25881904510252063],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-0.25881904510252063,-0.25881904510252063],"y":[0,-0.9659258262890683],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[255,255],"y":[0,-0.9659258262890683],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,-1.8369701987210297e-16],"y":[0,-1.0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,-1.8369701987210297e-16],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[-1.8369701987210297e-16,-1.8369701987210297e-16],"y":[0,-1.0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[270,270],"y":[0,-1.0],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,0.2588190451025203],"y":[0,-0.9659258262890684],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,0.2588190451025203],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[0.2588190451025203,0.2588190451025203],"y":[0,-0.9659258262890684],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[285,285],"y":[0,-0.9659258262890684],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,0.5000000000000001],"y":[0,-0.8660254037844386],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,0.5000000000000001],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[0.5000000000000001,0.5000000000000001],"y":[0,-0.8660254037844386],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[300,300],"y":[0,-0.8660254037844386],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,0.7071067811865474],"y":[0,-0.7071067811865477],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,0.7071067811865474],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[0.7071067811865474,0.7071067811865474],"y":[0,-0.7071067811865477],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[315,315],"y":[0,-0.7071067811865477],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,0.8660254037844384],"y":[0,-0.5000000000000004],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,0.8660254037844384],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[0.8660254037844384,0.8660254037844384],"y":[0,-0.5000000000000004],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[330,330],"y":[0,-0.5000000000000004],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,0.9659258262890683],"y":[0,-0.2588190451025207],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,0.9659258262890683],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[0.9659258262890683,0.9659258262890683],"y":[0,-0.2588190451025207],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[345,345],"y":[0,-0.2588190451025207],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false},{"hoverinfo":"skip","line":{"color":"#257de0","width":2.5},"mode":"lines","x":[0,1.0],"y":[0,-2.4492935982947064e-16],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#00b894","width":4},"mode":"lines","x":[0,1.0],"y":[0,0],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"mode":"lines","x":[1.0,1.0],"y":[0,-2.4492935982947064e-16],"type":"scatter","xaxis":"x","yaxis":"y","visible":false},{"hoverinfo":"skip","line":{"color":"#f47230","width":4},"marker":{"size":[0,11]},"mode":"lines+markers","x":[360,360],"y":[0,-2.4492935982947064e-16],"type":"scatter","xaxis":"x2","yaxis":"y2","visible":false}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.3864],"range":[-1.2,1.2],"fixedrange":true,"zerolinecolor":"#666666","tickvals":[-1,0,1]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"range":[-1.2,1.2],"fixedrange":true,"zerolinecolor":"#666666","tickvals":[-1,0,1],"scaleanchor":"x","scaleratio":1},"xaxis2":{"anchor":"y2","domain":[0.46640000000000004,1.0],"range":[0,365],"fixedrange":true,"tickvals":[0,90,180,270,360],"ticksuffix":"\u00b0"},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"range":[-1.2,1.2],"fixedrange":true,"zerolinecolor":"#666666","tickvals":[-1,0,1],"matches":"y"},"title":{"font":{"size":15},"text":"cos \u03b1 = 0,71   sin \u03b1 = 0,71"},"sliders":[{"active":3,"currentvalue":{"prefix":"\u03b1 = "},"pad":{"t":35},"steps":[{"args":[{"visible":[true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 1,00   sin \u03b1 = 0,00"}],"label":"0\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 0,97   sin \u03b1 = 0,26"}],"label":"15\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 0,87   sin \u03b1 = 0,50"}],"label":"30\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 0,71   sin \u03b1 = 0,71"}],"label":"45\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 0,50   sin \u03b1 = 0,87"}],"label":"60\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 0,26   sin \u03b1 = 0,97"}],"label":"75\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 0,00   sin \u03b1 = 1,00"}],"label":"90\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = \u22120,26   sin \u03b1 = 0,97"}],"label":"105\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = \u22120,50   sin \u03b1 = 0,87"}],"label":"120\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = \u22120,71   sin \u03b1 = 0,71"}],"label":"135\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = \u22120,87   sin \u03b1 = 0,50"}],"label":"150\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = \u22120,97   sin \u03b1 = 0,26"}],"label":"165\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = \u22121,00   sin \u03b1 = 0,00"}],"label":"180\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = \u22120,97   sin \u03b1 = \u22120,26"}],"label":"195\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = \u22120,87   sin \u03b1 = \u22120,50"}],"label":"210\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = \u22120,71   sin \u03b1 = \u22120,71"}],"label":"225\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = \u22120,50   sin \u03b1 = \u22120,87"}],"label":"240\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = \u22120,26   sin \u03b1 = \u22120,97"}],"label":"255\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 0,00   sin \u03b1 = \u22121,00"}],"label":"270\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 0,26   sin \u03b1 = \u22120,97"}],"label":"285\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 0,50   sin \u03b1 = \u22120,87"}],"label":"300\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 0,71   sin \u03b1 = \u22120,71"}],"label":"315\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false,false,false,false,false]},{"title.text":"cos \u03b1 = 0,87   sin \u03b1 = \u22120,50"}],"label":"330\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,false,false,false,false]},{"title.text":"cos \u03b1 = 0,97   sin \u03b1 = \u22120,26"}],"label":"345\u00b0","method":"update"},{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true]},{"title.text":"cos \u03b1 = 1,00   sin \u03b1 = 0,00"}],"label":"360\u00b0","method":"update"}]}],"font":{"size":13,"color":"#191919"},"margin":{"l":50,"r":20,"t":60,"b":40},"height":420,"showlegend":false,"paper_bgcolor":"white","plot_bgcolor":"white","dragmode":false},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-circonferenza-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;12.1: Muovete il cursore: a sinistra il punto gira sulla circonferenza, a destra la sua altezza disegna il grafico del seno. Il segmento arancione, sin α, è lo stesso nei due grafici; quello verde è cos α.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Dalla definizione si leggono subito molte proprietà:</p>
+<ul>
+<li><span class="math inline">-1\leq\sin\alpha\leq1</span> e <span class="math inline">-1\leq\cos\alpha\leq1</span>;</li>
+<li><span class="math inline">\sin^2\alpha+\cos^2\alpha=1</span>, il teorema di Pitagora sul raggio (con <span class="math inline">\sin^2\alpha</span> si intende <span class="math inline">(\sin\alpha)^2</span>);</li>
+<li><span class="math inline">\sin(\alpha+2\pi)=\sin\alpha</span>, e lo stesso per il coseno: dopo un giro si ricomincia;</li>
+<li><span class="math inline">\sin(-\alpha)=-\sin\alpha</span> e <span class="math inline">\cos(-\alpha)=\cos\alpha</span>.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\alpha</span></th>
+<th style="text-align: center;"><span class="math inline">0</span></th>
+<th style="text-align: center;"><span class="math inline">\frac\pi6</span> (30°)</th>
+<th style="text-align: center;"><span class="math inline">\frac\pi4</span> (45°)</th>
+<th style="text-align: center;"><span class="math inline">\frac\pi3</span> (60°)</th>
+<th style="text-align: center;"><span class="math inline">\frac\pi2</span> (90°)</th>
+<th style="text-align: center;"><span class="math inline">\pi</span> (180°)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\sin\alpha</span></td>
+<td style="text-align: center;"><span class="math inline">0</span></td>
+<td style="text-align: center;"><span class="math inline">\frac12</span></td>
+<td style="text-align: center;"><span class="math inline">\frac{\sqrt2}2</span></td>
+<td style="text-align: center;"><span class="math inline">\frac{\sqrt3}2</span></td>
+<td style="text-align: center;"><span class="math inline">1</span></td>
+<td style="text-align: center;"><span class="math inline">0</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\cos\alpha</span></td>
+<td style="text-align: center;"><span class="math inline">1</span></td>
+<td style="text-align: center;"><span class="math inline">\frac{\sqrt3}2</span></td>
+<td style="text-align: center;"><span class="math inline">\frac{\sqrt2}2</span></td>
+<td style="text-align: center;"><span class="math inline">\frac12</span></td>
+<td style="text-align: center;"><span class="math inline">0</span></td>
+<td style="text-align: center;"><span class="math inline">-1</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\tan\alpha</span></td>
+<td style="text-align: center;"><span class="math inline">0</span></td>
+<td style="text-align: center;"><span class="math inline">\frac{\sqrt3}3</span></td>
+<td style="text-align: center;"><span class="math inline">1</span></td>
+<td style="text-align: center;"><span class="math inline">\sqrt3</span></td>
+<td style="text-align: center;">non esiste</td>
+<td style="text-align: center;"><span class="math inline">0</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="triangoli" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="triangoli"><span class="header-section-number">12.3</span> Triangoli</h2>
+<p>In un triangolo <strong>rettangolo</strong>, per un angolo acuto <span class="math inline">\alpha</span>: <span class="math display">
+\sin\alpha=\frac{\text{cateto opposto}}{\text{ipotenusa}},\qquad
+\cos\alpha=\frac{\text{cateto adiacente}}{\text{ipotenusa}},\qquad
+\tan\alpha=\frac{\text{opposto}}{\text{adiacente}} .
+</span></p>
+<p>In un triangolo <strong>qualsiasi</strong> di lati <span class="math inline">a,b,c</span>, con <span class="math inline">\gamma</span> angolo opposto a <span class="math inline">c</span>, vale il <strong>teorema del coseno</strong>: <span class="math display">
+c^2=a^2+b^2-2ab\cos\gamma .
+</span> Con <span class="math inline">\gamma=90^\circ</span> si ritrova Pitagora.</p>
+<p>La tangente è anche la <strong>pendenza</strong>: una retta che forma un angolo <span class="math inline">\alpha</span> con l’asse <span class="math inline">x</span> ha coefficiente angolare <span class="math inline">m=\tan\alpha</span>. Una strada con pendenza del 10% sale di un angolo <span class="math inline">\arctan0{,}1\approx5{,}7^\circ</span>.</p>
+</section>
+<section id="formule-da-ricordare" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="formule-da-ricordare"><span class="header-section-number">12.4</span> Formule da ricordare</h2>
+<p><span class="math display">
+\begin{aligned}
+\sin(\alpha+\beta)&amp;=\sin\alpha\cos\beta+\cos\alpha\sin\beta\\
+\cos(\alpha+\beta)&amp;=\cos\alpha\cos\beta-\sin\alpha\sin\beta\\
+\sin2\alpha&amp;=2\sin\alpha\cos\alpha\\
+\cos2\alpha&amp;=\cos^2\alpha-\sin^2\alpha
+\end{aligned}
+</span></p>
+<p>Le ultime due seguono dalle prime con <span class="math inline">\beta=\alpha</span>.</p>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: ruotare un punto.</strong> Un punto a distanza <span class="math inline">r</span> dall’origine e con angolo <span class="math inline">\alpha</span> è <span class="math inline">(x,y)=(r\cos\alpha,r\sin\alpha)</span>. Ruotandolo di <span class="math inline">\theta</span> l’angolo diventa <span class="math inline">\alpha+\theta</span>. Con le formule di addizione: <span class="math display">
+x'=x\cos\theta-y\sin\theta,\qquad y'=x\sin\theta+y\cos\theta .
+</span> Ruotando <span class="math inline">(2,1)</span> di <span class="math inline">90^\circ</span> si ottiene <span class="math inline">(-1,2)</span>. È la formula con cui un programma ruota un’immagine o un personaggio.</p>
+</div>
+</section>
+<section id="dalle-coordinate-allangolo" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="dalle-coordinate-allangolo"><span class="header-section-number">12.5</span> Dalle coordinate all’angolo</h2>
+<p>Il seno non è iniettivo: valori uguali si ripetono all’infinito. Per invertirlo si restringe il dominio (<a href="13-funzioni.html" class="quarto-xref"><span>Capitolo 13</span></a>):</p>
+<ul>
+<li><span class="math inline">\arcsin:[-1,1]\to[-\frac\pi2,\frac\pi2]</span>;</li>
+<li><span class="math inline">\arccos:[-1,1]\to[0,\pi]</span>;</li>
+<li><span class="math inline">\arctan:\mathbb{R}\to(-\frac\pi2,\frac\pi2)</span>.</li>
+</ul>
+<p>Le <strong>coordinate polari</strong> descrivono un punto con distanza e angolo: <span class="math inline">r=\sqrt{x^2+y^2}</span> e, per <span class="math inline">x&gt;0</span>, <span class="math inline">\alpha=\arctan\frac yx</span>. Il rapporto <span class="math inline">\frac yx</span> però non distingue <span class="math inline">(1,1)</span> da <span class="math inline">(-1,-1)</span>. Per questo i linguaggi offrono <code>atan2(y, x)</code>, che guarda i due segni separatamente e restituisce l’angolo corretto in tutti i quadranti.</p>
+</section>
+<section id="onde-e-segnali" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="onde-e-segnali"><span class="header-section-number">12.6</span> Onde e segnali</h2>
+<p>Una grandezza che oscilla si descrive con <span class="math display">
+f(t)=A\sin(2\pi\nu t+\varphi),
+</span> dove <span class="math inline">A</span> è l’<strong>ampiezza</strong> (quanto oscilla), <span class="math inline">\nu</span> la <strong>frequenza</strong> (quante oscillazioni al secondo, in hertz) e <span class="math inline">\varphi</span> la <strong>fase</strong> (da dove parte). Il <strong>periodo</strong> è <span class="math inline">T=\frac1\nu</span>.</p>
+<div id="cell-fig-onde" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-onde" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-onde-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="12-trigonometria_files/figure-html/fig-onde-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;12.2: In alto due onde di frequenza 2 e 5 Hz; in basso la loro somma. Un suono reale è una somma di molte onde."><img src="12-trigonometria_files/figure-html/fig-onde-output-1.png" width="809" height="530" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-onde-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;12.2: In alto due onde di frequenza 2 e 5 Hz; in basso la loro somma. Un suono reale è una somma di molte onde.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Scomporre un segnale nelle onde che lo formano è l’idea dell’<strong>analisi di Fourier</strong>, su cui si basano la compressione audio (MP3) e, con una trasformazione vicina, quella delle immagini (JPEG). Per registrare una frequenza <span class="math inline">\nu</span> bisogna misurare il segnale <strong>più di</strong> <span class="math inline">2\nu</span> volte al secondo: ecco perché l’audio dei CD usa 44 100 campioni al secondo, dato che l’orecchio arriva a circa 20 000 Hz.</p>
+</section>
+<section id="punti-chiave" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="punti-chiave"><span class="header-section-number">12.7</span> Punti chiave</h2>
+<ul>
+<li><span class="math inline">(\cos\alpha,\sin\alpha)</span> è un punto della circonferenza di raggio 1.</li>
+<li><span class="math inline">\sin^2\alpha+\cos^2\alpha=1</span>.</li>
+<li><span class="math inline">\pi</span> radianti sono 180°; nel codice si usano i radianti.</li>
+<li><span class="math inline">\tan\alpha</span> è la pendenza della retta con angolo <span class="math inline">\alpha</span>.</li>
+<li>Rotazione: <span class="math inline">x'=x\cos\theta-y\sin\theta</span>, <span class="math inline">y'=x\sin\theta+y\cos\theta</span>.</li>
+<li>Per trovare un angolo dalle coordinate si usa <code>atan2(y, x)</code>.</li>
+<li>Ampiezza, frequenza e fase descrivono un’onda.</li>
+</ul>
+</section>
+<section id="da-collegare" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="da-collegare"><span class="header-section-number">12.8</span> Da collegare</h2>
+<ul>
+<li>Circonferenza e rette: <a href="11-geometria.html" class="quarto-xref"><span>Capitolo 11</span></a>.</li>
+<li>Funzioni inverse e periodiche: <a href="13-funzioni.html" class="quarto-xref"><span>Capitolo 13</span></a>.</li>
+<li>Le rotazioni come matrici saranno riprese nella parte di algebra lineare.</li>
+<li>Fonte: <span class="citation" data-cites="openstax">Abramson (<a href="fonti.html#ref-openstax" role="doc-biblioref">2021</a>)</span>; per le funzioni trigonometriche nell’analisi, <span class="citation" data-cites="calcolo1">Strang e Herman (<a href="fonti.html#ref-calcolo1" role="doc-biblioref">2016</a>)</span>.</li>
+</ul>
+</section>
+<section id="esercizi" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="esercizi"><span class="header-section-number">12.9</span> Esercizi</h2>
+<p><strong>Esercizio 12.1.</strong> Convertite 135° in radianti e <span class="math inline">\frac{5\pi}6</span> in gradi. Quanto vale <span class="math inline">\cos135^\circ</span>?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">135\cdot\frac\pi{180}=\frac{3\pi}4</span>; <span class="math inline">\frac{5\pi}6=150^\circ</span>. Il punto a 135° è simmetrico a quello di 45° rispetto all’asse <span class="math inline">y</span>: <span class="math inline">\cos135^\circ=-\frac{\sqrt2}2</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 12.2.</strong> <span class="math inline">\sin\alpha=\frac35</span> e <span class="math inline">\alpha</span> è tra 90° e 180°. Trovate coseno e tangente.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\cos^2\alpha=1-\frac9{25}=\frac{16}{25}</span>. Nel secondo quadrante il coseno è negativo: <span class="math inline">\cos\alpha=-\frac45</span>. Quindi <span class="math inline">\tan\alpha=-\frac34</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 12.3.</strong> Un drone si trova a 50 m di distanza orizzontale e lo si vede con un angolo di 60° sull’orizzontale. A che altezza vola?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">h=50\tan60^\circ=50\sqrt3\approx86{,}6</span> m (rispetto agli occhi di chi guarda).</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 12.4.</strong> Risolvete <span class="math inline">2\sin x=1</span> per <span class="math inline">0\leq x&lt;2\pi</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\sin x=\frac12</span>: i punti della circonferenza ad altezza <span class="math inline">\frac12</span> sono due, <span class="math inline">x=\frac\pi6</span> e <span class="math inline">x=\pi-\frac\pi6=\frac{5\pi}6</span>. La funzione <code>asin</code> restituisce solo il primo.</p>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-openstax" class="csl-entry" role="listitem">
+Abramson, Jay. 2021. <em>College Algebra 2e</em>. OpenStax. <a href="https://openstax.org/books/college-algebra-2e/pages/preface">https://openstax.org/books/college-algebra-2e/pages/preface</a>.
+</div>
+<div id="ref-calcolo1" class="csl-entry" role="listitem">
+Strang, Gilbert, e Edwin Herman. 2016. <em>Calculus Volume 1</em>. OpenStax. <a href="https://openstax.org/books/calculus-volume-1/pages/preface">https://openstax.org/books/calculus-volume-1/pages/preface</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+<nav class="page-navigation" aria-label="Pagina">
+  <div class="nav-page nav-page-previous">
+      <a href="./11-geometria.html" class="pagination-link" aria-label="Geometria analitica del piano">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Geometria analitica del piano</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./13-funzioni.html" class="pagination-link" aria-label="Funzioni elementari e studio qualitativo">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Funzioni elementari e studio qualitativo</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Massimo Varesio</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer"> <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;"> </a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Rilasciato sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

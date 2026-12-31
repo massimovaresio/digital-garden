@@ -14,7 +14,7 @@
     "href": "index.html#mappa-del-libro",
     "title": "Fondamenti di matematica per l’informatica",
     "section": "Mappa del libro",
-    "text": "Mappa del libro\n\n\n\n\n\n\n\n\nParte\nArgomenti\nStato\n\n\n\n\nI. Logica e matematica discreta\nalgebra elementare, insiemi, relazioni e funzioni, logica, dimostrazioni, combinatoria, numeri interi, grafi\ndisponibile\n\n\nII. Analisi\n\nin preparazione\n\n\nIII. Algebra lineare\n\nin preparazione\n\n\nIV. Probabilità e statistica\n\nin preparazione\n\n\nV. Cenni di calcolo numerico\n\nin preparazione",
+    "text": "Mappa del libro\n\n\n\n\n\n\n\n\nParte\nArgomenti\nStato\n\n\n\n\nI. Logica e matematica discreta\nalgebra elementare, insiemi, relazioni e funzioni, logica, dimostrazioni, combinatoria, numeri interi, grafi\ndisponibile\n\n\nII. Analisi\ngeometria analitica, trigonometria, funzioni, successioni, limiti, derivate, integrali, funzioni di due variabili\ndisponibile\n\n\nIII. Algebra lineare\n\nin preparazione\n\n\nIV. Probabilità e statistica\n\nin preparazione\n\n\nV. Cenni di calcolo numerico\n\nin preparazione",
     "crumbs": [
       "Benvenuti"
     ]
@@ -34,7 +34,7 @@
     "href": "index.html#notazione",
     "title": "Fondamenti di matematica per l’informatica",
     "section": "Notazione",
-    "text": "Notazione\n\n\n\n\n\n\n\nSimbolo\nSi legge\n\n\n\n\n\\mathbb{N}, \\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\nnumeri naturali (zero compreso), interi, razionali, reali\n\n\nx \\in A, A \\subseteq B\nx appartiene ad A; A è contenuto in B (o uguale)\n\n\n\\lvert A \\rvert\nnumero di elementi di A (per un numero, il valore assoluto)\n\n\n\\neg,\\ \\land,\\ \\lor,\\ \\rightarrow,\\ \\leftrightarrow\nnon, e, o, se… allora, se e solo se\n\n\n\\forall,\\ \\exists\nper ogni, esiste\n\n\n\\Rightarrow,\\ \\Leftrightarrow\n“implica” e “equivale a”, nei ragionamenti\n\n\n\\sum,\\ \\prod\nsomma, prodotto\n\n\n\\lfloor x \\rfloor,\\ \\lceil x \\rceil\nparte intera inferiore e superiore\n\n\n\\log_2 x, \\ln x\nlogaritmo in base 2, logaritmo naturale (base e)\n\n\na \\mid b, a \\equiv b \\pmod n\na divide b; a e b sono congruenti modulo n\n\n\n\nI decimali si scrivono con la virgola nel testo e con il punto nel codice.",
+    "text": "Notazione\n\n\n\n\n\n\n\nSimbolo\nSi legge\n\n\n\n\n\\mathbb{N}, \\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\nnumeri naturali (zero compreso), interi, razionali, reali\n\n\nx \\in A, A \\subseteq B\nx appartiene ad A; A è contenuto in B (o uguale)\n\n\n\\lvert A \\rvert\nnumero di elementi di A (per un numero, il valore assoluto)\n\n\n\\neg,\\ \\land,\\ \\lor,\\ \\rightarrow,\\ \\leftrightarrow\nnon, e, o, se… allora, se e solo se\n\n\n\\forall,\\ \\exists\nper ogni, esiste\n\n\n\\Rightarrow,\\ \\Leftrightarrow\n“implica” e “equivale a”, nei ragionamenti\n\n\n\\sum,\\ \\prod\nsomma, prodotto\n\n\n\\lfloor x \\rfloor,\\ \\lceil x \\rceil\nparte intera inferiore e superiore\n\n\n\\lim, f'(x), \\int\nlimite, derivata, integrale\n\n\n\\partial f/\\partial x, \\nabla f, H_f\nderivata parziale, gradiente, matrice hessiana\n\n\n\\log_2 x, \\ln x\nlogaritmo in base 2, logaritmo naturale (base e)\n\n\na \\mid b, a \\equiv b \\pmod n\na divide b; a e b sono congruenti modulo n\n\n\n\nI decimali si scrivono con la virgola nel testo e con il punto nel codice.",
     "crumbs": [
       "Benvenuti"
     ]
@@ -1132,9 +1132,1153 @@
     "href": "parte-2.html",
     "title": "Parte II. Analisi",
     "section": "",
-    "text": "NotaIn preparazione\n\n\n\nQuesta parte del libro non è ancora disponibile. Nel frattempo si può leggere la prima parte.",
+    "text": "La matematica discreta conta oggetti separati; l’analisi studia ciò che varia con continuità. Le sue due domande sono semplici: quanto velocemente cambia una quantità? (derivata) e quanto se n’è accumulato in tutto? (integrale).\nIn informatica l’analisi compare in tre situazioni ricorrenti: confrontare i costi degli algoritmi quando i dati crescono, descrivere forme, movimenti e segnali, e ottimizzare, cioè cercare i valori che rendono minimo un errore. Quest’ultima è il cuore dell’apprendimento automatico.\n\n\n\nCapitolo\nA che cosa serve in informatica\n\n\n\n\n11  Geometria analitica del piano\ngrafica, collisioni, separare i dati con una retta\n\n\n12  Trigonometria\nrotazioni, segnali audio, angoli\n\n\n13  Funzioni elementari e studio qualitativo\nleggere e costruire modelli\n\n\n14  Successioni, serie e ordini di crescita\nprocessi iterativi, costo degli algoritmi\n\n\n15  Limiti e continuità\ncomportamento al crescere dei dati, ricerca di zeri\n\n\n16  Derivate\nsensibilità, regola della catena, reti neurali\n\n\n17  Studio di funzione e derivata seconda\nmassimi, minimi, approssimazioni\n\n\n18  Integrali\nquantità accumulate, medie, probabilità\n\n\n19  Funzioni di due variabili e derivate parziali\nfunzioni di errore con più parametri\n\n\n20  Matrice hessiana e ottimizzazione\nriconoscere i minimi, discesa del gradiente\n\n\n21  Integrali impropri e doppi\ndensità di probabilità, volumi\n\n\n22  Ripasso: analisi\nformule e concetti in una sola pagina\n\n\n\nI primi tre capitoli ripassano ciò che serve per leggere un grafico. Chi li conosce già può partire da 14  Successioni, serie e ordini di crescita.",
     "crumbs": [
       "Parte II. Analisi"
+    ]
+  },
+  {
+    "objectID": "11-geometria.html",
+    "href": "11-geometria.html",
+    "title": "11  Geometria analitica del piano",
+    "section": "",
+    "text": "11.1 Punti e distanze\nUn punto del piano è una coppia ordinata (x,y)\\in\\mathbb{R}\\times\\mathbb{R}: ascissa e ordinata.\nLa distanza è il teorema di Pitagora: le differenze delle coordinate sono i cateti. Per sapere quale di due punti è più vicino si possono confrontare i quadrati delle distanze, risparmiando la radice: l’ordine non cambia.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Geometria analitica del piano</span>"
+    ]
+  },
+  {
+    "objectID": "11-geometria.html#punti-e-distanze",
+    "href": "11-geometria.html#punti-e-distanze",
+    "title": "11  Geometria analitica del piano",
+    "section": "",
+    "text": "Distanza e punto medio. Per P=(x_1,y_1) e Q=(x_2,y_2): \nd(P,Q)=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2},\\qquad\nM=\\left(\\frac{x_1+x_2}2,\\ \\frac{y_1+y_2}2\\right).\n\n\n\n\n\n\n\n\n\nNotaAttenzione agli schermi\n\n\n\nIn quasi tutti i sistemi grafici l’origine è in alto a sinistra e l’asse y punta verso il basso. Le formule sono le stesse, ma le figure appaiono capovolte.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Geometria analitica del piano</span>"
+    ]
+  },
+  {
+    "objectID": "11-geometria.html#la-retta",
+    "href": "11-geometria.html#la-retta",
+    "title": "11  Geometria analitica del piano",
+    "section": "11.2 La retta",
+    "text": "11.2 La retta\n\nEquazioni della retta.\n\nForma esplicita: y=mx+q. m è il coefficiente angolare (pendenza), q l’ordinata del punto in cui la retta taglia l’asse y.\nForma implicita: ax+by+c=0, con a,b non entrambi nulli. Comprende anche le rette verticali x=k.\n\nPer due punti con x_1\\neq x_2 la pendenza è m=\\dfrac{y_2-y_1}{x_2-x_1}, e la retta è y-y_1=m(x-x_1).\n\nLa pendenza dice di quanto cambia y quando x aumenta di 1. È l’idea da cui nascerà la derivata (Capitolo 16).\n\nRette (non verticali) parallele: m_1=m_2.\nRette perpendicolari: m_1m_2=-1, se nessuna delle due è verticale.\nIl punto comune a due rette si trova risolvendo il sistema delle loro equazioni (Capitolo 1).\n\n\nEsempio svolto. Retta per A=(1,2) e B=(3,6), e perpendicolare per A.\nm=\\frac{6-2}{3-1}=2, quindi y-2=2(x-1), cioè y=2x. La perpendicolare ha pendenza -\\frac12: y-2=-\\frac12(x-1), cioè y=-\\frac12x+\\frac52.\n\n\n11.2.1 Da che parte sta un punto?\nL’espressione ax+by+c vale zero sulla retta, è positiva da un lato e negativa dall’altro. Il suo segno divide quindi il piano in due. È l’idea dei classificatori lineari: una retta separa due gruppi di punti, e per classificarne uno nuovo si guarda il segno.\n\n\n\n\n\n\n\n\nFigura 11.1: La retta x + 2y − 4 = 0 divide il piano. Nella zona azzurra l’espressione è positiva, in quella bianca è negativa.\n\n\n\n\n\n\nDistanza di un punto da una retta. La distanza di P=(x_0,y_0) da ax+by+c=0 è \nd=\\frac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}} .\n\n\nPer il punto (3,2) e la retta della figura: d=\\frac{|3+4-4|}{\\sqrt5}=\\frac3{\\sqrt5}\\approx1{,}34.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Geometria analitica del piano</span>"
+    ]
+  },
+  {
+    "objectID": "11-geometria.html#la-circonferenza",
+    "href": "11-geometria.html#la-circonferenza",
+    "title": "11  Geometria analitica del piano",
+    "section": "11.3 La circonferenza",
+    "text": "11.3 La circonferenza\nUna circonferenza è l’insieme dei punti a distanza r dal centro C=(x_c,y_c). Elevando al quadrato la formula della distanza: \n(x-x_c)^2+(y-y_c)^2=r^2 .\n Con &lt; al posto di = si ottiene l’interno del cerchio.\n\nEsempio svolto: collisione tra cerchi. In un gioco due oggetti sono cerchi di centri (1,2) e (4,6) e raggi 2 e 2{,}5. Si toccano?\nDue cerchi pieni si toccano o si sovrappongono quando la distanza dei centri non supera la somma dei raggi. Qui d=\\sqrt{3^2+4^2}=5 e 2+2{,}5=4{,}5: non si toccano. Nel codice si confrontano i quadrati: 25&gt;20{,}25.\n\nSe l’equazione è sviluppata, il centro si ritrova completando i quadrati. Per esempio x^2+y^2-4x+2y-4=0 diventa (x-2)^2+(y+1)^2=9: centro (2,-1) e raggio 3.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Geometria analitica del piano</span>"
+    ]
+  },
+  {
+    "objectID": "11-geometria.html#la-parabola",
+    "href": "11-geometria.html#la-parabola",
+    "title": "11  Geometria analitica del piano",
+    "section": "11.4 La parabola",
+    "text": "11.4 La parabola\nIl grafico di y=ax^2+bx+c, con a\\neq0, è una parabola con asse verticale. È rivolta verso l’alto se a&gt;0, verso il basso se a&lt;0. Il vertice è \nV=\\left(-\\frac b{2a},\\ -\\frac{\\Delta}{4a}\\right),\\qquad \\Delta=b^2-4ac .\n\nIl vertice è il punto più basso (o più alto) della curva: trovare il vertice è il più semplice problema di ottimizzazione. Per y=x^2-4x+7 il minimo è in x=2 e vale 3. Infatti x^2-4x+7=(x-2)^2+3, e un quadrato vale almeno zero.\n\n\n\n\n\n\n\n\nFigura 11.2: Circonferenza di centro (2, −1) e raggio 3, e parabola y = x² − 4x + 7 con il suo vertice.\n\n\n\n\n\nCirconferenza e parabola appartengono alla famiglia delle coniche, insieme all’ellisse \\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1 e all’iperbole \\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1. L’ellisse è una circonferenza stirata lungo gli assi; il caso xy=k con k\\neq0, un’iperbole ruotata, descrive la proporzionalità inversa.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Geometria analitica del piano</span>"
+    ]
+  },
+  {
+    "objectID": "11-geometria.html#altre-distanze",
+    "href": "11-geometria.html#altre-distanze",
+    "title": "11  Geometria analitica del piano",
+    "section": "11.5 Altre distanze",
+    "text": "11.5 Altre distanze\nIn una città a isolati non si va in linea retta. La distanza di Manhattan somma gli spostamenti: |x_2-x_1|+|y_2-y_1|. Tra (1,2) e (4,6) vale 7, contro i 5 della distanza ordinaria. La scelta della distanza cambia i risultati dei metodi che cercano “i punti più vicini”.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Geometria analitica del piano</span>"
+    ]
+  },
+  {
+    "objectID": "11-geometria.html#punti-chiave",
+    "href": "11-geometria.html#punti-chiave",
+    "title": "11  Geometria analitica del piano",
+    "section": "11.6 Punti chiave",
+    "text": "11.6 Punti chiave\n\nDistanza = teorema di Pitagora; per confrontare bastano i quadrati.\nm=\\frac{\\Delta y}{\\Delta x}: variazione di y per unità di x.\nParallele: stessa pendenza. Perpendicolari: prodotto -1.\nIl segno di ax+by+c dice da che parte della retta si trova un punto.\n(x-x_c)^2+(y-y_c)^2=r^2: centro e raggio si leggono subito.\nIl vertice della parabola ha ascissa -\\frac b{2a}.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Geometria analitica del piano</span>"
+    ]
+  },
+  {
+    "objectID": "11-geometria.html#da-collegare",
+    "href": "11-geometria.html#da-collegare",
+    "title": "11  Geometria analitica del piano",
+    "section": "11.7 Da collegare",
+    "text": "11.7 Da collegare\n\nEquazioni di secondo grado e sistemi: Capitolo 1.\nPunti sulla circonferenza e angoli: Capitolo 12.\nLa pendenza di una curva: Capitolo 16.\nFonte: Abramson (2021).",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Geometria analitica del piano</span>"
+    ]
+  },
+  {
+    "objectID": "11-geometria.html#esercizi",
+    "href": "11-geometria.html#esercizi",
+    "title": "11  Geometria analitica del piano",
+    "section": "11.8 Esercizi",
+    "text": "11.8 Esercizi\nEsercizio 11.1. Calcolate distanza e punto medio di P=(-1,3) e Q=(5,-5).\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nd=\\sqrt{6^2+8^2}=10; M=(2,-1).\n\n\n\nEsercizio 11.2. Trovate il punto comune a y=3x-1 e y=-x+7. Le rette sono perpendicolari?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n3x-1=-x+7 dà x=2, y=5. Il prodotto delle pendenze è -3\\neq-1: non sono perpendicolari.\n\n\n\nEsercizio 11.3. Trovate centro e raggio di x^2+y^2+6x-8y=0. L’origine è interna, esterna o sulla circonferenza?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n(x+3)^2+(y-4)^2=25: centro (-3,4), raggio 5. L’origine soddisfa l’equazione, quindi sta sulla circonferenza.\n\n\n\nEsercizio 11.4. Con 40 metri di recinzione si vuole il rettangolo di area massima. Quali sono i lati?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nSe un lato è x, l’altro è 20-x e l’area è A(x)=x(20-x)=-x^2+20x. È una parabola rivolta verso il basso con vertice in x=-\\frac{20}{-2}=10. Il rettangolo migliore è il quadrato di lato 10, con area 100 m².\n\n\n\n\n\n\n\nAbramson, Jay. 2021. College Algebra 2e. OpenStax. https://openstax.org/books/college-algebra-2e/pages/preface.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Geometria analitica del piano</span>"
+    ]
+  },
+  {
+    "objectID": "12-trigonometria.html",
+    "href": "12-trigonometria.html",
+    "title": "12  Trigonometria",
+    "section": "",
+    "text": "12.1 Angoli in radianti\nCon i radianti le formule dell’analisi sono più semplici, per esempio la derivata del seno (Capitolo 16). Le funzioni sin e cos di quasi tutti i linguaggi li pretendono: math.sin(90) non vale 1. Bisogna scrivere math.sin(math.radians(90)).",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Trigonometria</span>"
+    ]
+  },
+  {
+    "objectID": "12-trigonometria.html#angoli-in-radianti",
+    "href": "12-trigonometria.html#angoli-in-radianti",
+    "title": "12  Trigonometria",
+    "section": "",
+    "text": "Definizione. La misura in radianti di un angolo è la lunghezza dell’arco che esso taglia su una circonferenza di raggio 1. Il giro completo è 2\\pi, quindi \n180^\\circ=\\pi\\ \\text{rad},\\qquad \\alpha_{\\text{rad}}=\\alpha_{\\text{gradi}}\\cdot\\frac{\\pi}{180}.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Trigonometria</span>"
+    ]
+  },
+  {
+    "objectID": "12-trigonometria.html#seno-coseno-e-tangente",
+    "href": "12-trigonometria.html#seno-coseno-e-tangente",
+    "title": "12  Trigonometria",
+    "section": "12.2 Seno, coseno e tangente",
+    "text": "12.2 Seno, coseno e tangente\n\nDefinizione. Si parte dal punto (1,0) e si percorre la circonferenza unitaria in senso antiorario per un angolo \\alpha. Le coordinate del punto di arrivo sono (\\cos\\alpha,\\sin\\alpha). La tangente è \\tan\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}, quando \\cos\\alpha\\neq0.\n\n\n\n\n\n                        \n                                            \n\n\nFigura 12.1: Muovete il cursore: a sinistra il punto gira sulla circonferenza, a destra la sua altezza disegna il grafico del seno. Il segmento arancione, sin α, è lo stesso nei due grafici; quello verde è cos α.\n\n\n\n\nDalla definizione si leggono subito molte proprietà:\n\n-1\\leq\\sin\\alpha\\leq1 e -1\\leq\\cos\\alpha\\leq1;\n\\sin^2\\alpha+\\cos^2\\alpha=1, il teorema di Pitagora sul raggio (con \\sin^2\\alpha si intende (\\sin\\alpha)^2);\n\\sin(\\alpha+2\\pi)=\\sin\\alpha, e lo stesso per il coseno: dopo un giro si ricomincia;\n\\sin(-\\alpha)=-\\sin\\alpha e \\cos(-\\alpha)=\\cos\\alpha.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\\alpha\n0\n\\frac\\pi6 (30°)\n\\frac\\pi4 (45°)\n\\frac\\pi3 (60°)\n\\frac\\pi2 (90°)\n\\pi (180°)\n\n\n\n\n\\sin\\alpha\n0\n\\frac12\n\\frac{\\sqrt2}2\n\\frac{\\sqrt3}2\n1\n0\n\n\n\\cos\\alpha\n1\n\\frac{\\sqrt3}2\n\\frac{\\sqrt2}2\n\\frac12\n0\n-1\n\n\n\\tan\\alpha\n0\n\\frac{\\sqrt3}3\n1\n\\sqrt3\nnon esiste\n0",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Trigonometria</span>"
+    ]
+  },
+  {
+    "objectID": "12-trigonometria.html#triangoli",
+    "href": "12-trigonometria.html#triangoli",
+    "title": "12  Trigonometria",
+    "section": "12.3 Triangoli",
+    "text": "12.3 Triangoli\nIn un triangolo rettangolo, per un angolo acuto \\alpha: \n\\sin\\alpha=\\frac{\\text{cateto opposto}}{\\text{ipotenusa}},\\qquad\n\\cos\\alpha=\\frac{\\text{cateto adiacente}}{\\text{ipotenusa}},\\qquad\n\\tan\\alpha=\\frac{\\text{opposto}}{\\text{adiacente}} .\n\nIn un triangolo qualsiasi di lati a,b,c, con \\gamma angolo opposto a c, vale il teorema del coseno: \nc^2=a^2+b^2-2ab\\cos\\gamma .\n Con \\gamma=90^\\circ si ritrova Pitagora.\nLa tangente è anche la pendenza: una retta che forma un angolo \\alpha con l’asse x ha coefficiente angolare m=\\tan\\alpha. Una strada con pendenza del 10% sale di un angolo \\arctan0{,}1\\approx5{,}7^\\circ.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Trigonometria</span>"
+    ]
+  },
+  {
+    "objectID": "12-trigonometria.html#formule-da-ricordare",
+    "href": "12-trigonometria.html#formule-da-ricordare",
+    "title": "12  Trigonometria",
+    "section": "12.4 Formule da ricordare",
+    "text": "12.4 Formule da ricordare\n\n\\begin{aligned}\n\\sin(\\alpha+\\beta)&=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta\\\\\n\\cos(\\alpha+\\beta)&=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta\\\\\n\\sin2\\alpha&=2\\sin\\alpha\\cos\\alpha\\\\\n\\cos2\\alpha&=\\cos^2\\alpha-\\sin^2\\alpha\n\\end{aligned}\n\nLe ultime due seguono dalle prime con \\beta=\\alpha.\n\nEsempio svolto: ruotare un punto. Un punto a distanza r dall’origine e con angolo \\alpha è (x,y)=(r\\cos\\alpha,r\\sin\\alpha). Ruotandolo di \\theta l’angolo diventa \\alpha+\\theta. Con le formule di addizione: \nx'=x\\cos\\theta-y\\sin\\theta,\\qquad y'=x\\sin\\theta+y\\cos\\theta .\n Ruotando (2,1) di 90^\\circ si ottiene (-1,2). È la formula con cui un programma ruota un’immagine o un personaggio.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Trigonometria</span>"
+    ]
+  },
+  {
+    "objectID": "12-trigonometria.html#dalle-coordinate-allangolo",
+    "href": "12-trigonometria.html#dalle-coordinate-allangolo",
+    "title": "12  Trigonometria",
+    "section": "12.5 Dalle coordinate all’angolo",
+    "text": "12.5 Dalle coordinate all’angolo\nIl seno non è iniettivo: valori uguali si ripetono all’infinito. Per invertirlo si restringe il dominio (Capitolo 13):\n\n\\arcsin:[-1,1]\\to[-\\frac\\pi2,\\frac\\pi2];\n\\arccos:[-1,1]\\to[0,\\pi];\n\\arctan:\\mathbb{R}\\to(-\\frac\\pi2,\\frac\\pi2).\n\nLe coordinate polari descrivono un punto con distanza e angolo: r=\\sqrt{x^2+y^2} e, per x&gt;0, \\alpha=\\arctan\\frac yx. Il rapporto \\frac yx però non distingue (1,1) da (-1,-1). Per questo i linguaggi offrono atan2(y, x), che guarda i due segni separatamente e restituisce l’angolo corretto in tutti i quadranti.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Trigonometria</span>"
+    ]
+  },
+  {
+    "objectID": "12-trigonometria.html#onde-e-segnali",
+    "href": "12-trigonometria.html#onde-e-segnali",
+    "title": "12  Trigonometria",
+    "section": "12.6 Onde e segnali",
+    "text": "12.6 Onde e segnali\nUna grandezza che oscilla si descrive con \nf(t)=A\\sin(2\\pi\\nu t+\\varphi),\n dove A è l’ampiezza (quanto oscilla), \\nu la frequenza (quante oscillazioni al secondo, in hertz) e \\varphi la fase (da dove parte). Il periodo è T=\\frac1\\nu.\n\n\n\n\n\n\n\n\nFigura 12.2: In alto due onde di frequenza 2 e 5 Hz; in basso la loro somma. Un suono reale è una somma di molte onde.\n\n\n\n\n\nScomporre un segnale nelle onde che lo formano è l’idea dell’analisi di Fourier, su cui si basano la compressione audio (MP3) e, con una trasformazione vicina, quella delle immagini (JPEG). Per registrare una frequenza \\nu bisogna misurare il segnale più di 2\\nu volte al secondo: ecco perché l’audio dei CD usa 44 100 campioni al secondo, dato che l’orecchio arriva a circa 20 000 Hz.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Trigonometria</span>"
+    ]
+  },
+  {
+    "objectID": "12-trigonometria.html#punti-chiave",
+    "href": "12-trigonometria.html#punti-chiave",
+    "title": "12  Trigonometria",
+    "section": "12.7 Punti chiave",
+    "text": "12.7 Punti chiave\n\n(\\cos\\alpha,\\sin\\alpha) è un punto della circonferenza di raggio 1.\n\\sin^2\\alpha+\\cos^2\\alpha=1.\n\\pi radianti sono 180°; nel codice si usano i radianti.\n\\tan\\alpha è la pendenza della retta con angolo \\alpha.\nRotazione: x'=x\\cos\\theta-y\\sin\\theta, y'=x\\sin\\theta+y\\cos\\theta.\nPer trovare un angolo dalle coordinate si usa atan2(y, x).\nAmpiezza, frequenza e fase descrivono un’onda.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Trigonometria</span>"
+    ]
+  },
+  {
+    "objectID": "12-trigonometria.html#da-collegare",
+    "href": "12-trigonometria.html#da-collegare",
+    "title": "12  Trigonometria",
+    "section": "12.8 Da collegare",
+    "text": "12.8 Da collegare\n\nCirconferenza e rette: Capitolo 11.\nFunzioni inverse e periodiche: Capitolo 13.\nLe rotazioni come matrici saranno riprese nella parte di algebra lineare.\nFonte: Abramson (2021); per le funzioni trigonometriche nell’analisi, Strang e Herman (2016).",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Trigonometria</span>"
+    ]
+  },
+  {
+    "objectID": "12-trigonometria.html#esercizi",
+    "href": "12-trigonometria.html#esercizi",
+    "title": "12  Trigonometria",
+    "section": "12.9 Esercizi",
+    "text": "12.9 Esercizi\nEsercizio 12.1. Convertite 135° in radianti e \\frac{5\\pi}6 in gradi. Quanto vale \\cos135^\\circ?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n135\\cdot\\frac\\pi{180}=\\frac{3\\pi}4; \\frac{5\\pi}6=150^\\circ. Il punto a 135° è simmetrico a quello di 45° rispetto all’asse y: \\cos135^\\circ=-\\frac{\\sqrt2}2.\n\n\n\nEsercizio 12.2. \\sin\\alpha=\\frac35 e \\alpha è tra 90° e 180°. Trovate coseno e tangente.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\cos^2\\alpha=1-\\frac9{25}=\\frac{16}{25}. Nel secondo quadrante il coseno è negativo: \\cos\\alpha=-\\frac45. Quindi \\tan\\alpha=-\\frac34.\n\n\n\nEsercizio 12.3. Un drone si trova a 50 m di distanza orizzontale e lo si vede con un angolo di 60° sull’orizzontale. A che altezza vola?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nh=50\\tan60^\\circ=50\\sqrt3\\approx86{,}6 m (rispetto agli occhi di chi guarda).\n\n\n\nEsercizio 12.4. Risolvete 2\\sin x=1 per 0\\leq x&lt;2\\pi.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\sin x=\\frac12: i punti della circonferenza ad altezza \\frac12 sono due, x=\\frac\\pi6 e x=\\pi-\\frac\\pi6=\\frac{5\\pi}6. La funzione asin restituisce solo il primo.\n\n\n\n\n\n\n\nAbramson, Jay. 2021. College Algebra 2e. OpenStax. https://openstax.org/books/college-algebra-2e/pages/preface.\n\n\nStrang, Gilbert, e Edwin Herman. 2016. Calculus Volume 1. OpenStax. https://openstax.org/books/calculus-volume-1/pages/preface.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Trigonometria</span>"
+    ]
+  },
+  {
+    "objectID": "13-funzioni.html",
+    "href": "13-funzioni.html",
+    "title": "13  Funzioni elementari e studio qualitativo",
+    "section": "",
+    "text": "13.1 Leggere una funzione reale\nUna funzione f:D\\to\\mathbb{R}, con D\\subseteq\\mathbb{R}, si rappresenta con il grafico, l’insieme dei punti (x,f(x)). Una curva è il grafico di una funzione se ogni retta verticale la incontra al più una volta: a ogni x corrisponde un solo valore. Una circonferenza, per esempio, non lo è.\nSe il dominio non è indicato, si intende il più grande possibile. Tre controlli bastano quasi sempre:",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Funzioni elementari e studio qualitativo</span>"
+    ]
+  },
+  {
+    "objectID": "13-funzioni.html#leggere-una-funzione-reale",
+    "href": "13-funzioni.html#leggere-una-funzione-reale",
+    "title": "13  Funzioni elementari e studio qualitativo",
+    "section": "",
+    "text": "Se compare\nSi richiede\n\n\n\n\nun denominatore\n\\neq0\n\n\nuna radice quadrata (o di indice pari)\nargomento \\geq0\n\n\nun logaritmo\nargomento &gt;0\n\n\n\n\nDefinizioni. Sia f definita su D.\n\nf è crescente se x_1&lt;x_2 implica f(x_1)&lt;f(x_2); decrescente se implica f(x_1)&gt;f(x_2).\nf è pari se f(-x)=f(x) (grafico simmetrico rispetto all’asse y); dispari se f(-x)=-f(x) (simmetrico rispetto all’origine).\nf è periodica di periodo T&gt;0 se f(x+T)=f(x).\nf è limitata se esiste M con |f(x)|\\leq M per ogni x\\in D.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Funzioni elementari e studio qualitativo</span>"
+    ]
+  },
+  {
+    "objectID": "13-funzioni.html#il-catalogo-di-base",
+    "href": "13-funzioni.html#il-catalogo-di-base",
+    "title": "13  Funzioni elementari e studio qualitativo",
+    "section": "13.2 Il catalogo di base",
+    "text": "13.2 Il catalogo di base\n\n\n\n\n\n\n\n\nFigura 13.1: Le forme da riconoscere a colpo d’occhio.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFunzione\nDominio\nImmagine\nDa ricordare\n\n\n\n\nx^n, n pari positivo\n\\mathbb{R}\n[0,+\\infty)\ndecresce, poi cresce\n\n\nx^n, n dispari positivo\n\\mathbb{R}\n\\mathbb{R}\ncrescente\n\n\n\\frac1x\nx\\neq0\ny\\neq0\nproporzionalità inversa\n\n\n\\sqrt x\nx\\geq0\n[0,+\\infty)\ncresce sempre più piano\n\n\na^x, a&gt;0, a\\neq1\n\\mathbb{R}\n(0,+\\infty)\npassa per (0,1); cresce se a&gt;1\n\n\n\\log_a x\nx&gt;0\n\\mathbb{R}\npassa per (1,0); inversa di a^x\n\n\n\\sin x, \\cos x\n\\mathbb{R}\n[-1,1]\nperiodo 2\\pi\n\n\n\nIl numero e\\approx2{,}718 è la base esponenziale preferita dell’analisi: e^x è l’unica esponenziale che in ogni punto ha pendenza uguale al proprio valore (Capitolo 16).\nLineare o esponenziale? Una funzione lineare aggiunge la stessa quantità a ogni passo, un’esponenziale moltiplica per lo stesso fattore. Un consumo che raddoppia ogni anno è esponenziale: dopo 10 anni è 2^{10}=1024 volte quello iniziale.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Funzioni elementari e studio qualitativo</span>"
+    ]
+  },
+  {
+    "objectID": "13-funzioni.html#iniettiva-suriettiva-invertibile-sul-grafico",
+    "href": "13-funzioni.html#iniettiva-suriettiva-invertibile-sul-grafico",
+    "title": "13  Funzioni elementari e studio qualitativo",
+    "section": "13.3 Iniettiva, suriettiva, invertibile: sul grafico",
+    "text": "13.3 Iniettiva, suriettiva, invertibile: sul grafico\nLe definizioni sono in Capitolo 3. Per le funzioni reali si leggono con le rette orizzontali:\n\niniettiva: ogni retta orizzontale incontra il grafico al più una volta;\nsuriettiva (su un certo codominio): ogni retta orizzontale ad altezza nel codominio lo incontra almeno una volta;\nbiiettiva: esattamente una volta.\n\nUna funzione crescente (o decrescente) è sempre iniettiva: valori diversi di x danno valori diversi. Restringendo il codominio all’immagine, ogni funzione diventa suriettiva; restringendo il dominio a un tratto in cui cresce o decresce, diventa iniettiva. Così x^2 su [0,+\\infty) ha per inversa \\sqrt x.\nPer trovare l’inversa si risolve y=f(x) rispetto a x. Il suo grafico è il simmetrico rispetto alla retta y=x, perché (a,b) diventa (b,a).\n\n\n\n\n\n\n\n\nFigura 13.2: A sinistra una retta orizzontale taglia y = x² in due punti: non è iniettiva su tutto ℝ. A destra l’esponenziale e il logaritmo naturale, inverse l’una dell’altra e simmetriche rispetto alla retta tratteggiata.\n\n\n\n\n\n\nEsempio svolto. f(x)=\\dfrac{2x+1}{x-3} è invertibile? Con x\\neq3: \ny(x-3)=2x+1\\ \\Rightarrow\\ x(y-2)=3y+1\\ \\Rightarrow\\ x=\\frac{3y+1}{y-2}.\n Per ogni y\\neq2 c’è una sola x. Quindi f è biiettiva da \\mathbb{R}\\setminus\\{3\\} a \\mathbb{R}\\setminus\\{2\\}, con f^{-1}(y)=\\frac{3y+1}{y-2}.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Funzioni elementari e studio qualitativo</span>"
+    ]
+  },
+  {
+    "objectID": "13-funzioni.html#trasformare-un-grafico",
+    "href": "13-funzioni.html#trasformare-un-grafico",
+    "title": "13  Funzioni elementari e studio qualitativo",
+    "section": "13.4 Trasformare un grafico",
+    "text": "13.4 Trasformare un grafico\nPartendo dal grafico di f, con k&gt;0:\n\n\n\nFormula\nEffetto\n\n\n\n\nf(x)+k\nsale di k\n\n\nf(x-k)\nsi sposta a destra di k\n\n\nk\\,f(x)\nsi stira in verticale di un fattore k\n\n\nf(kx)\nsi comprime in orizzontale di un fattore k\n\n\n-f(x), f(-x)\nsi ribalta rispetto all’asse x, all’asse y\n\n\n\nLe modifiche dentro la parentesi agiscono al contrario di come sembra: f(x-2) raggiunge in x=2 il valore che f aveva in 0, quindi il grafico va a destra.\n\nEsempio svolto: la sigmoide. \\sigma(x)=\\dfrac1{1+e^{-x}} trasforma qualunque numero in un valore tra 0 e 1, che si può leggere come una probabilità.\n\nDominio: \\mathbb{R}, perché il denominatore è maggiore di 1.\ne^{-x} decresce, quindi il denominatore decresce e \\sigma cresce: è iniettiva.\nPer x molto grande e^{-x}\\approx0 e \\sigma\\approx1; per x molto negativo il denominatore è enorme e \\sigma\\approx0.\n\\sigma(0)=\\frac12 e \\sigma(-x)=1-\\sigma(x).\n\nL’inversa, da (0,1) a \\mathbb{R}, è \\ln\\dfrac y{1-y} (logit).\n\n\n\n\n\n\n\n\n\nFigura 13.3: La sigmoide σ(wx) per tre valori di w. Aumentando w il passaggio da 0 a 1 diventa più brusco.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Funzioni elementari e studio qualitativo</span>"
+    ]
+  },
+  {
+    "objectID": "13-funzioni.html#studio-qualitativo-in-cinque-domande",
+    "href": "13-funzioni.html#studio-qualitativo-in-cinque-domande",
+    "title": "13  Funzioni elementari e studio qualitativo",
+    "section": "13.5 Studio qualitativo in cinque domande",
+    "text": "13.5 Studio qualitativo in cinque domande\nPrima di usare le derivate si può già capire molto:\n\nDove esiste? Dominio.\nHa simmetrie? Pari, dispari, periodica: metà lavoro risparmiato.\nDove taglia gli assi? f(0) e le soluzioni di f(x)=0.\nChe segno ha? Si risolve f(x)&gt;0.\nChe cosa succede ai bordi? Per x molto grande, molto negativo, o vicino ai punti esclusi.\n\n\nEsempio svolto: f(x)=\\dfrac{x^2-4}{x^2+1}.\n\nIl denominatore non si annulla: dominio \\mathbb{R}.\nf(-x)=f(x): è pari.\nf(0)=-4; si annulla in x=\\pm2.\nIl segno è quello di x^2-4: negativa tra -2 e 2, positiva fuori.\nPer x molto grande in valore assoluto contano solo i termini x^2, quindi f\\approx1.\n\nInoltre f(x)=1-\\dfrac5{x^2+1}: il termine sottratto è massimo in x=0, dunque -4 è il valore minimo, e f resta sempre sotto 1.\n\n\n\n\n\n\n\n\n\nFigura 13.4: Il grafico conferma l’analisi: simmetria, zeri in ±2, minimo in (0, −4), avvicinamento alla retta y = 1.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Funzioni elementari e studio qualitativo</span>"
+    ]
+  },
+  {
+    "objectID": "13-funzioni.html#punti-chiave",
+    "href": "13-funzioni.html#punti-chiave",
+    "title": "13  Funzioni elementari e studio qualitativo",
+    "section": "13.6 Punti chiave",
+    "text": "13.6 Punti chiave\n\nDominio: denominatori \\neq0, radici pari \\geq0, logaritmi &gt;0.\nRetta verticale: è una funzione? Retta orizzontale: è iniettiva?\nCrescente o decrescente implica iniettiva, quindi invertibile sulla propria immagine.\nIl grafico dell’inversa è simmetrico rispetto a y=x.\nf(x-k) va a destra; f(kx) con k&gt;1 si comprime.\nLineare = si aggiunge; esponenziale = si moltiplica.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Funzioni elementari e studio qualitativo</span>"
+    ]
+  },
+  {
+    "objectID": "13-funzioni.html#da-collegare",
+    "href": "13-funzioni.html#da-collegare",
+    "title": "13  Funzioni elementari e studio qualitativo",
+    "section": "13.7 Da collegare",
+    "text": "13.7 Da collegare\n\nDefinizioni di funzione, iniettiva, suriettiva: Capitolo 3.\nProprietà di potenze e logaritmi: Capitolo 1.\nIl comportamento ai bordi, reso preciso: Capitolo 15.\nLo studio completo con le derivate: Capitolo 17.\nFonti: Abramson (2021) e Strang e Herman (2016).",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Funzioni elementari e studio qualitativo</span>"
+    ]
+  },
+  {
+    "objectID": "13-funzioni.html#esercizi",
+    "href": "13-funzioni.html#esercizi",
+    "title": "13  Funzioni elementari e studio qualitativo",
+    "section": "13.8 Esercizi",
+    "text": "13.8 Esercizi\nEsercizio 13.1. Trovate il dominio di: (a) \\sqrt{5-x}; (b) \\ln(x^2-9); (c) \\dfrac{\\sqrt x}{x-4}.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\nx\\leq5. (b) x^2&gt;9, cioè x&lt;-3 o x&gt;3. (c) x\\geq0 e x\\neq4.\n\n\n\n\nEsercizio 13.2. Pari, dispari o nessuna delle due? (a) x^4-3x^2; (b) x^3+x; (c) x^2+x; (d) x\\sin x.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\nPari. (b) Dispari. (c) Nessuna: f(1)=2, f(-1)=0. (d) Pari: (-x)\\sin(-x)=x\\sin x.\n\n\n\n\nEsercizio 13.3. f:\\mathbb{R}\\to\\mathbb{R}, f(x)=e^{2x}-1. È iniettiva? È suriettiva? Trovate l’inversa sull’immagine.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nÈ crescente, quindi iniettiva. Assume solo valori &gt;-1, quindi non è suriettiva su \\mathbb{R}; lo è su (-1,+\\infty). Da y+1=e^{2x} si ha f^{-1}(y)=\\frac12\\ln(y+1).\n\n\n\nEsercizio 13.4. Un servizio ha 1000 utenti e cresce del 50% ogni mese. Scrivete u(t) e dite dopo quanti mesi supera i 100 000 utenti.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nu(t)=1000\\cdot1{,}5^t. Serve 1{,}5^t&gt;100, cioè t&gt;\\frac{\\ln100}{\\ln1{,}5}\\approx11{,}36: dopo 12 mesi.\n\n\n\n\n\n\n\nAbramson, Jay. 2021. College Algebra 2e. OpenStax. https://openstax.org/books/college-algebra-2e/pages/preface.\n\n\nStrang, Gilbert, e Edwin Herman. 2016. Calculus Volume 1. OpenStax. https://openstax.org/books/calculus-volume-1/pages/preface.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Funzioni elementari e studio qualitativo</span>"
+    ]
+  },
+  {
+    "objectID": "14-successioni.html",
+    "href": "14-successioni.html",
+    "title": "14  Successioni, serie e ordini di crescita",
+    "section": "",
+    "text": "14.1 Successioni\nRicorsione e induzione sono spiegate in Capitolo 6: la prima definisce una successione, la seconda ne dimostra le proprietà. Due famiglie si incontrano di continuo:",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Successioni, serie e ordini di crescita</span>"
+    ]
+  },
+  {
+    "objectID": "14-successioni.html#successioni",
+    "href": "14-successioni.html#successioni",
+    "title": "14  Successioni, serie e ordini di crescita",
+    "section": "",
+    "text": "Definizione. Una successione è una funzione da \\mathbb{N} a \\mathbb{R}. Si scrive a_n al posto di a(n). Può essere data\n\ncon una formula esplicita: a_n=\\frac1{n+1};\nin modo ricorsivo: a_0=1, a_{n+1}=2a_n+1.\n\n\n\n\n\n\n\n\n\n\n\n\n\nRegola\nFormula\nSomma dei primi n termini (a_0,\\dots,a_{n-1})\n\n\n\n\naritmetica\nsi aggiunge d\na_n=a_0+nd\nn\\,\\dfrac{a_0+a_{n-1}}2\n\n\ngeometrica\nsi moltiplica per r\na_n=a_0r^n\na_0\\,\\dfrac{1-r^n}{1-r}, per r\\neq1\n\n\n\n\nEsempio svolto: da ricorsiva a esplicita. a_0=1, a_{n+1}=2a_n+1 produce 1,3,7,15,31,\\dots Si intuisce a_n=2^{n+1}-1 e lo si dimostra per induzione. Base: 2^1-1=1. Passo: a_{n+1}=2(2^{n+1}-1)+1=2^{n+2}-1.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Successioni, serie e ordini di crescita</span>"
+    ]
+  },
+  {
+    "objectID": "14-successioni.html#limite-di-una-successione",
+    "href": "14-successioni.html#limite-di-una-successione",
+    "title": "14  Successioni, serie e ordini di crescita",
+    "section": "14.2 Limite di una successione",
+    "text": "14.2 Limite di una successione\n\nDefinizione. \\displaystyle\\lim_{n\\to\\infty}a_n=L significa: per ogni tolleranza \\varepsilon&gt;0 esiste un indice N tale che |a_n-L|&lt;\\varepsilon per ogni n&gt;N. In tal caso la successione converge a L.\n\\displaystyle\\lim_{n\\to\\infty}a_n=+\\infty significa: per ogni M esiste N tale che a_n&gt;M per ogni n&gt;N. In tal caso diverge.\n\nA parole: scelta una precisione qualsiasi, da un certo punto in poi la successione non se ne allontana più. \\frac1n converge a 0; n^2 diverge a +\\infty; (-1)^n non ha limite, perché continua a saltare tra 1 e -1.\n\n\n\n\n\n\n\n\nFigura 14.1: La successione 1 + (−0,8)ⁿ converge a 1. Fissata la fascia di tolleranza ε = 0,2 (in azzurro), dal termine n = 8 in poi tutti i punti restano dentro.\n\n\n\n\n\nUn risultato comodo: una successione crescente e limitata superiormente converge sempre. Vale anche per quelle decrescenti e limitate inferiormente.\n\n14.2.1 Il numero e\nUn capitale di 1 euro al 100% annuo diventa 2 euro. Se l’interesse si calcola n volte l’anno diventa \\left(1+\\frac1n\\right)^n:\n\n\n\nn\n1\n10\n100\n10 000\n\n\n\n\n\\left(1+\\frac1n\\right)^n\n2\n2,5937\n2,7048\n2,7181\n\n\n\nLa successione cresce ma è limitata, quindi converge. Il suo limite è e=2{,}71828\\dots In generale \\displaystyle\\lim_{n\\to\\infty}\\left(1+\\frac xn\\right)^n=e^x.\n\n\n14.2.2 Iterare per risolvere\nMolti algoritmi producono una successione che converge alla risposta. Per calcolare \\sqrt2 si parte da a_0=1 e si ripete \na_{n+1}=\\frac12\\left(a_n+\\frac2{a_n}\\right).\n Si ottiene 1;\\ 1{,}5;\\ 1{,}41667;\\ 1{,}414216;\\ \\dots: dopo pochi passi le cifre corrette sono molte. Se la successione converge a L&gt;0, passando al limite L=\\frac12(L+\\frac2L), da cui L^2=2.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Successioni, serie e ordini di crescita</span>"
+    ]
+  },
+  {
+    "objectID": "14-successioni.html#lavorare-con-le-sommatorie",
+    "href": "14-successioni.html#lavorare-con-le-sommatorie",
+    "title": "14  Successioni, serie e ordini di crescita",
+    "section": "14.3 Lavorare con le sommatorie",
+    "text": "14.3 Lavorare con le sommatorie\nLe regole di base sono in Capitolo 1. Servono spesso altre tre mosse.\nCambiare indice: \\displaystyle\\sum_{i=1}^n a_{i-1}=\\sum_{j=0}^{n-1}a_j, ponendo j=i-1.\nSomme telescopiche, in cui i termini si cancellano a coppie: \n\\sum_{i=1}^n\\frac1{i(i+1)}=\\sum_{i=1}^n\\left(\\frac1i-\\frac1{i+1}\\right)=1-\\frac1{n+1} .\n\nSomme doppie: sono cicli annidati, e si parte da quella interna: \n\\sum_{i=1}^n\\sum_{j=1}^i1=\\sum_{i=1}^n i=\\frac{n(n+1)}2 .\n\nAltre due formule utili: \\displaystyle\\sum_{i=1}^n i^2=\\frac{n(n+1)(2n+1)}6 e \\displaystyle\\sum_{i=0}^{n-1}i\\,2^i=(n-2)2^n+2.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Successioni, serie e ordini di crescita</span>"
+    ]
+  },
+  {
+    "objectID": "14-successioni.html#serie-sommare-allinfinito",
+    "href": "14-successioni.html#serie-sommare-allinfinito",
+    "title": "14  Successioni, serie e ordini di crescita",
+    "section": "14.4 Serie: sommare all’infinito",
+    "text": "14.4 Serie: sommare all’infinito\n\nDefinizione. La serie \\displaystyle\\sum_{i=0}^\\infty a_i è il limite delle somme parziali S_n=\\displaystyle\\sum_{i=0}^n a_i. Se il limite è finito la serie converge.\n\nLa serie più importante è quella geometrica: per |r|&lt;1, r^n\\to0 e quindi \n\\sum_{i=0}^\\infty r^i=\\frac1{1-r}.\n Per esempio 1+\\frac12+\\frac14+\\frac18+\\dots=2. Per |r|\\geq1 non converge.\nSe una serie converge, i suoi termini tendono a zero. Il viceversa è falso: la serie armonica 1+\\frac12+\\frac13+\\frac14+\\dots diverge, anche se lentissimamente. Raggruppando, \\frac13+\\frac14&gt;\\frac12, \\frac15+\\dots+\\frac18&gt;\\frac12, e così via: si aggiunge mezzo infinite volte. Le sue somme parziali valgono circa \\ln n+0{,}577. La serie \\sum\\frac1{n^2} invece converge.\n\nEsempio svolto: l’array che raddoppia. Una lista dinamica, quando è piena, copia tutto in uno spazio doppio. Quanto costano in tutto le copie per arrivare a n=2^k elementi, partendo da spazio per 1?\nLe copie sono 1+2+4+\\dots+2^{k-1}=2^k-1&lt;n. In media è meno di una copia per inserimento, anche se ogni tanto un singolo inserimento è costoso. Se lo spazio crescesse invece di 1 alla volta, le copie sarebbero 1+2+\\dots+(n-1)=\\frac{n(n-1)}2: con un milione di elementi, circa 500 miliardi.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Successioni, serie e ordini di crescita</span>"
+    ]
+  },
+  {
+    "objectID": "14-successioni.html#ordini-di-crescita-o-grande",
+    "href": "14-successioni.html#ordini-di-crescita-o-grande",
+    "title": "14  Successioni, serie e ordini di crescita",
+    "section": "14.5 Ordini di crescita: O grande",
+    "text": "14.5 Ordini di crescita: O grande\nQuanto costa un algoritmo su n dati? I dettagli dipendono dalla macchina; ciò che conta è come cresce il costo.\n\nDefinizione. Siano f e g positive.\n\nf(n)=O(g(n)) se esistono c&gt;0 e N tali che f(n)\\leq c\\,g(n) per ogni n\\geq N: f cresce al più come g.\nf(n)=\\Omega(g(n)) se g(n)=O(f(n)): cresce almeno come g.\nf(n)=\\Theta(g(n)) se valgono entrambe: crescono allo stesso modo.\n\n\nSi ignorano quindi le costanti e i termini più piccoli: 3n^2+100n+7=\\Theta(n^2). Il segno = è una convenzione: si legge “è”, non “è uguale a”. Se il limite di \\frac{f(n)}{g(n)} esiste:\n\n\n\n\\lim\\frac{f(n)}{g(n)}\nConclusione\n\n\n\n\n0\nf cresce più lentamente: f=O(g), ma non \\Theta(g)\n\n\nfinito e &gt;0\nf=\\Theta(g)\n\n\n+\\infty\nf cresce più velocemente: f non è O(g)\n\n\n\nLa scala da ricordare, dal più lento al più veloce: \n1\\ \\prec\\ \\log n\\ \\prec\\ \\sqrt n\\ \\prec\\ n\\ \\prec\\ n\\log n\\ \\prec\\ n^2\\ \\prec\\ n^3\\ \\prec\\ 2^n\\ \\prec\\ n! .\n\n\n\n\n\n\n\n\n\nCosto\nEsempio\nSe n raddoppia\n\n\n\n\n\\Theta(\\log n)\nricerca binaria, caso peggiore\nun passo in più\n\n\n\\Theta(n)\nscorrere una lista\nil doppio\n\n\n\\Theta(n\\log n)\nmerge sort\npoco più del doppio\n\n\n\\Theta(n^2)\nconfrontare tutte le coppie\nquattro volte\n\n\n\\Theta(2^n)\nprovare tutti i sottoinsiemi\nil costo si eleva al quadrato\n\n\n\nLa base del logaritmo non conta, perché cambiarla moltiplica per una costante. Quella dell’esponenziale invece sì: 3^n non è O(2^n).\n\n\n\n\n\n\nAvvisoO grande non significa “caso peggiore”\n\n\n\nO e \\Omega descrivono la crescita di una funzione; caso migliore, peggiore e medio dicono quale costo si sta misurando. Sono due cose indipendenti. E un algoritmo O(n^2) può battere uno O(n\\log n) sui dati piccoli, dove contano le costanti.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Successioni, serie e ordini di crescita</span>"
+    ]
+  },
+  {
+    "objectID": "14-successioni.html#punti-chiave",
+    "href": "14-successioni.html#punti-chiave",
+    "title": "14  Successioni, serie e ordini di crescita",
+    "section": "14.6 Punti chiave",
+    "text": "14.6 Punti chiave\n\nConvergere a L: da un certo indice in poi si resta entro qualunque tolleranza.\nCrescente e limitata implica convergente.\n\\left(1+\\frac1n\\right)^n\\to e.\n\\sum r^i=\\frac1{1-r} se |r|&lt;1; la serie armonica diverge.\nTermini che tendono a zero non bastano per far convergere una serie.\nO: al più; \\Omega: almeno; \\Theta: allo stesso modo.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Successioni, serie e ordini di crescita</span>"
+    ]
+  },
+  {
+    "objectID": "14-successioni.html#da-collegare",
+    "href": "14-successioni.html#da-collegare",
+    "title": "14  Successioni, serie e ordini di crescita",
+    "section": "14.7 Da collegare",
+    "text": "14.7 Da collegare\n\nInduzione, ricorsione e ricorrenze: Capitolo 6.\nCrescita di 2^n e n!: Capitolo 7.\nSerie e integrali: Capitolo 21.\nFonti: Strang e Herman (2016) per successioni e serie, Lehman et al. (2015) per gli ordini di crescita.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Successioni, serie e ordini di crescita</span>"
+    ]
+  },
+  {
+    "objectID": "14-successioni.html#esercizi",
+    "href": "14-successioni.html#esercizi",
+    "title": "14  Successioni, serie e ordini di crescita",
+    "section": "14.8 Esercizi",
+    "text": "14.8 Esercizi\nEsercizio 14.1. Calcolate i limiti: (a) \\dfrac{3n^2+n}{2n^2-5}; (b) \\dfrac{n}{2^n}; (c) \\sqrt{n+1}-\\sqrt n.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\nDividendo per n^2: \\frac32. (b) 0: l’esponenziale vince. (c) Moltiplicando e dividendo per la somma si ottiene \\frac1{\\sqrt{n+1}+\\sqrt n}\\to0.\n\n\n\n\nEsercizio 14.2. Calcolate \\displaystyle\\sum_{i=0}^\\infty\\left(\\frac23\\right)^i e scrivete 0{,}777\\dots come frazione.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\frac1{1-2/3}=3. 0{,}777\\dots=\\frac7{10}\\sum_{i=0}^\\infty\\frac1{10^i}=\\frac7{10}\\cdot\\frac{10}9=\\frac79.\n\n\n\nEsercizio 14.3. Un pacchetto viene perso con probabilità p=0{,}1 e allora si rispedisce. Il numero medio di invii è \\sum_{i=0}^\\infty p^i. Quanto vale?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nL’invio numero i+1 avviene solo se i primi i sono falliti, con probabilità p^i. La somma è \\frac1{1-0{,}1}=\\frac{10}9\\approx1{,}11 invii.\n\n\n\nEsercizio 14.4. Ordinate per crescita: n^{1{,}5}, \\ 5n, \\ 2^{\\log_2 n}\\cdot n, \\ n\\log_2 n, \\ 1000.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n2^{\\log_2n}\\cdot n=n^2. L’ordine è 1000\\prec5n\\prec n\\log_2n\\prec n^{1{,}5}\\prec n^2. Il logaritmo cresce meno di qualunque potenza positiva di n, anche di \\sqrt n.\n\n\n\nEsercizio 14.5. Dimostrate con la definizione che 3n^2+10n=O(n^2).\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nPer n\\geq10 si ha 10n\\leq n^2, quindi 3n^2+10n\\leq4n^2. Bastano c=4 e N=10.\n\n\n\n\n\n\n\nLehman, Eric, F. Thomson Leighton, e Albert R. Meyer. 2015. Mathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nStrang, Gilbert, e Edwin Herman. 2016. Calculus Volume 2. OpenStax. https://openstax.org/books/calculus-volume-2/pages/preface.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Successioni, serie e ordini di crescita</span>"
+    ]
+  },
+  {
+    "objectID": "15-limiti.html",
+    "href": "15-limiti.html",
+    "title": "15  Limiti e continuità",
+    "section": "",
+    "text": "15.1 L’idea di limite\nf(x)=\\dfrac{x^2-1}{x-1} non è definita in x=1. Però vicino a 1:\nI valori si avvicinano a 2 quanto si vuole: si scrive \\lim_{x\\to1}f(x)=2. Il motivo è che per x\\neq1 si può semplificare: f(x)=x+1.\n\\varepsilon è la precisione richiesta sul risultato, \\delta quella necessaria sull’ingresso. La condizione 0&lt;|x-a| dice che il valore in a non ha importanza.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Limiti e continuità</span>"
+    ]
+  },
+  {
+    "objectID": "15-limiti.html#lidea-di-limite",
+    "href": "15-limiti.html#lidea-di-limite",
+    "title": "15  Limiti e continuità",
+    "section": "",
+    "text": "x\n0,9\n0,99\n0,999\n1\n1,001\n1,01\n1,1\n\n\n\n\nf(x)\n1,9\n1,99\n1,999\n—\n2,001\n2,01\n2,1\n\n\n\n\n\nDefinizione. \\displaystyle\\lim_{x\\to a}f(x)=L se per ogni \\varepsilon&gt;0 esiste \\delta&gt;0 tale che \n0&lt;|x-a|&lt;\\delta\\ \\Rightarrow\\ |f(x)-L|&lt;\\varepsilon\\qquad(\\text{per ogni } x \\text{ nel dominio}).\n\n\n\n\nLimite destro x\\to a^+ e sinistro x\\to a^-: ci si avvicina da un solo lato. Se la funzione è definita da entrambi i lati, il limite esiste quando i due esistono e coincidono.\nLimite infinito: i valori superano qualunque soglia, come \\lim_{x\\to0^+}\\frac1x=+\\infty.\nLimite all’infinito: x cresce senza fermarsi, come \\lim_{x\\to+\\infty}\\frac1x=0.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Limiti e continuità</span>"
+    ]
+  },
+  {
+    "objectID": "15-limiti.html#calcolare-i-limiti",
+    "href": "15-limiti.html#calcolare-i-limiti",
+    "title": "15  Limiti e continuità",
+    "section": "15.2 Calcolare i limiti",
+    "text": "15.2 Calcolare i limiti\nIl limite di una somma, di un prodotto, di un quoziente è la somma, il prodotto, il quoziente dei limiti, se questi sono finiti e il denominatore non tende a zero. Quasi sempre, quindi, basta sostituire. Restano le forme indeterminate, in cui bisogna trasformare l’espressione: \n\\frac00,\\quad\\frac\\infty\\infty,\\quad\\infty-\\infty,\\quad0\\cdot\\infty,\\quad1^\\infty,\\quad0^0,\\quad\\infty^0 .\n\n\n\n\n\n\n\n\nSituazione\nChe cosa fare\n\n\n\n\n\\frac00 con polinomi\nscomporre e semplificare\n\n\n\\frac\\infty\\infty con polinomi\ndividere per la potenza di grado massimo\n\n\nradici\nmoltiplicare e dividere per l’espressione coniugata\n\n\naltri casi \\frac00 o \\frac\\infty\\infty\nregola di De L’Hôpital (Capitolo 16)\n\n\n\n\n\n\n\n\n\nAvviso\\frac k0 non è indeterminata\n\n\n\nCon k\\neq0 il valore assoluto tende a infinito; resta da stabilire il segno, a destra e a sinistra.\n\n\nLimiti notevoli, con x in radianti: \n\\lim_{x\\to0}\\frac{\\sin x}x=1,\\qquad\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12,\\qquad\\lim_{x\\to0}\\frac{e^x-1}x=1,\\qquad\\lim_{x\\to0}\\frac{\\ln(1+x)}x=1 .\n Dicono che, vicino a zero, \\sin x, e^x-1 e \\ln(1+x) si comportano come x.\nGerarchia degli infiniti, per x\\to+\\infty e con k&gt;0, a&gt;1: i logaritmi perdono contro le potenze, e le potenze contro gli esponenziali: \n\\lim_{x\\to+\\infty}\\frac{\\ln x}{x^k}=0,\\qquad\\lim_{x\\to+\\infty}\\frac{x^k}{a^x}=0 .\n\n\nEsempi svolti.\n\n\\displaystyle\\lim_{x\\to3}\\frac{x^2-9}{x^2-3x}=\\lim_{x\\to3}\\frac{(x-3)(x+3)}{x(x-3)}=\\frac63=2.\n\\displaystyle\\lim_{x\\to+\\infty}\\frac{2x^2-x}{5x^2+3}=\\lim_{x\\to+\\infty}\\frac{2-\\frac1x}{5+\\frac3{x^2}}=\\frac25.\n\\displaystyle\\lim_{x\\to0}\\frac{\\sin3x}x=\\lim_{x\\to0}3\\cdot\\frac{\\sin3x}{3x}=3.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Limiti e continuità</span>"
+    ]
+  },
+  {
+    "objectID": "15-limiti.html#asintoti",
+    "href": "15-limiti.html#asintoti",
+    "title": "15  Limiti e continuità",
+    "section": "15.3 Asintoti",
+    "text": "15.3 Asintoti\nUn asintoto è una retta a cui il grafico si avvicina indefinitamente.\n\nVerticale x=a: almeno uno dei limiti destro e sinistro in a è infinito.\nOrizzontale y=L: \\lim_{x\\to\\pm\\infty}f(x)=L finito.\nObliquo y=mx+q: m=\\lim_{x\\to\\pm\\infty}\\frac{f(x)}x e q=\\lim_{x\\to\\pm\\infty}(f(x)-mx), entrambi finiti e m\\neq0.\n\nPer x\\to+\\infty e x\\to-\\infty i risultati possono essere diversi: la sigmoide ha per asintoti y=1 da una parte e y=0 dall’altra.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Limiti e continuità</span>"
+    ]
+  },
+  {
+    "objectID": "15-limiti.html#continuità",
+    "href": "15-limiti.html#continuità",
+    "title": "15  Limiti e continuità",
+    "section": "15.4 Continuità",
+    "text": "15.4 Continuità\n\nDefinizione. f è continua in a se \\displaystyle\\lim_{x\\to a}f(x)=f(a): il limite esiste, la funzione è definita in a, e i due valori coincidono.\n\nTutte le funzioni elementari di Capitolo 13 sono continue nel loro dominio (tranne la parte intera), e lo restano sommandole, moltiplicandole, dividendole (dove il denominatore non è zero) e componendole. La continuità può mancare in tre modi:\n\n\n\n\n\n\n\n\nFigura 15.1: Tre discontinuità in x = 1. Nella prima basterebbe riempire il buco; nella seconda i limiti destro e sinistro sono diversi; nella terza il limite è infinito.\n\n\n\n\n\nI salti sono comuni nei programmi: un arrotondamento, una soglia, un if sono funzioni discontinue. Una piccola variazione dell’ingresso può cambiare di colpo l’uscita.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Limiti e continuità</span>"
+    ]
+  },
+  {
+    "objectID": "15-limiti.html#due-teoremi-utili",
+    "href": "15-limiti.html#due-teoremi-utili",
+    "title": "15  Limiti e continuità",
+    "section": "15.5 Due teoremi utili",
+    "text": "15.5 Due teoremi utili\n\nTeorema degli zeri. Se f è continua su [a,b] e f(a) e f(b) hanno segni opposti, esiste almeno un punto c\\in(a,b) con f(c)=0.\nTeorema di Weierstrass. Una funzione continua su un intervallo chiuso e limitato [a,b] ha un massimo e un minimo.\n\nIl primo diventa un algoritmo, la bisezione: si guarda il segno nel punto medio e si tiene la metà in cui il segno cambia. È la ricerca binaria applicata ai numeri reali.\ndef bisezione(f, a, b, tol=1e-6):\n    # serve: f continua, f(a) e f(b) di segno opposto\n    while b - a &gt; tol:\n        m = (a + b) / 2\n        if f(a) * f(m) &lt;= 0:\n            b = m\n        else:\n            a = m\n    return (a + b) / 2\n\nEsempio svolto. f(x)=x^3-x-2 ha uno zero tra 1 e 2, perché f(1)=-2 e f(2)=4. Quanti passi servono per un intervallo di ampiezza al più 10^{-6}?\nDopo k passi l’ampiezza è \\frac1{2^k}. Serve 2^k\\geq10^6, quindi k=20. Lo zero è x\\approx1{,}52138.\n\nLe ipotesi contano: \\frac1x cambia segno tra -1 e 1 ma non si annulla, perché in 0 non è definita.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Limiti e continuità</span>"
+    ]
+  },
+  {
+    "objectID": "15-limiti.html#punti-chiave",
+    "href": "15-limiti.html#punti-chiave",
+    "title": "15  Limiti e continuità",
+    "section": "15.6 Punti chiave",
+    "text": "15.6 Punti chiave\n\nIl limite in a non dipende dal valore in a.\nSe il limite destro e il sinistro sono diversi, il limite non esiste.\nNelle forme indeterminate si trasforma prima di sostituire.\nLogaritmi, poi potenze, poi esponenziali: è l’ordine di velocità.\nContinua: limite e valore coincidono.\nContinua e con segni opposti agli estremi: c’è uno zero, e la bisezione lo trova.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Limiti e continuità</span>"
+    ]
+  },
+  {
+    "objectID": "15-limiti.html#da-collegare",
+    "href": "15-limiti.html#da-collegare",
+    "title": "15  Limiti e continuità",
+    "section": "15.7 Da collegare",
+    "text": "15.7 Da collegare\n\nLimiti di successioni e ordini di crescita: Capitolo 14.\nLa derivata è un limite: Capitolo 16.\nAsintoti nello studio di funzione: Capitolo 17.\nFonte: Strang e Herman (2016).",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Limiti e continuità</span>"
+    ]
+  },
+  {
+    "objectID": "15-limiti.html#esercizi",
+    "href": "15-limiti.html#esercizi",
+    "title": "15  Limiti e continuità",
+    "section": "15.8 Esercizi",
+    "text": "15.8 Esercizi\nEsercizio 15.1. Calcolate: (a) \\displaystyle\\lim_{x\\to2}\\frac{x^2-5x+6}{x-2}; (b) \\displaystyle\\lim_{x\\to0}\\frac{\\sqrt{1+x}-1}x; (c) \\displaystyle\\lim_{x\\to+\\infty}\\frac{x^{10}}{e^x}.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\n\\frac{(x-2)(x-3)}{x-2}\\to-1. (b) Con il coniugato: \\frac{x}{x(\\sqrt{1+x}+1)}\\to\\frac12. (c) 0: l’esponenziale vince su qualunque potenza.\n\n\n\n\nEsercizio 15.2. Per quale k è continua la funzione che vale x^2+k per x&lt;1 e 3x per x\\geq1?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nIl limite sinistro in 1 è 1+k, il valore è 3: serve k=2.\n\n\n\nEsercizio 15.3. Trovate gli asintoti di f(x)=\\dfrac{x^2+1}{x-1}.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nVerticale: x=1. Obliquo: m=\\lim\\frac{x^2+1}{x^2-x}=1 e q=\\lim\\left(\\frac{x^2+1}{x-1}-x\\right)=\\lim\\frac{x+1}{x-1}=1, quindi y=x+1, da entrambe le parti.\n\n\n\nEsercizio 15.4. Dimostrate che l’equazione \\cos x=x ha una soluzione tra 0 e 1.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\ng(x)=\\cos x-x è continua, g(0)=1&gt;0 e g(1)=\\cos1-1&lt;0. Per il teorema degli zeri si annulla in (0,1); la soluzione è circa 0{,}739.\n\n\n\n\n\n\n\nStrang, Gilbert, e Edwin Herman. 2016. Calculus Volume 1. OpenStax. https://openstax.org/books/calculus-volume-1/pages/preface.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Limiti e continuità</span>"
+    ]
+  },
+  {
+    "objectID": "16-derivate.html",
+    "href": "16-derivate.html",
+    "title": "16  Derivate",
+    "section": "",
+    "text": "16.1 Dalla velocità media a quella istantanea\nSe in 2 ore si percorrono 180 km la velocità media è 90 km/h, ma il tachimetro segna altro, istante per istante. Per una funzione f la variazione media tra x e x+h è il rapporto incrementale \n\\frac{f(x+h)-f(x)}h ,\n cioè la pendenza della retta che unisce i due punti del grafico (secante). Riducendo h si ottiene la velocità di variazione in quel punto.\nFigura 16.1: La secante per i punti di ascissa 1 e 1 + h sulla curva y = x²/2. Muovete il cursore: quando h si riduce, la secante si avvicina alla tangente tratteggiata, che ha pendenza 1.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Derivate</span>"
+    ]
+  },
+  {
+    "objectID": "16-derivate.html#dalla-velocità-media-a-quella-istantanea",
+    "href": "16-derivate.html#dalla-velocità-media-a-quella-istantanea",
+    "title": "16  Derivate",
+    "section": "",
+    "text": "Definizione. La derivata di f in x è \nf'(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}h ,\n se il limite esiste ed è finito. In tal caso f si dice derivabile in x. Si scrive anche \\dfrac{df}{dx}.\nLa retta tangente al grafico in (a,f(a)) è y=f(a)+f'(a)(x-a).\n\n\n\nEsempio svolto, con la definizione. Per f(x)=x^2: \n\\frac{(x+h)^2-x^2}h=\\frac{2xh+h^2}h=2x+h\\ \\longrightarrow\\ 2x .",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Derivate</span>"
+    ]
+  },
+  {
+    "objectID": "16-derivate.html#le-derivate-da-ricordare",
+    "href": "16-derivate.html#le-derivate-da-ricordare",
+    "title": "16  Derivate",
+    "section": "16.2 Le derivate da ricordare",
+    "text": "16.2 Le derivate da ricordare\n\n\n\nf(x)\nf'(x)\n\nf(x)\nf'(x)\n\n\n\n\nc (costante)\n0\n\ne^x\ne^x\n\n\nx^\\alpha\n\\alpha x^{\\alpha-1}\n\na^x\na^x\\ln a\n\n\n\\sqrt x\n\\frac1{2\\sqrt x}\n\n\\ln x\n\\frac1x\n\n\n\\frac1x\n-\\frac1{x^2}\n\n\\log_a x\n\\frac1{x\\ln a}\n\n\n\\sin x\n\\cos x\n\n\\tan x\n1+\\tan^2x\n\n\n\\cos x\n-\\sin x\n\n\\arctan x\n\\frac1{1+x^2}\n\n\n\nCiascuna vale dove la funzione e la derivata sono definite. e^x è uguale alla propria derivata: è la ragione per cui e compare ovunque.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Derivate</span>"
+    ]
+  },
+  {
+    "objectID": "16-derivate.html#le-regole",
+    "href": "16-derivate.html#le-regole",
+    "title": "16  Derivate",
+    "section": "16.3 Le regole",
+    "text": "16.3 Le regole\n\nRegole di derivazione. Se f e g sono derivabili: \n\\begin{aligned}\n(cf)'&=c\\,f' & (f+g)'&=f'+g'\\\\\n(fg)'&=f'g+fg' & \\left(\\frac fg\\right)'&=\\frac{f'g-fg'}{g^2}\\quad(g\\neq0)\n\\end{aligned}\n Regola della catena: \\ (g\\circ f)'(x)=g'(f(x))\\cdot f'(x).\n\nLa derivata di un prodotto non è il prodotto delle derivate. La regola della catena dice che le velocità si moltiplicano: se y cambia 3 volte più in fretta di u, e u 2 volte più in fretta di x, allora y cambia 6 volte più in fretta di x. Con l’altra notazione: \\frac{dy}{dx}=\\frac{dy}{du}\\cdot\\frac{du}{dx}.\n\nEsempi svolti.\n\n(x^2\\sin x)'=2x\\sin x+x^2\\cos x.\n\\left(e^{-x^2}\\right)'=e^{-x^2}\\cdot(-2x).\n\\big(\\ln(1+x^2)\\big)'=\\dfrac{2x}{1+x^2}.\nSigmoide \\sigma(x)=(1+e^{-x})^{-1}: \\ \\sigma'(x)=\\dfrac{e^{-x}}{(1+e^{-x})^2}=\\sigma(x)\\big(1-\\sigma(x)\\big).\n\n\nL’ultima formula è molto comoda: conoscendo già il valore di \\sigma, la derivata costa una moltiplicazione.\n\n16.3.1 La regola della catena nelle reti neurali\nPrendiamo un solo neurone: riceve x, calcola z=wx+b, poi a=\\sigma(z), e lo si confronta con il valore desiderato y tramite l’errore E=(a-y)^2. Come cambia l’errore se si modifica w? Si moltiplicano le derivate dei singoli passaggi, dall’ultimo al primo: \n\\frac{dE}{dw}=\\frac{dE}{da}\\cdot\\frac{da}{dz}\\cdot\\frac{dz}{dw}=2(a-y)\\cdot a(1-a)\\cdot x .\n\n\nEsempio svolto. Con x=2, w=0{,}5, b=-1, y=1: z=0, a=0{,}5, E=0{,}25. Allora \n\\frac{dE}{dw}=2(-0{,}5)\\cdot0{,}25\\cdot2=-0{,}5 .\n La derivata è negativa: aumentando un po’ w l’errore diminuisce. Ripetere questo calcolo per tutti i pesi di una rete, riutilizzando i risultati intermedi, è la retropropagazione (backpropagation).",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Derivate</span>"
+    ]
+  },
+  {
+    "objectID": "16-derivate.html#quando-la-derivata-non-esiste",
+    "href": "16-derivate.html#quando-la-derivata-non-esiste",
+    "title": "16  Derivate",
+    "section": "16.4 Quando la derivata non esiste",
+    "text": "16.4 Quando la derivata non esiste\nUna funzione derivabile è continua. Il viceversa è falso: |x| è continua, ma in 0 ha un angolo. Da sinistra la pendenza è -1, da destra 1, quindi il limite non esiste. Lo stesso vale per la funzione \\mathrm{ReLU}(x)=\\max(0,x), molto usata nelle reti neurali: in 0 i programmi scelgono per convenzione un valore, di solito 0.\nLa derivata manca anche dove la tangente è verticale, come in \\sqrt[3]x in 0, e dove la funzione non è continua.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Derivate</span>"
+    ]
+  },
+  {
+    "objectID": "16-derivate.html#approssimare-con-la-tangente",
+    "href": "16-derivate.html#approssimare-con-la-tangente",
+    "title": "16  Derivate",
+    "section": "16.5 Approssimare con la tangente",
+    "text": "16.5 Approssimare con la tangente\nVicino ad a la curva e la tangente quasi coincidono: \nf(a+h)\\approx f(a)+f'(a)\\,h .\n Per esempio \\sqrt{4{,}1}\\approx\\sqrt4+\\frac1{2\\sqrt4}\\cdot0{,}1=2{,}025; il valore esatto è 2{,}02485\\dots\nLa stessa idea stima gli errori: se x è noto con un errore \\Delta x piccolo, quello su f(x) è circa |f'(x)|\\,\\Delta x.\nAl calcolatore la derivata si approssima bene con la differenza centrata \\frac{f(x+h)-f(x-h)}{2h}. h non deve essere troppo piccolo: sottraendo numeri quasi uguali si perdono cifre. Serve soprattutto a controllare derivate calcolate a mano.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Derivate</span>"
+    ]
+  },
+  {
+    "objectID": "16-derivate.html#la-regola-di-de-lhôpital",
+    "href": "16-derivate.html#la-regola-di-de-lhôpital",
+    "title": "16  Derivate",
+    "section": "16.6 La regola di De L’Hôpital",
+    "text": "16.6 La regola di De L’Hôpital\nSe \\frac{f(x)}{g(x)} è una forma \\frac00 o \\frac\\infty\\infty per x\\to a (anche a=\\pm\\infty), f e g sono derivabili vicino ad a con g'\\neq0, e il limite di \\frac{f'}{g'} esiste, allora \n\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\lim_{x\\to a}\\frac{f'(x)}{g'(x)} .\n Per esempio \\displaystyle\\lim_{x\\to+\\infty}\\frac{\\ln x}x=\\lim_{x\\to+\\infty}\\frac{1/x}1=0. Si derivano numeratore e denominatore separatamente; non è la regola del quoziente.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Derivate</span>"
+    ]
+  },
+  {
+    "objectID": "16-derivate.html#derivate-successive",
+    "href": "16-derivate.html#derivate-successive",
+    "title": "16  Derivate",
+    "section": "16.7 Derivate successive",
+    "text": "16.7 Derivate successive\nLa derivata di f' è la derivata seconda f'': misura come cambia la pendenza. Se f è la posizione, f' è la velocità e f'' l’accelerazione. Il suo significato sul grafico è in Capitolo 17. Quando la funzione dipende da più variabili si fa una derivata per ciascuna: sono le derivate parziali, trattate in Capitolo 19.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Derivate</span>"
+    ]
+  },
+  {
+    "objectID": "16-derivate.html#punti-chiave",
+    "href": "16-derivate.html#punti-chiave",
+    "title": "16  Derivate",
+    "section": "16.8 Punti chiave",
+    "text": "16.8 Punti chiave\n\nf'(a) è la pendenza della tangente in a.\nSegno di f': positivo se la funzione cresce, negativo se decresce.\nProdotto: f'g+fg'. Catena: g'(f(x))\\cdot f'(x).\n\\sigma'=\\sigma(1-\\sigma).\nDerivabile implica continua, non viceversa.\nf(a+h)\\approx f(a)+f'(a)h per h piccolo.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Derivate</span>"
+    ]
+  },
+  {
+    "objectID": "16-derivate.html#da-collegare",
+    "href": "16-derivate.html#da-collegare",
+    "title": "16  Derivate",
+    "section": "16.9 Da collegare",
+    "text": "16.9 Da collegare\n\nLa pendenza di una retta: Capitolo 11; composizione: Capitolo 3.\nMassimi, minimi e polinomi di Taylor: Capitolo 17.\nDerivate parziali e gradiente: Capitolo 19.\nFonti: Strang e Herman (2016); per la retropropagazione, Deisenroth et al. (2020).",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Derivate</span>"
+    ]
+  },
+  {
+    "objectID": "16-derivate.html#esercizi",
+    "href": "16-derivate.html#esercizi",
+    "title": "16  Derivate",
+    "section": "16.10 Esercizi",
+    "text": "16.10 Esercizi\nEsercizio 16.1. Derivate: (a) 3x^4-2\\sqrt x+7; (b) xe^x; (c) \\dfrac{x}{x^2+1}; (d) \\sin(3x^2).\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\n12x^3-\\frac1{\\sqrt x}. (b) e^x+xe^x=(1+x)e^x. (c) \\frac{(x^2+1)-2x^2}{(x^2+1)^2}=\\frac{1-x^2}{(x^2+1)^2}. (d) 6x\\cos(3x^2).\n\n\n\n\nEsercizio 16.2. Scrivete la tangente a y=\\ln x in x=1 e usatela per stimare \\ln1{,}05.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nf(1)=0, f'(1)=1: la tangente è y=x-1. Stima: 0{,}05; il valore è 0{,}04879\\dots\n\n\n\nEsercizio 16.3. Calcolate \\displaystyle\\lim_{x\\to0}\\frac{e^x-1-x}{x^2}.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nÈ \\frac00. Applicando due volte De L’Hôpital: \\frac{e^x-1}{2x}, ancora \\frac00, poi \\frac{e^x}2\\to\\frac12.\n\n\n\nEsercizio 16.4. Nel neurone dell’esempio calcolate \\frac{dE}{db} e dite in che direzione conviene muovere b.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nCambia solo l’ultimo fattore, \\frac{dz}{db}=1: \\frac{dE}{db}=2(-0{,}5)\\cdot0{,}25\\cdot1=-0{,}25. È negativa, quindi conviene aumentare b.\n\n\n\n\n\n\n\nDeisenroth, Marc Peter, A. Aldo Faisal, e Cheng Soon Ong. 2020. Mathematics for Machine Learning. Cambridge University Press. https://mml-book.com.\n\n\nStrang, Gilbert, e Edwin Herman. 2016. Calculus Volume 1. OpenStax. https://openstax.org/books/calculus-volume-1/pages/preface.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Derivate</span>"
+    ]
+  },
+  {
+    "objectID": "17-studio-funzione.html",
+    "href": "17-studio-funzione.html",
+    "title": "17  Studio di funzione e derivata seconda",
+    "section": "",
+    "text": "17.1 La derivata prima: salire e scendere\nUn punto x_0 è di minimo locale se f(x_0)\\leq f(x) per tutti gli x del dominio vicini a x_0, di minimo globale se vale per tutti gli x del dominio. Per il massimo la disuguaglianza è opposta.\nI punti con f'(x_0)=0 si dicono stazionari. La condizione è necessaria ma non sufficiente: x^3 ha derivata nulla in 0, eppure cresce sempre. Bisogna quindi guardare il segno di f' intorno al punto:\nUn massimo o un minimo può trovarsi anche agli estremi dell’intervallo o dove la derivata non esiste, come in |x|. Per ottimizzare su [a,b] si confrontano i valori in tutti questi punti.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Studio di funzione e derivata seconda</span>"
+    ]
+  },
+  {
+    "objectID": "17-studio-funzione.html#la-derivata-prima-salire-e-scendere",
+    "href": "17-studio-funzione.html#la-derivata-prima-salire-e-scendere",
+    "title": "17  Studio di funzione e derivata seconda",
+    "section": "",
+    "text": "Teorema (monotonia). Se su un intervallo f'(x)&gt;0, lì f è crescente; se f'(x)&lt;0, è decrescente; se f'(x)=0 ovunque, è costante.\n\n\n\nTeorema (Fermat). Se x_0 è interno al dominio, è un punto di massimo o minimo locale e f è derivabile in x_0, allora f'(x_0)=0.\n\n\n\n\n\nPrima di x_0\nDopo x_0\nx_0 è\n\n\n\n\nf'&gt;0\nf'&lt;0\nmassimo locale\n\n\nf'&lt;0\nf'&gt;0\nminimo locale\n\n\nstesso segno\nstesso segno\nné l’uno né l’altro",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Studio di funzione e derivata seconda</span>"
+    ]
+  },
+  {
+    "objectID": "17-studio-funzione.html#la-derivata-seconda-curvare",
+    "href": "17-studio-funzione.html#la-derivata-seconda-curvare",
+    "title": "17  Studio di funzione e derivata seconda",
+    "section": "17.2 La derivata seconda: curvare",
+    "text": "17.2 La derivata seconda: curvare\n\nConcavità. Se f''&gt;0 su un intervallo, f è convessa: il grafico curva verso l’alto, come una ciotola, e sta sopra le sue tangenti. Se f''&lt;0 è concava: curva verso il basso e sta sotto le tangenti. Un punto di flesso è un punto in cui f è continua e la concavità cambia.\nTest della derivata seconda. Se f'(x_0)=0 e\n\nf''(x_0)&gt;0, allora x_0 è un minimo locale;\nf''(x_0)&lt;0, allora x_0 è un massimo locale;\nf''(x_0)=0, il test non decide.\n\n\nx^4, -x^4 e x^3 hanno tutte f'(0)=f''(0)=0, ma in 0 la prima ha un minimo, la seconda un massimo, la terza un flesso. In questi casi si torna al segno di f'.\nLa convessità è preziosa nell’ottimizzazione: in una funzione convessa ogni minimo locale è globale. Un algoritmo che scende non può restare intrappolato in un minimo sbagliato.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Studio di funzione e derivata seconda</span>"
+    ]
+  },
+  {
+    "objectID": "17-studio-funzione.html#lo-schema-completo",
+    "href": "17-studio-funzione.html#lo-schema-completo",
+    "title": "17  Studio di funzione e derivata seconda",
+    "section": "17.3 Lo schema completo",
+    "text": "17.3 Lo schema completo\n\nDominio, simmetrie, intersezioni con gli assi, segno (Capitolo 13).\nLimiti ai bordi del dominio e asintoti (Capitolo 15).\nf': segno, crescita, massimi e minimi.\nf'': segno, concavità, flessi.\nGrafico, controllando che tutte le informazioni siano coerenti.\n\n\nEsempio svolto: f(x)=xe^{-x}.\n\nDominio \\mathbb{R}. f(0)=0, ed è l’unico zero; il segno è quello di x.\n\\lim_{x\\to-\\infty}f=-\\infty; \\lim_{x\\to+\\infty}\\frac x{e^x}=0: asintoto orizzontale y=0 a destra.\nf'(x)=(1-x)e^{-x}: cresce per x&lt;1, decresce per x&gt;1. Massimo in \\left(1,\\frac1e\\right), con \\frac1e\\approx0{,}37.\nf''(x)=(x-2)e^{-x}: concava per x&lt;2, convessa per x&gt;2. Flesso in \\left(2,\\frac2{e^2}\\right), con \\frac2{e^2}\\approx0{,}27.\n\nÈ la forma tipica di una risposta che sale in fretta e si spegne lentamente.\n\n\nEsempio svolto: g(x)=\\dfrac{x^2}{x-1}.\n\nDominio x\\neq1. Si annulla solo in 0; è positiva per x&gt;1, negativa o nulla per x&lt;1.\nx\\to1^-: -\\infty; x\\to1^+: +\\infty. Asintoto verticale x=1. Dividendo, g(x)=x+1+\\frac1{x-1}: asintoto obliquo y=x+1.\ng'(x)=\\dfrac{x(x-2)}{(x-1)^2}: cresce per x&lt;0 e per x&gt;2. Massimo locale in (0,0), minimo locale in (2,4).\ng''(x)=\\dfrac2{(x-1)^3}: concava prima di 1, convessa dopo. In 1 non c’è un flesso, perché la funzione non è definita.\n\nIl massimo locale vale meno del minimo locale: “locale” riguarda solo i punti vicini.\n\n\n\n\n\n\n\n\n\nFigura 17.1: I due grafici studiati. In arancione i massimi e i minimi locali, in verde il flesso, tratteggiati gli asintoti.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Studio di funzione e derivata seconda</span>"
+    ]
+  },
+  {
+    "objectID": "17-studio-funzione.html#ottimizzare-un-caso-concreto",
+    "href": "17-studio-funzione.html#ottimizzare-un-caso-concreto",
+    "title": "17  Studio di funzione e derivata seconda",
+    "section": "17.4 Ottimizzare un caso concreto",
+    "text": "17.4 Ottimizzare un caso concreto\n\nEsempio svolto: la dimensione dei blocchi. Un trasferimento di dati è diviso in blocchi di dimensione x. Il costo, in millisecondi, è C(x)=\\dfrac{4000}x+10x: molti blocchi piccoli hanno troppe intestazioni, pochi blocchi grandi costano di più se vanno rispediti. Qual è la dimensione migliore, con x&gt;0?\nC'(x)=-\\dfrac{4000}{x^2}+10=0 dà x^2=400, quindi x=20. C''(x)=\\dfrac{8000}{x^3}&gt;0 per ogni x&gt;0: la funzione è convessa e il minimo è globale. Il costo minimo è C(20)=200+200=400 ms.\nI due costi si equilibrano nel punto migliore: succede sempre con funzioni della forma \\frac Ax+Bx, A,B&gt;0, con minimo in x=\\sqrt{A/B}.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Studio di funzione e derivata seconda</span>"
+    ]
+  },
+  {
+    "objectID": "17-studio-funzione.html#polinomi-di-taylor",
+    "href": "17-studio-funzione.html#polinomi-di-taylor",
+    "title": "17  Studio di funzione e derivata seconda",
+    "section": "17.5 Polinomi di Taylor",
+    "text": "17.5 Polinomi di Taylor\nLa tangente imita la funzione con una retta. Aggiungendo curvatura e termini successivi si ottiene un’imitazione migliore.\n\nDefinizione. Il polinomio di Taylor di grado n di f in a è \nT_n(x)=\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(x-a)^k=f(a)+f'(a)(x-a)+\\frac{f''(a)}2(x-a)^2+\\dots\n dove f^{(k)} è la derivata k-esima. In a ha lo stesso valore di f e le stesse derivate fino all’ordine n.\n\nGli sviluppi più usati, in a=0: \ne^x=1+x+\\frac{x^2}2+\\frac{x^3}{3!}+\\dots\\qquad\n\\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\dots\\qquad\n\\cos x=1-\\frac{x^2}2+\\frac{x^4}{4!}-\\dots\n \n\\ln(1+x)=x-\\frac{x^2}2+\\frac{x^3}3-\\dots\\ (-1&lt;x\\leq1)\\qquad\n\\frac1{1-x}=1+x+x^2+\\dots\\ (|x|&lt;1)\n\n\n\n\n\n                        \n                                            \n\n\nFigura 17.2: Il seno (in blu) e il suo polinomio di Taylor in 0 (in arancione). Muovete il cursore: aumentando il grado, il polinomio segue il seno per un tratto sempre più lungo.\n\n\n\n\nL’errore è piccolo vicino ad a e in genere cresce allontanandosi. Un processore sa solo sommare e moltiplicare: funzioni come exp e sin si calcolano riportando l’argomento vicino a zero e usando poi polinomi, di questo tipo o ottimizzati.\n\nEsempio svolto. e^{0{,}1}\\approx1+0{,}1+\\frac{0{,}01}2=1{,}105. Il valore esatto è 1{,}10517\\dots: con tre termini l’errore è meno di due decimillesimi.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Studio di funzione e derivata seconda</span>"
+    ]
+  },
+  {
+    "objectID": "17-studio-funzione.html#punti-chiave",
+    "href": "17-studio-funzione.html#punti-chiave",
+    "title": "17  Studio di funzione e derivata seconda",
+    "section": "17.6 Punti chiave",
+    "text": "17.6 Punti chiave\n\nf'&gt;0 cresce, f'&lt;0 decresce; f'=0 è solo un candidato massimo o minimo.\nf''&gt;0 curva verso l’alto (convessa), f''&lt;0 verso il basso (concava).\nTest: f'=0 e f''&gt;0 minimo locale; f'=0 e f''&lt;0 massimo locale; f''=0 non decide.\nSu [a,b] si controllano anche gli estremi e i punti senza derivata.\nFunzione convessa: ogni minimo locale è globale.\nTaylor: un polinomio con le stesse derivate della funzione in un punto.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Studio di funzione e derivata seconda</span>"
+    ]
+  },
+  {
+    "objectID": "17-studio-funzione.html#da-collegare",
+    "href": "17-studio-funzione.html#da-collegare",
+    "title": "17  Studio di funzione e derivata seconda",
+    "section": "17.7 Da collegare",
+    "text": "17.7 Da collegare\n\nLo studio senza derivate: Capitolo 13; gli asintoti: Capitolo 15.\nLa derivata seconda in due variabili diventa la matrice hessiana: Capitolo 20.\nFonti: Strang e Herman (2016a); per le serie di Taylor, Strang e Herman (2016b).",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Studio di funzione e derivata seconda</span>"
+    ]
+  },
+  {
+    "objectID": "17-studio-funzione.html#esercizi",
+    "href": "17-studio-funzione.html#esercizi",
+    "title": "17  Studio di funzione e derivata seconda",
+    "section": "17.8 Esercizi",
+    "text": "17.8 Esercizi\nEsercizio 17.1. Trovate massimi, minimi e flessi di f(x)=x^3-3x. Qual è il massimo su [-2,3]?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nf'=3(x-1)(x+1), f''=6x. Massimo locale in (-1,2), minimo locale in (1,-2), flesso in (0,0). Agli estremi f(-2)=-2 e f(3)=18: su [-2,3] il massimo globale è 18, in x=3.\n\n\n\nEsercizio 17.2. Studiate f(x)=\\dfrac{x}{x^2+1}: simmetria, limiti, massimi e minimi.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nDispari, definita ovunque, limite 0 per x\\to\\pm\\infty. f'(x)=\\frac{1-x^2}{(x^2+1)^2}: cresce tra -1 e 1. Minimo in \\left(-1,-\\frac12\\right) e massimo in \\left(1,\\frac12\\right), che sono globali.\n\n\n\nEsercizio 17.3. Trovate il numero m che rende minima la somma dei quadrati degli scarti S(m)=\\sum_{i=1}^n(x_i-m)^2.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nS'(m)=-2\\sum(x_i-m)=0 dà \\sum x_i=nm, cioè m=\\frac1n\\sum x_i: la media. S''(m)=2n&gt;0, quindi è un minimo globale. È il più semplice esempio di metodo dei minimi quadrati.\n\n\n\nEsercizio 17.4. Approssimate \\cos0{,}2 con il polinomio di Taylor di grado 4.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n1-\\frac{0{,}04}2+\\frac{0{,}0016}{24}=0{,}980066\\overline6. Il valore esatto è 0{,}98006657\\dots: sei decimali corretti.\n\n\n\n\n\n\n\nStrang, Gilbert, e Edwin Herman. 2016a. Calculus Volume 1. OpenStax. https://openstax.org/books/calculus-volume-1/pages/preface.\n\n\nStrang, Gilbert, e Edwin Herman. 2016b. Calculus Volume 2. OpenStax. https://openstax.org/books/calculus-volume-2/pages/preface.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Studio di funzione e derivata seconda</span>"
+    ]
+  },
+  {
+    "objectID": "18-integrali.html",
+    "href": "18-integrali.html",
+    "title": "18  Integrali",
+    "section": "",
+    "text": "18.1 L’area come somma\nUn server riceve dati a velocità variabile f(t) megabyte al secondo. Quanti ne riceve in tutto tra a e b? Se la velocità fosse costante basterebbe moltiplicarla per il tempo. Se varia, si divide il tempo in intervalli brevi, in cui è quasi costante, e si sommano i prodotti.\nIl simbolo \\int è una S allungata, per “somma”. Il risultato è l’area tra il grafico e l’asse x, contata negativa dove f è sotto l’asse.\nFigura 18.1: L’area sotto y = x² tra 0 e 3 approssimata con rettangoli, presi all’altezza del punto medio. Muovete il cursore: aumentando i rettangoli la somma si avvicina al valore esatto, 9.\nProprietà. L’integrale si comporta come una somma: \n\\int_a^b(cf+g)\\,dx=c\\int_a^bf\\,dx+\\int_a^bg\\,dx,\\qquad\n\\int_a^bf\\,dx=\\int_a^cf\\,dx+\\int_c^bf\\,dx,\\qquad\n\\int_b^af\\,dx=-\\int_a^bf\\,dx .\n Su [-a,a] una funzione dispari ha integrale 0, una pari il doppio di quello su [0,a].\nMedia di una funzione: \\ \\displaystyle\\bar f=\\frac1{b-a}\\int_a^bf(x)\\,dx. È l’altezza del rettangolo con la stessa area.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Integrali</span>"
+    ]
+  },
+  {
+    "objectID": "18-integrali.html#larea-come-somma",
+    "href": "18-integrali.html#larea-come-somma",
+    "title": "18  Integrali",
+    "section": "",
+    "text": "Definizione. Sia f continua su [a,b]. Si divide [a,b] in n parti di ampiezza \\Delta x=\\frac{b-a}n e in ciascuna si sceglie un punto x_i. L’integrale definito è \n\\int_a^b f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^n f(x_i)\\,\\Delta x .",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Integrali</span>"
+    ]
+  },
+  {
+    "objectID": "18-integrali.html#il-teorema-fondamentale",
+    "href": "18-integrali.html#il-teorema-fondamentale",
+    "title": "18  Integrali",
+    "section": "18.2 Il teorema fondamentale",
+    "text": "18.2 Il teorema fondamentale\n\nDefinizione. F è una primitiva di f su un intervallo se F'=f. Le primitive differiscono solo per una costante, e il loro insieme è l’integrale indefinito \\displaystyle\\int f(x)\\,dx=F(x)+C.\nTeorema fondamentale del calcolo. Sia f continua su [a,b].\n\nLa funzione A(x)=\\displaystyle\\int_a^xf(t)\\,dt è derivabile e A'(x)=f(x).\nSe F è una primitiva di f, allora \\displaystyle\\int_a^bf(x)\\,dx=F(b)-F(a).\n\n\nPerché. Spostando x di un tratto h piccolo, l’area aumenta di una strisciolina larga h e alta circa f(x). Dunque \\frac{A(x+h)-A(x)}h\\approx f(x): la velocità con cui cresce l’area è l’altezza del grafico.\nF(b)-F(a) si scrive \\big[F(x)\\big]_a^b. Per la figura: \\int_0^3x^2\\,dx=\\left[\\frac{x^3}3\\right]_0^3=9.\n\n\n\n\n\n\n\n\n\n\nf(x)\n\\int f(x)\\,dx\n\nf(x)\n\\int f(x)\\,dx\n\n\n\n\nx^\\alpha, \\alpha\\neq-1\n\\frac{x^{\\alpha+1}}{\\alpha+1}+C\n\n\\sin x\n-\\cos x+C\n\n\n\\frac1x\n\\ln\\lvert x\\rvert+C\n\n\\cos x\n\\sin x+C\n\n\ne^x\ne^x+C\n\n\\frac1{1+x^2}\n\\arctan x+C\n\n\na^x, a&gt;0, a\\neq1\n\\frac{a^x}{\\ln a}+C\n\n1+\\tan^2x\n\\tan x+C\n\n\n\nLa tabella è quella delle derivate letta al contrario. Un risultato si controlla sempre derivandolo.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Integrali</span>"
+    ]
+  },
+  {
+    "objectID": "18-integrali.html#due-tecniche",
+    "href": "18-integrali.html#due-tecniche",
+    "title": "18  Integrali",
+    "section": "18.3 Due tecniche",
+    "text": "18.3 Due tecniche\n\n18.3.1 Sostituzione\nÈ la regola della catena al contrario: \n\\int f(g(x))\\,g'(x)\\,dx=\\int f(u)\\,du,\\qquad u=g(x),\\ du=g'(x)\\,dx .\n Conviene quando si riconosce una funzione accanto alla propria derivata.\n\nEsempio svolto. \\displaystyle\\int_0^22x\\,e^{x^2}dx. Con u=x^2 si ha du=2x\\,dx, e gli estremi diventano 0 e 4: \n\\int_0^4e^u\\,du=e^4-1\\approx53{,}6 .\n\n\n\n\n18.3.2 Per parti\nÈ la regola del prodotto al contrario: \n\\int f(x)\\,g'(x)\\,dx=f(x)g(x)-\\int f'(x)\\,g(x)\\,dx .\n Conviene quando derivare f la semplifica: per esempio se f è un polinomio o un logaritmo.\n\nEsempi svolti.\n\n\\displaystyle\\int xe^x\\,dx=xe^x-\\int e^x\\,dx=(x-1)e^x+C.\n\\displaystyle\\int\\ln x\\,dx=\\int\\ln x\\cdot1\\,dx=x\\ln x-\\int x\\cdot\\frac1x\\,dx=x\\ln x-x+C.\n\n\nNon tutte le funzioni hanno una primitiva esprimibile con funzioni elementari: per e^{-x^2}, fondamentale in statistica, non esiste. In questi casi l’integrale si calcola numericamente, con somme come quelle della figura.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Integrali</span>"
+    ]
+  },
+  {
+    "objectID": "18-integrali.html#applicazioni",
+    "href": "18-integrali.html#applicazioni",
+    "title": "18  Integrali",
+    "section": "18.4 Applicazioni",
+    "text": "18.4 Applicazioni\nArea tra due curve. Se f\\geq g su [a,b], l’area compresa è \\displaystyle\\int_a^b(f(x)-g(x))\\,dx.\n\nEsempio svolto. Area tra y=x e y=x^2. Le curve si incontrano in 0 e 1, e in mezzo x\\geq x^2: \n\\int_0^1(x-x^2)\\,dx=\\left[\\frac{x^2}2-\\frac{x^3}3\\right]_0^1=\\frac16 .\n\n\nDalla velocità al totale. L’integrale di una velocità di variazione è la variazione totale: \\int_a^bF'(t)\\,dt=F(b)-F(a). Se un servizio riceve r(t)=100+60t richieste al minuto, nei primi 10 minuti ne arrivano \\int_0^{10}(100+60t)\\,dt=1000+3000=4000.\nStimare somme. Se f è crescente, la somma \\sum_{i=1}^nf(i) è vicina a \\int f. Per esempio \\ln(n!)=\\sum_{i=1}^n\\ln i\\approx\\int_1^n\\ln x\\,dx=n\\ln n-n+1. Da qui segue che \\log_2(n!) cresce come n\\log_2n: è il motivo per cui un ordinamento basato su confronti non può fare meglio di n\\log n nel caso peggiore.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Integrali</span>"
+    ]
+  },
+  {
+    "objectID": "18-integrali.html#punti-chiave",
+    "href": "18-integrali.html#punti-chiave",
+    "title": "18  Integrali",
+    "section": "18.5 Punti chiave",
+    "text": "18.5 Punti chiave\n\nL’integrale definito è un numero (area con segno); quello indefinito è una famiglia di funzioni.\n\\int_a^bf=F(b)-F(a), con F'=f.\nLa derivata dell’area accumulata è la funzione stessa.\nSostituzione = catena al contrario; per parti = prodotto al contrario.\nSi controlla una primitiva derivandola.\nIntegrale di una velocità = variazione totale.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Integrali</span>"
+    ]
+  },
+  {
+    "objectID": "18-integrali.html#da-collegare",
+    "href": "18-integrali.html#da-collegare",
+    "title": "18  Integrali",
+    "section": "18.6 Da collegare",
+    "text": "18.6 Da collegare\n\nSommatorie: Capitolo 1 e Capitolo 14; derivate: Capitolo 16.\nIntervalli infiniti e integrali doppi: Capitolo 21.\nFonti: Strang e Herman (2016a) e, per le tecniche, Strang e Herman (2016b).",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Integrali</span>"
+    ]
+  },
+  {
+    "objectID": "18-integrali.html#esercizi",
+    "href": "18-integrali.html#esercizi",
+    "title": "18  Integrali",
+    "section": "18.7 Esercizi",
+    "text": "18.7 Esercizi\nEsercizio 18.1. Calcolate: (a) \\displaystyle\\int_1^2(3x^2-2x)\\,dx; (b) \\displaystyle\\int_0^\\pi\\sin x\\,dx; (c) \\displaystyle\\int_1^e\\frac1x\\,dx.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\n[x^3-x^2]_1^2=4-0=4. (b) [-\\cos x]_0^\\pi=1+1=2. (c) [\\ln x]_1^e=1.\n\n\n\n\nEsercizio 18.2. Calcolate \\displaystyle\\int\\frac{x}{x^2+1}\\,dx e \\displaystyle\\int x\\cos x\\,dx.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nCon u=x^2+1: \\frac12\\ln(x^2+1)+C. Per parti, derivando x: x\\sin x-\\int\\sin x\\,dx=x\\sin x+\\cos x+C.\n\n\n\nEsercizio 18.3. \\displaystyle\\int_{-1}^1x^3\\,dx=0. L’area tra il grafico e l’asse è zero?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nNo: le parti positiva e negativa si compensano. L’area è \\int_{-1}^1|x^3|\\,dx=2\\int_0^1x^3\\,dx=\\frac12.\n\n\n\nEsercizio 18.4. Il carico di una CPU in un’ora è c(t)=30+40\\sin^2(\\pi t) per cento, con t in ore tra 0 e 1. Qual è il carico medio?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\sin^2(\\pi t)=\\frac{1-\\cos2\\pi t}2, e il coseno su un periodo intero ha integrale nullo: la media di \\sin^2 è \\frac12. Il carico medio è 30+20=50\\%.\n\n\n\n\n\n\n\nStrang, Gilbert, e Edwin Herman. 2016a. Calculus Volume 1. OpenStax. https://openstax.org/books/calculus-volume-1/pages/preface.\n\n\nStrang, Gilbert, e Edwin Herman. 2016b. Calculus Volume 2. OpenStax. https://openstax.org/books/calculus-volume-2/pages/preface.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Integrali</span>"
+    ]
+  },
+  {
+    "objectID": "19-due-variabili.html",
+    "href": "19-due-variabili.html",
+    "title": "19  Funzioni di due variabili e derivate parziali",
+    "section": "",
+    "text": "19.1 Grafico e curve di livello\nLe curve di livello sono quelle delle carte topografiche: dove sono fitte il terreno è ripido, dove sono rade è quasi piano. Permettono di studiare la superficie restando nel piano.\nFigura 19.1: La funzione f(x, y) = x² + 3y² come superficie e come curve di livello. Le curve sono ellissi, più fitte lungo y, dove la salita è più ripida. Le frecce sono i gradienti: sempre perpendicolari alle curve.\nIl dominio si trova con le stesse regole di una variabile, ma è una regione del piano. \\ln(1-x^2-y^2) richiede x^2+y^2&lt;1: l’interno del cerchio unitario.\nLimiti e continuità si definiscono come in Capitolo 15, usando la distanza tra punti. C’è però una difficoltà in più: ci si può avvicinare a un punto da infinite direzioni, e il limite esiste solo se il risultato è lo stesso lungo ogni percorso. Per esempio \\frac{xy}{x^2+y^2} non ha limite in (0,0): vale 0 lungo gli assi e \\frac12 lungo la retta y=x.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Funzioni di due variabili e derivate parziali</span>"
+    ]
+  },
+  {
+    "objectID": "19-due-variabili.html#grafico-e-curve-di-livello",
+    "href": "19-due-variabili.html#grafico-e-curve-di-livello",
+    "title": "19  Funzioni di due variabili e derivate parziali",
+    "section": "",
+    "text": "Definizione. Una funzione f:D\\to\\mathbb{R}, con D\\subseteq\\mathbb{R}^2, associa a ogni coppia (x,y) un numero z=f(x,y). Il grafico è la superficie dei punti (x,y,f(x,y)). La curva di livello k è l’insieme dei punti in cui f(x,y)=k.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Funzioni di due variabili e derivate parziali</span>"
+    ]
+  },
+  {
+    "objectID": "19-due-variabili.html#derivate-parziali",
+    "href": "19-due-variabili.html#derivate-parziali",
+    "title": "19  Funzioni di due variabili e derivate parziali",
+    "section": "19.2 Derivate parziali",
+    "text": "19.2 Derivate parziali\n\nDefinizione. Le derivate parziali di f in (x,y) sono \n\\frac{\\partial f}{\\partial x}=\\lim_{h\\to0}\\frac{f(x+h,y)-f(x,y)}h,\\qquad\n\\frac{\\partial f}{\\partial y}=\\lim_{h\\to0}\\frac{f(x,y+h)-f(x,y)}h .\n Si scrivono anche f_x e f_y.\n\nSi calcolano con le regole note: si deriva rispetto a una variabile trattando l’altra come una costante. Sulla montagna, f_x è la pendenza camminando verso est, f_y verso nord.\n\nEsempio svolto. f(x,y)=x^2y+3xy^2-5y: \nf_x=2xy+3y^2,\\qquad f_y=x^2+6xy-5 .\n In (1,2): f_x=4+12=16 e f_y=1+12-5=8. Aumentando x di 0{,}01, il valore cresce di circa 0{,}16.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Funzioni di due variabili e derivate parziali</span>"
+    ]
+  },
+  {
+    "objectID": "19-due-variabili.html#il-gradiente",
+    "href": "19-due-variabili.html#il-gradiente",
+    "title": "19  Funzioni di due variabili e derivate parziali",
+    "section": "19.3 Il gradiente",
+    "text": "19.3 Il gradiente\n\nDefinizione. Il gradiente di f è la coppia delle derivate parziali: \\nabla f=(f_x,f_y).\n\nSe f è abbastanza regolare (per esempio se f_x e f_y sono continue), il gradiente contiene tutta l’informazione sulla pendenza:\n\nla pendenza nella direzione di un vettore (u,v) di lunghezza 1 è f_x\\,u+f_y\\,v;\n\\nabla f indica la direzione di massima salita, e la sua lunghezza \\sqrt{f_x^2+f_y^2} è la pendenza in quella direzione;\n-\\nabla f indica la massima discesa;\n\\nabla f è perpendicolare alla curva di livello che passa per il punto: lungo la curva il valore non cambia.\n\nIl piano tangente sostituisce la retta tangente, e dà l’approssimazione \nf(a+h,b+k)\\approx f(a,b)+f_x(a,b)\\,h+f_y(a,b)\\,k .\n\n\nEsempio svolto. Per f(x,y)=x^2+3y^2, \\nabla f=(2x,6y). In (1,1) il gradiente è (2,6), lungo \\sqrt{40}\\approx6{,}3: la salita più ripida è soprattutto verso y. Inoltre f(1{,}1;\\,0{,}9)\\approx4+2\\cdot0{,}1+6\\cdot(-0{,}1)=3{,}6; il valore esatto è 3{,}64.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Funzioni di due variabili e derivate parziali</span>"
+    ]
+  },
+  {
+    "objectID": "19-due-variabili.html#la-regola-della-catena",
+    "href": "19-due-variabili.html#la-regola-della-catena",
+    "title": "19  Funzioni di due variabili e derivate parziali",
+    "section": "19.4 La regola della catena",
+    "text": "19.4 La regola della catena\nSe x e y dipendono da t, i contributi si sommano: \n\\frac{df}{dt}=\\frac{\\partial f}{\\partial x}\\frac{dx}{dt}+\\frac{\\partial f}{\\partial y}\\frac{dy}{dt} .\n Una variabile che influenza il risultato per più strade contribuisce attraverso ciascuna. In una rete neurale con molti collegamenti la retropropagazione applica esattamente questa somma.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Funzioni di due variabili e derivate parziali</span>"
+    ]
+  },
+  {
+    "objectID": "19-due-variabili.html#un-errore-con-due-parametri",
+    "href": "19-due-variabili.html#un-errore-con-due-parametri",
+    "title": "19  Funzioni di due variabili e derivate parziali",
+    "section": "19.5 Un errore con due parametri",
+    "text": "19.5 Un errore con due parametri\nSi vuole descrivere dei dati (x_i,y_i) con una retta y=mx+q. L’errore quadratico medio dipende dai due parametri m e q: \nE(m,q)=\\frac1n\\sum_{i=1}^n(mx_i+q-y_i)^2 .\n I dati sono fissati; le variabili sono m e q. Le derivate parziali si calcolano con la regola della catena: \n\\frac{\\partial E}{\\partial m}=\\frac2n\\sum_{i=1}^n(mx_i+q-y_i)\\,x_i,\\qquad\n\\frac{\\partial E}{\\partial q}=\\frac2n\\sum_{i=1}^n(mx_i+q-y_i) .\n\n\nEsempio svolto. Dati (0,1), (1,3), (2,5) e parametri iniziali m=1, q=1. Gli scarti mx_i+q-y_i sono 0,-1,-2, quindi E=\\frac53 e \n\\frac{\\partial E}{\\partial m}=\\frac23(0-1-4)=-\\frac{10}3,\\qquad\\frac{\\partial E}{\\partial q}=\\frac23(0-1-2)=-2 .\n Entrambe sono negative: conviene aumentare m e q. Il gradiente si annulla per m=2, q=1, la retta che passa esattamente per i tre punti.\n\nCome arrivare al minimo un passo alla volta, e come riconoscerlo, è l’argomento di Capitolo 20.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Funzioni di due variabili e derivate parziali</span>"
+    ]
+  },
+  {
+    "objectID": "19-due-variabili.html#punti-chiave",
+    "href": "19-due-variabili.html#punti-chiave",
+    "title": "19  Funzioni di due variabili e derivate parziali",
+    "section": "19.6 Punti chiave",
+    "text": "19.6 Punti chiave\n\nUna curva di livello unisce i punti con lo stesso valore; curve fitte = pendenza forte.\nDerivata parziale: si deriva rispetto a una variabile, le altre sono costanti.\n\\nabla f=(f_x,f_y) punta verso la massima salita ed è perpendicolare alle curve di livello.\nVicino a un punto, f è approssimata dal piano tangente.\nCon più strade, i contributi della regola della catena si sommano.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Funzioni di due variabili e derivate parziali</span>"
+    ]
+  },
+  {
+    "objectID": "19-due-variabili.html#da-collegare",
+    "href": "19-due-variabili.html#da-collegare",
+    "title": "19  Funzioni di due variabili e derivate parziali",
+    "section": "19.7 Da collegare",
+    "text": "19.7 Da collegare\n\nDerivate in una variabile: Capitolo 16; circonferenze ed ellissi: Capitolo 11.\nMassimi, minimi, selle e discesa del gradiente: Capitolo 20.\nFonti: Strang e Herman (2016) e, per il gradiente nell’apprendimento automatico, Deisenroth et al. (2020).",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Funzioni di due variabili e derivate parziali</span>"
+    ]
+  },
+  {
+    "objectID": "19-due-variabili.html#esercizi",
+    "href": "19-due-variabili.html#esercizi",
+    "title": "19  Funzioni di due variabili e derivate parziali",
+    "section": "19.8 Esercizi",
+    "text": "19.8 Esercizi\nEsercizio 19.1. Calcolate le derivate parziali di (a) x^3+2xy-y^2; (b) e^{xy}; (c) \\ln(x^2+y^2).\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\nf_x=3x^2+2y, f_y=2x-2y. (b) f_x=ye^{xy}, f_y=xe^{xy}. (c) f_x=\\frac{2x}{x^2+y^2}, f_y=\\frac{2y}{x^2+y^2}.\n\n\n\n\nEsercizio 19.2. Descrivete dominio e curve di livello di f(x,y)=\\sqrt{9-x^2-y^2}.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nIl dominio è il cerchio x^2+y^2\\leq9, bordo compreso. f=k, con 0\\leq k\\leq3, dà x^2+y^2=9-k^2: circonferenze centrate nell’origine (per k=3 il solo centro). Il grafico è una semisfera.\n\n\n\nEsercizio 19.3. Per f(x,y)=xy^2 in (3,1): in che direzione si sale più rapidamente e con che pendenza? Qual è la pendenza verso est?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\nabla f=(y^2,2xy)=(1,6): questa è la direzione, con pendenza \\sqrt{37}\\approx6{,}08. Verso est, direzione (1,0), la pendenza è 1.\n\n\n\nEsercizio 19.4. La memoria usata è M(n,k)=8nk byte. Con n=1000 e k=50, conviene ridurre n di 10 o k di 1?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nM_n=8k=400 e M_k=8n=8000. Ridurre n di 10 fa risparmiare 4000 byte, ridurre k di 1 ne fa risparmiare 8000: conviene k. Essendo M lineare in ciascuna variabile, qui i valori sono esatti.\n\n\n\n\n\n\n\nDeisenroth, Marc Peter, A. Aldo Faisal, e Cheng Soon Ong. 2020. Mathematics for Machine Learning. Cambridge University Press. https://mml-book.com.\n\n\nStrang, Gilbert, e Edwin Herman. 2016. Calculus Volume 3. OpenStax. https://openstax.org/books/calculus-volume-3/pages/preface.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Funzioni di due variabili e derivate parziali</span>"
+    ]
+  },
+  {
+    "objectID": "20-hessiana.html",
+    "href": "20-hessiana.html",
+    "title": "20  Matrice hessiana e ottimizzazione",
+    "section": "",
+    "text": "20.1 Punti stazionari\nCome in una variabile, in un massimo o minimo locale interno al dominio, se f ha derivate parziali, la superficie è “piatta”: \n\\nabla f=(0,0),\\qquad\\text{cioè } f_x=0\\ \\text{ e }\\ f_y=0 .\n I punti che soddisfano il sistema si chiamano stazionari. Possono essere minimi, massimi oppure selle: punti in cui si sale in una direzione e si scende in un’altra, come su un valico di montagna.\nFigura 20.1: Tre superfici con un punto stazionario nell’origine. Scegliete il caso con il cursore e trascinate la figura per ruotarla.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Matrice hessiana e ottimizzazione</span>"
+    ]
+  },
+  {
+    "objectID": "20-hessiana.html#la-matrice-hessiana",
+    "href": "20-hessiana.html#la-matrice-hessiana",
+    "title": "20  Matrice hessiana e ottimizzazione",
+    "section": "20.2 La matrice hessiana",
+    "text": "20.2 La matrice hessiana\nDerivando ancora le derivate parziali si ottengono quattro derivate seconde: \nf_{xx}=\\frac{\\partial^2f}{\\partial x^2},\\qquad f_{yy}=\\frac{\\partial^2f}{\\partial y^2},\\qquad f_{xy}=\\frac{\\partial}{\\partial y}\\frac{\\partial f}{\\partial x},\\qquad f_{yx}=\\frac{\\partial}{\\partial x}\\frac{\\partial f}{\\partial y} .\n\n\nDefinizione. La matrice hessiana di f è \nH_f=\\begin{pmatrix}f_{xx}&f_{xy}\\\\f_{yx}&f_{yy}\\end{pmatrix},\\qquad \\det H_f=f_{xx}f_{yy}-f_{xy}f_{yx} .\n\nTeorema di Schwarz. Se f_{xy} e f_{yx} sono continue, sono uguali: l’ordine di derivazione non conta. Allora la matrice è simmetrica e \\det H_f=f_{xx}f_{yy}-f_{xy}^2.\n\nf_{xx} e f_{yy} dicono come la superficie curva lungo gli assi; f_{xy} dice quanto le due direzioni si influenzano. Il determinante decide se le curvature sono concordi in tutte le direzioni.\n\nTest della derivata seconda in due variabili. Sia (x_0,y_0) un punto stazionario, con derivate seconde continue vicino al punto, e sia \\Delta=\\det H_f(x_0,y_0).\n\n\n\n\\Delta\nf_{xx}\nIl punto è\n\n\n\n\n&gt;0\n&gt;0\nminimo locale\n\n\n&gt;0\n&lt;0\nmassimo locale\n\n\n&lt;0\nqualsiasi\nsella\n\n\n=0\nqualsiasi\nil test non decide\n\n\n\n\nDa dove viene. Vicino a un punto stazionario Taylor dà, per uno spostamento (h,k), \nf(x_0+h,y_0+k)-f(x_0,y_0)\\approx\\frac12\\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\\right).\n È un polinomio di secondo grado in h e k. Se f_{xx}f_{yy}-f_{xy}^2&gt;0 ha sempre lo stesso segno, quello di f_{xx}; se è negativo cambia segno secondo la direzione, quindi c’è una sella.\n\nEsempio svolto: f(x,y)=x^3-3x+y^2.\nPunti stazionari. f_x=3x^2-3=0 dà x=\\pm1; f_y=2y=0 dà y=0. Sono (1,0) e (-1,0).\nHessiana. H=\\begin{pmatrix}6x&0\\\\0&2\\end{pmatrix}, \\det H=12x.\n\nIn (1,0): \\det H=12&gt;0 e f_{xx}=6&gt;0: minimo locale, con valore -2.\nIn (-1,0): \\det H=-12&lt;0: sella.\n\nIl minimo non è globale: per x\\to-\\infty la funzione scende senza limite.\n\n\nEsempio svolto: f(x,y)=x^2+xy+y^2-3x.\nf_x=2x+y-3=0 e f_y=x+2y=0 danno x=2, y=-1. H=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}, \\det H=3&gt;0, f_{xx}=2&gt;0: minimo, con valore -3. Poiché l’hessiana è la stessa ovunque e soddisfa sempre queste condizioni, la funzione è convessa e il minimo è globale.\n\nIn generale, se in ogni punto del piano f_{xx}\\geq0, f_{yy}\\geq0 e \\det H\\geq0, la funzione è convessa, e ogni punto stazionario è un minimo globale. Con più di due variabili si usa la stessa matrice, più grande, e si guardano i suoi autovalori, che saranno spiegati nella parte di algebra lineare.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Matrice hessiana e ottimizzazione</span>"
+    ]
+  },
+  {
+    "objectID": "20-hessiana.html#la-discesa-del-gradiente",
+    "href": "20-hessiana.html#la-discesa-del-gradiente",
+    "title": "20  Matrice hessiana e ottimizzazione",
+    "section": "20.3 La discesa del gradiente",
+    "text": "20.3 La discesa del gradiente\nCon milioni di parametri il sistema \\nabla f=0 di solito non si risolve direttamente. Si parte da un punto qualsiasi e si ripete un piccolo passo in discesa: \n(x_{n+1},y_{n+1})=(x_n,y_n)-\\eta\\,\\nabla f(x_n,y_n) .\n \\eta&gt;0 (eta) è il passo, o learning rate. Va scelto con cura.\n\n\n\n\n                        \n                                            \n\n\nFigura 20.2: Discesa del gradiente su f(x, y) = x² + 3y² partendo da (−4, 2), 15 passi. Muovete il cursore: con un passo troppo piccolo si avanza lentamente, con uno troppo grande si rimbalza e infine ci si allontana dal minimo.\n\n\n\n\nPer questa funzione ogni passo moltiplica x per 1-2\\eta e y per 1-6\\eta. Si converge solo se entrambi i fattori sono, in valore assoluto, minori di 1, cioè se 0&lt;\\eta&lt;\\frac13. La direzione più curva impone un passo piccolo, che rallenta le altre.\n\nEsempio svolto: un passo. Nel problema della retta di Capitolo 19, da m=1, q=1 il gradiente era \\left(-\\frac{10}3,-2\\right). Con \\eta=0{,}1 si ottiene m=1+\\frac13\\approx1{,}333 e q=1{,}2. L’errore scende da \\frac53\\approx1{,}667 a circa 0{,}514.\n\nTre avvertenze:\n\nil metodo trova un minimo locale, che dipende dal punto di partenza; con una funzione convessa il problema non c’è;\ncon molti dati il gradiente si stima ogni volta su un piccolo campione: è la discesa stocastica;\nper massimizzare si sale invece di scendere, cioè si cambia il segno.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Matrice hessiana e ottimizzazione</span>"
+    ]
+  },
+  {
+    "objectID": "20-hessiana.html#ottimizzare-con-un-vincolo",
+    "href": "20-hessiana.html#ottimizzare-con-un-vincolo",
+    "title": "20  Matrice hessiana e ottimizzazione",
+    "section": "20.4 Ottimizzare con un vincolo",
+    "text": "20.4 Ottimizzare con un vincolo\nSpesso le variabili sono legate da una condizione g(x,y)=0. Se è semplice, si ricava una variabile e si sostituisce. Altrimenti si usano i moltiplicatori di Lagrange: nei punti cercati i gradienti di f e g sono paralleli, quindi, se \\nabla g\\neq(0,0), esiste \\lambda con \n\\nabla f=\\lambda\\,\\nabla g,\\qquad g=0 .\n Il motivo: muovendosi lungo il vincolo f non deve poter crescere, quindi la curva di livello di f è tangente al vincolo.\n\nEsempio svolto. Il punto della retta x+y=2 più vicino all’origine: si minimizza f=x^2+y^2 con g=x+y-2. (2x,2y)=\\lambda(1,1) dà x=y, e il vincolo x=y=1. È un minimo: sostituendo y=2-x si ha 2x^2-4x+4, una parabola rivolta verso l’alto. Il massimo non esiste, perché sulla retta ci si può allontanare quanto si vuole.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Matrice hessiana e ottimizzazione</span>"
+    ]
+  },
+  {
+    "objectID": "20-hessiana.html#punti-chiave",
+    "href": "20-hessiana.html#punti-chiave",
+    "title": "20  Matrice hessiana e ottimizzazione",
+    "section": "20.5 Punti chiave",
+    "text": "20.5 Punti chiave\n\nCandidati interni: i punti in cui \\nabla f=(0,0).\n\\det H&gt;0: minimo se f_{xx}&gt;0, massimo se f_{xx}&lt;0. \\det H&lt;0: sella. \\det H=0: non decide.\nf_{xy}=f_{yx} se sono continue.\nFunzione convessa: ogni punto stazionario è un minimo globale.\nDiscesa del gradiente: nuovo punto = vecchio punto -\\ \\eta\\nabla f; \\eta troppo grande fa divergere.\nCon un vincolo: sostituire, oppure \\nabla f=\\lambda\\nabla g.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Matrice hessiana e ottimizzazione</span>"
+    ]
+  },
+  {
+    "objectID": "20-hessiana.html#da-collegare",
+    "href": "20-hessiana.html#da-collegare",
+    "title": "20  Matrice hessiana e ottimizzazione",
+    "section": "20.6 Da collegare",
+    "text": "20.6 Da collegare\n\nDerivata seconda in una variabile: Capitolo 17; gradiente: Capitolo 19.\nDeterminanti e autovalori saranno ripresi nella parte di algebra lineare.\nFonti: Strang e Herman (2016) per il test, Deisenroth et al. (2020) per la discesa del gradiente.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Matrice hessiana e ottimizzazione</span>"
+    ]
+  },
+  {
+    "objectID": "20-hessiana.html#esercizi",
+    "href": "20-hessiana.html#esercizi",
+    "title": "20  Matrice hessiana e ottimizzazione",
+    "section": "20.7 Esercizi",
+    "text": "20.7 Esercizi\nEsercizio 20.1. Classificate i punti stazionari di f(x,y)=x^3+y^3-3xy.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n3x^2-3y=0 e 3y^2-3x=0 danno y=x^2 e x=y^2, quindi x=x^4: i punti sono (0,0) e (1,1). H=\\begin{pmatrix}6x&-3\\\\-3&6y\\end{pmatrix}, \\det H=36xy-9. In (0,0) vale -9: sella. In (1,1) vale 27 con f_{xx}=6&gt;0: minimo locale, di valore -1.\n\n\n\nEsercizio 20.2. Il test decide in (0,0) per f=x^4+y^4 e g=x^4-y^4? Che punti sono?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nNo: in entrambi i casi l’hessiana nell’origine è nulla. f\\geq0=f(0,0): minimo globale. g è positiva sull’asse x e negativa sull’asse y: sella.\n\n\n\nEsercizio 20.3. Fate due passi di discesa del gradiente per f(x,y)=x^2+y^2 da (4,-2) con \\eta=0{,}25. Che cosa accade con \\eta=0{,}5? E con \\eta=1?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nOgni passo moltiplica le coordinate per 1-2\\eta=0{,}5: (2,-1), poi (1,-0{,}5). Con \\eta=0{,}5 il fattore è 0: si arriva al minimo in un passo. Con \\eta=1 il fattore è -1: si continua a saltare, senza mai fermarsi, tra (4,-2) e (-4,2).\n\n\n\nEsercizio 20.4. Dividete 12 ore tra due attività per massimizzare il risultato f(x,y)=xy^2, con x+y=12 e x,y\\geq0.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n(y^2,2xy)=\\lambda(1,1) dà y^2=2xy, quindi y=0 oppure y=2x. Con y=2x e x+y=12: x=4, y=8, f=256. Agli estremi (x=0 o y=0) il risultato è 0, quindi 256 è il massimo.\n\n\n\n\n\n\n\nDeisenroth, Marc Peter, A. Aldo Faisal, e Cheng Soon Ong. 2020. Mathematics for Machine Learning. Cambridge University Press. https://mml-book.com.\n\n\nStrang, Gilbert, e Edwin Herman. 2016. Calculus Volume 3. OpenStax. https://openstax.org/books/calculus-volume-3/pages/preface.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Matrice hessiana e ottimizzazione</span>"
+    ]
+  },
+  {
+    "objectID": "21-integrali-impropri-doppi.html",
+    "href": "21-integrali-impropri-doppi.html",
+    "title": "21  Integrali impropri e doppi",
+    "section": "",
+    "text": "21.1 Integrali impropri\nFigura 21.1: Due code infinite. Entrambe si avvicinano a zero, ma solo la prima racchiude un’area finita: 1/x² scende abbastanza in fretta, 1/x no.\nLa regola generale:\nConfronto. Se 0\\leq f(x)\\leq g(x) e l’integrale di g converge, converge anche quello di f. Per esempio e^{-x^2}\\leq e^{-x} per x\\geq1, quindi \\int_1^{+\\infty}e^{-x^2}dx converge, anche se non si sa scrivere una primitiva.\nSerie e integrali. Se f è positiva e decrescente, \\sum_{n=1}^\\infty f(n) e \\int_1^{+\\infty}f convergono insieme o non convergono insieme. Ecco perché \\sum\\frac1{n^2} converge e la serie armonica no. Lo stesso confronto dà \n\\ln(n+1)\\leq1+\\frac12+\\dots+\\frac1n\\leq1+\\ln n .",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Integrali impropri e doppi</span>"
+    ]
+  },
+  {
+    "objectID": "21-integrali-impropri-doppi.html#integrali-impropri",
+    "href": "21-integrali-impropri-doppi.html#integrali-impropri",
+    "title": "21  Integrali impropri e doppi",
+    "section": "",
+    "text": "Definizione. Per f continua su [a,+\\infty): \n\\int_a^{+\\infty}f(x)\\,dx=\\lim_{b\\to+\\infty}\\int_a^bf(x)\\,dx .\n Se il limite è finito l’integrale converge, altrimenti non converge. Se f è continua su (a,b] ma illimitata vicino ad a, si pone \\displaystyle\\int_a^bf\\,dx=\\lim_{c\\to a^+}\\int_c^bf\\,dx.\nSu tutta la retta si divide in due parti, e devono convergere entrambe: \\displaystyle\\int_{-\\infty}^{+\\infty}f=\\int_{-\\infty}^0f+\\int_0^{+\\infty}f.\n\n\nEsempi svolti. \n\\int_1^{+\\infty}\\frac1{x^2}\\,dx=\\lim_{b\\to+\\infty}\\left[-\\frac1x\\right]_1^b=\\lim_{b\\to+\\infty}\\left(1-\\frac1b\\right)=1,\n \n\\int_1^{+\\infty}\\frac1x\\,dx=\\lim_{b\\to+\\infty}\\ln b=+\\infty .\n\n\n\n\n\n\n\n\nConverge se\nNon converge se\n\n\n\n\n\\int_1^{+\\infty}\\frac1{x^p}\\,dx\np&gt;1\np\\leq1\n\n\n\\int_0^1\\frac1{x^p}\\,dx\np&lt;1\np\\geq1\n\n\n\n\n\n\n21.1.1 Densità di probabilità\nUna densità è una funzione f\\geq0 con \\int_{-\\infty}^{+\\infty}f(x)\\,dx=1; la probabilità di un intervallo è l’area su quell’intervallo.\n\nEsempio svolto: tempi di attesa. Il tempo tra due richieste a un server si descrive spesso con f(t)=\\lambda e^{-\\lambda t} per t\\geq0, con \\lambda&gt;0. L’area totale è \n\\int_0^{+\\infty}\\lambda e^{-\\lambda t}\\,dt=\\lim_{b\\to+\\infty}\\left(1-e^{-\\lambda b}\\right)=1 .\n Con \\lambda=2 richieste al secondo, la probabilità di aspettare più di 1 secondo è \\int_1^{+\\infty}2e^{-2t}dt=e^{-2}\\approx13{,}5\\%. Il tempo medio è \\int_0^{+\\infty}t\\,\\lambda e^{-\\lambda t}\\,dt=\\frac1\\lambda, cioè mezzo secondo.\n\nL’integrale più famoso è quello della curva a campana: \n\\int_{-\\infty}^{+\\infty}e^{-x^2}\\,dx=\\sqrt\\pi .\n È la ragione del fattore \\frac1{\\sqrt{2\\pi}} nella distribuzione normale. Si calcola con un integrale doppio, come si vede qui sotto.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Integrali impropri e doppi</span>"
+    ]
+  },
+  {
+    "objectID": "21-integrali-impropri-doppi.html#integrali-doppi",
+    "href": "21-integrali-impropri-doppi.html#integrali-doppi",
+    "title": "21  Integrali impropri e doppi",
+    "section": "21.2 Integrali doppi",
+    "text": "21.2 Integrali doppi\n\nDefinizione (idea). Si divide la regione D del piano in rettangolini di area \\Delta A e si somma f(x_i,y_i)\\,\\Delta A. L’integrale doppio \\displaystyle\\iint_Df(x,y)\\,dA è il limite di queste somme quando i rettangolini diventano sempre più piccoli.\n\nSe f\\geq0 è il volume tra la regione D e la superficie z=f(x,y). Con f=1 si ottiene l’area di D. Dividendo l’integrale per l’area si ottiene il valore medio, per esempio la luminosità media di una zona di un’immagine.\n\nTeorema di Fubini. Se f è continua sul rettangolo [a,b]\\times[c,d]: \n\\iint_Df\\,dA=\\int_a^b\\left(\\int_c^df(x,y)\\,dy\\right)dx=\\int_c^d\\left(\\int_a^bf(x,y)\\,dx\\right)dy .\n Se D è compresa tra due curve continue, a\\leq x\\leq b e g_1(x)\\leq y\\leq g_2(x), e f è continua su D: \n\\iint_Df\\,dA=\\int_a^b\\left(\\int_{g_1(x)}^{g_2(x)}f(x,y)\\,dy\\right)dx .\n\n\nIn pratica si fanno due integrali semplici, uno dentro l’altro: come due cicli annidati. Nell’interno l’altra variabile è una costante.\n\nEsempio svolto: rettangolo. D=[0,2]\\times[0,1], f=x+2y: \n\\int_0^2\\left(\\int_0^1(x+2y)\\,dy\\right)dx=\\int_0^2\\big[xy+y^2\\big]_{y=0}^{y=1}dx=\\int_0^2(x+1)\\,dx=4 .\n\n\n\nEsempio svolto: triangolo. D: 0\\leq x\\leq1, 0\\leq y\\leq x; f=xy: \n\\int_0^1\\left(\\int_0^xxy\\,dy\\right)dx=\\int_0^1x\\cdot\\frac{x^2}2\\,dx=\\frac18 .\n È come un doppio ciclo in cui quello interno arriva fino a i.\n\n\n\n\n\n\n\n\n\nFigura 21.2: Le due regioni degli esempi. La striscia arancione è l’integrale interno, a x fissato; quello esterno la fa scorrere da sinistra a destra.\n\n\n\n\n\n\n21.2.1 Coordinate polari\nPer regioni circolari conviene descrivere i punti con distanza e angolo: x=r\\cos\\theta, y=r\\sin\\theta. Un rettangolino di lati dr e d\\theta corrisponde a un pezzetto di corona circolare, tanto più grande quanto più è lontano dal centro. Per questo compare un fattore r: \ndA=r\\,dr\\,d\\theta .\n\n\nEsempio svolto: la curva a campana. Sia I=\\int_{-\\infty}^{+\\infty}e^{-x^2}dx. Il suo quadrato è un integrale doppio su tutto il piano, che in coordinate polari diventa semplice: \nI^2=\\iint_{\\mathbb{R}^2}e^{-(x^2+y^2)}\\,dA=\\int_0^{2\\pi}\\left(\\int_0^{+\\infty}e^{-r^2}r\\,dr\\right)d\\theta=2\\pi\\cdot\\frac12=\\pi .\n Il fattore r è proprio ciò che serve per la sostituzione u=r^2. Quindi I=\\sqrt\\pi.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Integrali impropri e doppi</span>"
+    ]
+  },
+  {
+    "objectID": "21-integrali-impropri-doppi.html#punti-chiave",
+    "href": "21-integrali-impropri-doppi.html#punti-chiave",
+    "title": "21  Integrali impropri e doppi",
+    "section": "21.3 Punti chiave",
+    "text": "21.3 Punti chiave\n\nImproprio = limite di integrali ordinari; può essere finito anche su un intervallo infinito.\n\\int_1^{+\\infty}\\frac1{x^p} converge solo per p&gt;1.\nUna densità ha area totale 1.\nDoppio = volume; si calcola con due integrali annidati (Fubini).\nIn coordinate polari dA=r\\,dr\\,d\\theta: il fattore r non va dimenticato.\n\\int_{-\\infty}^{+\\infty}e^{-x^2}dx=\\sqrt\\pi.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Integrali impropri e doppi</span>"
+    ]
+  },
+  {
+    "objectID": "21-integrali-impropri-doppi.html#da-collegare",
+    "href": "21-integrali-impropri-doppi.html#da-collegare",
+    "title": "21  Integrali impropri e doppi",
+    "section": "21.4 Da collegare",
+    "text": "21.4 Da collegare\n\nIntegrali ordinari: Capitolo 18; serie: Capitolo 14.\nCoordinate polari: Capitolo 12.\nLe distribuzioni saranno riprese nella parte di probabilità e statistica.\nFonti: Strang e Herman (2016a) per gli impropri, Strang e Herman (2016b) per i doppi.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Integrali impropri e doppi</span>"
+    ]
+  },
+  {
+    "objectID": "21-integrali-impropri-doppi.html#esercizi",
+    "href": "21-integrali-impropri-doppi.html#esercizi",
+    "title": "21  Integrali impropri e doppi",
+    "section": "21.5 Esercizi",
+    "text": "21.5 Esercizi\nEsercizio 21.1. Convergono? In caso affermativo calcolateli: (a) \\displaystyle\\int_1^{+\\infty}\\frac1{x^3}\\,dx; (b) \\displaystyle\\int_0^1\\frac1{\\sqrt x}\\,dx; (c) \\displaystyle\\int_0^{+\\infty}\\cos x\\,dx.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\n\\left[-\\frac1{2x^2}\\right]_1^{+\\infty}=\\frac12. (b) [2\\sqrt x]_0^1=2. (c) Non converge: \\sin b non ha limite.\n\n\n\n\nEsercizio 21.2. Per quale c la funzione f(x)=cx su [0,4] (e zero altrove) è una densità? Qual è la probabilità di [0,2]?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\int_0^4cx\\,dx=8c=1, quindi c=\\frac18. \\int_0^2\\frac x8\\,dx=\\frac14.\n\n\n\nEsercizio 21.3. Calcolate \\displaystyle\\iint_Dx^2y\\,dA su D=[0,3]\\times[0,2].\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nLa funzione è un prodotto e la regione un rettangolo: \\int_0^3x^2dx\\cdot\\int_0^2y\\,dy=9\\cdot2=18.\n\n\n\nEsercizio 21.4. Calcolate con le coordinate polari il volume sotto z=4-x^2-y^2 e sopra il piano z=0.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nLa regione è il cerchio di raggio 2: \n\\int_0^{2\\pi}\\int_0^2(4-r^2)\\,r\\,dr\\,d\\theta=2\\pi\\left[2r^2-\\frac{r^4}4\\right]_0^2=2\\pi(8-4)=8\\pi .\n\n\n\n\n\n\n\n\nStrang, Gilbert, e Edwin Herman. 2016a. Calculus Volume 2. OpenStax. https://openstax.org/books/calculus-volume-2/pages/preface.\n\n\nStrang, Gilbert, e Edwin Herman. 2016b. Calculus Volume 3. OpenStax. https://openstax.org/books/calculus-volume-3/pages/preface.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Integrali impropri e doppi</span>"
+    ]
+  },
+  {
+    "objectID": "22-ripasso-analisi.html",
+    "href": "22-ripasso-analisi.html",
+    "title": "22  Ripasso: analisi",
+    "section": "",
+    "text": "Geometria e trigonometria\nFormule e concetti della seconda parte in una sola pagina. Le spiegazioni sono nei capitoli indicati.\n→ Capitolo 11, Capitolo 12\nd=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\\qquad m=\\frac{y_2-y_1}{x_2-x_1}\\qquad y-y_1=m(x-x_1)\n \n(x-x_c)^2+(y-y_c)^2=r^2\\qquad V_x=-\\frac b{2a}\\qquad d(P,\\text{retta})=\\frac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}\n \n\\sin^2\\alpha+\\cos^2\\alpha=1\\qquad\\tan\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}\\qquad\\pi\\text{ rad}=180^\\circ\n \nx'=x\\cos\\theta-y\\sin\\theta\\qquad y'=x\\sin\\theta+y\\cos\\theta\\qquad c^2=a^2+b^2-2ab\\cos\\gamma",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Ripasso: analisi</span>"
+    ]
+  },
+  {
+    "objectID": "22-ripasso-analisi.html#funzioni",
+    "href": "22-ripasso-analisi.html#funzioni",
+    "title": "22  Ripasso: analisi",
+    "section": "Funzioni",
+    "text": "Funzioni\n→ Capitolo 13\n\n\n\n\n\n\n\nConcetto\nDa ricordare\n\n\n\n\ndominio\ndenominatori \\neq0, radici pari \\geq0, logaritmi &gt;0\n\n\niniettiva\nogni retta orizzontale taglia il grafico al più una volta\n\n\ninversa\ngrafico simmetrico rispetto a y=x\n\n\npari, dispari\nf(-x)=f(x), \\ f(-x)=-f(x)\n\n\nsigmoide\n\\sigma(x)=\\frac1{1+e^{-x}}, \\ \\sigma'=\\sigma(1-\\sigma)",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Ripasso: analisi</span>"
+    ]
+  },
+  {
+    "objectID": "22-ripasso-analisi.html#successioni-serie-ordini-di-crescita",
+    "href": "22-ripasso-analisi.html#successioni-serie-ordini-di-crescita",
+    "title": "22  Ripasso: analisi",
+    "section": "Successioni, serie, ordini di crescita",
+    "text": "Successioni, serie, ordini di crescita\n→ Capitolo 14\n\n\\lim_{n\\to\\infty}\\left(1+\\frac1n\\right)^n=e\\qquad\\sum_{i=0}^\\infty r^i=\\frac1{1-r}\\ (|r|&lt;1)\\qquad\\sum_{i=1}^ni^2=\\frac{n(n+1)(2n+1)}6\n \n1\\prec\\log n\\prec\\sqrt n\\prec n\\prec n\\log n\\prec n^2\\prec2^n\\prec n!\n\nO: cresce al più come; \\Omega: almeno come; \\Theta: allo stesso modo.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Ripasso: analisi</span>"
+    ]
+  },
+  {
+    "objectID": "22-ripasso-analisi.html#limiti",
+    "href": "22-ripasso-analisi.html#limiti",
+    "title": "22  Ripasso: analisi",
+    "section": "Limiti",
+    "text": "Limiti\n→ Capitolo 15\n\n\\lim_{x\\to0}\\frac{\\sin x}x=1\\qquad\\lim_{x\\to0}\\frac{e^x-1}x=1\\qquad\\lim_{x\\to0}\\frac{\\ln(1+x)}x=1\\qquad\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12\n\n\nContinua in a: \\lim_{x\\to a}f(x)=f(a).\nContinua con segni opposti agli estremi: c’è uno zero (bisezione).",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Ripasso: analisi</span>"
+    ]
+  },
+  {
+    "objectID": "22-ripasso-analisi.html#derivate",
+    "href": "22-ripasso-analisi.html#derivate",
+    "title": "22  Ripasso: analisi",
+    "section": "Derivate",
+    "text": "Derivate\n→ Capitolo 16, Capitolo 17\n\n(x^\\alpha)'=\\alpha x^{\\alpha-1}\\qquad(e^x)'=e^x\\qquad(\\ln x)'=\\frac1x\\qquad(\\sin x)'=\\cos x\\qquad(\\cos x)'=-\\sin x\n \n(fg)'=f'g+fg'\\qquad\\left(\\frac fg\\right)'=\\frac{f'g-fg'}{g^2}\\qquad(g\\circ f)'(x)=g'(f(x))\\,f'(x)\n \nf(x)\\approx f(a)+f'(a)(x-a)+\\frac{f''(a)}2(x-a)^2\n\n\n\n\nSegno\nSignificato\n\n\n\n\nf'&gt;0, f'&lt;0\ncresce, decresce\n\n\nf''&gt;0, f''&lt;0\nconvessa, concava\n\n\nf'=0 e f''&gt;0\nminimo locale\n\n\nf'=0 e f''&lt;0\nmassimo locale",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Ripasso: analisi</span>"
+    ]
+  },
+  {
+    "objectID": "22-ripasso-analisi.html#integrali",
+    "href": "22-ripasso-analisi.html#integrali",
+    "title": "22  Ripasso: analisi",
+    "section": "Integrali",
+    "text": "Integrali\n→ Capitolo 18, Capitolo 21\n\n\\int_a^bf(x)\\,dx=F(b)-F(a)\\ (F'=f)\\qquad\\int x^\\alpha dx=\\frac{x^{\\alpha+1}}{\\alpha+1}+C\\ (\\alpha\\neq-1)\\qquad\\int\\frac1x\\,dx=\\ln|x|+C\n \n\\int f(g(x))g'(x)\\,dx=\\int f(u)\\,du\\qquad\\int fg'\\,dx=fg-\\int f'g\\,dx\n \n\\int_1^{+\\infty}\\frac{dx}{x^p}\\text{ converge}\\iff p&gt;1\\qquad\\int_{-\\infty}^{+\\infty}e^{-x^2}dx=\\sqrt\\pi\\qquad dA=r\\,dr\\,d\\theta",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Ripasso: analisi</span>"
+    ]
+  },
+  {
+    "objectID": "22-ripasso-analisi.html#due-variabili",
+    "href": "22-ripasso-analisi.html#due-variabili",
+    "title": "22  Ripasso: analisi",
+    "section": "Due variabili",
+    "text": "Due variabili\n→ Capitolo 19, Capitolo 20\n\n\\nabla f=(f_x,f_y)\\qquad H_f=\\begin{pmatrix}f_{xx}&f_{xy}\\\\f_{xy}&f_{yy}\\end{pmatrix}\\qquad\\det H_f=f_{xx}f_{yy}-f_{xy}^2\n\n\n\n\nIn un punto con \\nabla f=(0,0)\n\n\n\n\n\n\\det H&gt;0, f_{xx}&gt;0\nminimo locale\n\n\n\\det H&gt;0, f_{xx}&lt;0\nmassimo locale\n\n\n\\det H&lt;0\nsella\n\n\n\\det H=0\nil test non decide\n\n\n\n\nIl gradiente punta verso la massima salita ed è perpendicolare alle curve di livello.\nDiscesa del gradiente: p_{n+1}=p_n-\\eta\\,\\nabla f(p_n).\nVincolo g=0: \\nabla f=\\lambda\\nabla g.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Ripasso: analisi</span>"
+    ]
+  },
+  {
+    "objectID": "22-ripasso-analisi.html#mettetevi-alla-prova",
+    "href": "22-ripasso-analisi.html#mettetevi-alla-prova",
+    "title": "22  Ripasso: analisi",
+    "section": "Mettetevi alla prova",
+    "text": "Mettetevi alla prova\n\nPerché f'(x_0)=0 non basta per dire che x_0 è un massimo o un minimo?\nUn algoritmo \\Theta(n\\log n) è sempre più veloce di uno \\Theta(n^2)?\nChe differenza c’è tra integrale definito e indefinito?\nChe cosa succede alla discesa del gradiente se il passo è troppo grande?\nUna funzione continua è sempre derivabile?\nPerché \\int_1^{+\\infty}\\frac1x\\,dx è infinito anche se \\frac1x\\to0?\n\n\n\n\n\n\n\nConsiglioRisposte\n\n\n\n\n\n\nPotrebbe esserci un flesso, come per x^3 in 0: serve anche che f' cambi segno.\nNo: lo è per n abbastanza grande. Su dati piccoli possono prevalere le costanti.\nIl definito è un numero, l’area con segno; l’indefinito è l’insieme delle primitive.\nI punti rimbalzano da una parte all’altra e possono allontanarsi dal minimo.\nNo: |x| è continua in 0 ma lì non è derivabile. È vero il viceversa.\nPerché scende troppo lentamente: l’area fino a b è \\ln b, che cresce senza limite.",
+    "crumbs": [
+      "Parte II. Analisi",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Ripasso: analisi</span>"
     ]
   },
   {
@@ -1172,7 +2316,7 @@
     "href": "fonti.html",
     "title": "Fonti",
     "section": "",
-    "text": "Testi usati per controllare definizioni, enunciati e convenzioni, e adatti per approfondire. Sono tutti consultabili gratuitamente in rete. Spiegazioni, esempi ed esercizi del libro sono rielaborati o scritti da zero.\n\n\nAbramson, Jay. 2021. College Algebra 2e. OpenStax. https://openstax.org/books/college-algebra-2e/pages/preface.\n\n\nBarker, Elaine. 2020. Recommendation for Key Management: Part 1 –\nGeneral. SP 800-57 Part 1 Rev. 5. National Institute of Standards;\nTechnology. https://doi.org/10.6028/NIST.SP.800-57pt1r5.\n\n\nLehman, Eric, F. Thomson Leighton, and Albert R. Meyer. 2015.\nMathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction.\n4th ed. https://discrete.openmathbooks.org/dmoi4.html.\n\n\nMagnus, P. D., Tim Button, Robert Trueman, and Richard Zach. 2025.\nForall x: Calgary. An Introduction to Formal Logic. https://forallx.openlogicproject.org/.",
+    "text": "Testi usati per controllare definizioni, enunciati e convenzioni, e adatti per approfondire. Sono tutti consultabili gratuitamente in rete. Spiegazioni, esempi ed esercizi del libro sono rielaborati o scritti da zero.\n\n\nAbramson, Jay. 2021. College Algebra 2e. OpenStax. https://openstax.org/books/college-algebra-2e/pages/preface.\n\n\nBarker, Elaine. 2020. Recommendation for Key Management: Part 1 –\nGeneral. SP 800-57 Part 1 Rev. 5. National Institute of Standards;\nTechnology. https://doi.org/10.6028/NIST.SP.800-57pt1r5.\n\n\nDeisenroth, Marc Peter, A. Aldo Faisal, and Cheng Soon Ong. 2020.\nMathematics for Machine Learning. Cambridge University Press.\nhttps://mml-book.com.\n\n\nLehman, Eric, F. Thomson Leighton, and Albert R. Meyer. 2015.\nMathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction.\n4th ed. https://discrete.openmathbooks.org/dmoi4.html.\n\n\nMagnus, P. D., Tim Button, Robert Trueman, and Richard Zach. 2025.\nForall x: Calgary. An Introduction to Formal Logic. https://forallx.openlogicproject.org/.\n\n\nStrang, Gilbert, and Edwin Herman. 2016a. Calculus Volume 1.\nOpenStax. https://openstax.org/books/calculus-volume-1/pages/preface.\n\n\nStrang, Gilbert, and Edwin Herman. 2016b. Calculus Volume 2.\nOpenStax. https://openstax.org/books/calculus-volume-2/pages/preface.\n\n\nStrang, Gilbert, and Edwin Herman. 2016c. Calculus Volume 3.\nOpenStax. https://openstax.org/books/calculus-volume-3/pages/preface.",
     "crumbs": [
       "Fonti"
     ]

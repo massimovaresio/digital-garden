@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>17&nbsp; Studio di funzione e derivata seconda – Fondamenti di matematica per l'informatica</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./18-integrali.html" rel="next">
+<link href="./16-derivate.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-7f560217d364b1115557d08c6227a46a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e96acd8ea4b5ed41a7bc133b50c237cb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7f560217d364b1115557d08c6227a46a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Fondamenti di matematica per l’informatica</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../../index.html"> 
+<span class="menu-text">← Digital garden</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./../../public/pkb/informatica-ia/index.html"> 
+<span class="menu-text">Informatica e IA</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra degli strumenti">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-2.html">Parte II. Analisi</a></li><li class="breadcrumb-item"><a href="./17-studio-funzione.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Studio di funzione e derivata seconda</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benvenuti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I. Logica e matematica discreta</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Attiva/disattiva sezione: Parte I. Logica e matematica discreta">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Algebra elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-insiemi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Insiemi e insiemi numerici</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-relazioni-funzioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Relazioni e funzioni</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-logica-proposizionale.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Logica proposizionale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-logica-predicati.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Logica dei predicati</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-dimostrazioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dimostrazioni, induzione e ricorsione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-combinatoria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Calcolo combinatorio</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-numeri.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Teoria dei numeri elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-grafi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Teoria dei grafi elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-ripasso-discreta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ripasso: logica e matematica discreta</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Parte II. Analisi</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Attiva/disattiva sezione: Parte II. Analisi">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-geometria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Geometria analitica del piano</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-trigonometria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Trigonometria</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-funzioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Funzioni elementari e studio qualitativo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-successioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Successioni, serie e ordini di crescita</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-limiti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Limiti e continuità</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-derivate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Derivate</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-studio-funzione.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Studio di funzione e derivata seconda</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-integrali.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Integrali</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-due-variabili.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Funzioni di due variabili e derivate parziali</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-hessiana.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Matrice hessiana e ottimizzazione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-integrali-impropri-doppi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Integrali impropri e doppi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-ripasso-analisi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Ripasso: analisi</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte III. Algebra lineare</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte IV. Probabilità e statistica</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte V. Cenni di calcolo numerico</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fonti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fonti</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questo capitolo</h2>
+   
+  <ul>
+  <li><a href="#la-derivata-prima-salire-e-scendere" id="toc-la-derivata-prima-salire-e-scendere" class="nav-link active" data-scroll-target="#la-derivata-prima-salire-e-scendere"><span class="header-section-number">17.1</span> La derivata prima: salire e scendere</a></li>
+  <li><a href="#la-derivata-seconda-curvare" id="toc-la-derivata-seconda-curvare" class="nav-link" data-scroll-target="#la-derivata-seconda-curvare"><span class="header-section-number">17.2</span> La derivata seconda: curvare</a></li>
+  <li><a href="#lo-schema-completo" id="toc-lo-schema-completo" class="nav-link" data-scroll-target="#lo-schema-completo"><span class="header-section-number">17.3</span> Lo schema completo</a></li>
+  <li><a href="#ottimizzare-un-caso-concreto" id="toc-ottimizzare-un-caso-concreto" class="nav-link" data-scroll-target="#ottimizzare-un-caso-concreto"><span class="header-section-number">17.4</span> Ottimizzare un caso concreto</a></li>
+  <li><a href="#polinomi-di-taylor" id="toc-polinomi-di-taylor" class="nav-link" data-scroll-target="#polinomi-di-taylor"><span class="header-section-number">17.5</span> Polinomi di Taylor</a></li>
+  <li><a href="#punti-chiave" id="toc-punti-chiave" class="nav-link" data-scroll-target="#punti-chiave"><span class="header-section-number">17.6</span> Punti chiave</a></li>
+  <li><a href="#da-collegare" id="toc-da-collegare" class="nav-link" data-scroll-target="#da-collegare"><span class="header-section-number">17.7</span> Da collegare</a></li>
+  <li><a href="#esercizi" id="toc-esercizi" class="nav-link" data-scroll-target="#esercizi"><span class="header-section-number">17.8</span> Esercizi</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-2.html">Parte II. Analisi</a></li><li class="breadcrumb-item"><a href="./17-studio-funzione.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Studio di funzione e derivata seconda</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-studio" class="quarto-section-identifier"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Studio di funzione e derivata seconda</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="in-breve">
+<p><strong>In breve.</strong> Il segno della derivata prima dice dove la funzione sale e dove scende; quello della derivata seconda dice da che parte curva. Con queste due informazioni, più dominio e limiti, si disegna un grafico affidabile e si trovano massimi e minimi. Usando anche le derivate successive si può sostituire una funzione complicata con un polinomio: è lo sviluppo di <strong>Taylor</strong>.</p>
+</div>
+<section id="la-derivata-prima-salire-e-scendere" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="la-derivata-prima-salire-e-scendere"><span class="header-section-number">17.1</span> La derivata prima: salire e scendere</h2>
+<div class="definizione">
+<p><strong>Teorema (monotonia).</strong> Se su un intervallo <span class="math inline">f'(x)&gt;0</span>, lì <span class="math inline">f</span> è crescente; se <span class="math inline">f'(x)&lt;0</span>, è decrescente; se <span class="math inline">f'(x)=0</span> ovunque, è costante.</p>
+</div>
+<p>Un punto <span class="math inline">x_0</span> è di <strong>minimo locale</strong> se <span class="math inline">f(x_0)\leq f(x)</span> per tutti gli <span class="math inline">x</span> del dominio vicini a <span class="math inline">x_0</span>, di <strong>minimo globale</strong> se vale per tutti gli <span class="math inline">x</span> del dominio. Per il massimo la disuguaglianza è opposta.</p>
+<div class="definizione">
+<p><strong>Teorema (Fermat).</strong> Se <span class="math inline">x_0</span> è interno al dominio, è un punto di massimo o minimo locale e <span class="math inline">f</span> è derivabile in <span class="math inline">x_0</span>, allora <span class="math inline">f'(x_0)=0</span>.</p>
+</div>
+<p>I punti con <span class="math inline">f'(x_0)=0</span> si dicono <strong>stazionari</strong>. La condizione è necessaria ma non sufficiente: <span class="math inline">x^3</span> ha derivata nulla in <span class="math inline">0</span>, eppure cresce sempre. Bisogna quindi guardare il <strong>segno di <span class="math inline">f'</span> intorno</strong> al punto:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Prima di <span class="math inline">x_0</span></th>
+<th style="text-align: center;">Dopo <span class="math inline">x_0</span></th>
+<th><span class="math inline">x_0</span> è</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">f'&gt;0</span></td>
+<td style="text-align: center;"><span class="math inline">f'&lt;0</span></td>
+<td>massimo locale</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">f'&lt;0</span></td>
+<td style="text-align: center;"><span class="math inline">f'&gt;0</span></td>
+<td>minimo locale</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">stesso segno</td>
+<td style="text-align: center;">stesso segno</td>
+<td>né l’uno né l’altro</td>
+</tr>
+</tbody>
+</table>
+<p>Un massimo o un minimo può trovarsi anche agli <strong>estremi</strong> dell’intervallo o dove la derivata <strong>non esiste</strong>, come in <span class="math inline">|x|</span>. Per ottimizzare su <span class="math inline">[a,b]</span> si confrontano i valori in tutti questi punti.</p>
+</section>
+<section id="la-derivata-seconda-curvare" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="la-derivata-seconda-curvare"><span class="header-section-number">17.2</span> La derivata seconda: curvare</h2>
+<div class="definizione">
+<p><strong>Concavità.</strong> Se <span class="math inline">f''&gt;0</span> su un intervallo, <span class="math inline">f</span> è <strong>convessa</strong>: il grafico curva verso l’alto, come una ciotola, e sta sopra le sue tangenti. Se <span class="math inline">f''&lt;0</span> è <strong>concava</strong>: curva verso il basso e sta sotto le tangenti. Un <strong>punto di flesso</strong> è un punto in cui <span class="math inline">f</span> è continua e la concavità cambia.</p>
+<p><strong>Test della derivata seconda.</strong> Se <span class="math inline">f'(x_0)=0</span> e</p>
+<ul>
+<li><span class="math inline">f''(x_0)&gt;0</span>, allora <span class="math inline">x_0</span> è un minimo locale;</li>
+<li><span class="math inline">f''(x_0)&lt;0</span>, allora <span class="math inline">x_0</span> è un massimo locale;</li>
+<li><span class="math inline">f''(x_0)=0</span>, il test non decide.</li>
+</ul>
+</div>
+<p><span class="math inline">x^4</span>, <span class="math inline">-x^4</span> e <span class="math inline">x^3</span> hanno tutte <span class="math inline">f'(0)=f''(0)=0</span>, ma in <span class="math inline">0</span> la prima ha un minimo, la seconda un massimo, la terza un flesso. In questi casi si torna al segno di <span class="math inline">f'</span>.</p>
+<p>La convessità è preziosa nell’ottimizzazione: <strong>in una funzione convessa ogni minimo locale è globale</strong>. Un algoritmo che scende non può restare intrappolato in un minimo sbagliato.</p>
+</section>
+<section id="lo-schema-completo" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="lo-schema-completo"><span class="header-section-number">17.3</span> Lo schema completo</h2>
+<ol type="1">
+<li>Dominio, simmetrie, intersezioni con gli assi, segno (<a href="13-funzioni.html" class="quarto-xref"><span>Capitolo 13</span></a>).</li>
+<li>Limiti ai bordi del dominio e asintoti (<a href="15-limiti.html" class="quarto-xref"><span>Capitolo 15</span></a>).</li>
+<li><span class="math inline">f'</span>: segno, crescita, massimi e minimi.</li>
+<li><span class="math inline">f''</span>: segno, concavità, flessi.</li>
+<li>Grafico, controllando che tutte le informazioni siano coerenti.</li>
+</ol>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: <span class="math inline">f(x)=xe^{-x}</span>.</strong></p>
+<ol type="1">
+<li>Dominio <span class="math inline">\mathbb{R}</span>. <span class="math inline">f(0)=0</span>, ed è l’unico zero; il segno è quello di <span class="math inline">x</span>.</li>
+<li><span class="math inline">\lim_{x\to-\infty}f=-\infty</span>; <span class="math inline">\lim_{x\to+\infty}\frac x{e^x}=0</span>: asintoto orizzontale <span class="math inline">y=0</span> a destra.</li>
+<li><span class="math inline">f'(x)=(1-x)e^{-x}</span>: cresce per <span class="math inline">x&lt;1</span>, decresce per <span class="math inline">x&gt;1</span>. Massimo in <span class="math inline">\left(1,\frac1e\right)</span>, con <span class="math inline">\frac1e\approx0{,}37</span>.</li>
+<li><span class="math inline">f''(x)=(x-2)e^{-x}</span>: concava per <span class="math inline">x&lt;2</span>, convessa per <span class="math inline">x&gt;2</span>. Flesso in <span class="math inline">\left(2,\frac2{e^2}\right)</span>, con <span class="math inline">\frac2{e^2}\approx0{,}27</span>.</li>
+</ol>
+<p>È la forma tipica di una risposta che sale in fretta e si spegne lentamente.</p>
+</div>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: <span class="math inline">g(x)=\dfrac{x^2}{x-1}</span>.</strong></p>
+<ol type="1">
+<li>Dominio <span class="math inline">x\neq1</span>. Si annulla solo in <span class="math inline">0</span>; è positiva per <span class="math inline">x&gt;1</span>, negativa o nulla per <span class="math inline">x&lt;1</span>.</li>
+<li><span class="math inline">x\to1^-</span>: <span class="math inline">-\infty</span>; <span class="math inline">x\to1^+</span>: <span class="math inline">+\infty</span>. Asintoto verticale <span class="math inline">x=1</span>. Dividendo, <span class="math inline">g(x)=x+1+\frac1{x-1}</span>: asintoto obliquo <span class="math inline">y=x+1</span>.</li>
+<li><span class="math inline">g'(x)=\dfrac{x(x-2)}{(x-1)^2}</span>: cresce per <span class="math inline">x&lt;0</span> e per <span class="math inline">x&gt;2</span>. Massimo <strong>locale</strong> in <span class="math inline">(0,0)</span>, minimo <strong>locale</strong> in <span class="math inline">(2,4)</span>.</li>
+<li><span class="math inline">g''(x)=\dfrac2{(x-1)^3}</span>: concava prima di 1, convessa dopo. In <span class="math inline">1</span> non c’è un flesso, perché la funzione non è definita.</li>
+</ol>
+<p>Il massimo locale vale meno del minimo locale: “locale” riguarda solo i punti vicini.</p>
+</div>
+<div id="cell-fig-studio" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-studio" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-studio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="17-studio-funzione_files/figure-html/fig-studio-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;17.1: I due grafici studiati. In arancione i massimi e i minimi locali, in verde il flesso, tratteggiati gli asintoti."><img src="17-studio-funzione_files/figure-html/fig-studio-output-1.png" width="1079" height="505" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-studio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;17.1: I due grafici studiati. In arancione i massimi e i minimi locali, in verde il flesso, tratteggiati gli asintoti.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="ottimizzare-un-caso-concreto" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="ottimizzare-un-caso-concreto"><span class="header-section-number">17.4</span> Ottimizzare un caso concreto</h2>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: la dimensione dei blocchi.</strong> Un trasferimento di dati è diviso in blocchi di dimensione <span class="math inline">x</span>. Il costo, in millisecondi, è <span class="math inline">C(x)=\dfrac{4000}x+10x</span>: molti blocchi piccoli hanno troppe intestazioni, pochi blocchi grandi costano di più se vanno rispediti. Qual è la dimensione migliore, con <span class="math inline">x&gt;0</span>?</p>
+<p><span class="math inline">C'(x)=-\dfrac{4000}{x^2}+10=0</span> dà <span class="math inline">x^2=400</span>, quindi <span class="math inline">x=20</span>. <span class="math inline">C''(x)=\dfrac{8000}{x^3}&gt;0</span> per ogni <span class="math inline">x&gt;0</span>: la funzione è convessa e il minimo è globale. Il costo minimo è <span class="math inline">C(20)=200+200=400</span> ms.</p>
+<p>I due costi si equilibrano nel punto migliore: succede sempre con funzioni della forma <span class="math inline">\frac Ax+Bx</span>, <span class="math inline">A,B&gt;0</span>, con minimo in <span class="math inline">x=\sqrt{A/B}</span>.</p>
+</div>
+</section>
+<section id="polinomi-di-taylor" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="polinomi-di-taylor"><span class="header-section-number">17.5</span> Polinomi di Taylor</h2>
+<p>La tangente imita la funzione con una retta. Aggiungendo curvatura e termini successivi si ottiene un’imitazione migliore.</p>
+<div class="definizione">
+<p><strong>Definizione.</strong> Il <strong>polinomio di Taylor</strong> di grado <span class="math inline">n</span> di <span class="math inline">f</span> in <span class="math inline">a</span> è <span class="math display">
+T_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k=f(a)+f'(a)(x-a)+\frac{f''(a)}2(x-a)^2+\dots
+</span> dove <span class="math inline">f^{(k)}</span> è la derivata <span class="math inline">k</span>-esima. In <span class="math inline">a</span> ha lo stesso valore di <span class="math inline">f</span> e le stesse derivate fino all’ordine <span class="math inline">n</span>.</p>
+</div>
+<p>Gli sviluppi più usati, in <span class="math inline">a=0</span>: <span class="math display">
+e^x=1+x+\frac{x^2}2+\frac{x^3}{3!}+\dots\qquad
+\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots\qquad
+\cos x=1-\frac{x^2}2+\frac{x^4}{4!}-\dots
+</span> <span class="math display">
+\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots\ (-1&lt;x\leq1)\qquad
+\frac1{1-x}=1+x+x^2+\dots\ (|x|&lt;1)
+</span></p>
+<div id="cell-fig-taylor" class="cell" data-execution_count="3">
+<div id="fig-taylor" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-taylor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="grafico-interattivo"><div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="137097da-a5bc-43b2-bc47-5dfaae0b6173" class="plotly-graph-div" style="height:420px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("137097da-a5bc-43b2-bc47-5dfaae0b6173")) {                    Plotly.newPlot(                        "137097da-a5bc-43b2-bc47-5dfaae0b6173",                        [{"hoverinfo":"skip","line":{"color":"#257de0","width":3},"mode":"lines","x":{"dtype":"f8","bdata":"AAAAAAAAIsBmZmZmZuYhwM3MzMzMzCHAMzMzMzOzIcCamZmZmZkhwAAAAAAAgCHAZmZmZmZmIcDNzMzMzEwhwDMzMzMzMyHAmpmZmZkZIcAAAAAAAAAhwGZmZmZm5iDAzczMzMzMIMAzMzMzM7MgwJqZmZmZmSDAAAAAAACAIMBmZmZmZmYgwM3MzMzMTCDAMzMzMzMzIMCamZmZmRkgwAAAAAAAACDAzczMzMzMH8CamZmZmZkfwGZmZmZmZh\u002fAMzMzMzMzH8AAAAAAAAAfwM3MzMzMzB7AmpmZmZmZHsBmZmZmZmYewDMzMzMzMx7AAAAAAAAAHsDNzMzMzMwdwJqZmZmZmR3AZmZmZmZmHcAzMzMzMzMdwAAAAAAAAB3AzczMzMzMHMCamZmZmZkcwGZmZmZmZhzAMzMzMzMzHMAAAAAAAAAcwMzMzMzMzBvAmpmZmZmZG8BmZmZmZmYbwDMzMzMzMxvAAAAAAAAAG8DMzMzMzMwawJqZmZmZmRrAZmZmZmZmGsAzMzMzMzMawAAAAAAAABrAzMzMzMzMGcCamZmZmZkZwGZmZmZmZhnAMzMzMzMzGcAAAAAAAAAZwMzMzMzMzBjAmpmZmZmZGMBmZmZmZmYYwDMzMzMzMxjAAAAAAAAAGMDMzMzMzMwXwJqZmZmZmRfAZmZmZmZmF8AzMzMzMzMXwAAAAAAAABfAzMzMzMzMFsCamZmZmZkWwGZmZmZmZhbAMzMzMzMzFsAAAAAAAAAWwMzMzMzMzBXAmpmZmZmZFcBmZmZmZmYVwDMzMzMzMxXAAAAAAAAAFcDMzMzMzMwUwJqZmZmZmRTAZmZmZmZmFMAzMzMzMzMUwAAAAAAAABTAzczMzMzME8CZmZmZmZkTwGZmZmZmZhPAMzMzMzMzE8AAAAAAAAATwM3MzMzMzBLAmZmZmZmZEsBmZmZmZmYSwDMzMzMzMxLAAAAAAAAAEsDNzMzMzMwRwJmZmZmZmRHAZmZmZmZmEcAzMzMzMzMRwAAAAAAAABHAzMzMzMzMEMCZmZmZmZkQwGZmZmZmZhDAMzMzMzMzEMAAAAAAAAAQwJiZmZmZmQ\u002fAMjMzMzMzD8DMzMzMzMwOwGZmZmZmZg7AAAAAAAAADsCYmZmZmZkNwDIzMzMzMw3AzMzMzMzMDMBmZmZmZmYMwAAAAAAAAAzAmJmZmZmZC8AyMzMzMzMLwMzMzMzMzArAZmZmZmZmCsAAAAAAAAAKwJiZmZmZmQnAMjMzMzMzCcDMzMzMzMwIwGZmZmZmZgjAAAAAAAAACMCYmZmZmZkHwDIzMzMzMwfAzMzMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmJmZmZmZBcAyMzMzMzMFwMzMzMzMzATAZmZmZmZmBMAAAAAAAAAEwJiZmZmZmQPAMjMzMzMzA8DMzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCYmZmZmZkBwDIzMzMzMwHAzMzMzMzMAMBmZmZmZmYAwAAAAAAAAADAMDMzMzMz\u002f79kZmZmZmb+v5iZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzAzMzMzM\u002fu\u002fZGZmZmZm+r+YmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8wMzMzMzP3v2RmZmZmZva\u002fmJmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMDMzMzMz879kZmZmZmbyv5iZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2BmZmZmZu6\u002f0MzMzMzM7L8wMzMzMzPrv5CZmZmZmem\u002fAAAAAAAA6L9gZmZmZmbmv9DMzMzMzOS\u002fMDMzMzMz47+QmZmZmZnhvwAAAAAAAOC\u002fwMzMzMzM3L+gmZmZmZnZv2BmZmZmZta\u002fIDMzMzMz078AAAAAAADQv4CZmZmZmcm\u002fQDMzMzMzw7+AmZmZmZm5vwCZmZmZmam\u002fAAAAAAAAAAAAmpmZmZmpP4CZmZmZmbk\u002fQDMzMzMzwz\u002fAmZmZmZnJPwAAAAAAANA\u002fQDMzMzMz0z9gZmZmZmbWP6CZmZmZmdk\u002f4MzMzMzM3D8AAAAAAADgP6CZmZmZmeE\u002fQDMzMzMz4z\u002fQzMzMzMzkP3BmZmZmZuY\u002fAAAAAAAA6D+gmZmZmZnpP0AzMzMzM+s\u002f0MzMzMzM7D9wZmZmZmbuPwAAAAAAAPA\u002f0MzMzMzM8D+gmZmZmZnxP2hmZmZmZvI\u002fODMzMzMz8z8AAAAAAAD0P9DMzMzMzPQ\u002foJmZmZmZ9T9oZmZmZmb2PzgzMzMzM\u002fc\u002fAAAAAAAA+D\u002fQzMzMzMz4P6CZmZmZmfk\u002faGZmZmZm+j84MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+gmZmZmZn9P2hmZmZmZv4\u002fODMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBA0MzMzMzMAEA0MzMzMzMBQJyZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQNDMzMzMzAJANDMzMzMzA0CcmZmZmZkDQAAAAAAAAARAaGZmZmZmBEDQzMzMzMwEQDQzMzMzMwVAnJmZmZmZBUAAAAAAAAAGQGhmZmZmZgZA0MzMzMzMBkA0MzMzMzMHQJyZmZmZmQdAAAAAAAAACEBoZmZmZmYIQNDMzMzMzAhANDMzMzMzCUCcmZmZmZkJQAAAAAAAAApAaGZmZmZmCkDQzMzMzMwKQDQzMzMzMwtAnJmZmZmZC0AAAAAAAAAMQGhmZmZmZgxA0MzMzMzMDEA0MzMzMzMNQJyZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQNDMzMzMzA5ANDMzMzMzD0CcmZmZmZkPQAAAAAAAABBANDMzMzMzEEBoZmZmZmYQQJqZmZmZmRBAzszMzMzMEEAAAAAAAAARQDQzMzMzMxFAaGZmZmZmEUCamZmZmZkRQM7MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGhmZmZmZhJAmpmZmZmZEkDOzMzMzMwSQAAAAAAAABNANDMzMzMzE0BoZmZmZmYTQJqZmZmZmRNAzszMzMzME0AAAAAAAAAUQDQzMzMzMxRAaGZmZmZmFECamZmZmZkUQM7MzMzMzBRAAAAAAAAAFUA0MzMzMzMVQGhmZmZmZhVAmpmZmZmZFUDOzMzMzMwVQAAAAAAAABZANDMzMzMzFkBoZmZmZmYWQJqZmZmZmRZAzszMzMzMFkAAAAAAAAAXQDQzMzMzMxdAaGZmZmZmF0CamZmZmZkXQM7MzMzMzBdAAAAAAAAAGEA0MzMzMzMYQGhmZmZmZhhAmpmZmZmZGEDOzMzMzMwYQAAAAAAAABlANDMzMzMzGUBoZmZmZmYZQJqZmZmZmRlAzszMzMzMGUAAAAAAAAAaQDQzMzMzMxpAaGZmZmZmGkCamZmZmZkaQM7MzMzMzBpAAAAAAAAAG0A0MzMzMzMbQGhmZmZmZhtAmpmZmZmZG0DOzMzMzMwbQAAAAAAAABxANDMzMzMzHEBoZmZmZmYcQJyZmZmZmRxAzMzMzMzMHEAAAAAAAAAdQDQzMzMzMx1AaGZmZmZmHUCcmZmZmZkdQMzMzMzMzB1AAAAAAAAAHkA0MzMzMzMeQGhmZmZmZh5AnJmZmZmZHkDMzMzMzMweQAAAAAAAAB9ANDMzMzMzH0BoZmZmZmYfQJyZmZmZmR9AzMzMzMzMH0AAAAAAAAAgQJqZmZmZGSBANDMzMzMzIEDOzMzMzEwgQGZmZmZmZiBAAAAAAACAIECamZmZmZkgQDQzMzMzsyBAzszMzMzMIEBmZmZmZuYgQAAAAAAAACFAmpmZmZkZIUA0MzMzMzMhQM7MzMzMTCFAZmZmZmZmIUAAAAAAAIAhQJqZmZmZmSFANDMzMzOzIUDOzMzMzMwhQGZmZmZm5iFAAAAAAAAAIkA="},"y":{"dtype":"f8","bdata":"kS8MNiZg2r\u002f\u002fopQ7zEHdv4A3I+RcCOC\u002fFCbCa5Fl4b\u002fd0spCpLfiv8jdzBa9\u002feO\u002fA6IuPws35b\u002fMtrBCxmLmvy2xtFcugOe\u002fzxH13oyO6L\u002f82V\u002fYNI3pvzoByVGDe+q\u002fmfctz99Y679mfUesvCTsv09hK3eX3uy\u002f7yfEQ\u002fmF7b8zM+n3dhruv8u55o+xm+6\u002fZ7RJW1YJ77\u002fX2cgxH2Pvv3vPKKDSqO+\u002fD9T+DETa77+pXzrVU\u002ffvvwN2Y2Dv\u002f++\u002fL7eALBH077+mkZ3RwNPvv1hU7vwSn++\u002fvDyVYylW778N+BCtMvnuv8JkYlVqiO6\u002fMK78hhgE7r84HZjskWztv\u002fYpBXs3wuy\u002fp3giM3YF7L9FdB3cxjbrv7knKratVuq\u002fD8njJbpl6b9RHIxYhmTov4ZjZOG2U+e\u002f9PteUPoz5r8ICm3CCAblv9msr2ujyuO\u002fvxrYG5SC4r8PwQW9rC7hv\u002fsQ6pqNn9+\u002fBl6pqIXN3L\u002fuiDWkD+nZv3pualkF9Na\u002fgwnpL0vw079HGiP1zt\u002fQvzzLxkANicu\u002fb3c5I95Axb8sKjUvK9a9v\u002fhQGq+CF7G\u002ffj7Lwqk3kb+8EvXD3fygP13NvttYRbU\u002f2vTYRFP\u002fwD97+zPXGVHHP6r4yfv0k80\u002fwKKwivHh0T8ZWndRd+7UPxu9C2SY7dc\u002feTkq5mnd2j\u002fY347HCrzdPy8243vSQ+A\u002fp8d6STef4T+1AGuDVe\u002fiP7v1lhdWM+Q\u002f08yFtGlq5T9XsApOyZPmP1T3oZy2ruc\u002fcAUyl3y66D+I+uHmb7bpPzsSvFTvoeo\u002fo43VMGR86z\u002fbJLqyQkXsP5ZO3VIK\u002fOw\u002fvCLYHEag7T\u002fJNz\u002f6jDHuPzOZ4PWBr+4\u002fk88+d9QZ7z+l6yJ2QHDvP3OUJKaOsu8\u002fAD4MmpTg7z9g5PjeNPrvP1LsNw9f\u002f+8\u002fzRrD3A\u002fw7z+57F0TUczvP430UJI5lO8\u002fgEDHPe1H7z+pJtfnnOfuP+0oRTGGc+4\u002f6u0UYvPr7T8ligE6O1HtP3CD+7jAo+w\u002f1BLQ3\u002fLj6z+4LSJpTBLrP7jI4npTL+o\u002fK5R6UJk76T+uHtzduTfoPzvUuWtbJOc\u002fyLMfLS4C5j8o0LTO69HkP53A7P9WlOM\u002fIQZ19jpK4j86Gy7savTgP0vDBjCDJ98\u002f6tHwQ0FS3D\u002fQNYol4GrZPx9iun47c9Y\u002fjeiDYTlt0z9kTP8QyVrQP3FX6IjDe8o\u002fhwy3ygIxxD+MpGQkrbK7P7Is6Dk3460\u002fDSbuo9E3gT9uEJiCD0qlv77vIA86are\u002fW9W2bTgQwr9mq2rxxF\u002fIv\u002fIwSNa4n86\u002f3yNVLQpm0r\u002fI5V0jcnDVv\u002fuDwTkibdi\u002fGqckJDFa278LaGOWvzXev76FoLv8fuC\u002fpab2hYvY4b+xys8Nrybjv4K\u002fRoWRaOS\u002fntHD9WSd5b\u002frycbDY8TmvyQvWC3R3Oe\u002fqePQwvnl6L8N16rZM9\u002fpv+1TEfnfx+q\u002f\u002fXLrP2mf67\u002f9Zx\u002fERWXsv0a00er2GO2\u002fesdnuQm67b9ZOBofF0juv3aC5zbEwu6\u002f8RW9gcIp779GgrEY0Hzvv7eYL9e3u++\u002fyIr3fFHm77\u002fGQuDHgfzvv2h7SIU6\u002fu+\u002fi20sm3rr77\u002fbQ9oITsTvvwLhRN\u002fNiO+\u002fveH5MCA5779LHsX5d9Xuv4xBEf4UXu6\u002fwlUaokPT7b+XYgy5XDXtvzZjLUzFhOy\u002fwPI2Wu7B67\u002fuDAmPVO3qv2sm5PN\u002fB+q\u002fQ6hdmAMR6b+BgEY0fQrov8b+v8KU9Oa\u002fDY+\u002fFvzP5b+zGUZpbp3kv67Xk+GvXeO\u002fVkGlF40R4r\u002fLaEmR2rngv\u002fAFS3Tort6\u002fGUb5rXnW279wZyvpOuzYv4UKOaUJ8tW\u002fIbq6lc3p0r93FfPU7qrPv6PSPSP\u002fbcm\u002fL+3f6ckgw78Sy4vLro65v6Jj\u002f6Lelqm\u002fAAAAAAAAAACiZP+i3papPxLLi8uujrk\u002fL+3f6ckgwz\u002fi0j0j\u002f23JP3cV89Tuqs8\u002fQLq6lc3p0j+FCjmlCfLVP3BnK+k67Ng\u002fNkb5rXnW2z\u002fwBUt06K7eP9loSZHaueA\u002fY0GlF40R4j+u15Phr13jP8AZRmluneQ\u002fDY+\u002fFvzP5T\u002fR\u002fr\u002fClPTmP4uARjR9Cug\u002fQ6hdmAMR6T91JuTzfwfqP+4MCY9U7eo\u002fxPI2Wu7B6z89Yy1MxYTsP5piDLlcNe0\u002fyFUaokPT7T+MQRH+FF7uP00exfl31e4\u002fweH5MCA57z8D4UTfzYjvP91D2ghOxO8\u002fi20sm3rr7z9oe0iFOv7vP8VC4MeB\u002fO8\u002fx4r3fFHm7z+1mC\u002fXt7vvP0aCsRjQfO8\u002f7xW9gcIp7z9yguc2xMLuP1Y4Gh8XSO4\u002fdMdnuQm67T9GtNHq9hjtP\u002fpnH8RFZew\u002f9XLrP2mf6z\u002foUxH538fqPwPXqtkz3+k\u002fqePQwvnl6D8fL1gt0dznP+DJxsNjxOY\u002fmNHD9WSd5T92v0aFkWjkP7HKzw2vJuM\u002fn6b2hYvY4T+xhaC7\u002fH7gP\u002f1nY5a\u002fNd4\u002f\u002faYkJDFa2z\u002f7g8E5Im3YP7nlXSNycNU\u002fwCNVLQpm0j\u002fTMEjWuJ\u002fOPyeravHEX8g\u002fW9W2bTgQwj9\u002f7yAPOmq3P24PmIIPSqU\u002fDSjuo9E3gb+yLeg5N+Otv4ykZCStsru\u002fpgy3ygIxxL+vV+iIw3vKv3RM\u002fxDJWtC\u002fq+iDYTlt078fYrp+O3PWv941iiXgatm\u002fB9LwQ0FS3L9YwwYwgyffv0cbLuxq9OC\u002fIQZ19jpK4r+jwOz\u002fVpTjvzTQtM7r0eS\u002fzrMfLS4C5r9G1LlrWyTnv64e3N25N+i\u002fMJR6UJk76b\u002fCyOJ6Uy\u002fqv7wtImlMEuu\u002f3BLQ3\u002fLj679wg\u002fu4wKPsvyiKATo7Ue2\u002f7+0UYvPr7b\u002fvKEUxhnPuv6sm1+ec5+6\u002fgEDHPe1H77+O9FCSOZTvv7vsXRNRzO+\u002fzhrD3A\u002fw779T7DcPX\u002f\u002fvv2Dk+N40+u+\u002f\u002fz0MmpTg779wlCSmjrLvv6TrInZAcO+\u002fkc8+d9QZ778zmeD1ga\u002fuv8c3P\u002fqMMe6\u002ftiLYHEag7b+WTt1SCvzsv9QkurJCRey\u002fo43VMGR86783ErxU76Hqv3764eZvtum\u002fcAUyl3y66L9K96Gctq7nv1ewCk7Jk+a\u002fzcyFtGlq5b+u9ZYXVjPkv7UAa4NV7+K\u002fmsd6STef4b8vNuN70kPgv8rfjscKvN2\u002fXDkq5mnd2r8bvQtkmO3Xv\u002ftZd1F37tS\u002fwKKwivHh0b+L+Mn79JPNvz37M9cZUce\u002f2vTYRFP\u002fwL\u002fezL7bWEW1v7wS9cPd\u002fKC\u002ffj\u002fLwqk3kT94URqvghexPywqNS8r1r0\u002frnc5I95AxT88y8ZADYnLP1YaI\u002fXO39A\u002foQnpL0vw0z96bmpZBfTWPwuJNaQP6dk\u002fBl6pqIXN3D8JEeqajZ\u002ffPx3BBb2sLuE\u002fvxrYG5SC4j\u002flrK9ro8rjPwgKbcIIBuU\u002f+vteUPoz5j+RY2ThtlPnP1scjFiGZOg\u002fC8njJbpl6T+5Jyq2rVbqP0l0HdzGNus\u002frngiM3YF7D\u002f9KQV7N8LsPzUdmOyRbO0\u002fMK78hhgE7j\u002fFZGJVaojuPxH4EK0y+e4\u002fwDyVYylW7z9XVO78Ep\u002fvP6aRndHA0+8\u002fL7eALBH07z8DdmNg7\u002f\u002fvP6hfOtVT9+8\u002fENT+DETa7z97zyig0qjvP9fZyDEfY+8\u002fY7RJW1YJ7z\u002fGueaPsZvuPzMz6fd2Gu4\u002f7yfEQ\u002fmF7T9PYSt3l97sP159R6y8JOw\u002fkfctz99Y6z86AclRg3vqP\u002fzZX9g0jek\u002fzxH13oyO6D8jsbRXLoDnP8G2sELGYuY\u002fA6IuPws35T\u002fI3cwWvf3jP93SykKkt+I\u002fBibCa5Fl4T9zNyPkXAjgP\u002f+ilDvMQd0\u002fkS8MNiZg2j8="},"type":"scatter","visible":true},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003eT = %{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","width":2.5},"mode":"lines","x":{"dtype":"f8","bdata":"AAAAAAAAIsBmZmZmZuYhwM3MzMzMzCHAMzMzMzOzIcCamZmZmZkhwAAAAAAAgCHAZmZmZmZmIcDNzMzMzEwhwDMzMzMzMyHAmpmZmZkZIcAAAAAAAAAhwGZmZmZm5iDAzczMzMzMIMAzMzMzM7MgwJqZmZmZmSDAAAAAAACAIMBmZmZmZmYgwM3MzMzMTCDAMzMzMzMzIMCamZmZmRkgwAAAAAAAACDAzczMzMzMH8CamZmZmZkfwGZmZmZmZh\u002fAMzMzMzMzH8AAAAAAAAAfwM3MzMzMzB7AmpmZmZmZHsBmZmZmZmYewDMzMzMzMx7AAAAAAAAAHsDNzMzMzMwdwJqZmZmZmR3AZmZmZmZmHcAzMzMzMzMdwAAAAAAAAB3AzczMzMzMHMCamZmZmZkcwGZmZmZmZhzAMzMzMzMzHMAAAAAAAAAcwMzMzMzMzBvAmpmZmZmZG8BmZmZmZmYbwDMzMzMzMxvAAAAAAAAAG8DMzMzMzMwawJqZmZmZmRrAZmZmZmZmGsAzMzMzMzMawAAAAAAAABrAzMzMzMzMGcCamZmZmZkZwGZmZmZmZhnAMzMzMzMzGcAAAAAAAAAZwMzMzMzMzBjAmpmZmZmZGMBmZmZmZmYYwDMzMzMzMxjAAAAAAAAAGMDMzMzMzMwXwJqZmZmZmRfAZmZmZmZmF8AzMzMzMzMXwAAAAAAAABfAzMzMzMzMFsCamZmZmZkWwGZmZmZmZhbAMzMzMzMzFsAAAAAAAAAWwMzMzMzMzBXAmpmZmZmZFcBmZmZmZmYVwDMzMzMzMxXAAAAAAAAAFcDMzMzMzMwUwJqZmZmZmRTAZmZmZmZmFMAzMzMzMzMUwAAAAAAAABTAzczMzMzME8CZmZmZmZkTwGZmZmZmZhPAMzMzMzMzE8AAAAAAAAATwM3MzMzMzBLAmZmZmZmZEsBmZmZmZmYSwDMzMzMzMxLAAAAAAAAAEsDNzMzMzMwRwJmZmZmZmRHAZmZmZmZmEcAzMzMzMzMRwAAAAAAAABHAzMzMzMzMEMCZmZmZmZkQwGZmZmZmZhDAMzMzMzMzEMAAAAAAAAAQwJiZmZmZmQ\u002fAMjMzMzMzD8DMzMzMzMwOwGZmZmZmZg7AAAAAAAAADsCYmZmZmZkNwDIzMzMzMw3AzMzMzMzMDMBmZmZmZmYMwAAAAAAAAAzAmJmZmZmZC8AyMzMzMzMLwMzMzMzMzArAZmZmZmZmCsAAAAAAAAAKwJiZmZmZmQnAMjMzMzMzCcDMzMzMzMwIwGZmZmZmZgjAAAAAAAAACMCYmZmZmZkHwDIzMzMzMwfAzMzMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmJmZmZmZBcAyMzMzMzMFwMzMzMzMzATAZmZmZmZmBMAAAAAAAAAEwJiZmZmZmQPAMjMzMzMzA8DMzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCYmZmZmZkBwDIzMzMzMwHAzMzMzMzMAMBmZmZmZmYAwAAAAAAAAADAMDMzMzMz\u002f79kZmZmZmb+v5iZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzAzMzMzM\u002fu\u002fZGZmZmZm+r+YmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8wMzMzMzP3v2RmZmZmZva\u002fmJmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMDMzMzMz879kZmZmZmbyv5iZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2BmZmZmZu6\u002f0MzMzMzM7L8wMzMzMzPrv5CZmZmZmem\u002fAAAAAAAA6L9gZmZmZmbmv9DMzMzMzOS\u002fMDMzMzMz47+QmZmZmZnhvwAAAAAAAOC\u002fwMzMzMzM3L+gmZmZmZnZv2BmZmZmZta\u002fIDMzMzMz078AAAAAAADQv4CZmZmZmcm\u002fQDMzMzMzw7+AmZmZmZm5vwCZmZmZmam\u002fAAAAAAAAAAAAmpmZmZmpP4CZmZmZmbk\u002fQDMzMzMzwz\u002fAmZmZmZnJPwAAAAAAANA\u002fQDMzMzMz0z9gZmZmZmbWP6CZmZmZmdk\u002f4MzMzMzM3D8AAAAAAADgP6CZmZmZmeE\u002fQDMzMzMz4z\u002fQzMzMzMzkP3BmZmZmZuY\u002fAAAAAAAA6D+gmZmZmZnpP0AzMzMzM+s\u002f0MzMzMzM7D9wZmZmZmbuPwAAAAAAAPA\u002f0MzMzMzM8D+gmZmZmZnxP2hmZmZmZvI\u002fODMzMzMz8z8AAAAAAAD0P9DMzMzMzPQ\u002foJmZmZmZ9T9oZmZmZmb2PzgzMzMzM\u002fc\u002fAAAAAAAA+D\u002fQzMzMzMz4P6CZmZmZmfk\u002faGZmZmZm+j84MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+gmZmZmZn9P2hmZmZmZv4\u002fODMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBA0MzMzMzMAEA0MzMzMzMBQJyZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQNDMzMzMzAJANDMzMzMzA0CcmZmZmZkDQAAAAAAAAARAaGZmZmZmBEDQzMzMzMwEQDQzMzMzMwVAnJmZmZmZBUAAAAAAAAAGQGhmZmZmZgZA0MzMzMzMBkA0MzMzMzMHQJyZmZmZmQdAAAAAAAAACEBoZmZmZmYIQNDMzMzMzAhANDMzMzMzCUCcmZmZmZkJQAAAAAAAAApAaGZmZmZmCkDQzMzMzMwKQDQzMzMzMwtAnJmZmZmZC0AAAAAAAAAMQGhmZmZmZgxA0MzMzMzMDEA0MzMzMzMNQJyZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQNDMzMzMzA5ANDMzMzMzD0CcmZmZmZkPQAAAAAAAABBANDMzMzMzEEBoZmZmZmYQQJqZmZmZmRBAzszMzMzMEEAAAAAAAAARQDQzMzMzMxFAaGZmZmZmEUCamZmZmZkRQM7MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGhmZmZmZhJAmpmZmZmZEkDOzMzMzMwSQAAAAAAAABNANDMzMzMzE0BoZmZmZmYTQJqZmZmZmRNAzszMzMzME0AAAAAAAAAUQDQzMzMzMxRAaGZmZmZmFECamZmZmZkUQM7MzMzMzBRAAAAAAAAAFUA0MzMzMzMVQGhmZmZmZhVAmpmZmZmZFUDOzMzMzMwVQAAAAAAAABZANDMzMzMzFkBoZmZmZmYWQJqZmZmZmRZAzszMzMzMFkAAAAAAAAAXQDQzMzMzMxdAaGZmZmZmF0CamZmZmZkXQM7MzMzMzBdAAAAAAAAAGEA0MzMzMzMYQGhmZmZmZhhAmpmZmZmZGEDOzMzMzMwYQAAAAAAAABlANDMzMzMzGUBoZmZmZmYZQJqZmZmZmRlAzszMzMzMGUAAAAAAAAAaQDQzMzMzMxpAaGZmZmZmGkCamZmZmZkaQM7MzMzMzBpAAAAAAAAAG0A0MzMzMzMbQGhmZmZmZhtAmpmZmZmZG0DOzMzMzMwbQAAAAAAAABxANDMzMzMzHEBoZmZmZmYcQJyZmZmZmRxAzMzMzMzMHEAAAAAAAAAdQDQzMzMzMx1AaGZmZmZmHUCcmZmZmZkdQMzMzMzMzB1AAAAAAAAAHkA0MzMzMzMeQGhmZmZmZh5AnJmZmZmZHkDMzMzMzMweQAAAAAAAAB9ANDMzMzMzH0BoZmZmZmYfQJyZmZmZmR9AzMzMzMzMH0AAAAAAAAAgQJqZmZmZGSBANDMzMzMzIEDOzMzMzEwgQGZmZmZmZiBAAAAAAACAIECamZmZmZkgQDQzMzMzsyBAzszMzMzMIEBmZmZmZuYgQAAAAAAAACFAmpmZmZkZIUA0MzMzMzMhQM7MzMzMTCFAZmZmZmZmIUAAAAAAAIAhQJqZmZmZmSFANDMzMzOzIUDOzMzMzMwhQGZmZmZm5iFAAAAAAAAAIkA="},"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAAQwJiZmZmZmQ\u002fAMjMzMzMzD8DMzMzMzMwOwGZmZmZmZg7AAAAAAAAADsCYmZmZmZkNwDIzMzMzMw3AzMzMzMzMDMBmZmZmZmYMwAAAAAAAAAzAmJmZmZmZC8AyMzMzMzMLwMzMzMzMzArAZmZmZmZmCsAAAAAAAAAKwJiZmZmZmQnAMjMzMzMzCcDMzMzMzMwIwGZmZmZmZgjAAAAAAAAACMCYmZmZmZkHwDIzMzMzMwfAzMzMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmJmZmZmZBcAyMzMzMzMFwMzMzMzMzATAZmZmZmZmBMAAAAAAAAAEwJiZmZmZmQPAMjMzMzMzA8DMzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCYmZmZmZkBwDIzMzMzMwHAzMzMzMzMAMBmZmZmZmYAwAAAAAAAAADAMDMzMzMz\u002f79kZmZmZmb+v5iZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzAzMzMzM\u002fu\u002fZGZmZmZm+r+YmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8wMzMzMzP3v2RmZmZmZva\u002fmJmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMDMzMzMz879kZmZmZmbyv5iZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2BmZmZmZu6\u002f0MzMzMzM7L8wMzMzMzPrv5CZmZmZmem\u002fAAAAAAAA6L9gZmZmZmbmv9DMzMzMzOS\u002fMDMzMzMz47+QmZmZmZnhvwAAAAAAAOC\u002fwMzMzMzM3L+gmZmZmZnZv2BmZmZmZta\u002fIDMzMzMz078AAAAAAADQv4CZmZmZmcm\u002fQDMzMzMzw7+AmZmZmZm5vwCZmZmZmam\u002fAAAAAAAAAAAAmpmZmZmpP4CZmZmZmbk\u002fQDMzMzMzwz\u002fAmZmZmZnJPwAAAAAAANA\u002fQDMzMzMz0z9gZmZmZmbWP6CZmZmZmdk\u002f4MzMzMzM3D8AAAAAAADgP6CZmZmZmeE\u002fQDMzMzMz4z\u002fQzMzMzMzkP3BmZmZmZuY\u002fAAAAAAAA6D+gmZmZmZnpP0AzMzMzM+s\u002f0MzMzMzM7D9wZmZmZmbuPwAAAAAAAPA\u002f0MzMzMzM8D+gmZmZmZnxP2hmZmZmZvI\u002fODMzMzMz8z8AAAAAAAD0P9DMzMzMzPQ\u002foJmZmZmZ9T9oZmZmZmb2PzgzMzMzM\u002fc\u002fAAAAAAAA+D\u002fQzMzMzMz4P6CZmZmZmfk\u002faGZmZmZm+j84MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+gmZmZmZn9P2hmZmZmZv4\u002fODMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBA0MzMzMzMAEA0MzMzMzMBQJyZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQNDMzMzMzAJANDMzMzMzA0CcmZmZmZkDQAAAAAAAAARAaGZmZmZmBEDQzMzMzMwEQDQzMzMzMwVAnJmZmZmZBUAAAAAAAAAGQGhmZmZmZgZA0MzMzMzMBkA0MzMzMzMHQJyZmZmZmQdAAAAAAAAACEBoZmZmZmYIQNDMzMzMzAhANDMzMzMzCUCcmZmZmZkJQAAAAAAAAApAaGZmZmZmCkDQzMzMzMwKQDQzMzMzMwtAnJmZmZmZC0AAAAAAAAAMQGhmZmZmZgxA0MzMzMzMDEA0MzMzMzMNQJyZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQNDMzMzMzA5ANDMzMzMzD0CcmZmZmZkPQAAAAAAAABBAAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8="},"type":"scatter","visible":false},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003eT = %{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","width":2.5},"mode":"lines","x":{"dtype":"f8","bdata":"AAAAAAAAIsBmZmZmZuYhwM3MzMzMzCHAMzMzMzOzIcCamZmZmZkhwAAAAAAAgCHAZmZmZmZmIcDNzMzMzEwhwDMzMzMzMyHAmpmZmZkZIcAAAAAAAAAhwGZmZmZm5iDAzczMzMzMIMAzMzMzM7MgwJqZmZmZmSDAAAAAAACAIMBmZmZmZmYgwM3MzMzMTCDAMzMzMzMzIMCamZmZmRkgwAAAAAAAACDAzczMzMzMH8CamZmZmZkfwGZmZmZmZh\u002fAMzMzMzMzH8AAAAAAAAAfwM3MzMzMzB7AmpmZmZmZHsBmZmZmZmYewDMzMzMzMx7AAAAAAAAAHsDNzMzMzMwdwJqZmZmZmR3AZmZmZmZmHcAzMzMzMzMdwAAAAAAAAB3AzczMzMzMHMCamZmZmZkcwGZmZmZmZhzAMzMzMzMzHMAAAAAAAAAcwMzMzMzMzBvAmpmZmZmZG8BmZmZmZmYbwDMzMzMzMxvAAAAAAAAAG8DMzMzMzMwawJqZmZmZmRrAZmZmZmZmGsAzMzMzMzMawAAAAAAAABrAzMzMzMzMGcCamZmZmZkZwGZmZmZmZhnAMzMzMzMzGcAAAAAAAAAZwMzMzMzMzBjAmpmZmZmZGMBmZmZmZmYYwDMzMzMzMxjAAAAAAAAAGMDMzMzMzMwXwJqZmZmZmRfAZmZmZmZmF8AzMzMzMzMXwAAAAAAAABfAzMzMzMzMFsCamZmZmZkWwGZmZmZmZhbAMzMzMzMzFsAAAAAAAAAWwMzMzMzMzBXAmpmZmZmZFcBmZmZmZmYVwDMzMzMzMxXAAAAAAAAAFcDMzMzMzMwUwJqZmZmZmRTAZmZmZmZmFMAzMzMzMzMUwAAAAAAAABTAzczMzMzME8CZmZmZmZkTwGZmZmZmZhPAMzMzMzMzE8AAAAAAAAATwM3MzMzMzBLAmZmZmZmZEsBmZmZmZmYSwDMzMzMzMxLAAAAAAAAAEsDNzMzMzMwRwJmZmZmZmRHAZmZmZmZmEcAzMzMzMzMRwAAAAAAAABHAzMzMzMzMEMCZmZmZmZkQwGZmZmZmZhDAMzMzMzMzEMAAAAAAAAAQwJiZmZmZmQ\u002fAMjMzMzMzD8DMzMzMzMwOwGZmZmZmZg7AAAAAAAAADsCYmZmZmZkNwDIzMzMzMw3AzMzMzMzMDMBmZmZmZmYMwAAAAAAAAAzAmJmZmZmZC8AyMzMzMzMLwMzMzMzMzArAZmZmZmZmCsAAAAAAAAAKwJiZmZmZmQnAMjMzMzMzCcDMzMzMzMwIwGZmZmZmZgjAAAAAAAAACMCYmZmZmZkHwDIzMzMzMwfAzMzMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmJmZmZmZBcAyMzMzMzMFwMzMzMzMzATAZmZmZmZmBMAAAAAAAAAEwJiZmZmZmQPAMjMzMzMzA8DMzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCYmZmZmZkBwDIzMzMzMwHAzMzMzMzMAMBmZmZmZmYAwAAAAAAAAADAMDMzMzMz\u002f79kZmZmZmb+v5iZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzAzMzMzM\u002fu\u002fZGZmZmZm+r+YmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8wMzMzMzP3v2RmZmZmZva\u002fmJmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMDMzMzMz879kZmZmZmbyv5iZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2BmZmZmZu6\u002f0MzMzMzM7L8wMzMzMzPrv5CZmZmZmem\u002fAAAAAAAA6L9gZmZmZmbmv9DMzMzMzOS\u002fMDMzMzMz47+QmZmZmZnhvwAAAAAAAOC\u002fwMzMzMzM3L+gmZmZmZnZv2BmZmZmZta\u002fIDMzMzMz078AAAAAAADQv4CZmZmZmcm\u002fQDMzMzMzw7+AmZmZmZm5vwCZmZmZmam\u002fAAAAAAAAAAAAmpmZmZmpP4CZmZmZmbk\u002fQDMzMzMzwz\u002fAmZmZmZnJPwAAAAAAANA\u002fQDMzMzMz0z9gZmZmZmbWP6CZmZmZmdk\u002f4MzMzMzM3D8AAAAAAADgP6CZmZmZmeE\u002fQDMzMzMz4z\u002fQzMzMzMzkP3BmZmZmZuY\u002fAAAAAAAA6D+gmZmZmZnpP0AzMzMzM+s\u002f0MzMzMzM7D9wZmZmZmbuPwAAAAAAAPA\u002f0MzMzMzM8D+gmZmZmZnxP2hmZmZmZvI\u002fODMzMzMz8z8AAAAAAAD0P9DMzMzMzPQ\u002foJmZmZmZ9T9oZmZmZmb2PzgzMzMzM\u002fc\u002fAAAAAAAA+D\u002fQzMzMzMz4P6CZmZmZmfk\u002faGZmZmZm+j84MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+gmZmZmZn9P2hmZmZmZv4\u002fODMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBA0MzMzMzMAEA0MzMzMzMBQJyZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQNDMzMzMzAJANDMzMzMzA0CcmZmZmZkDQAAAAAAAAARAaGZmZmZmBEDQzMzMzMwEQDQzMzMzMwVAnJmZmZmZBUAAAAAAAAAGQGhmZmZmZgZA0MzMzMzMBkA0MzMzMzMHQJyZmZmZmQdAAAAAAAAACEBoZmZmZmYIQNDMzMzMzAhANDMzMzMzCUCcmZmZmZkJQAAAAAAAAApAaGZmZmZmCkDQzMzMzMwKQDQzMzMzMwtAnJmZmZmZC0AAAAAAAAAMQGhmZmZmZgxA0MzMzMzMDEA0MzMzMzMNQJyZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQNDMzMzMzA5ANDMzMzMzD0CcmZmZmZkPQAAAAAAAABBANDMzMzMzEEBoZmZmZmYQQJqZmZmZmRBAzszMzMzMEEAAAAAAAAARQDQzMzMzMxFAaGZmZmZmEUCamZmZmZkRQM7MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGhmZmZmZhJAmpmZmZmZEkDOzMzMzMwSQAAAAAAAABNANDMzMzMzE0BoZmZmZmYTQJqZmZmZmRNAzszMzMzME0AAAAAAAAAUQDQzMzMzMxRAaGZmZmZmFECamZmZmZkUQM7MzMzMzBRAAAAAAAAAFUA0MzMzMzMVQGhmZmZmZhVAmpmZmZmZFUDOzMzMzMwVQAAAAAAAABZANDMzMzMzFkBoZmZmZmYWQJqZmZmZmRZAzszMzMzMFkAAAAAAAAAXQDQzMzMzMxdAaGZmZmZmF0CamZmZmZkXQM7MzMzMzBdAAAAAAAAAGEA0MzMzMzMYQGhmZmZmZhhAmpmZmZmZGEDOzMzMzMwYQAAAAAAAABlANDMzMzMzGUBoZmZmZmYZQJqZmZmZmRlAzszMzMzMGUAAAAAAAAAaQDQzMzMzMxpAaGZmZmZmGkCamZmZmZkaQM7MzMzMzBpAAAAAAAAAG0A0MzMzMzMbQGhmZmZmZhtAmpmZmZmZG0DOzMzMzMwbQAAAAAAAABxANDMzMzMzHEBoZmZmZmYcQJyZmZmZmRxAzMzMzMzMHEAAAAAAAAAdQDQzMzMzMx1AaGZmZmZmHUCcmZmZmZkdQMzMzMzMzB1AAAAAAAAAHkA0MzMzMzMeQGhmZmZmZh5AnJmZmZmZHkDMzMzMzMweQAAAAAAAAB9ANDMzMzMzH0BoZmZmZmYfQJyZmZmZmR9AzMzMzMzMH0AAAAAAAAAgQJqZmZmZGSBANDMzMzMzIEDOzMzMzEwgQGZmZmZmZiBAAAAAAACAIECamZmZmZkgQDQzMzMzsyBAzszMzMzMIEBmZmZmZuYgQAAAAAAAACFAmpmZmZkZIUA0MzMzMzMhQM7MzMzMTCFAZmZmZmZmIUAAAAAAAIAhQJqZmZmZmSFANDMzMzOzIUDOzMzMzMwhQGZmZmZm5iFAAAAAAAAAIkA="},"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H+UtTomeEAPQKqqqqqqKg1ACFg5tMgmC0D8ca+5kDQJQLSs1THBUwdAarx0kxiEBUBWVVVVVcUDQKorQO41FwJAsvP91Hh5AEA4w64Audf9P0hTKs4+3Po\u002fAAAAAAAA+D\u002fMMcGDeUL1PzRR\u002f0Yoo\u002fI\u002fosZLN4kh8D8M9W+EMnrrP6yqqqqq6uY\u002f7H5qvHST4j+4haQpFefcP6COCR7ME9U\u002fsHSTGARWyz+gqqqqqqq6PwBIAXKvuVA\u002fQH9qvHSTuL\u002fQLWt1TPDHvzhCGb0ta9G\u002fAAAAAACA1r+ALiRNqTjbv8ArQO41l9+\u002fBiuHFtnO4b\u002fQhaQpFafjv1ZVVVVVVeW\u002fush2vp\u002fa5r8ID+aJ+jfov2RXgNxrbum\u002f59Ai2\u002fl+6r+rqqqqqmrrv88T9W+EMuy\u002fZzvfT43X7L+PUEZvy1rtv2SCB\u002fNEve2\u002fAAAAAAAA7r9++Ay7AiTuv\u002fiaC0lTKu6\u002fhhbZzvcT7r9ImlJx9uHtv1ZVVVVVle2\u002fx3a+nxov7b+8LWt1TLDsv0ypOPvwGey\u002fkxgEVg5t67+rqqqqqqrqv6qOCR7M0+m\u002fuPP91Hjp6L\u002feCGX0tuznvz79G6GM3ua\u002fAAAAAADA5b8nQO41F5Lkv+Xsw2fYVeO\u002fPTVeukkM4r9VSJpScbbgv6uqqqqqqt6\u002ffBbZzvfT27+KMnpb1urYv9JcSJpS8dW\u002fpPP91Hjp0r+rqqqqqqrPv7u\u002fEcrobcm\u002fYeOlm8Qgw78Po7dlrY65v2QboYzelqm\u002fAAAAAAAAAABkHKGM3papPw+jt2Wtjrk\u002fYeOlm8Qgwz\u002f6vxHK6G3JP6uqqqqqqs8\u002fwvP91Hjp0j\u002fSXEiaUvHVP4oyelvW6tg\u002fmBbZzvfT2z+rqqqqqqreP2JImlJxtuA\u002fSjVeukkM4j\u002fl7MNn2FXjPzNA7jUXkuQ\u002fAAAAAADA5T9J\u002fRuhjN7mP+gIZfS27Oc\u002fuPP91Hjp6D+zjgkezNPpP6uqqqqqquo\u002flhgEVg5t6z9SqTj78BnsP74ta3VMsOw\u002fzHa+nxov7T9WVVVVVZXtP0qaUnH24e0\u002fiBbZzvcT7j\u002f4mgtJUyruP334DLsCJO4\u002fAAAAAAAA7j9jggfzRL3tP4tQRm\u002fLWu0\u002fYzvfT43X7D\u002fIE\u002fVvhDLsP6uqqqqqaus\u002f4dAi2\u002fl+6j9YV4Dca27pPwIP5on6N+g\u002frMh2vp\u002fa5j9WVVVVVVXlP8aFpCkVp+M\u002f8iqHFtnO4T+sK0DuNZffP1AuJE2pONs\u002fAAAAAACA1j8oQhm9LWvRP2Ata3VM8Mc\u002fwH5qvHSTuD8AiAFyr7lQv6Cqqqqqqrq\u002f8HSTGARWy7\u002fojgkezBPVv+CFpCkV59y\u002fFH9qvHST4r+sqqqqqurmvyT1b4Qyeuu\u002fusZLN4kh8L9EUf9GKKPyv+QxwYN5QvW\u002fAAAAAAAA+L9UUyrOPtz6v1TDrgC51\u002f2\u002fuvP91Hh5AMC8K0DuNRcCwFZVVVVVxQPAcrx0kxiEBcDGrNUxwVMHwARyr7mQNAnAHFg5tMgmC8CqqqqqqioNwKC1OiZ4QA\u002fAAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8="},"type":"scatter","visible":true},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003eT = %{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","width":2.5},"mode":"lines","x":{"dtype":"f8","bdata":"AAAAAAAAIsBmZmZmZuYhwM3MzMzMzCHAMzMzMzOzIcCamZmZmZkhwAAAAAAAgCHAZmZmZmZmIcDNzMzMzEwhwDMzMzMzMyHAmpmZmZkZIcAAAAAAAAAhwGZmZmZm5iDAzczMzMzMIMAzMzMzM7MgwJqZmZmZmSDAAAAAAACAIMBmZmZmZmYgwM3MzMzMTCDAMzMzMzMzIMCamZmZmRkgwAAAAAAAACDAzczMzMzMH8CamZmZmZkfwGZmZmZmZh\u002fAMzMzMzMzH8AAAAAAAAAfwM3MzMzMzB7AmpmZmZmZHsBmZmZmZmYewDMzMzMzMx7AAAAAAAAAHsDNzMzMzMwdwJqZmZmZmR3AZmZmZmZmHcAzMzMzMzMdwAAAAAAAAB3AzczMzMzMHMCamZmZmZkcwGZmZmZmZhzAMzMzMzMzHMAAAAAAAAAcwMzMzMzMzBvAmpmZmZmZG8BmZmZmZmYbwDMzMzMzMxvAAAAAAAAAG8DMzMzMzMwawJqZmZmZmRrAZmZmZmZmGsAzMzMzMzMawAAAAAAAABrAzMzMzMzMGcCamZmZmZkZwGZmZmZmZhnAMzMzMzMzGcAAAAAAAAAZwMzMzMzMzBjAmpmZmZmZGMBmZmZmZmYYwDMzMzMzMxjAAAAAAAAAGMDMzMzMzMwXwJqZmZmZmRfAZmZmZmZmF8AzMzMzMzMXwAAAAAAAABfAzMzMzMzMFsCamZmZmZkWwGZmZmZmZhbAMzMzMzMzFsAAAAAAAAAWwMzMzMzMzBXAmpmZmZmZFcBmZmZmZmYVwDMzMzMzMxXAAAAAAAAAFcDMzMzMzMwUwJqZmZmZmRTAZmZmZmZmFMAzMzMzMzMUwAAAAAAAABTAzczMzMzME8CZmZmZmZkTwGZmZmZmZhPAMzMzMzMzE8AAAAAAAAATwM3MzMzMzBLAmZmZmZmZEsBmZmZmZmYSwDMzMzMzMxLAAAAAAAAAEsDNzMzMzMwRwJmZmZmZmRHAZmZmZmZmEcAzMzMzMzMRwAAAAAAAABHAzMzMzMzMEMCZmZmZmZkQwGZmZmZmZhDAMzMzMzMzEMAAAAAAAAAQwJiZmZmZmQ\u002fAMjMzMzMzD8DMzMzMzMwOwGZmZmZmZg7AAAAAAAAADsCYmZmZmZkNwDIzMzMzMw3AzMzMzMzMDMBmZmZmZmYMwAAAAAAAAAzAmJmZmZmZC8AyMzMzMzMLwMzMzMzMzArAZmZmZmZmCsAAAAAAAAAKwJiZmZmZmQnAMjMzMzMzCcDMzMzMzMwIwGZmZmZmZgjAAAAAAAAACMCYmZmZmZkHwDIzMzMzMwfAzMzMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmJmZmZmZBcAyMzMzMzMFwMzMzMzMzATAZmZmZmZmBMAAAAAAAAAEwJiZmZmZmQPAMjMzMzMzA8DMzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCYmZmZmZkBwDIzMzMzMwHAzMzMzMzMAMBmZmZmZmYAwAAAAAAAAADAMDMzMzMz\u002f79kZmZmZmb+v5iZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzAzMzMzM\u002fu\u002fZGZmZmZm+r+YmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8wMzMzMzP3v2RmZmZmZva\u002fmJmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMDMzMzMz879kZmZmZmbyv5iZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2BmZmZmZu6\u002f0MzMzMzM7L8wMzMzMzPrv5CZmZmZmem\u002fAAAAAAAA6L9gZmZmZmbmv9DMzMzMzOS\u002fMDMzMzMz47+QmZmZmZnhvwAAAAAAAOC\u002fwMzMzMzM3L+gmZmZmZnZv2BmZmZmZta\u002fIDMzMzMz078AAAAAAADQv4CZmZmZmcm\u002fQDMzMzMzw7+AmZmZmZm5vwCZmZmZmam\u002fAAAAAAAAAAAAmpmZmZmpP4CZmZmZmbk\u002fQDMzMzMzwz\u002fAmZmZmZnJPwAAAAAAANA\u002fQDMzMzMz0z9gZmZmZmbWP6CZmZmZmdk\u002f4MzMzMzM3D8AAAAAAADgP6CZmZmZmeE\u002fQDMzMzMz4z\u002fQzMzMzMzkP3BmZmZmZuY\u002fAAAAAAAA6D+gmZmZmZnpP0AzMzMzM+s\u002f0MzMzMzM7D9wZmZmZmbuPwAAAAAAAPA\u002f0MzMzMzM8D+gmZmZmZnxP2hmZmZmZvI\u002fODMzMzMz8z8AAAAAAAD0P9DMzMzMzPQ\u002foJmZmZmZ9T9oZmZmZmb2PzgzMzMzM\u002fc\u002fAAAAAAAA+D\u002fQzMzMzMz4P6CZmZmZmfk\u002faGZmZmZm+j84MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+gmZmZmZn9P2hmZmZmZv4\u002fODMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBA0MzMzMzMAEA0MzMzMzMBQJyZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQNDMzMzMzAJANDMzMzMzA0CcmZmZmZkDQAAAAAAAAARAaGZmZmZmBEDQzMzMzMwEQDQzMzMzMwVAnJmZmZmZBUAAAAAAAAAGQGhmZmZmZgZA0MzMzMzMBkA0MzMzMzMHQJyZmZmZmQdAAAAAAAAACEBoZmZmZmYIQNDMzMzMzAhANDMzMzMzCUCcmZmZmZkJQAAAAAAAAApAaGZmZmZmCkDQzMzMzMwKQDQzMzMzMwtAnJmZmZmZC0AAAAAAAAAMQGhmZmZmZgxA0MzMzMzMDEA0MzMzMzMNQJyZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQNDMzMzMzA5ANDMzMzMzD0CcmZmZmZkPQAAAAAAAABBANDMzMzMzEEBoZmZmZmYQQJqZmZmZmRBAzszMzMzMEEAAAAAAAAARQDQzMzMzMxFAaGZmZmZmEUCamZmZmZkRQM7MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGhmZmZmZhJAmpmZmZmZEkDOzMzMzMwSQAAAAAAAABNANDMzMzMzE0BoZmZmZmYTQJqZmZmZmRNAzszMzMzME0AAAAAAAAAUQDQzMzMzMxRAaGZmZmZmFECamZmZmZkUQM7MzMzMzBRAAAAAAAAAFUA0MzMzMzMVQGhmZmZmZhVAmpmZmZmZFUDOzMzMzMwVQAAAAAAAABZANDMzMzMzFkBoZmZmZmYWQJqZmZmZmRZAzszMzMzMFkAAAAAAAAAXQDQzMzMzMxdAaGZmZmZmF0CamZmZmZkXQM7MzMzMzBdAAAAAAAAAGEA0MzMzMzMYQGhmZmZmZhhAmpmZmZmZGEDOzMzMzMwYQAAAAAAAABlANDMzMzMzGUBoZmZmZmYZQJqZmZmZmRlAzszMzMzMGUAAAAAAAAAaQDQzMzMzMxpAaGZmZmZmGkCamZmZmZkaQM7MzMzMzBpAAAAAAAAAG0A0MzMzMzMbQGhmZmZmZhtAmpmZmZmZG0DOzMzMzMwbQAAAAAAAABxANDMzMzMzHEBoZmZmZmYcQJyZmZmZmRxAzMzMzMzMHEAAAAAAAAAdQDQzMzMzMx1AaGZmZmZmHUCcmZmZmZkdQMzMzMzMzB1AAAAAAAAAHkA0MzMzMzMeQGhmZmZmZh5AnJmZmZmZHkDMzMzMzMweQAAAAAAAAB9ANDMzMzMzH0BoZmZmZmYfQJyZmZmZmR9AzMzMzMzMH0AAAAAAAAAgQJqZmZmZGSBANDMzMzMzIEDOzMzMzEwgQGZmZmZmZiBAAAAAAACAIECamZmZmZkgQDQzMzMzsyBAzszMzMzMIEBmZmZmZuYgQAAAAAAAACFAmpmZmZkZIUA0MzMzMzMhQM7MzMzMTCFAZmZmZmZmIUAAAAAAAIAhQJqZmZmZmSFANDMzMzOzIUDOzMzMzMwhQGZmZmZm5iFAAAAAAAAAIkA="},"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4f8TJ13jDkA\u002fAZPerAB\u002fjDMBYOWicc2UKwNzd3d2dFQjAGCv4bYjxBcA29MriK\u002fcDwCguoZWOJALAmoQLecR3AMDg3d3d3d39v1iKJj15EPu\u002f7KljldKD+L+g7AdPezT2v3BBo2EeH\u002fS\u002fAAAAAIBA8r+AEkBEfZXwvzg\u002f9LcXNu6\u002fiGitaHOc67\u002fQ2lpMWVjpv0hEREREZOe\u002fqBqEud265b9E70H1\u002fFbkv3jC7HimM+O\u002flFd1VgtM4r+EiIiIiJvhv4SZyUqmHeG\u002f0IwMchfO4L+UdpDEuKjgv0jQOVKQqeC\u002fzMzMzMzM4L\u002fOqyfgxA7hv7wNfYr2a+G\u002fWkeOdAbh4b+OteVJv2rivxARERERBuO\u002fMsLbgxCw47+CNIln9mXkv4cqD+UeJeW\u002fkRFQ4Qjr5b9XVVVVVbXmv7uziabGgee\u002fiJDz\u002fj9O6L8dSW+lxBjpvzWI6VV33+m\u002fmpmZmZmg6r\u002fYvTsfi1rrv\u002fh9SxPJC+y\u002fQP89eO2y7L\u002fuVrx+rk7tv97d3d3d3e2\u002fXIRiK2hf7r\u002fCJe0zVNLuv0zcPVPCNe+\u002fvlRszOuI778iIiIiIsvvv4cR1W7O+++\u002f2L6AXjgN8L9oUbKvTxPwvyZ5myQDEPC\u002fMzMzMzMD8L\u002f+1dDzlNnvv0xIftd6me+\u002fj0jb+BNG77\u002fXOfOYbt\u002fuv6uqqqqqZe6\u002fzKj5KvnY7b\u002f0FCZ5mzntv4H2\u002fa7ih+y\u002fNc8R+S7E67\u002fv7u7u7u7qv2DHWeueCOq\u002f1z+IZMgR6b\u002fMCFxEAQvov9DvnEDr9Oa\u002fMzMzMzPQ5b+S1WFykJ3kv+HxACnEXeO\u002fzQ64rpgR4r+\u002fcjjg4Lngv+\u002fu7u7urt6\u002fPrvRx3zW27+zQXJFPOzYvymWDy4K8tW\u002fPZFDxM3p0r\u002fv7u7u7qrPv65AsSj\u002fbcm\u002fOz2a6skgw78em6HLro65v+W6\u002f6Lelqm\u002fAAAAAAAAAADlu\u002f+i3papPx6bocuujrk\u002fOz2a6skgwz\u002ftQLEo\u002f23JP+\u002fu7u7uqs8\u002fW5FDxM3p0j8plg8uCvLVP7NBckU87Ng\u002fWrvRx3zW2z\u002fv7u7u7q7eP8xyOODgueA\u002f2g64rpgR4j\u002fh8QApxF3jP57VYXKQneQ\u002fMzMzMzPQ5T\u002fb75xA6\u002fTmP9YIXEQBC+g\u002f1z+IZMgR6T9px1nrngjqP+\u002fu7u7u7uo\u002fOM8R+S7E6z+I9v2u4ofsP\u002fcUJnmbOe0\u002f0qj5KvnY7T+rqqqqqmXuP9o585hu3+4\u002fk0jb+BNG7z9NSH7XepnvPwDW0POU2e8\u002fMzMzMzMD8D8meZskAxDwP2hRsq9PE\u002fA\u002f176AXjgN8D+GEdVuzvvvPyIiIiIiy+8\u002fvFRszOuI7z9I3D1TwjXvP8Al7TNU0u4\u002fV4RiK2hf7j\u002fe3d3d3d3tP+lWvH6uTu0\u002fOv89eO2y7D\u002f1fUsTyQvsP9C9Ox+LWus\u002fmpmZmZmg6j81iOlVd9\u002fpPxZJb6XEGOk\u002fg5Dz\u002fj9O6D+zs4mmxoHnP1dVVVVVteY\u002fjxFQ4Qjr5T+CKg\u002flHiXlP3w0iWf2ZeQ\u002fLsLbgxCw4z8QEREREQbjP4q15Um\u002fauI\u002fVEeOdAbh4T+0DX2K9mvhP9CrJ+DEDuE\u002fzMzMzMzM4D9Q0DlSkKngP5h2kMS4qOA\u002f1IwMchfO4D+AmclKph3hP4SIiIiIm+E\u002fnFd1VgtM4j+Ewux4pjPjP0zvQfX8VuQ\u002fuBqEud265T9IRERERGTnP9jaWkxZWOk\u002fmGitaHOc6z9QP\u002fS3FzbuP5ASQER9lfA\u002fAAAAAIBA8j98QaNhHh\u002f0P7TsB097NPY\u002f+KljldKD+D94iiY9eRD7P+Dd3d3d3f0\u002foIQLecR3AEA0LqGVjiQCQED0yuIr9wNAMCv4bYjxBUDc3d3dnRUIQGw5aJxzZQpAgPerAB\u002fjDEDIydd4w5APQAAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8="},"type":"scatter","visible":false},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003eT = %{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","width":2.5},"mode":"lines","x":{"dtype":"f8","bdata":"AAAAAAAAIsBmZmZmZuYhwM3MzMzMzCHAMzMzMzOzIcCamZmZmZkhwAAAAAAAgCHAZmZmZmZmIcDNzMzMzEwhwDMzMzMzMyHAmpmZmZkZIcAAAAAAAAAhwGZmZmZm5iDAzczMzMzMIMAzMzMzM7MgwJqZmZmZmSDAAAAAAACAIMBmZmZmZmYgwM3MzMzMTCDAMzMzMzMzIMCamZmZmRkgwAAAAAAAACDAzczMzMzMH8CamZmZmZkfwGZmZmZmZh\u002fAMzMzMzMzH8AAAAAAAAAfwM3MzMzMzB7AmpmZmZmZHsBmZmZmZmYewDMzMzMzMx7AAAAAAAAAHsDNzMzMzMwdwJqZmZmZmR3AZmZmZmZmHcAzMzMzMzMdwAAAAAAAAB3AzczMzMzMHMCamZmZmZkcwGZmZmZmZhzAMzMzMzMzHMAAAAAAAAAcwMzMzMzMzBvAmpmZmZmZG8BmZmZmZmYbwDMzMzMzMxvAAAAAAAAAG8DMzMzMzMwawJqZmZmZmRrAZmZmZmZmGsAzMzMzMzMawAAAAAAAABrAzMzMzMzMGcCamZmZmZkZwGZmZmZmZhnAMzMzMzMzGcAAAAAAAAAZwMzMzMzMzBjAmpmZmZmZGMBmZmZmZmYYwDMzMzMzMxjAAAAAAAAAGMDMzMzMzMwXwJqZmZmZmRfAZmZmZmZmF8AzMzMzMzMXwAAAAAAAABfAzMzMzMzMFsCamZmZmZkWwGZmZmZmZhbAMzMzMzMzFsAAAAAAAAAWwMzMzMzMzBXAmpmZmZmZFcBmZmZmZmYVwDMzMzMzMxXAAAAAAAAAFcDMzMzMzMwUwJqZmZmZmRTAZmZmZmZmFMAzMzMzMzMUwAAAAAAAABTAzczMzMzME8CZmZmZmZkTwGZmZmZmZhPAMzMzMzMzE8AAAAAAAAATwM3MzMzMzBLAmZmZmZmZEsBmZmZmZmYSwDMzMzMzMxLAAAAAAAAAEsDNzMzMzMwRwJmZmZmZmRHAZmZmZmZmEcAzMzMzMzMRwAAAAAAAABHAzMzMzMzMEMCZmZmZmZkQwGZmZmZmZhDAMzMzMzMzEMAAAAAAAAAQwJiZmZmZmQ\u002fAMjMzMzMzD8DMzMzMzMwOwGZmZmZmZg7AAAAAAAAADsCYmZmZmZkNwDIzMzMzMw3AzMzMzMzMDMBmZmZmZmYMwAAAAAAAAAzAmJmZmZmZC8AyMzMzMzMLwMzMzMzMzArAZmZmZmZmCsAAAAAAAAAKwJiZmZmZmQnAMjMzMzMzCcDMzMzMzMwIwGZmZmZmZgjAAAAAAAAACMCYmZmZmZkHwDIzMzMzMwfAzMzMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmJmZmZmZBcAyMzMzMzMFwMzMzMzMzATAZmZmZmZmBMAAAAAAAAAEwJiZmZmZmQPAMjMzMzMzA8DMzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCYmZmZmZkBwDIzMzMzMwHAzMzMzMzMAMBmZmZmZmYAwAAAAAAAAADAMDMzMzMz\u002f79kZmZmZmb+v5iZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzAzMzMzM\u002fu\u002fZGZmZmZm+r+YmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8wMzMzMzP3v2RmZmZmZva\u002fmJmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMDMzMzMz879kZmZmZmbyv5iZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2BmZmZmZu6\u002f0MzMzMzM7L8wMzMzMzPrv5CZmZmZmem\u002fAAAAAAAA6L9gZmZmZmbmv9DMzMzMzOS\u002fMDMzMzMz47+QmZmZmZnhvwAAAAAAAOC\u002fwMzMzMzM3L+gmZmZmZnZv2BmZmZmZta\u002fIDMzMzMz078AAAAAAADQv4CZmZmZmcm\u002fQDMzMzMzw7+AmZmZmZm5vwCZmZmZmam\u002fAAAAAAAAAAAAmpmZmZmpP4CZmZmZmbk\u002fQDMzMzMzwz\u002fAmZmZmZnJPwAAAAAAANA\u002fQDMzMzMz0z9gZmZmZmbWP6CZmZmZmdk\u002f4MzMzMzM3D8AAAAAAADgP6CZmZmZmeE\u002fQDMzMzMz4z\u002fQzMzMzMzkP3BmZmZmZuY\u002fAAAAAAAA6D+gmZmZmZnpP0AzMzMzM+s\u002f0MzMzMzM7D9wZmZmZmbuPwAAAAAAAPA\u002f0MzMzMzM8D+gmZmZmZnxP2hmZmZmZvI\u002fODMzMzMz8z8AAAAAAAD0P9DMzMzMzPQ\u002foJmZmZmZ9T9oZmZmZmb2PzgzMzMzM\u002fc\u002fAAAAAAAA+D\u002fQzMzMzMz4P6CZmZmZmfk\u002faGZmZmZm+j84MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+gmZmZmZn9P2hmZmZmZv4\u002fODMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBA0MzMzMzMAEA0MzMzMzMBQJyZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQNDMzMzMzAJANDMzMzMzA0CcmZmZmZkDQAAAAAAAAARAaGZmZmZmBEDQzMzMzMwEQDQzMzMzMwVAnJmZmZmZBUAAAAAAAAAGQGhmZmZmZgZA0MzMzMzMBkA0MzMzMzMHQJyZmZmZmQdAAAAAAAAACEBoZmZmZmYIQNDMzMzMzAhANDMzMzMzCUCcmZmZmZkJQAAAAAAAAApAaGZmZmZmCkDQzMzMzMwKQDQzMzMzMwtAnJmZmZmZC0AAAAAAAAAMQGhmZmZmZgxA0MzMzMzMDEA0MzMzMzMNQJyZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQNDMzMzMzA5ANDMzMzMzD0CcmZmZmZkPQAAAAAAAABBANDMzMzMzEEBoZmZmZmYQQJqZmZmZmRBAzszMzMzMEEAAAAAAAAARQDQzMzMzMxFAaGZmZmZmEUCamZmZmZkRQM7MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGhmZmZmZhJAmpmZmZmZEkDOzMzMzMwSQAAAAAAAABNANDMzMzMzE0BoZmZmZmYTQJqZmZmZmRNAzszMzMzME0AAAAAAAAAUQDQzMzMzMxRAaGZmZmZmFECamZmZmZkUQM7MzMzMzBRAAAAAAAAAFUA0MzMzMzMVQGhmZmZmZhVAmpmZmZmZFUDOzMzMzMwVQAAAAAAAABZANDMzMzMzFkBoZmZmZmYWQJqZmZmZmRZAzszMzMzMFkAAAAAAAAAXQDQzMzMzMxdAaGZmZmZmF0CamZmZmZkXQM7MzMzMzBdAAAAAAAAAGEA0MzMzMzMYQGhmZmZmZhhAmpmZmZmZGEDOzMzMzMwYQAAAAAAAABlANDMzMzMzGUBoZmZmZmYZQJqZmZmZmRlAzszMzMzMGUAAAAAAAAAaQDQzMzMzMxpAaGZmZmZmGkCamZmZmZkaQM7MzMzMzBpAAAAAAAAAG0A0MzMzMzMbQGhmZmZmZhtAmpmZmZmZG0DOzMzMzMwbQAAAAAAAABxANDMzMzMzHEBoZmZmZmYcQJyZmZmZmRxAzMzMzMzMHEAAAAAAAAAdQDQzMzMzMx1AaGZmZmZmHUCcmZmZmZkdQMzMzMzMzB1AAAAAAAAAHkA0MzMzMzMeQGhmZmZmZh5AnJmZmZmZHkDMzMzMzMweQAAAAAAAAB9ANDMzMzMzH0BoZmZmZmYfQJyZmZmZmR9AzMzMzMzMH0AAAAAAAAAgQJqZmZmZGSBANDMzMzMzIEDOzMzMzEwgQGZmZmZmZiBAAAAAAACAIECamZmZmZkgQDQzMzMzsyBAzszMzMzMIEBmZmZmZuYgQAAAAAAAACFAmpmZmZkZIUA0MzMzMzMhQM7MzMzMTCFAZmZmZmZmIUAAAAAAAIAhQJqZmZmZmSFANDMzMzOzIUDOzMzMzMwhQGZmZmZm5iFAAAAAAAAAIkA="},"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H9oMiZjdEoOQMzQ0G6xWQxAtAQZakSKCkCY5Z9nn9kIQMAFGyhcRQdAhDqogzrLBUAEAMfcHmkEQIqf3JwQHQNA2kEoujjlAUAmFAxH4L8AQBhSIRXeVv8\u002fZHkPRNRM\u002fT8ICWdX5V77P2xkr\u002fSIivk\u002fqqUyo2nN9z9UYiVWYiX2P8THAAh8kPQ\u002fLl\u002fZZusM8z8iyXyRDpnxP7zAIOVqM\u002fA\u002fuG3btlW17T8wql7xNxvrPw5y6pNZlug\u002fYG7c5dUk5j\u002fq7ZCWAsXjPxRswRZsdeE\u002fLBQsIKRp3j9wMf30RwTaP46mz537uNU\u002f1NjCrUmG0T90MiZjEtbKP3SKSYCvzMI\u002fIDKzCU\u002fetT8Aov0db+WZP0DadJt3LKG\u002fAHVQB3VQt78oNCmGTtrCvyBHeMyx4Mm\u002fzsYjPTtd0L99PHjIOLPTv5ExGZOh8da\u002f8OenHa8X2r8e7hsbiCTdvztXmv+hC+C\u002fakrPL3d34b8WRVEURdXivyFDG1OKJOS\u002fPPsiMcRk5b\u002fcXITsb5Xmv2O4HwIMtue\u002fYPEVXxnG6L+OGo5+HMXpv43bL3Sesuq\u002fAgC+4y2O67\u002frjzzmX1fsv93QDd3QDe2\u002fOJBxMyWx7b+6FdIOCkHuv64eSu41ve6\u002fEEHPOWkl77\u002fBFmzBbnnvv3eQ9Swcue+\u002fKNCmXFLk77\u002fY6g67\u002ffrvv4Xxu4AW\u002fe+\u002f6qAO6qDq778GGKJfrcPvvx31spFYiO+\u002f8zjxhss4778wUCifO9Xuv4qiKIrqXe6\u002foQdeMybT7b9UgX6iSDXtvzqbvNG3hOy\u002fN8\u002foeeXB67\u002fVTu3UTu3qv0CRD1d8B+q\u002fsAVjXwER6b\u002fKSdjfewrov2BEVP2T9Oa\u002fqIM6qPvP5b\u002fsPtYtbp3kvw5cDcOvXeO\u002fi9fICI0R4r8I8H2K2rngv2\u002fohm7ort6\u002fVSa9q3nW278FH2XoOuzYv85n\u002faQJ8tW\u002fYNSrlc3p0r\u002fVTu3U7qrPvyMMPSP\u002fbcm\u002fSN7f6ckgw79MyovLro65v6Jj\u002f6Lelqm\u002fAAAAAAAAAACiZP+i3papP0zKi8uujrk\u002fSN7f6ckgwz9iDD0j\u002f23JP9VO7dTuqs8\u002fftSrlc3p0j\u002fOZ\u002f2kCfLVPwUfZeg67Ng\u002fcSa9q3nW2z9v6IZu6K7ePxXwfYraueA\u002fmNfICI0R4j8OXA3Dr13jP\u002fg+1i1uneQ\u002fqIM6qPvP5T9rRFT9k\u002fTmP9RJ2N97Cug\u002fsAVjXwER6T9JkQ9XfAfqP9VO7dRO7eo\u002fOc\u002foeeXB6z9Bm7zRt4TsP1eBfqJINe0\u002fpwdeMybT7T+KoiiK6l3uPzNQKJ871e4\u002f9jjxhss47z8e9bKRWIjvPwgYol+tw+8\u002f6qAO6qDq7z+F8buAFv3vP9fqDrv9+u8\u002fJtCmXFLk7z92kPUsHLnvP8EWbMFuee8\u002fDkHPOWkl7z+pHkruNb3uP7cV0g4KQe4\u002fMpBxMyWx7T\u002fd0A3d0A3tP+WPPOZfV+w\u002f+v+94y2O6z+I2y90nrLqP4Qajn4cxek\u002fYPEVXxnG6D9iuB8CDLbnP9FchOxvleY\u002fNfsiMcRk5T8UQxtTiiTkPxZFURRF1eI\u002fZErPL3d34T8vV5r\u002foQvgPwruGxuIJN0\u002f2OenHa8X2j+RMRmTofHWP2o8eMg4s9M\u002fqsYjPTtd0D\u002fmRnjMseDJP\u002fYzKYZO2sI\u002fAHVQB3VQtz8w2nSbdyyhPwCk\u002fR1v5Zm\u002fUDKzCU\u002fetb\u002fkikmAr8zCv3QyJmMS1sq\u002f4tjCrUmG0b+0ps+d+7jVv4Qx\u002ffRHBNq\u002fWBQsIKRp3r8UbMEWbHXhv\u002fjtkJYCxeO\u002fgG7c5dUk5r8QcuqTWZbov0qqXvE3G+u\u002fuG3btlW17b\u002fCwCDlajPwvzLJfJEOmfG\u002fNl\u002fZZusM87\u002fOxwAIfJD0v1RiJVZiJfa\u002ftqUyo2nN97+IZK\u002f0iIr5vxAJZ1flXvu\u002fdHkPRNRM\u002fb8YUiEV3lb\u002fvyQUDEfgvwDA5EEoujjlAcCan9ycEB0DwAoAx9weaQTAhDqogzrLBcC8BRsoXEUHwKjln2ef2QjAxAQZakSKCsDU0NBusVkMwGgyJmN0Sg7AAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8="},"type":"scatter","visible":false},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003eT = %{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","width":2.5},"mode":"lines","x":{"dtype":"f8","bdata":"AAAAAAAAIsBmZmZmZuYhwM3MzMzMzCHAMzMzMzOzIcCamZmZmZkhwAAAAAAAgCHAZmZmZmZmIcDNzMzMzEwhwDMzMzMzMyHAmpmZmZkZIcAAAAAAAAAhwGZmZmZm5iDAzczMzMzMIMAzMzMzM7MgwJqZmZmZmSDAAAAAAACAIMBmZmZmZmYgwM3MzMzMTCDAMzMzMzMzIMCamZmZmRkgwAAAAAAAACDAzczMzMzMH8CamZmZmZkfwGZmZmZmZh\u002fAMzMzMzMzH8AAAAAAAAAfwM3MzMzMzB7AmpmZmZmZHsBmZmZmZmYewDMzMzMzMx7AAAAAAAAAHsDNzMzMzMwdwJqZmZmZmR3AZmZmZmZmHcAzMzMzMzMdwAAAAAAAAB3AzczMzMzMHMCamZmZmZkcwGZmZmZmZhzAMzMzMzMzHMAAAAAAAAAcwMzMzMzMzBvAmpmZmZmZG8BmZmZmZmYbwDMzMzMzMxvAAAAAAAAAG8DMzMzMzMwawJqZmZmZmRrAZmZmZmZmGsAzMzMzMzMawAAAAAAAABrAzMzMzMzMGcCamZmZmZkZwGZmZmZmZhnAMzMzMzMzGcAAAAAAAAAZwMzMzMzMzBjAmpmZmZmZGMBmZmZmZmYYwDMzMzMzMxjAAAAAAAAAGMDMzMzMzMwXwJqZmZmZmRfAZmZmZmZmF8AzMzMzMzMXwAAAAAAAABfAzMzMzMzMFsCamZmZmZkWwGZmZmZmZhbAMzMzMzMzFsAAAAAAAAAWwMzMzMzMzBXAmpmZmZmZFcBmZmZmZmYVwDMzMzMzMxXAAAAAAAAAFcDMzMzMzMwUwJqZmZmZmRTAZmZmZmZmFMAzMzMzMzMUwAAAAAAAABTAzczMzMzME8CZmZmZmZkTwGZmZmZmZhPAMzMzMzMzE8AAAAAAAAATwM3MzMzMzBLAmZmZmZmZEsBmZmZmZmYSwDMzMzMzMxLAAAAAAAAAEsDNzMzMzMwRwJmZmZmZmRHAZmZmZmZmEcAzMzMzMzMRwAAAAAAAABHAzMzMzMzMEMCZmZmZmZkQwGZmZmZmZhDAMzMzMzMzEMAAAAAAAAAQwJiZmZmZmQ\u002fAMjMzMzMzD8DMzMzMzMwOwGZmZmZmZg7AAAAAAAAADsCYmZmZmZkNwDIzMzMzMw3AzMzMzMzMDMBmZmZmZmYMwAAAAAAAAAzAmJmZmZmZC8AyMzMzMzMLwMzMzMzMzArAZmZmZmZmCsAAAAAAAAAKwJiZmZmZmQnAMjMzMzMzCcDMzMzMzMwIwGZmZmZmZgjAAAAAAAAACMCYmZmZmZkHwDIzMzMzMwfAzMzMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmJmZmZmZBcAyMzMzMzMFwMzMzMzMzATAZmZmZmZmBMAAAAAAAAAEwJiZmZmZmQPAMjMzMzMzA8DMzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCYmZmZmZkBwDIzMzMzMwHAzMzMzMzMAMBmZmZmZmYAwAAAAAAAAADAMDMzMzMz\u002f79kZmZmZmb+v5iZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzAzMzMzM\u002fu\u002fZGZmZmZm+r+YmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8wMzMzMzP3v2RmZmZmZva\u002fmJmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMDMzMzMz879kZmZmZmbyv5iZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2BmZmZmZu6\u002f0MzMzMzM7L8wMzMzMzPrv5CZmZmZmem\u002fAAAAAAAA6L9gZmZmZmbmv9DMzMzMzOS\u002fMDMzMzMz47+QmZmZmZnhvwAAAAAAAOC\u002fwMzMzMzM3L+gmZmZmZnZv2BmZmZmZta\u002fIDMzMzMz078AAAAAAADQv4CZmZmZmcm\u002fQDMzMzMzw7+AmZmZmZm5vwCZmZmZmam\u002fAAAAAAAAAAAAmpmZmZmpP4CZmZmZmbk\u002fQDMzMzMzwz\u002fAmZmZmZnJPwAAAAAAANA\u002fQDMzMzMz0z9gZmZmZmbWP6CZmZmZmdk\u002f4MzMzMzM3D8AAAAAAADgP6CZmZmZmeE\u002fQDMzMzMz4z\u002fQzMzMzMzkP3BmZmZmZuY\u002fAAAAAAAA6D+gmZmZmZnpP0AzMzMzM+s\u002f0MzMzMzM7D9wZmZmZmbuPwAAAAAAAPA\u002f0MzMzMzM8D+gmZmZmZnxP2hmZmZmZvI\u002fODMzMzMz8z8AAAAAAAD0P9DMzMzMzPQ\u002foJmZmZmZ9T9oZmZmZmb2PzgzMzMzM\u002fc\u002fAAAAAAAA+D\u002fQzMzMzMz4P6CZmZmZmfk\u002faGZmZmZm+j84MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+gmZmZmZn9P2hmZmZmZv4\u002fODMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBA0MzMzMzMAEA0MzMzMzMBQJyZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQNDMzMzMzAJANDMzMzMzA0CcmZmZmZkDQAAAAAAAAARAaGZmZmZmBEDQzMzMzMwEQDQzMzMzMwVAnJmZmZmZBUAAAAAAAAAGQGhmZmZmZgZA0MzMzMzMBkA0MzMzMzMHQJyZmZmZmQdAAAAAAAAACEBoZmZmZmYIQNDMzMzMzAhANDMzMzMzCUCcmZmZmZkJQAAAAAAAAApAaGZmZmZmCkDQzMzMzMwKQDQzMzMzMwtAnJmZmZmZC0AAAAAAAAAMQGhmZmZmZgxA0MzMzMzMDEA0MzMzMzMNQJyZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQNDMzMzMzA5ANDMzMzMzD0CcmZmZmZkPQAAAAAAAABBANDMzMzMzEEBoZmZmZmYQQJqZmZmZmRBAzszMzMzMEEAAAAAAAAARQDQzMzMzMxFAaGZmZmZmEUCamZmZmZkRQM7MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGhmZmZmZhJAmpmZmZmZEkDOzMzMzMwSQAAAAAAAABNANDMzMzMzE0BoZmZmZmYTQJqZmZmZmRNAzszMzMzME0AAAAAAAAAUQDQzMzMzMxRAaGZmZmZmFECamZmZmZkUQM7MzMzMzBRAAAAAAAAAFUA0MzMzMzMVQGhmZmZmZhVAmpmZmZmZFUDOzMzMzMwVQAAAAAAAABZANDMzMzMzFkBoZmZmZmYWQJqZmZmZmRZAzszMzMzMFkAAAAAAAAAXQDQzMzMzMxdAaGZmZmZmF0CamZmZmZkXQM7MzMzMzBdAAAAAAAAAGEA0MzMzMzMYQGhmZmZmZhhAmpmZmZmZGEDOzMzMzMwYQAAAAAAAABlANDMzMzMzGUBoZmZmZmYZQJqZmZmZmRlAzszMzMzMGUAAAAAAAAAaQDQzMzMzMxpAaGZmZmZmGkCamZmZmZkaQM7MzMzMzBpAAAAAAAAAG0A0MzMzMzMbQGhmZmZmZhtAmpmZmZmZG0DOzMzMzMwbQAAAAAAAABxANDMzMzMzHEBoZmZmZmYcQJyZmZmZmRxAzMzMzMzMHEAAAAAAAAAdQDQzMzMzMx1AaGZmZmZmHUCcmZmZmZkdQMzMzMzMzB1AAAAAAAAAHkA0MzMzMzMeQGhmZmZmZh5AnJmZmZmZHkDMzMzMzMweQAAAAAAAAB9ANDMzMzMzH0BoZmZmZmYfQJyZmZmZmR9AzMzMzMzMH0AAAAAAAAAgQJqZmZmZGSBANDMzMzMzIEDOzMzMzEwgQGZmZmZmZiBAAAAAAACAIECamZmZmZkgQDQzMzMzsyBAzszMzMzMIEBmZmZmZuYgQAAAAAAAACFAmpmZmZkZIUA0MzMzMzMhQM7MzMzMTCFAZmZmZmZmIUAAAAAAAIAhQJqZmZmZmSFANDMzMzOzIUDOzMzMzMwhQGZmZmZm5iFAAAAAAAAAIkA="},"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fiLkL\u002f7iGDcDg+uvFQCoKwMTO86PYDwfAEEwLSB8zBMAg7Qo9\u002fI8BwGh1IGY3Rf6\u002fuMXi8dTO+b84sqFIJLb1v+gCs83q9PG\u002f4MzMPLIK7b\u002fAlBrRCMTmv5gFvCXAC+G\u002fgMXz0d6w178gAyTISoXMv0DlKucA8ra\u002fABrPY1EMnz+gPkRcpqbBPwAcBe2y8M0\u002foNkUrB9s1D+gg3B2FjrZP5jtJhHnbN0\u002f0DsNCEGH4D\u002fYquajFhTiP0ReF3FIYeM\u002f1EEd1OFy5D\u002fEvEZEq0zlP9qYb7Ev8uU\u002fHqYQkMFm5j+s6WmPf63mP0JJd\u002f1YyeY\u002fRgBI3BG95j+K0zmsRovmP7Phge5vNuY\u002fVh9WY+XA5T90\u002ffMG4SzlP+90qtCBfOQ\u002fFK33Ns6x4z8otbR7ts7iP4pONMMW1eE\u002fSpIk+bjG4D8ZldwLrUrfPyVdcK4z5dw\u002fY48\u002ffD9g2j\u002fVTEtL8b7XP15abUdTBNU\u002fbkZRzloz0j8mpbMT1J3OP5N3pJqis8g\u002fAc1Kc6Ctwj\u002fjnb+yWiK5P4wI6\u002fwrjqk\u002fQLy0HRjvVD\u002foRid\u002fQVuovw0sIyIns7i\u002flpmZmZmZwr9j7HYFLNLIvw8ske+v\u002fs6\u002ft1xhNlON0r9PO8+R1pDVv0d3rYW\u002fh9i\u002f0YZQpvpv27\u002fV4pwfhEfev\u002fKG9B80huC\u002fewpSBmLe4b9\u002fZkvvYivjv69C2QFXbOS\u002fdeg9smeg5b\u002fCtJ0VyMbmv9kEnTW13ue\u002fNDMzY3bn6L8BHO+HXeDpv8A+9nTHyOq\u002fe+sTLxyg679f\u002fjk3z2Xsv0F84M5fGe2\u002fwe28N1m67b9TnFXuUkjuv97W\u002f97wwu6\u002fYx\u002fjlOMp778gnKVi6Hzvv09ZcITJu++\u002fhdcDO17m77+xDJ\u002ffivzvv7ZihPBA\u002fu+\u002fFl\u002fxFX\u002fr778je2YfUcTvv91KJfnPiO+\u002fG2PTmSE5779IfTjoeNXuv5sfFpkVXu6\u002fGJUeBUTT7b\u002f6Pxj3XDXtv7tLQXLFhOy\u002fLXoOce7B678rOGacVO3qvwNTf\u002ft\u002fB+q\u002fn4+QnAMR6b8uB4Q2fQrov3GM5sOU9Oa\u002fB3VQF\u002fzP5b8X+Ilpbp3kvyXkseGvXeO\u002f0rexF40R4r9gMk6R2rngv1hhTnTort6\u002f31P6rXnW279NsSvpOuzYv4cbOaUJ8tW\u002fQL26lc3p0r9OFvPU7qrPv7XSPSP\u002fbcm\u002fMe3f6ckgw78Ty4vLro65v6Nj\u002f6Lelqm\u002fAAAAAAAAAACjZP+i3papPxPLi8uujrk\u002fMe3f6ckgwz\u002f00j0j\u002f23JP04W89Tuqs8\u002fXr26lc3p0j+HGzmlCfLVP02xK+k67Ng\u002f+1P6rXnW2z9YYU506K7eP20yTpHaueA\u002f37exF40R4j8l5LHhr13jPyP4iWluneQ\u002fB3VQF\u002fzP5T98jObDlPTmPzgHhDZ9Cug\u002fn4+QnAMR6T8MU3\u002f7fwfqPys4ZpxU7eo\u002fL3oOce7B6z\u002fCS0FyxYTsP\u002f0\u002fGPdcNe0\u002fHpUeBUTT7T+bHxaZFV7uP0t9OOh41e4\u002fHmPTmSE57z\u002feSiX5z4jvPyV7Zh9RxO8\u002fFl\u002fxFX\u002fr7z+2YoTwQP7vP7AMn9+K\u002fO8\u002fg9cDO17m7z9OWXCEybvvPyCcpWLofO8\u002fYR\u002fjlOMp7z\u002fZ1v\u002fe8MLuP1CcVe5SSO4\u002fu+28N1m67T9BfODOXxntP1n+OTfPZew\u002fc+sTLxyg6z+8PvZ0x8jqP\u002fcb74dd4Ok\u002fNDMzY3bn6D\u002fYBJ01td7nP7e0nRXIxuY\u002fbug9smeg5T+jQtkBV2zkP39mS+9iK+M\u002fdQpSBmLe4T\u002fnhvQfNIbgP8LinB+ER94\u002fu4ZQpvpv2z9Hd62Fv4fYPz07z5HWkNU\u002fl1xhNlON0j\u002fZK5Hvr\u002f7OPzrsdgUs0sg\u002flpmZmZmZwj8QLCMiJ7O4Px5GJ39BW6g\u002fgMS0HRjvVL8ICuv8K46pv+Odv7JaIrm\u002fEs1Kc6Ctwr\u002fFd6SaorPIv0ClsxPUnc6\u002fikZRzloz0r9eWm1HUwTVv+dMS0vxvte\u002fjY8\u002ffD9g2r8dXXCuM+XcvzGV3AutSt+\u002fSpIk+bjG4L+NTjTDFtXhvzW1tHu2zuK\u002fGq33Ns6x47\u002frdKrQgXzkv3T98wbhLOW\u002fXx9WY+XA5b\u002fL4YHubzbmv4jTOaxGi+a\u002fQABI3BG95r9CSXf9WMnmv47paY9\u002frea\u002fEqYQkMFm5r8AmW+xL\u002fLlv7y8RkSrTOW\u002f1EEd1OFy5L8UXhdxSGHjv8yq5qMWFOK\u002f5DsNCEGH4L947SYR52zdv6CDcHYWOtm\u002fmNkUrB9s1L9gGwXtsvDNv+A+RFympsG\u002fABXPY1EMn79A5SrnAPK2P+ACJMhKhcw\u002f8MXz0d6w1z+YBbwlwAvhP9CUGtEIxOY\u002f4MzMPLIK7T\u002fgArPN6vTxPziyoUgktvU\u002fuMXi8dTO+T+gdSBmN0X+PyDtCj38jwFAIEwLSB8zBEDYzvOj2A8HQOD668VAKgpAoLkL\u002f7iGDUAAAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8="},"type":"scatter","visible":false},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003eT = %{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","width":2.5},"mode":"lines","x":{"dtype":"f8","bdata":"AAAAAAAAIsBmZmZmZuYhwM3MzMzMzCHAMzMzMzOzIcCamZmZmZkhwAAAAAAAgCHAZmZmZmZmIcDNzMzMzEwhwDMzMzMzMyHAmpmZmZkZIcAAAAAAAAAhwGZmZmZm5iDAzczMzMzMIMAzMzMzM7MgwJqZmZmZmSDAAAAAAACAIMBmZmZmZmYgwM3MzMzMTCDAMzMzMzMzIMCamZmZmRkgwAAAAAAAACDAzczMzMzMH8CamZmZmZkfwGZmZmZmZh\u002fAMzMzMzMzH8AAAAAAAAAfwM3MzMzMzB7AmpmZmZmZHsBmZmZmZmYewDMzMzMzMx7AAAAAAAAAHsDNzMzMzMwdwJqZmZmZmR3AZmZmZmZmHcAzMzMzMzMdwAAAAAAAAB3AzczMzMzMHMCamZmZmZkcwGZmZmZmZhzAMzMzMzMzHMAAAAAAAAAcwMzMzMzMzBvAmpmZmZmZG8BmZmZmZmYbwDMzMzMzMxvAAAAAAAAAG8DMzMzMzMwawJqZmZmZmRrAZmZmZmZmGsAzMzMzMzMawAAAAAAAABrAzMzMzMzMGcCamZmZmZkZwGZmZmZmZhnAMzMzMzMzGcAAAAAAAAAZwMzMzMzMzBjAmpmZmZmZGMBmZmZmZmYYwDMzMzMzMxjAAAAAAAAAGMDMzMzMzMwXwJqZmZmZmRfAZmZmZmZmF8AzMzMzMzMXwAAAAAAAABfAzMzMzMzMFsCamZmZmZkWwGZmZmZmZhbAMzMzMzMzFsAAAAAAAAAWwMzMzMzMzBXAmpmZmZmZFcBmZmZmZmYVwDMzMzMzMxXAAAAAAAAAFcDMzMzMzMwUwJqZmZmZmRTAZmZmZmZmFMAzMzMzMzMUwAAAAAAAABTAzczMzMzME8CZmZmZmZkTwGZmZmZmZhPAMzMzMzMzE8AAAAAAAAATwM3MzMzMzBLAmZmZmZmZEsBmZmZmZmYSwDMzMzMzMxLAAAAAAAAAEsDNzMzMzMwRwJmZmZmZmRHAZmZmZmZmEcAzMzMzMzMRwAAAAAAAABHAzMzMzMzMEMCZmZmZmZkQwGZmZmZmZhDAMzMzMzMzEMAAAAAAAAAQwJiZmZmZmQ\u002fAMjMzMzMzD8DMzMzMzMwOwGZmZmZmZg7AAAAAAAAADsCYmZmZmZkNwDIzMzMzMw3AzMzMzMzMDMBmZmZmZmYMwAAAAAAAAAzAmJmZmZmZC8AyMzMzMzMLwMzMzMzMzArAZmZmZmZmCsAAAAAAAAAKwJiZmZmZmQnAMjMzMzMzCcDMzMzMzMwIwGZmZmZmZgjAAAAAAAAACMCYmZmZmZkHwDIzMzMzMwfAzMzMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmJmZmZmZBcAyMzMzMzMFwMzMzMzMzATAZmZmZmZmBMAAAAAAAAAEwJiZmZmZmQPAMjMzMzMzA8DMzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCYmZmZmZkBwDIzMzMzMwHAzMzMzMzMAMBmZmZmZmYAwAAAAAAAAADAMDMzMzMz\u002f79kZmZmZmb+v5iZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzAzMzMzM\u002fu\u002fZGZmZmZm+r+YmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8wMzMzMzP3v2RmZmZmZva\u002fmJmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMDMzMzMz879kZmZmZmbyv5iZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2BmZmZmZu6\u002f0MzMzMzM7L8wMzMzMzPrv5CZmZmZmem\u002fAAAAAAAA6L9gZmZmZmbmv9DMzMzMzOS\u002fMDMzMzMz47+QmZmZmZnhvwAAAAAAAOC\u002fwMzMzMzM3L+gmZmZmZnZv2BmZmZmZta\u002fIDMzMzMz078AAAAAAADQv4CZmZmZmcm\u002fQDMzMzMzw7+AmZmZmZm5vwCZmZmZmam\u002fAAAAAAAAAAAAmpmZmZmpP4CZmZmZmbk\u002fQDMzMzMzwz\u002fAmZmZmZnJPwAAAAAAANA\u002fQDMzMzMz0z9gZmZmZmbWP6CZmZmZmdk\u002f4MzMzMzM3D8AAAAAAADgP6CZmZmZmeE\u002fQDMzMzMz4z\u002fQzMzMzMzkP3BmZmZmZuY\u002fAAAAAAAA6D+gmZmZmZnpP0AzMzMzM+s\u002f0MzMzMzM7D9wZmZmZmbuPwAAAAAAAPA\u002f0MzMzMzM8D+gmZmZmZnxP2hmZmZmZvI\u002fODMzMzMz8z8AAAAAAAD0P9DMzMzMzPQ\u002foJmZmZmZ9T9oZmZmZmb2PzgzMzMzM\u002fc\u002fAAAAAAAA+D\u002fQzMzMzMz4P6CZmZmZmfk\u002faGZmZmZm+j84MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+gmZmZmZn9P2hmZmZmZv4\u002fODMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBA0MzMzMzMAEA0MzMzMzMBQJyZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQNDMzMzMzAJANDMzMzMzA0CcmZmZmZkDQAAAAAAAAARAaGZmZmZmBEDQzMzMzMwEQDQzMzMzMwVAnJmZmZmZBUAAAAAAAAAGQGhmZmZmZgZA0MzMzMzMBkA0MzMzMzMHQJyZmZmZmQdAAAAAAAAACEBoZmZmZmYIQNDMzMzMzAhANDMzMzMzCUCcmZmZmZkJQAAAAAAAAApAaGZmZmZmCkDQzMzMzMwKQDQzMzMzMwtAnJmZmZmZC0AAAAAAAAAMQGhmZmZmZgxA0MzMzMzMDEA0MzMzMzMNQJyZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQNDMzMzMzA5ANDMzMzMzD0CcmZmZmZkPQAAAAAAAABBANDMzMzMzEEBoZmZmZmYQQJqZmZmZmRBAzszMzMzMEEAAAAAAAAARQDQzMzMzMxFAaGZmZmZmEUCamZmZmZkRQM7MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGhmZmZmZhJAmpmZmZmZEkDOzMzMzMwSQAAAAAAAABNANDMzMzMzE0BoZmZmZmYTQJqZmZmZmRNAzszMzMzME0AAAAAAAAAUQDQzMzMzMxRAaGZmZmZmFECamZmZmZkUQM7MzMzMzBRAAAAAAAAAFUA0MzMzMzMVQGhmZmZmZhVAmpmZmZmZFUDOzMzMzMwVQAAAAAAAABZANDMzMzMzFkBoZmZmZmYWQJqZmZmZmRZAzszMzMzMFkAAAAAAAAAXQDQzMzMzMxdAaGZmZmZmF0CamZmZmZkXQM7MzMzMzBdAAAAAAAAAGEA0MzMzMzMYQGhmZmZmZhhAmpmZmZmZGEDOzMzMzMwYQAAAAAAAABlANDMzMzMzGUBoZmZmZmYZQJqZmZmZmRlAzszMzMzMGUAAAAAAAAAaQDQzMzMzMxpAaGZmZmZmGkCamZmZmZkaQM7MzMzMzBpAAAAAAAAAG0A0MzMzMzMbQGhmZmZmZhtAmpmZmZmZG0DOzMzMzMwbQAAAAAAAABxANDMzMzMzHEBoZmZmZmYcQJyZmZmZmRxAzMzMzMzMHEAAAAAAAAAdQDQzMzMzMx1AaGZmZmZmHUCcmZmZmZkdQMzMzMzMzB1AAAAAAAAAHkA0MzMzMzMeQGhmZmZmZh5AnJmZmZmZHkDMzMzMzMweQAAAAAAAAB9ANDMzMzMzH0BoZmZmZmYfQJyZmZmZmR9AzMzMzMzMH0AAAAAAAAAgQJqZmZmZGSBANDMzMzMzIEDOzMzMzEwgQGZmZmZmZiBAAAAAAACAIECamZmZmZkgQDQzMzMzsyBAzszMzMzMIEBmZmZmZuYgQAAAAAAAACFAmpmZmZkZIUA0MzMzMzMhQM7MzMzMTCFAZmZmZmZmIUAAAAAAAIAhQJqZmZmZmSFANDMzMzOzIUDOzMzMzMwhQGZmZmZm5iFAAAAAAAAAIkA="},"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H848Qoqu1YPQMBY8Z9AsAxA2Aao8UROCkAIEn3fEisIQKQr3zxaQQZAUFK8kCmMBECE2FwU6AYDQEwhGAxQrQFAzHJtdWl7AEAQCm4MCtv+P\u002fwksPFuAP0\u002flCbgQqpg+z80MouQ2\u002fX5P7TEhIuRuvg\u002fNIQAucKp9z\u002f83Racxr72P7BFRU5P9fU\u002f\u002fprAgGNJ9T+Yu7PgWLf0P77dxdjOO\u002fQ\u002frtWDqqnT8z8UA4XaDXzzP6RRYOpbMvM\u002fzoi\u002fWyz08j+CGxf4S7\u002fyP07Pvli4kfI\u002f9f1bq5xp8j+v08CuTkXyP5XplORLI\u002fI\u002fq+NK9DYC8j9eZRQ81eDxP0DFsYwMvvE\u002fKmYlDeGY8T\u002ffoHtDc3DxP5Ke\u002fz\u002f+Q\u002fE\u002fVZRb6NUS8T8AZUdgZdzwP2Tni40toPA\u002feeRCtcNd8D+BZlww0BTwP2BIImsaiu8\u002fSo8Pbovc7j9l\u002fx6kqCDuP0yW255EVu0\u002ffnOvZU197D8iEpCwypXrP3oY9zvcn+o\u002fxYHoM7ib6T8QpvKzqYnoP6FYPloPauc\u002fFgHt61k95j+BSigJCwTlP2\u002fSau+zvuM\u002fhjirSPRt4j95FTMGeRLhP7qVE4z2Wd8\u002fyqTvg3583D\u002f8j4SOJo7ZPxG\u002fr2ydkNY\u002fldWAE6KF0z8m\u002fmzHAW\u002fQP9Umn4csnco\u002fIeOw24dMxD+szrJI4N+7P5fmA2U5La4\u002f+Iv4MWcpgj\u002fB6jd87xilvzU6o+FQVre\u002fqUlevy0Iwr+rwS8HTFnIv4zMKEiIms6\u002fu9AFnPdj0r\u002fdJIQRzG7Vv3wSAN3Ta9i\u002fg1MCZylZ278r2UB88DTev9ld3MurfuC\u002fPxQ6kUzY4b+ZpE5Ufibjv7gfvQFsaOS\u002faWD1O0id5b9Jx37kTcTmv9VvGZ\u002fA3Oe\u002fI2aATu3l6L+r5ZeKKt\u002fpvx2o0w\u002fZx+q\u002fjb6iJ2Sf67+4T7AJQmXsv2zcyjX0GO2\u002fF09Gxge67b+DFbC6FUjuv0XOrzrDwu6\u002fYqTy0MEp77\u002f6RwOez3zvvxyA9IK3u++\u002fVJTIQ1Hm779\u002fPIShgfzvv9dc4Gs6\u002fu+\u002fPI2Sinrr77\u002fgPyn+TcTvvyxGfdjNiO+\u002fOG6\u002fLCA5779D+i33d9XuvwPAgvwUXu6\u002fB8wvoUPT7b+Hb4W4XDXtv9Sg4UvFhOy\u002fB4wNWu7B6793FfOOVO3qv1Le2PN\u002fB+q\u002fkBFYmAMR6b+z10M0fQrovxfJvsKU9Oa\u002fLQm\u002fFvzP5b8W40Vpbp3kv9XCk+GvXeO\u002f+TmlF40R4r9rZkmR2rngv48ES3Tort6\u002fv0X5rXnW279cZyvpOuzYv4IKOaUJ8tW\u002fIbq6lc3p0r93FfPU7qrPv6PSPSP\u002fbcm\u002fMO3f6ckgw78Ty4vLro65v6Nj\u002f6Lelqm\u002fAAAAAAAAAACjZP+i3papPxPLi8uujrk\u002fMO3f6ckgwz\u002fi0j0j\u002f23JP3cV89Tuqs8\u002fP7q6lc3p0j+CCjmlCfLVP1xnK+k67Ng\u002f20X5rXnW2z+PBEt06K7eP3hmSZHaueA\u002fBjqlF40R4j\u002fVwpPhr13jPyLjRWluneQ\u002fLQm\u002fFvzP5T8iyb7ClPTmP73XQzR9Cug\u002fkBFYmAMR6T9b3tjzfwfqP3cV845U7eo\u002fCYwNWu7B6z\u002fboOFLxYTsP4pvhbhcNe0\u002fDcwvoUPT7T8DwIL8FF7uP0b6Lfd31e4\u002fO26\u002fLCA57z8tRn3YzYjvP+I\u002fKf5NxO8\u002fPI2Sinrr7z\u002fXXOBrOv7vP348hKGB\u002fO8\u002fUpTIQ1Hm7z8bgPSCt7vvP\u002fpHA57PfO8\u002fYKTy0MEp7z9Azq86w8LuP4AVsLoVSO4\u002fEE9Gxge67T9s3Mo19BjtP7JPsAlCZew\u002fhb6iJ2Sf6z8ZqNMP2cfqP6Hll4oq3+k\u002fI2aATu3l6D\u002fUbxmfwNznPz7HfuRNxOY\u002fYmD1O0id5T+sH70BbGjkP5mkTlR+JuM\u002fORQ6kUzY4T\u002fNXdzLq37gPxjZQHzwNN4\u002fbVMCZylZ2z98EgDd02vYP8skhBHMbtU\u002fm9AFnPdj0j9VzChIiJrOP4HBLwdMWcg\u002fqUlevy0Iwj82OqPhUFa3P\u002fHpN3zvGKU\u002fDo34MWcpgr8b6ANlOS2uv6zOskjg37u\u002fM+Ow24dMxL8KJ5+HLJ3KvzT+bMcBb9C\u002fs9WAE6KF078Rv69snZDWvw+QhI4mjtm\u002f96Tvg3583L+0lROM9lnfv4cVMwZ5EuG\u002fhjirSPRt4r9z0mrvs77jv5FKKAkLBOW\u002fHQHt61k95r+hWD5aD2rnvxCm8rOpiei\u002f0YHoM7ib6b+YGPc73J\u002fqvyQSkLDKleu\u002fgHOvZU197L9MltueRFbtv0v\u002fHqSoIO6\u002fSI8Pbovc7r+MSCJrGorvv4BmXDDQFPC\u002feeRCtcNd8L9R54uNLaDwvwNlR2Bl3PC\u002fZJRb6NUS8b+Qnv8\u002f\u002fkPxv9+ge0NzcPG\u002fLmYlDeGY8b88xbGMDL7xv3BlFDzV4PG\u002foeNK9DYC8r+V6ZTkSyPyv8LTwK5ORfK\u002f9P1bq5xp8r9Oz75YuJHyv5obF\u002fhLv\u002fK\u002fzoi\u002fWyz08r++UWDqWzLzvz4DhdoNfPO\u002frtWDqqnT87+43cXYzjv0v5i7s+BYt\u002fS\u002f\u002fJrAgGNJ9b\u002fIRUVOT\u002fX1v\u002fzdFpzGvva\u002fVIQAucKp97+0xISLkbr4v2Ayi5Db9fm\u002fuCbgQqpg+7\u002f8JLDxbgD9vyAKbgwK2\u002f6\u002fzHJtdWl7AMBgIRgMUK0BwIDYXBToBgPAUFK8kCmMBMDEK988WkEGwAgSfd8SKwjA7Aao8UROCsDQWPGfQLAMwDjxCiq7Vg\u002fAAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8="},"type":"scatter","visible":false},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003eT = %{y:.3f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","width":2.5},"mode":"lines","x":{"dtype":"f8","bdata":"AAAAAAAAIsBmZmZmZuYhwM3MzMzMzCHAMzMzMzOzIcCamZmZmZkhwAAAAAAAgCHAZmZmZmZmIcDNzMzMzEwhwDMzMzMzMyHAmpmZmZkZIcAAAAAAAAAhwGZmZmZm5iDAzczMzMzMIMAzMzMzM7MgwJqZmZmZmSDAAAAAAACAIMBmZmZmZmYgwM3MzMzMTCDAMzMzMzMzIMCamZmZmRkgwAAAAAAAACDAzczMzMzMH8CamZmZmZkfwGZmZmZmZh\u002fAMzMzMzMzH8AAAAAAAAAfwM3MzMzMzB7AmpmZmZmZHsBmZmZmZmYewDMzMzMzMx7AAAAAAAAAHsDNzMzMzMwdwJqZmZmZmR3AZmZmZmZmHcAzMzMzMzMdwAAAAAAAAB3AzczMzMzMHMCamZmZmZkcwGZmZmZmZhzAMzMzMzMzHMAAAAAAAAAcwMzMzMzMzBvAmpmZmZmZG8BmZmZmZmYbwDMzMzMzMxvAAAAAAAAAG8DMzMzMzMwawJqZmZmZmRrAZmZmZmZmGsAzMzMzMzMawAAAAAAAABrAzMzMzMzMGcCamZmZmZkZwGZmZmZmZhnAMzMzMzMzGcAAAAAAAAAZwMzMzMzMzBjAmpmZmZmZGMBmZmZmZmYYwDMzMzMzMxjAAAAAAAAAGMDMzMzMzMwXwJqZmZmZmRfAZmZmZmZmF8AzMzMzMzMXwAAAAAAAABfAzMzMzMzMFsCamZmZmZkWwGZmZmZmZhbAMzMzMzMzFsAAAAAAAAAWwMzMzMzMzBXAmpmZmZmZFcBmZmZmZmYVwDMzMzMzMxXAAAAAAAAAFcDMzMzMzMwUwJqZmZmZmRTAZmZmZmZmFMAzMzMzMzMUwAAAAAAAABTAzczMzMzME8CZmZmZmZkTwGZmZmZmZhPAMzMzMzMzE8AAAAAAAAATwM3MzMzMzBLAmZmZmZmZEsBmZmZmZmYSwDMzMzMzMxLAAAAAAAAAEsDNzMzMzMwRwJmZmZmZmRHAZmZmZmZmEcAzMzMzMzMRwAAAAAAAABHAzMzMzMzMEMCZmZmZmZkQwGZmZmZmZhDAMzMzMzMzEMAAAAAAAAAQwJiZmZmZmQ\u002fAMjMzMzMzD8DMzMzMzMwOwGZmZmZmZg7AAAAAAAAADsCYmZmZmZkNwDIzMzMzMw3AzMzMzMzMDMBmZmZmZmYMwAAAAAAAAAzAmJmZmZmZC8AyMzMzMzMLwMzMzMzMzArAZmZmZmZmCsAAAAAAAAAKwJiZmZmZmQnAMjMzMzMzCcDMzMzMzMwIwGZmZmZmZgjAAAAAAAAACMCYmZmZmZkHwDIzMzMzMwfAzMzMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmJmZmZmZBcAyMzMzMzMFwMzMzMzMzATAZmZmZmZmBMAAAAAAAAAEwJiZmZmZmQPAMjMzMzMzA8DMzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCYmZmZmZkBwDIzMzMzMwHAzMzMzMzMAMBmZmZmZmYAwAAAAAAAAADAMDMzMzMz\u002f79kZmZmZmb+v5iZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzAzMzMzM\u002fu\u002fZGZmZmZm+r+YmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8wMzMzMzP3v2RmZmZmZva\u002fmJmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMDMzMzMz879kZmZmZmbyv5iZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2BmZmZmZu6\u002f0MzMzMzM7L8wMzMzMzPrv5CZmZmZmem\u002fAAAAAAAA6L9gZmZmZmbmv9DMzMzMzOS\u002fMDMzMzMz47+QmZmZmZnhvwAAAAAAAOC\u002fwMzMzMzM3L+gmZmZmZnZv2BmZmZmZta\u002fIDMzMzMz078AAAAAAADQv4CZmZmZmcm\u002fQDMzMzMzw7+AmZmZmZm5vwCZmZmZmam\u002fAAAAAAAAAAAAmpmZmZmpP4CZmZmZmbk\u002fQDMzMzMzwz\u002fAmZmZmZnJPwAAAAAAANA\u002fQDMzMzMz0z9gZmZmZmbWP6CZmZmZmdk\u002f4MzMzMzM3D8AAAAAAADgP6CZmZmZmeE\u002fQDMzMzMz4z\u002fQzMzMzMzkP3BmZmZmZuY\u002fAAAAAAAA6D+gmZmZmZnpP0AzMzMzM+s\u002f0MzMzMzM7D9wZmZmZmbuPwAAAAAAAPA\u002f0MzMzMzM8D+gmZmZmZnxP2hmZmZmZvI\u002fODMzMzMz8z8AAAAAAAD0P9DMzMzMzPQ\u002foJmZmZmZ9T9oZmZmZmb2PzgzMzMzM\u002fc\u002fAAAAAAAA+D\u002fQzMzMzMz4P6CZmZmZmfk\u002faGZmZmZm+j84MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+gmZmZmZn9P2hmZmZmZv4\u002fODMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBA0MzMzMzMAEA0MzMzMzMBQJyZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQNDMzMzMzAJANDMzMzMzA0CcmZmZmZkDQAAAAAAAAARAaGZmZmZmBEDQzMzMzMwEQDQzMzMzMwVAnJmZmZmZBUAAAAAAAAAGQGhmZmZmZgZA0MzMzMzMBkA0MzMzMzMHQJyZmZmZmQdAAAAAAAAACEBoZmZmZmYIQNDMzMzMzAhANDMzMzMzCUCcmZmZmZkJQAAAAAAAAApAaGZmZmZmCkDQzMzMzMwKQDQzMzMzMwtAnJmZmZmZC0AAAAAAAAAMQGhmZmZmZgxA0MzMzMzMDEA0MzMzMzMNQJyZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQNDMzMzMzA5ANDMzMzMzD0CcmZmZmZkPQAAAAAAAABBANDMzMzMzEEBoZmZmZmYQQJqZmZmZmRBAzszMzMzMEEAAAAAAAAARQDQzMzMzMxFAaGZmZmZmEUCamZmZmZkRQM7MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGhmZmZmZhJAmpmZmZmZEkDOzMzMzMwSQAAAAAAAABNANDMzMzMzE0BoZmZmZmYTQJqZmZmZmRNAzszMzMzME0AAAAAAAAAUQDQzMzMzMxRAaGZmZmZmFECamZmZmZkUQM7MzMzMzBRAAAAAAAAAFUA0MzMzMzMVQGhmZmZmZhVAmpmZmZmZFUDOzMzMzMwVQAAAAAAAABZANDMzMzMzFkBoZmZmZmYWQJqZmZmZmRZAzszMzMzMFkAAAAAAAAAXQDQzMzMzMxdAaGZmZmZmF0CamZmZmZkXQM7MzMzMzBdAAAAAAAAAGEA0MzMzMzMYQGhmZmZmZhhAmpmZmZmZGEDOzMzMzMwYQAAAAAAAABlANDMzMzMzGUBoZmZmZmYZQJqZmZmZmRlAzszMzMzMGUAAAAAAAAAaQDQzMzMzMxpAaGZmZmZmGkCamZmZmZkaQM7MzMzMzBpAAAAAAAAAG0A0MzMzMzMbQGhmZmZmZhtAmpmZmZmZG0DOzMzMzMwbQAAAAAAAABxANDMzMzMzHEBoZmZmZmYcQJyZmZmZmRxAzMzMzMzMHEAAAAAAAAAdQDQzMzMzMx1AaGZmZmZmHUCcmZmZmZkdQMzMzMzMzB1AAAAAAAAAHkA0MzMzMzMeQGhmZmZmZh5AnJmZmZmZHkDMzMzMzMweQAAAAAAAAB9ANDMzMzMzH0BoZmZmZmYfQJyZmZmZmR9AzMzMzMzMH0AAAAAAAAAgQJqZmZmZGSBANDMzMzMzIEDOzMzMzEwgQGZmZmZmZiBAAAAAAACAIECamZmZmZkgQDQzMzMzsyBAzszMzMzMIEBmZmZmZuYgQAAAAAAAACFAmpmZmZkZIUA0MzMzMzMhQM7MzMzMTCFAZmZmZmZmIUAAAAAAAIAhQJqZmZmZmSFANDMzMzOzIUDOzMzMzMwhQGZmZmZm5iFAAAAAAAAAIkA="},"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H+Asrc767wNwFhpL4Ae\u002fArAuI6WiqlyCMDwZZG7qhsGwPw6stOq8gPAuJc\u002fJpXzAcDEtfNMsBoAwERqQKouyfy\u002fCC4Nvmac+b8AFi5Ra6n2v\u002fysR\u002foj6\u002fO\u002fXKHgB\u002fNc8b9AP1yfV\u002fXtv0DZTkoTgem\u002fQLwn2k5W5b\u002fAuLKI727hvygTd8P2itu\u002fIDJMTxeq1L\u002fAKSmqAGXMv4DNzAnOOMC\u002fAF175AEHo79AaC1knjGoP1Ds7sl4PMA\u002fcB9pyfPXyT9UcILqlXPRPwQPAWmyuNU\u002fVHAYl3e+2T\u002f0cn\u002fWoIfdPyQt71BEi+A\u002fvtB5yZk24j92hApIrcbjPxrUtBc6POU\u002fDXKlrt6X5j8KkSypINrnP3qZfnJwA+k\u002fJiCkoCwU6j\u002fKXrQIpQzrP+CJHZAd7es\u002fZABsv9C17D8pBLQa8mbtPz5xeUOwAO4\u002fskqt5zaD7j821RmBsO7uP8kZW+hHQ+8\u002fOb5KvimB7z+THpOuhajvP1sG7o2Pue8\u002fe2JnVoC07z9wW9MDl5nvP8F0gVIZae8\u002fGUsTYlQj7z8jPj0+ncjuP4Z\u002fGU9RWe4\u002fsZiastbV7T\u002flNpGAnD7tPyXsofoalOw\u002fXVNyqdPW6z8inEFoUQfrP4a\u002fDmAoJuo\u002frm5e8\u002fUz6T9cBKSbYDHoP3BXQ7kXH+c\u002fshUVV9P95T+5OEziU87kP1QZkddhkeM\u002fYosdZs1H4j9pKZ0JbvLgP8j9GjdEJN8\u002fNPCluZxP3D\u002fEtmLwumjZP9rqofx+cdY\u002fvSHpt9Jr0z8eTP+VqFnQP+K1n\u002fv0eco\u002fWDemNJEvxD+0rIuSYLC7P5Ui4EKR360\u002fSfy2bEgsgT\u002fdhmLuVEylv6A5whkea7e\u002fWckcgpEQwr893iU\u002fCmDIvzJHroXun86\u002fCDig4B5m0r+T3igHgnDVv0uoR10ubdi\u002fp7lMXjpa279M\u002fbaQxjXev6iZc1v\u002ffuC\u002fn85+fI3Y4b8c0oqDsCbjvzDYjJmSaOS\u002faUC4wGWd5b\u002fTV+ZXZMTmv7BVt5jR3Oe\u002ft6kYEPrl6L\u002fxxeAQNN\u002fpv4vENCDgx+q\u002fdqBwW2mf67\u002f7Lk\u002fXRWXsv+GeE\u002fj2GO2\u002f1vV6wgm67b9R1EAlF0juv\u002fSyBzvEwu6\u002fic15hMIp778xCH0a0Hzvv9NFWdi3u++\u002faeK1fVHm77+RTVjIgfzvv+wVk4U6\u002fu+\u002fuRJam3rr77\u002fruvUITsTvv78cVd\u002fNiO+\u002fYksDMSA577\u002f9dsr5d9Xuv+Q5FP4UXu6\u002fHvIbokPT7b92PA25XDXtvxvTLUzFhOy\u002fdio3Wu7B67+9JwmPVO3qv9gy5PN\u002fB+q\u002fya1dmAMR6b\u002fZgkY0fQrov7j\u002fv8KU9Oa\u002faY+\u002fFvzP5b\u002fVGUZpbp3kv7nXk+GvXeO\u002fWkGlF40R4r\u002fNaEmR2rngv\u002fAFS3Tort6\u002fGUb5rXnW279vZyvpOuzYv4UKOaUJ8tW\u002fIbq6lc3p0r93FfPU7qrPv6PSPSP\u002fbcm\u002fMO3f6ckgw78Ty4vLro65v6Nj\u002f6Lelqm\u002fAAAAAAAAAACjZP+i3papPxPLi8uujrk\u002fMO3f6ckgwz\u002fi0j0j\u002f23JP3cV89Tuqs8\u002fP7q6lc3p0j+FCjmlCfLVP29nK+k67Ng\u002fNUb5rXnW2z\u002fwBUt06K7eP9poSZHaueA\u002fZ0GlF40R4j+515Phr13jP+EZRmluneQ\u002faY+\u002fFvzP5T\u002fD\u002f7\u002fClPTmP+OCRjR9Cug\u002fya1dmAMR6T\u002fhMuTzfwfqP70nCY9U7eo\u002feCo3Wu7B6z8i0y1MxYTsP3k8DblcNe0\u002fJPIbokPT7T\u002fkORT+FF7uPwB3yvl31e4\u002fZUsDMSA57z\u002fAHFXfzYjvP+269QhOxO8\u002fuRJam3rr7z\u002fsFZOFOv7vP5BNWMiB\u002fO8\u002fZ+K1fVHm7z\u002fSRVnYt7vvPzEIfRrQfO8\u002fh815hMIp7z\u002fvsgc7xMLuP07UQCUXSO4\u002fz\u002fV6wgm67T\u002fhnhP49hjtP\u002fUuT9dFZew\u002fbqBwW2mf6z+HxDQg4MfqP+fF4BA03+k\u002ft6kYEPrl6D+vVbeY0dznP8hX5ldkxOY\u002fYkC4wGWd5T8k2IyZkmjkPxzSioOwJuM\u002fmc5+fI3Y4T+cmXNb\u002f37gPzn9tpDGNd4\u002fkblMXjpa2z9LqEddLm3YP4HeKAeCcNU\u002f6Deg4B5m0j\u002f7Rq6F7p\u002fOPxPeJT8KYMg\u002fWckcgpEQwj+hOcIZHmu3Pw2GYu5UTKU\u002fXv22bEgsgb8ZJOBCkd+tv7Ssi5JgsLu\u002fajemNJEvxL8Xtp\u002f79HnKvyxM\u002f5WoWdC\u002f2iHpt9Jr07\u002fa6qH8fnHWv9e2YvC6aNm\u002fYfCluZxP3L\u002fC\u002fRo3RCTfv3YpnQlu8uC\u002fYosdZs1H4r9XGZHXYZHjv8k4TOJTzuS\u002fuRUVV9P95b9wV0O5Fx\u002fnv1wEpJtgMei\u002fum5e8\u002fUz6b+jvw5gKCbqvyScQWhRB+u\u002fXlNyqdPW678l7KH6GpTsv8s2kYCcPu2\u002frpiastbV7b+xfxlPUVnuvyA+PT6dyO6\u002fGUsTYlQj77+adIFSGWnvv3Nb0wOXme+\u002fmGJnVoC0779VBu6Nj7nvv5Mek66FqO+\u002fPr5KvimB77+7GVvoR0Pvv1fVGYGw7u6\u002fmkqt5zaD7r8+cXlDsADuv0oEtBryZu2\u002fWABsv9C17L\u002fgiR2QHe3rv+5etAilDOu\u002fJiCkoCwU6r+mmX5ycAPpv0uRLKkg2ue\u002fDXKlrt6X5r\u002f207QXOjzlv3aECkitxuO\u002frdB5yZk24r80Le9QRIvgv\u002fRyf9agh92\u002fiHAYl3e+2b8EDwFpsrjVv9BwguqVc9G\u002fwB9pyfPXyb9Q7O7JeDzAvyBmLWSeMai\u002fAF175AEHoz\u002fgzMwJzjjAP2ArKaoAZcw\u002fIDJMTxeq1D8AE3fD9orbP8C4sojvbuE\u002fNLwn2k5W5T+Q2U5KE4HpP0A\u002fXJ9X9e0\u002f1KHgB\u002fNc8T\u002f8rEf6I+vzP1AWLlFrqfY\u002f\u002fC0Nvmac+T9EakCqLsn8P\u002fS180ywGgBAuJc\u002fJpXzAUDEOrLTqvIDQChmkbuqGwZAuI6WiqlyCEBQaS+AHvwKQICytzvrvA1AAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8="},"type":"scatter","visible":false}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":15},"text":"Polinomio di Taylor di grado 3"},"sliders":[{"active":1,"currentvalue":{"prefix":"grado "},"pad":{"t":35},"steps":[{"args":[{"visible":[true,true,false,false,false,false,false,false]},{"title.text":"Polinomio di Taylor di grado 1"}],"label":"1","method":"update"},{"args":[{"visible":[true,false,true,false,false,false,false,false]},{"title.text":"Polinomio di Taylor di grado 3"}],"label":"3","method":"update"},{"args":[{"visible":[true,false,false,true,false,false,false,false]},{"title.text":"Polinomio di Taylor di grado 5"}],"label":"5","method":"update"},{"args":[{"visible":[true,false,false,false,true,false,false,false]},{"title.text":"Polinomio di Taylor di grado 7"}],"label":"7","method":"update"},{"args":[{"visible":[true,false,false,false,false,true,false,false]},{"title.text":"Polinomio di Taylor di grado 9"}],"label":"9","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,true,false]},{"title.text":"Polinomio di Taylor di grado 11"}],"label":"11","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,true]},{"title.text":"Polinomio di Taylor di grado 13"}],"label":"13","method":"update"}]}],"xaxis":{"range":[-9,9],"fixedrange":true,"zerolinecolor":"#666666"},"yaxis":{"range":[-3,3],"fixedrange":true,"zerolinecolor":"#666666"},"font":{"size":13,"color":"#191919"},"margin":{"l":50,"r":20,"t":60,"b":40},"height":420,"showlegend":false,"paper_bgcolor":"white","plot_bgcolor":"white","dragmode":false},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-taylor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;17.2: Il seno (in blu) e il suo polinomio di Taylor in 0 (in arancione). Muovete il cursore: aumentando il grado, il polinomio segue il seno per un tratto sempre più lungo.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>L’errore è piccolo <strong>vicino</strong> ad <span class="math inline">a</span> e in genere cresce allontanandosi. Un processore sa solo sommare e moltiplicare: funzioni come <code>exp</code> e <code>sin</code> si calcolano riportando l’argomento vicino a zero e usando poi polinomi, di questo tipo o ottimizzati.</p>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto.</strong> <span class="math inline">e^{0{,}1}\approx1+0{,}1+\frac{0{,}01}2=1{,}105</span>. Il valore esatto è <span class="math inline">1{,}10517\dots</span>: con tre termini l’errore è meno di due decimillesimi.</p>
+</div>
+</section>
+<section id="punti-chiave" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="punti-chiave"><span class="header-section-number">17.6</span> Punti chiave</h2>
+<ul>
+<li><span class="math inline">f'&gt;0</span> cresce, <span class="math inline">f'&lt;0</span> decresce; <span class="math inline">f'=0</span> è solo un <strong>candidato</strong> massimo o minimo.</li>
+<li><span class="math inline">f''&gt;0</span> curva verso l’alto (convessa), <span class="math inline">f''&lt;0</span> verso il basso (concava).</li>
+<li>Test: <span class="math inline">f'=0</span> e <span class="math inline">f''&gt;0</span> minimo locale; <span class="math inline">f'=0</span> e <span class="math inline">f''&lt;0</span> massimo locale; <span class="math inline">f''=0</span> non decide.</li>
+<li>Su <span class="math inline">[a,b]</span> si controllano anche gli estremi e i punti senza derivata.</li>
+<li>Funzione convessa: ogni minimo locale è globale.</li>
+<li>Taylor: un polinomio con le stesse derivate della funzione in un punto.</li>
+</ul>
+</section>
+<section id="da-collegare" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="da-collegare"><span class="header-section-number">17.7</span> Da collegare</h2>
+<ul>
+<li>Lo studio senza derivate: <a href="13-funzioni.html" class="quarto-xref"><span>Capitolo 13</span></a>; gli asintoti: <a href="15-limiti.html" class="quarto-xref"><span>Capitolo 15</span></a>.</li>
+<li>La derivata seconda in due variabili diventa la matrice hessiana: <a href="20-hessiana.html" class="quarto-xref"><span>Capitolo 20</span></a>.</li>
+<li>Fonti: <span class="citation" data-cites="calcolo1">Strang e Herman (<a href="fonti.html#ref-calcolo1" role="doc-biblioref">2016a</a>)</span>; per le serie di Taylor, <span class="citation" data-cites="calcolo2">Strang e Herman (<a href="fonti.html#ref-calcolo2" role="doc-biblioref">2016b</a>)</span>.</li>
+</ul>
+</section>
+<section id="esercizi" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="esercizi"><span class="header-section-number">17.8</span> Esercizi</h2>
+<p><strong>Esercizio 17.1.</strong> Trovate massimi, minimi e flessi di <span class="math inline">f(x)=x^3-3x</span>. Qual è il massimo su <span class="math inline">[-2,3]</span>?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">f'=3(x-1)(x+1)</span>, <span class="math inline">f''=6x</span>. Massimo locale in <span class="math inline">(-1,2)</span>, minimo locale in <span class="math inline">(1,-2)</span>, flesso in <span class="math inline">(0,0)</span>. Agli estremi <span class="math inline">f(-2)=-2</span> e <span class="math inline">f(3)=18</span>: su <span class="math inline">[-2,3]</span> il massimo globale è <span class="math inline">18</span>, in <span class="math inline">x=3</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 17.2.</strong> Studiate <span class="math inline">f(x)=\dfrac{x}{x^2+1}</span>: simmetria, limiti, massimi e minimi.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Dispari, definita ovunque, limite <span class="math inline">0</span> per <span class="math inline">x\to\pm\infty</span>. <span class="math inline">f'(x)=\frac{1-x^2}{(x^2+1)^2}</span>: cresce tra <span class="math inline">-1</span> e <span class="math inline">1</span>. Minimo in <span class="math inline">\left(-1,-\frac12\right)</span> e massimo in <span class="math inline">\left(1,\frac12\right)</span>, che sono globali.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 17.3.</strong> Trovate il numero <span class="math inline">m</span> che rende minima la somma dei quadrati degli scarti <span class="math inline">S(m)=\sum_{i=1}^n(x_i-m)^2</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">S'(m)=-2\sum(x_i-m)=0</span> dà <span class="math inline">\sum x_i=nm</span>, cioè <span class="math inline">m=\frac1n\sum x_i</span>: la <strong>media</strong>. <span class="math inline">S''(m)=2n&gt;0</span>, quindi è un minimo globale. È il più semplice esempio di metodo dei minimi quadrati.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 17.4.</strong> Approssimate <span class="math inline">\cos0{,}2</span> con il polinomio di Taylor di grado 4.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">1-\frac{0{,}04}2+\frac{0{,}0016}{24}=0{,}980066\overline6</span>. Il valore esatto è <span class="math inline">0{,}98006657\dots</span>: sei decimali corretti.</p>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-calcolo1" class="csl-entry" role="listitem">
+Strang, Gilbert, e Edwin Herman. 2016a. <em>Calculus Volume 1</em>. OpenStax. <a href="https://openstax.org/books/calculus-volume-1/pages/preface">https://openstax.org/books/calculus-volume-1/pages/preface</a>.
+</div>
+<div id="ref-calcolo2" class="csl-entry" role="listitem">
+Strang, Gilbert, e Edwin Herman. 2016b. <em>Calculus Volume 2</em>. OpenStax. <a href="https://openstax.org/books/calculus-volume-2/pages/preface">https://openstax.org/books/calculus-volume-2/pages/preface</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+<nav class="page-navigation" aria-label="Pagina">
+  <div class="nav-page nav-page-previous">
+      <a href="./16-derivate.html" class="pagination-link" aria-label="Derivate">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Derivate</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./18-integrali.html" class="pagination-link" aria-label="Integrali">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Integrali</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Massimo Varesio</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer"> <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;"> </a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Rilasciato sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
