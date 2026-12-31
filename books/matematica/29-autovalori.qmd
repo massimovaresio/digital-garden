@@ -1,0 +1,197 @@
+# Autovalori e autovettori {#sec-autovalori}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+import networkx as nx
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** Una matrice di solito ruota i vettori, ma alcune direzioni restano ferme: lungo di esse la matrice si limita ad allungare o accorciare. Sono gli **autovettori**, e il fattore di allungamento è l'**autovalore**. Rivelano che cosa succede applicando la stessa trasformazione molte volte: è l'idea alla base di PageRank e
+dell'analisi della discesa del gradiente.
+:::
+
+## Le direzioni che non ruotano
+
+::: {.definizione}
+**Definizione.** Sia $A$ una matrice quadrata. Un vettore $\mathbf v\neq\mathbf 0$ è un **autovettore** di $A$ con **autovalore** $\lambda$ se
+$$
+A\mathbf v=\lambda\mathbf v .
+$$
+:::
+
+Ogni multiplo non nullo di un autovettore è ancora un autovettore, con lo stesso autovalore: ciò che conta è la direzione.
+
+```{python}
+#| label: fig-autovettori
+#| fig-cap: "In blu un versore v, in arancione Av, per la matrice con righe (2, 1) e (1, 2). Muovete il cursore: le due frecce si allineano a 45° (autovalore 3) e a 135° (autovalore 1). L'ellisse è l'immagine di tutta la circonferenza."
+A = np.array([[2., 1.], [1., 2.]]); t = np.linspace(0, 2*np.pi, 181); C = np.vstack([np.cos(t), np.sin(t)]); E = A @ C
+fig = go.Figure()
+fig.add_scatter(x=C[0], y=C[1], mode="lines", line=dict(color="#9dc8f7", width=1.5), hoverinfo="skip")
+fig.add_scatter(x=E[0], y=E[1], mode="lines", line=dict(color="#f9b998", width=1.5), hoverinfo="skip")
+gradi = list(range(0, 181, 15)); titoli = []
+for g in gradi:
+    v = np.array([np.cos(np.radians(g)), np.sin(np.radians(g))]); w = A @ v
+    for u, col, sp in ((w, ARANCIO, 4), (v, BLU, 4)):
+        fig.add_scatter(x=[0, u[0]], y=[0, u[1]], mode="lines+markers", line=dict(color=col, width=sp),
+                        marker=dict(size=[0, 14], symbol="arrow", angleref="previous", color=col, opacity=1), hoverinfo="skip")
+    titoli.append({45: "45°: allineati, Av = 3v", 135: "135°: allineati, Av = v"}.get(g, f"{g}°: Av cambia direzione"))
+cursore(fig, [2]*len(gradi), [f"{g}°" for g in gradi], titoli, attivo=1, prefisso="direzione di v: ", fissi=2)
+fig.update_xaxes(range=[-3.2, 3.2], fixedrange=True, zerolinecolor=TENUE, constrain="domain")
+fig.update_yaxes(range=[-2.6, 2.6], fixedrange=True, zerolinecolor=TENUE, scaleanchor="x")
+interattivo(fig, 480)
+```
+
+## Come si trovano
+
+$A\mathbf v=\lambda\mathbf v$ equivale a $(A-\lambda I)\mathbf v=\mathbf 0$. Deve avere una soluzione non nulla, quindi la matrice $A-\lambda I$ dev'essere singolare (@sec-determinante):
+$$
+\det(A-\lambda I)=0 .
+$$
+È l'**equazione caratteristica**. Per una matrice $2\times2$ diventa
+$$
+\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0,
+$$
+dove la **traccia** $\operatorname{tr}A$ è la somma degli elementi sulla diagonale.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$: traccia $7$, determinante $10$. $\lambda^2-7\lambda+10=0$ dà $\lambda=5$ e $\lambda=2$.
+
+- $\lambda=5$: $(A-5I)\mathbf v=\mathbf 0$ è $-x+y=0$: autovettore $(1,1)$.
+- $\lambda=2$: $2x+y=0$: autovettore $(1,-2)$.
+
+**Controllo:** $A(1,1)=(5,5)$ e $A(1,-2)=(2,-4)$.
+:::
+
+Due verifiche rapide, contando gli autovalori con la loro molteplicità e compresi quelli complessi: la loro **somma** è la traccia, il loro **prodotto** è il determinante. Un autovalore nullo equivale quindi a una matrice singolare.
+
+Non sempre esistono autovalori reali: una rotazione di $90^\circ$ non lascia ferma nessuna direzione, e infatti $\lambda^2+1=0$ non ha soluzioni reali. Per matrici grandi non si risolve l'equazione: si usano metodi iterativi (`np.linalg.eig`).
+
+## Diagonalizzare
+
+::: {.definizione}
+**Definizione.** $A$, $n\times n$, è **diagonalizzabile** se ha $n$ autovettori indipendenti. Mettendoli come colonne di $P$, e gli autovalori sulla diagonale di $D$ nello stesso ordine:
+$$
+A=PDP^{-1} .
+$$
+:::
+
+Si legge da destra: si passa alle coordinate degli autovettori, si moltiplica ogni coordinata per il suo autovalore, si torna indietro. In quella base la trasformazione è semplicissima. Se gli $n$ autovalori sono tutti distinti, $A$ è sempre diagonalizzabile. Non tutte le matrici lo sono: per esempio il taglio $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ha una sola direzione fissa.
+
+**Le potenze diventano facili**, perché i fattori intermedi si cancellano:
+$$
+A^k=PD^kP^{-1} .
+$$
+Se $\mathbf x=c_1\mathbf v_1+c_2\mathbf v_2$, allora $A^k\mathbf x=c_1\lambda_1^k\mathbf v_1+c_2\lambda_2^k\mathbf v_2$. Dopo molti passi domina l'autovalore più grande in valore assoluto:
+
+- tutti gli autovalori con $|\lambda|<1$: il sistema si spegne;
+- qualche $|\lambda|>1$: in genere cresce senza limite.
+
+È anche il motivo per cui in una rete neurale profonda i segnali possono svanire o esplodere, attraversando molti strati.
+
+::: {.esempio-svolto}
+**Esempio svolto: Fibonacci.** $\begin{pmatrix}F_{n+1}\\F_n\end{pmatrix}=\begin{pmatrix}1&1\\1&0\end{pmatrix}\begin{pmatrix}F_n\\F_{n-1}\end{pmatrix}$. L'equazione $\lambda^2-\lambda-1=0$ ha soluzioni $\frac{1\pm\sqrt5}2$. Quella di valore assoluto maggiore, $\varphi\approx1{,}618$, è il fattore di crescita della successione: $\frac{F_{n+1}}{F_n}\to\varphi$.
+:::
+
+## PageRank: un autovettore grande come il web
+
+Una **matrice stocastica** ha elementi non negativi e colonne di somma 1: la colonna $j$ dice con che probabilità si passa da $j$ a ciascuno stato.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Ogni mese il 10% degli utenti di A passa a B, e il 20% di quelli di B passa ad A: $P=\begin{pmatrix}0{,}9&0{,}2\\0{,}1&0{,}8\end{pmatrix}$. Gli autovalori sono $1$ e $0{,}7$. L'autovettore di $1$, con somma 1, è $\left(\frac23,\frac13\right)$: qualunque sia la situazione iniziale, alla lunga A ha due terzi degli utenti. La differenza dall'equilibrio si riduce del 30% ogni mese.
+:::
+
+PageRank, l'algoritmo da cui è nato Google, applica questa idea a un navigatore che clicca link a caso. Con probabilità $0{,}85$ segue un link della pagina, con $0{,}15$ salta a una pagina qualunque. L'importanza di una pagina è la frazione di tempo che vi trascorre: l'autovettore di autovalore 1 della matrice $M$ dei passaggi.
+
+Per trovarlo si usa il **metodo delle potenze**: si parte da un vettore qualsiasi e si moltiplica ripetutamente per $M$, finché non cambia più.
+
+```{python}
+#| label: fig-pagerank
+#| fig-cap: "Quattro pagine e il loro PageRank. Un collegamento da una pagina importante vale di più: la 1 riceve un solo link, ma dalla pagina più importante."
+link = {1: [2, 3], 2: [3], 3: [1], 4: [3]}
+M = np.zeros((4, 4))
+for j, d in link.items():
+    for i in d: M[i-1, j-1] = 1/len(d)
+M = .85*M + .15/4
+r = np.ones(4)/4
+for _ in range(200): r = M @ r
+assert r.argmax() == 2 and np.argsort(-r).tolist() == [2, 0, 1, 3]
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 3))
+G = nx.DiGraph([(j, i) for j, d in link.items() for i in d]); pos = {1: (0, 1), 2: (0, 0), 3: (1.2, .5), 4: (2.3, .5)}
+nx.draw_networkx_edges(G, pos, ax=a1, edge_color="#7a7a7a", width=1.5, arrowsize=16, node_size=800, connectionstyle="arc3,rad=0.12")
+nx.draw_networkx_nodes(G, pos, ax=a1, node_color=CHIARO, edgecolors=BLU, linewidths=1.5, node_size=800)
+nx.draw_networkx_labels(G, pos, ax=a1, font_size=11, font_color=TESTO); a1.set_axis_off(); a1.margins(.15)
+b = a2.barh([f"pagina {k}" for k in (1, 2, 3, 4)], r, color=BLU, height=.55); a2.invert_yaxis()
+a2.bar_label(b, [f"{v:.0%}" for v in r], padding=4); a2.set_xlim(0, .5); a2.spines["bottom"].set_visible(False); a2.set_xticks([]); a2.tick_params(length=0)
+fig.tight_layout()
+plt.show()
+```
+
+I salti casuali rendono tutti gli elementi di $M$ positivi. Questo garantisce, per il teorema di Perron–Frobenius, che l'equilibrio esista, sia unico e venga raggiunto da qualunque punto di partenza.
+
+## Matrici simmetriche
+
+::: {.definizione}
+**Teorema spettrale.** Una matrice reale simmetrica è sempre diagonalizzabile, ha autovalori **reali**, e i suoi autovettori si possono scegliere ortogonali e di lunghezza 1: $A=QDQ^T$, con $Q$ ortogonale.
+:::
+
+È il caso più favorevole, e uno dei più frequenti: sono simmetriche le matrici hessiane, quelle di covarianza e $A^TA$.
+
+**Applicazione all'hessiana** (@sec-hessiana), in un punto stazionario e con qualunque numero di variabili:
+
+| Autovalori di $H$ | Il punto è |
+|---|---|
+| tutti positivi (matrice *definita positiva*) | minimo locale |
+| tutti negativi | massimo locale |
+| alcuni positivi e alcuni negativi | sella |
+| nessun segno discorde, ma qualcuno nullo | il test non decide |
+
+Gli autovalori sono le **curvature** lungo le direzioni degli autovettori. Per $f=x^2+3y^2$ l'hessiana ha autovalori $2$ e $6$. Per una funzione quadratica convessa la discesa del gradiente con passo fisso converge se $0<\eta<\frac2{\lambda_{\max}}$: qui $\frac26=\frac13$, proprio la soglia trovata nel grafico di quel capitolo. Se le curvature
+sono molto diverse, la discesa è lenta.
+
+## Punti chiave
+
+- $A\mathbf v=\lambda\mathbf v$, con $\mathbf v\neq\mathbf 0$: direzione fissa, fattore $\lambda$.
+- Si trovano da $\det(A-\lambda I)=0$.
+- Somma degli autovalori = traccia; prodotto = determinante.
+- $A=PDP^{-1}$, quindi $A^k=PD^kP^{-1}$.
+- Ripetendo la trasformazione domina l'autovalore più grande in valore assoluto.
+- Simmetrica: autovalori reali, autovettori ortogonali.
+
+## Da collegare
+
+- Determinante: @sec-determinante; basi: @sec-basi.
+- Ricorrenze: @sec-dimostrazioni; discesa del gradiente: @sec-hessiana.
+- Fonti: @ila, anche per PageRank, e @mml.
+
+## Esercizi
+
+**Esercizio 29.1.** Trovate autovalori e autovettori di $\begin{pmatrix}1&2\\3&2\end{pmatrix}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\lambda^2-3\lambda-4=0$: $\lambda=4$ e $\lambda=-1$. Per $4$: $-3x+2y=0$, autovettore $(2,3)$. Per $-1$: $2x+2y=0$, autovettore $(1,-1)$.
+:::
+
+**Esercizio 29.2.** $A$ ha autovalori $2$ e $-3$. Quali sono quelli di $A^2$, di $A^{-1}$ e di $A+I$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Gli autovettori sono gli stessi. $A^2$: $4$ e $9$. $A^{-1}$: $\frac12$ e $-\frac13$. $A+I$: $3$ e $-2$.
+:::
+
+**Esercizio 29.3.** In un gioco il 30% dei giocatori attivi diventa inattivo ogni mese, e il 20% degli inattivi torna attivo. A lungo termine, quanti sono attivi?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+All'equilibrio i flussi si compensano: $0{,}3a=0{,}2i$ con $a+i=1$, quindi $a=0{,}4$. Il 40%.
+:::
+
+**Esercizio 29.4.** Classificate l'origine per $f(x,y)=x^2+4xy+y^2$ usando gli autovalori dell'hessiana.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$H=\begin{pmatrix}2&4\\4&2\end{pmatrix}$: traccia $4$, determinante $-12$, quindi $\lambda=6$ e $\lambda=-2$. Segni discordi: sella.
+:::

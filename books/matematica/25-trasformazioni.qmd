@@ -1,0 +1,137 @@
+# Trasformazioni lineari {#sec-trasformazioni}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** Moltiplicare per una matrice significa muovere tutti i punti del piano (o dello spazio) in modo regolare: ruotarli, stirarli, ribaltarli, proiettarli. Per conoscere la trasformazione basta sapere **dove finiscono i vettori della base**: sono le colonne della matrice. Eseguire due trasformazioni di seguito equivale a moltiplicare
+le matrici.
+:::
+
+## Una matrice è una funzione
+
+::: {.definizione}
+**Definizione.** Una funzione $T:\mathbb{R}^n\to\mathbb{R}^m$ è **lineare** se, per tutti i vettori $\mathbf u,\mathbf v$ e gli scalari $c$,
+$$
+T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v),\qquad T(c\,\mathbf v)=c\,T(\mathbf v).
+$$
+Le trasformazioni lineari sono esattamente le funzioni della forma $T(\mathbf x)=A\mathbf x$.
+:::
+
+Geometricamente: le rette restano rette (o si riducono a un punto), le parallele restano parallele e **l'origine resta ferma**.
+
+Con $\mathbf e_1=(1,0)$ ed $\mathbf e_2=(0,1)$ ogni vettore è $x\,\mathbf e_1+y\,\mathbf e_2$. Per la linearità, il suo trasformato è $x\,T(\mathbf e_1)+y\,T(\mathbf e_2)$. Ecco la regola:
+
+> Le **colonne** della matrice sono le immagini di $\mathbf e_1$ e $\mathbf e_2$.
+
+```{python}
+#| label: fig-trasformazioni
+#| fig-cap: "Muovete il cursore per cambiare trasformazione. La griglia e la lettera F si deformano; la freccia blu è l'immagine di e₁, quella arancione di e₂: sono le due colonne della matrice."
+c, s = np.cos(np.pi/6), np.sin(np.pi/6)
+casi = [("identità", [[1, 0], [0, 1]]), ("scala", [[2, 0], [0, .5]]), ("rotazione", [[c, -s], [s, c]]), ("taglio", [[1, 1], [0, 1]]),
+        ("riflessione", [[-1, 0], [0, 1]]), ("proiezione", [[1, 0], [0, 0]])]
+F = np.array([[0, 0], [0, 2], [1.2, 2], [1.2, 1.6], [.4, 1.6], [.4, 1.2], [1, 1.2], [1, .8], [.4, .8], [.4, 0], [0, 0]]).T
+gx, gy = [], []
+for k in range(-3, 4):
+    gx += [k, k, None, -3, 3, None]; gy += [-3, 3, None, k, k, None]
+fig = go.Figure(); num = lambda v: f"{v:.2f}".rstrip("0").rstrip(".").replace(".", ",").replace("-", "−")
+titoli = []
+for nome, M in casi:
+    M = np.array(M, float)
+    T = [(None, None) if a is None else tuple(M @ [a, b]) for a, b in zip(gx, gy)]
+    fig.add_scatter(x=[p[0] for p in T], y=[p[1] for p in T], mode="lines", line=dict(color="#c4c4c4", width=1), hoverinfo="skip")
+    q = M @ F
+    fig.add_scatter(x=q[0], y=q[1], mode="lines", fill="toself", fillcolor=CHIARO, line=dict(color=TENUE, width=1.5), hoverinfo="skip")
+    for j, col in ((0, BLU), (1, ARANCIO)):
+        fig.add_scatter(x=[0, M[0, j]], y=[0, M[1, j]], mode="lines+markers", line=dict(color=col, width=4),
+                        marker=dict(size=[0, 14], symbol="arrow", angleref="previous", color=col, opacity=1), hoverinfo="skip")
+    titoli.append(f"{nome.capitalize()}: ({num(M[0,0])}  {num(M[0,1])} ; {num(M[1,0])}  {num(M[1,1])})")
+cursore(fig, [4]*len(casi), [n for n, _ in casi], titoli, attivo=2)
+fig.layout.sliders[0].update(x=.03, len=.92)
+fig.update_xaxes(range=[-3.6, 3.6], fixedrange=True, showgrid=False, zerolinecolor=TENUE, constrain="domain")
+fig.update_yaxes(range=[-3, 3], fixedrange=True, showgrid=False, zerolinecolor=TENUE, scaleanchor="x")
+interattivo(fig, 480)
+```
+
+Nel titolo la matrice è scritta per righe, separate dal punto e virgola.
+
+| Trasformazione | Matrice | Si può annullare? |
+|---|:-:|---|
+| scala | $\begin{pmatrix}a&0\\0&b\end{pmatrix}$ | sì, se $a,b\neq0$ |
+| rotazione di $\theta$ | $\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$ | sì, ruotando di $-\theta$ |
+| taglio | $\begin{pmatrix}1&k\\0&1\end{pmatrix}$ | sì |
+| riflessione sull'asse $y$ | $\begin{pmatrix}-1&0\\0&1\end{pmatrix}$ | sì, ripetendola |
+| proiezione sull'asse $x$ | $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ | **no**: l'altezza è persa |
+
+La rotazione è la formula già trovata in @sec-trigonometria, scritta in modo compatto.
+
+## Comporre è moltiplicare
+
+Applicare prima $A$ e poi $B$ dà $B(A\mathbf x)=(BA)\mathbf x$. La matrice della composizione è il prodotto, e si legge **da destra a sinistra**, come $g\circ f$ in @sec-relazioni. È la ragione della regola riga per colonna, e del fatto che l'ordine conti.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ ruota di $90^\circ$, $S=\begin{pmatrix}2&0\\0&1\end{pmatrix}$ raddoppia le ascisse. Dove va il punto $(1,0)$?
+
+- Prima ruoto, poi scalo: $SR=\begin{pmatrix}0&-2\\1&0\end{pmatrix}$, che porta $(1,0)$ in $(0,1)$.
+- Prima scalo, poi ruoto: $RS=\begin{pmatrix}0&-1\\2&0\end{pmatrix}$, che porta $(1,0)$ in $(0,2)$.
+:::
+
+Un programma di grafica moltiplica **una volta sola** le matrici di tutte le trasformazioni e applica il risultato a milioni di punti.
+
+## Le traslazioni e le coordinate omogenee
+
+Spostare tutto di $(t_x,t_y)$ **non** è lineare, perché muove l'origine. Il rimedio, usato in tutta la grafica 3D e nella robotica, è aggiungere una componente uguale a 1:
+$$
+\begin{pmatrix}1&0&t_x\\0&1&t_y\\0&0&1\end{pmatrix}\begin{pmatrix}x\\y\\1\end{pmatrix}=\begin{pmatrix}x+t_x\\y+t_y\\1\end{pmatrix}.
+$$
+Così anche le traslazioni sono matrici e si compongono con le altre moltiplicando.
+
+::: {.esempio-svolto}
+**Esempio svolto: ruotare attorno a un punto.** Per ruotare di $90^\circ$ attorno a $C=(2,1)$: si porta $C$ nell'origine, si ruota, si torna indietro. Per il punto $(3,1)$:
+$$
+(3,1)\ \to\ (1,0)\ \to\ (0,1)\ \to\ (2,2).
+$$
+In matrici: $T_C\,R\,T_{-C}$, da leggere da destra.
+:::
+
+## Punti chiave
+
+- Lineare: rispetta somme e prodotti per scalari, e lascia ferma l'origine.
+- Le colonne della matrice sono le immagini dei vettori della base.
+- Composizione = prodotto, da destra a sinistra.
+- Una proiezione perde informazione e non si può annullare.
+- Le traslazioni diventano matrici aggiungendo una coordinata.
+
+## Da collegare
+
+- Formula della rotazione: @sec-trigonometria; composizione e inversa: @sec-relazioni.
+- Di quanto cambiano le aree, e quando si può tornare indietro: @sec-determinante.
+- Le direzioni che non ruotano: @sec-autovalori.
+- Fonte: @ila.
+
+## Esercizi
+
+**Esercizio 25.1.** Scrivete la matrice che porta $(1,0)$ in $(2,1)$ e $(0,1)$ in $(-1,3)$. Dove va $(2,1)$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\begin{pmatrix}2&-1\\1&3\end{pmatrix}$; $(2,1)$ va in $2(2,1)+1(-1,3)=(3,5)$.
+:::
+
+**Esercizio 25.2.** Quali sono lineari? (a) $T(x,y)=(x+y,2y)$; (b) $T(x,y)=(x+1,y)$; (c) $T(x,y)=(xy,x)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Solo (a), con matrice $\begin{pmatrix}1&1\\0&2\end{pmatrix}$. (b) sposta l'origine. (c) no: raddoppiando l'ingresso, $xy$ quadruplica.
+:::
+
+**Esercizio 25.3.** Verificate che ruotare di $\alpha$ e poi di $\beta$ equivale a ruotare di $\alpha+\beta$, guardando la prima colonna del prodotto.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+La prima colonna di $R_\beta R_\alpha$ è $(\cos\beta\cos\alpha-\sin\beta\sin\alpha,\ \sin\beta\cos\alpha+\cos\beta\sin\alpha)=(\cos(\alpha+\beta),\sin(\alpha+\beta))$. Il prodotto di matrici contiene le formule di addizione.
+:::

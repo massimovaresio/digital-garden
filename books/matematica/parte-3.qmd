@@ -1,7 +1,20 @@
 # Parte III. Algebra lineare {.unnumbered}
 
-::: {.callout-note}
-## In preparazione
-Questa parte del libro non è ancora disponibile. Nel frattempo si può
-leggere la [prima parte](parte-1.qmd).
-:::
+L'algebra lineare lavora con **elenchi di numeri** (vettori) e **tabelle di numeri** (matrici). Sembra poco, ma è la lingua in cui un calcolatore descrive quasi tutto:
+un'immagine è una matrice di pixel, un testo diventa un vettore, un grafo è una tabella di zeri e uno, una rete neurale è una catena di moltiplicazioni tra matrici.
+
+L'idea che lega tutto è una sola: **una matrice è una funzione che trasforma vettori**. Tenendola a mente, le regole di calcolo smettono di sembrare arbitrarie.
+
+| Capitolo | A che cosa serve in informatica |
+|---|---|
+| @sec-vettori | dati come punti, misurare la somiglianza |
+| @sec-matrici | tabelle, grafi, strati di una rete neurale |
+| @sec-trasformazioni | grafica 2D e 3D |
+| @sec-sistemi | risolvere molti vincoli insieme |
+| @sec-determinante | capire se un'operazione si può annullare |
+| @sec-basi | dati ridondanti, compressione |
+| @sec-autovalori | PageRank, stabilità, ottimizzazione |
+| @sec-proiezioni | regressione, riduzione delle dimensioni |
+| @sec-ripasso-algebra-lineare | formule e concetti in una sola pagina |
+
+Gli esempi usano matrici piccole, da calcolare a mano. In pratica i conti li fa una libreria come NumPy: qui interessa sapere **che cosa** calcola e quando il risultato è affidabile.

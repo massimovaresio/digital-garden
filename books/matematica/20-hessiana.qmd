@@ -91,7 +91,7 @@ Il minimo non è globale: per $x\to-\infty$ la funzione scende senza limite.
 $f_x=2x+y-3=0$ e $f_y=x+2y=0$ danno $x=2$, $y=-1$. $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $\det H=3>0$, $f_{xx}=2>0$: minimo, con valore $-3$. Poiché l'hessiana è la stessa ovunque e soddisfa sempre queste condizioni, la funzione è convessa e il minimo è **globale**.
 :::
 
-In generale, se in ogni punto del piano $f_{xx}\geq0$, $f_{yy}\geq0$ e $\det H\geq0$, la funzione è **convessa**, e ogni punto stazionario è un minimo globale. Con più di due variabili si usa la stessa matrice, più grande, e si guardano i suoi *autovalori*, che saranno spiegati nella parte di algebra lineare.
+In generale, se in ogni punto del piano $f_{xx}\geq0$, $f_{yy}\geq0$ e $\det H\geq0$, la funzione è **convessa**, e ogni punto stazionario è un minimo globale. Con più di due variabili si usa la stessa matrice, più grande, e si guardano i suoi *autovalori*, spiegati in @sec-autovalori.
 
 ## La discesa del gradiente
 
@@ -159,7 +159,7 @@ esiste, perché sulla retta ci si può allontanare quanto si vuole.
 ## Da collegare
 
 - Derivata seconda in una variabile: @sec-studio; gradiente: @sec-due-variabili.
-- Determinanti e autovalori saranno ripresi nella parte di algebra lineare.
+- Determinanti: @sec-determinante; autovalori: @sec-autovalori.
 - Fonti: @calcolo3 per il test, @mml per la discesa del gradiente.
 
 ## Esercizi

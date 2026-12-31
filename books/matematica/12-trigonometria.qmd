@@ -165,7 +165,7 @@ arriva a circa 20 000 Hz.
 
 - Circonferenza e rette: @sec-geometria.
 - Funzioni inverse e periodiche: @sec-funzioni.
-- Le rotazioni come matrici saranno riprese nella parte di algebra lineare.
+- Le rotazioni come matrici: @sec-trasformazioni.
 - Fonte: @openstax; per le funzioni trigonometriche nell'analisi, @calcolo1.
 
 ## Esercizi

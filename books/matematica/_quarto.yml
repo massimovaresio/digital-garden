@@ -57,8 +57,18 @@ book:
         - 20-hessiana.qmd
         - 21-integrali-impropri-doppi.qmd
         - 22-ripasso-analisi.qmd
+    - part: parte-3.qmd
+      chapters:
+        - 23-vettori.qmd
+        - 24-matrici.qmd
+        - 25-trasformazioni.qmd
+        - 26-sistemi.qmd
+        - 27-determinante-inversa.qmd
+        - 28-basi-rango.qmd
+        - 29-autovalori.qmd
+        - 30-minimi-quadrati.qmd
+        - 31-ripasso-algebra-lineare.qmd
     # Parti in preparazione: diventano "part:" quando arrivano i capitoli.
-    - parte-3.qmd
     - parte-4.qmd
     - parte-5.qmd
     - fonti.qmd
