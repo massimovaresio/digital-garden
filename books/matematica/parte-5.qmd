@@ -1,7 +1,16 @@
 # Parte V. Cenni di calcolo numerico {.unnumbered}
 
-::: {.callout-note}
-## In preparazione
-Questa parte del libro non è ancora disponibile. Nel frattempo si può
-leggere la [prima parte](parte-1.qmd).
-:::
+Le parti precedenti hanno usato numeri reali esatti. Un calcolatore non li ha: ha un numero finito di cifre e un tempo finito. Il **calcolo numerico** studia come ottenere risposte abbastanza buone nonostante questi limiti, e come sapere **quanto** sono buone.
+
+Il filo conduttore è una domanda sola: *da dove viene l'errore, e quanto cresce?*
+
+| Capitolo | A che cosa serve in informatica |
+|---|---|
+| @sec-virgola-mobile | capire perché `0.1 + 0.2` non fa `0.3`, evitare risultati sbagliati |
+| @sec-zeri | risolvere equazioni senza formula, ottimizzare |
+| @sec-fattorizzazioni | risolvere sistemi lineari grandi, in modo stabile |
+| @sec-interpolazione | ricostruire valori mancanti, calcolare aree |
+| @sec-differenziali | simulare fenomeni che evolvono nel tempo |
+| @sec-ripasso-numerico | formule e concetti in una sola pagina |
+
+Sono cenni: l'obiettivo è scegliere il metodo giusto e riconoscere un risultato sospetto. Nei programmi veri si usano librerie collaudate come NumPy e SciPy, non versioni scritte a mano.

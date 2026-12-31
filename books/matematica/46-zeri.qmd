@@ -1,0 +1,176 @@
+# Ricerca di zeri {#sec-zeri}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** Poche equazioni hanno una formula risolutiva. Per le altre si costruisce una successione che si avvicina alla soluzione. La **bisezione** è lenta ma sicura; il **metodo di Newton** usa la derivata ed è velocissimo, se si parte abbastanza vicino. Le librerie combinano i due comportamenti. Lo stesso metodo serve a cercare massimi e minimi.
+:::
+
+Cercare una soluzione di un'equazione significa cercare uno **zero**: un punto con $f(x)=0$. $\cos x=x$, per esempio, diventa $\cos x-x=0$.
+
+## Bisezione: lenta e sicura
+
+L'algoritmo è in @sec-limiti: se $f$ è continua e cambia segno su $[a,b]$, si dimezza l'intervallo tenendo la metà in cui il segno cambia. Dopo $k$ passi l'intervallo è lungo $\frac{b-a}{2^k}$: **si guadagna una cifra decimale ogni 3,3 passi circa**, sempre, qualunque sia $f$. Non serve la derivata, ma serve un intervallo con cambio di segno.
+
+## Il metodo di Newton
+
+L'idea: vicino alla soluzione si sostituisce la curva con la sua tangente, di cui è facile trovare lo zero.
+
+::: {.definizione}
+**Metodo di Newton.** Da un punto iniziale $x_0$ si ripete
+$$
+x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)} .
+$$
+:::
+
+La formula è lo zero della tangente $y=f(x_n)+f'(x_n)(x-x_n)$.
+
+```{python}
+#| label: fig-newton
+#| fig-cap: "Il metodo di Newton per x³ − x − 2 = 0, partendo da 2,6. Muovete il cursore: a ogni passo si sale dal punto alla curva e si scende lungo la tangente (in arancione)."
+f, d = lambda x: x**3 - x - 2, lambda x: 3*x**2 - 1
+x = np.linspace(.8, 2.75, 200); xs = [2.6]
+for _ in range(4): xs.append(xs[-1] - f(xs[-1])/d(xs[-1]))
+fig = go.Figure(); fig.add_scatter(x=x, y=f(x), mode="lines", line=dict(color=BLU, width=3), hoverinfo="skip")
+tit = []
+for n in range(5):
+    a = xs[n]
+    if n < 4:
+        fig.add_scatter(x=[a, a, xs[n + 1]], y=[0, f(a), 0], mode="lines", line=dict(color=ARANCIO, width=2.5), hoverinfo="skip")
+    else:
+        fig.add_scatter(x=[a], y=[0], mode="lines", hoverinfo="skip")
+    fig.add_scatter(x=[a], y=[0], mode="markers", marker=dict(size=12, color=TESTO, line=dict(color="white", width=2)), hoverinfo="skip")
+    tit.append(f"Passo {n}:  x = {a:.8f}".replace(".", ","))
+cursore(fig, [2]*5, [str(n) for n in range(5)], tit, prefisso="passo ", fissi=1)
+fig.update_xaxes(range=[.8, 2.75], fixedrange=True, zerolinecolor=TENUE); fig.update_yaxes(range=[-3, 14], fixedrange=True, zerolinecolor=TENUE)
+interattivo(fig, 440)
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** $f(x)=x^3-x-2$, $f'(x)=3x^2-1$, da $x_0=1{,}5$:
+
+- $x_1=1{,}5-\frac{-0{,}125}{5{,}75}\approx1{,}5217391$;
+- $x_2\approx1{,}5213798$;
+- $x_3\approx1{,}5213797$, con tutte le cifre scritte corrette.
+
+La bisezione impiegava 20 passi per sei decimali.
+:::
+
+Per $f(x)=x^2-c$ il metodo diventa $x_{n+1}=\frac12\left(x_n+\frac c{x_n}\right)$: la successione che calcolava $\sqrt2$ in @sec-successioni.
+
+::: {.definizione}
+**Velocità di convergenza.** Se $f$ è regolare (due volte derivabile con continuità), lo zero $r$ è **semplice**, cioè $f'(r)\neq0$, e si parte abbastanza vicino, la convergenza è **quadratica**: $|x_{n+1}-r|\approx C\,|x_n-r|^2$.
+:::
+
+In pratica **le cifre corrette raddoppiano a ogni passo**: 2, 4, 8, 16. Se lo zero è multiplo, come per $x^2$ in $0$, il vantaggio si perde: l'errore si dimezza soltanto.
+
+### Quando fallisce
+
+- **Tangente orizzontale**: se $f'(x_n)$ è zero o quasi, il passo successivo finisce lontanissimo.
+- **Cicli**: per $x^3-2x+2$ partendo da $0$ si ottiene $0,1,0,1,\dots$ all'infinito.
+- **Soluzione sbagliata**: con più zeri, quello trovato dipende dalla partenza.
+
+Per questo si mette sempre un numero massimo di passi e si controlla il risultato.
+
+## Altri metodi
+
+**Secanti.** Se la derivata non è disponibile la si approssima con gli ultimi due punti:
+$$
+x_{n+1}=x_n-f(x_n)\,\frac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})} .
+$$
+È un po' più lento di Newton (ordine circa $1{,}62$, il rapporto aureo), ma ogni passo richiede un solo nuovo valore di $f$.
+
+**Punto fisso.** Si riscrive l'equazione come $x=g(x)$ e si ripete $x_{n+1}=g(x_n)$. Converge, partendo vicino, se $|g'(r)|<1$. Premendo più volte il tasto "cos" di una calcolatrice in radianti si arriva a $0{,}739$: la soluzione di $\cos x=x$.
+
+**Brent.** Combina bisezione e metodi veloci: sicuro come la prima, quasi rapido come i secondi. È la scelta consigliata in una variabile.
+
+```python
+from scipy.optimize import brentq
+brentq(lambda x: x**3 - x - 2, 1, 2)     # 1.5213797068...
+```
+
+| Metodo | Serve | Convergenza | Garantito? |
+|---|---|---|---|
+| bisezione | cambio di segno | una cifra ogni 3,3 passi | sì |
+| Newton | derivata, buona partenza | le cifre raddoppiano | no |
+| secanti | due punti iniziali | intermedia | no |
+| Brent | cambio di segno | di solito veloce | sì |
+
+```{python}
+#| label: fig-velocita
+#| fig-cap: "Errore a ogni passo per x³ − x − 2 = 0, in scala logaritmica. La bisezione scende in media lungo una retta; secanti e Newton accelerano fino alla precisione di macchina."
+f, d = lambda x: x**3 - x - 2, lambda x: 3*x**2 - 1; r = 1.5213797068045676
+a, b, eb = 1., 2., []
+for _ in range(25):
+    m = (a + b)/2; eb.append(abs(m - r)); a, b = (a, m) if f(a)*f(m) <= 0 else (m, b)
+x, en = 1.2, []
+for _ in range(7): en.append(abs(x - r)); x -= f(x)/d(x)
+p, q, es = 1.2, 1.9, [abs(1.2 - r), abs(1.9 - r)]
+for _ in range(7):
+    if f(q) == f(p): break
+    p, q = q, q - f(q)*(q - p)/(f(q) - f(p)); es.append(abs(q - r))
+fig, ax = plt.subplots(figsize=(7, 3.4))
+for e, c, t, pos in ((eb, BLU, "bisezione", (17, 3e-5)), (es, VERDE, "secanti", (7.4, 1e-10)), (en, ARANCIO, "Newton", (1.1, 1e-12))):
+    e = np.maximum(e, 1e-16); ax.semilogy(range(len(e)), e, "o-", ms=4, color=c); ax.text(*pos, t)
+ax.set(xlabel="passo", ylabel="errore", xlim=(-.5, 25), ylim=(3e-17, 2)); ax.grid(axis="y")
+plt.show()
+```
+
+### Quando fermarsi
+
+Si controlla che l'ultimo spostamento $|x_{n+1}-x_n|$ sia piccolo rispetto a $|x_{n+1}|$ **e** che $|f(x_{n+1})|$ sia piccolo. Il secondo controllo da solo inganna: se la curva è quasi piatta, $f(x)$ è minuscola anche lontano dallo zero.
+
+## Newton per ottimizzare
+
+Un minimo si cerca tra gli zeri di $f'$. Applicando Newton a $f'$:
+$$
+x_{n+1}=x_n-\frac{f'(x_n)}{f''(x_n)} .
+$$
+In più variabili $f'$ diventa il gradiente e $f''$ la matrice hessiana: a ogni passo si risolve il sistema
+$$
+H_f(\mathbf x_n)\,\mathbf d=-\nabla f(\mathbf x_n),\qquad\mathbf x_{n+1}=\mathbf x_n+\mathbf d .
+$$
+
+Rispetto alla discesa del gradiente (@sec-hessiana) servono molti meno passi, ma ciascuno costa di più: con $n$ parametri l'hessiana ha $n^2$ elementi. Con milioni di parametri è impossibile, e per questo le reti neurali usano il gradiente. I metodi **quasi-Newton**, come BFGS, approssimano l'hessiana e stanno nel mezzo. Attenzione: Newton cerca un punto stazionario, che può essere anche un massimo o una sella.
+
+## Punti chiave
+
+- Bisezione: serve un cambio di segno, funziona sempre.
+- Newton: $x-\frac{f(x)}{f'(x)}$, convergenza quadratica vicino a uno zero semplice.
+- Newton può ciclare, divergere o trovare un altro zero.
+- In pratica: `brentq` se c'è un intervallo con cambio di segno.
+- Per ottimizzare: Newton su $f'$; in più variabili si risolve un sistema con l'hessiana.
+
+## Da collegare
+
+- Teorema degli zeri: @sec-limiti; tangente: @sec-derivate; hessiana: @sec-hessiana.
+- Il sistema da risolvere a ogni passo: @sec-fattorizzazioni.
+- Fonte: @fnc.
+
+## Esercizi
+
+**Esercizio 46.1.** Fate due passi di Newton per $\sqrt5$, partendo da $x_0=2$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$x_1=\frac12\left(2+\frac52\right)=2{,}25$; $x_2=\frac12\left(2{,}25+\frac5{2{,}25}\right)\approx2{,}23611$. Il valore è $2{,}23607$.
+:::
+
+**Esercizio 46.2.** Quanti passi di bisezione servono per ridurre un intervallo lungo 10 a meno di $10^{-3}$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\frac{10}{2^k}<10^{-3}$ equivale a $2^k>10^4$: $k=14$, perché $2^{13}=8192$ e $2^{14}=16\,384$.
+:::
+
+**Esercizio 46.3.** Minimizzate $f(x)=x^2-6x+10$ con Newton, partendo da un $x_0$ qualsiasi. Quanti passi servono?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$x_1=x_0-\frac{2x_0-6}2=3$: un solo passo. L'approssimazione usata da Newton è una parabola, e qui la funzione **è** una parabola.
+:::

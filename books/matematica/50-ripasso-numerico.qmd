@@ -1,0 +1,97 @@
+# Ripasso: calcolo numerico {#sec-ripasso-numerico}
+
+Formule e concetti della quinta parte in una sola pagina. Le spiegazioni sono nei capitoli indicati.
+
+## Numeri ed errori {.unnumbered}
+
+→ @sec-virgola-mobile
+
+$$
+\text{errore relativo}=\frac{|\tilde x-x|}{|x|}\qquad\varepsilon=2^{-52}\approx2{,}2\cdot10^{-16}\qquad\kappa(A)=\frac{\sigma_{\max}}{\sigma_{\min}}
+$$
+
+- `float64`: circa 16 cifre; `float32`: circa 7.
+- Confronti con tolleranza, mai con `==`.
+- Cancellazione: evitare di sottrarre numeri quasi uguali.
+- Condizionamento: del problema. Stabilità: del metodo.
+- $\kappa=10^k$: si perdono circa $k$ cifre.
+
+## Zeri di funzioni {.unnumbered}
+
+→ @sec-zeri
+
+$$
+\text{Newton: }x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}\qquad\text{per un minimo: }x_{n+1}=x_n-\frac{f'(x_n)}{f''(x_n)}
+$$
+
+Bisezione: sicura, una cifra ogni 3,3 passi. Newton: le cifre raddoppiano, se si parte vicino a uno zero semplice.
+
+## Sistemi lineari {.unnumbered}
+
+→ @sec-fattorizzazioni
+
+| Fattorizzazione | Quando | Come si risolve | Costo |
+|---|---|---|---|
+| $PA=LU$ | quadrata invertibile | $L\mathbf y=P\mathbf b$, poi $U\mathbf x=\mathbf y$ | $\frac23n^3$ |
+| $A=LL^T$ | simmetrica definita positiva | $L\mathbf y=\mathbf b$, poi $L^T\mathbf x=\mathbf y$ | $\frac13n^3$ |
+| $A=QR$ | $m\geq n$, minimi quadrati | $R\mathbf x=Q^T\mathbf b$ | circa $2mn^2-\frac23n^3$ |
+
+- Dopo la fattorizzazione ogni nuovo termine noto costa dell'ordine di $n^2$ (per QR, $mn$).
+- Equazioni normali: $\kappa(A^TA)=\kappa(A)^2$.
+- Grandi e sparse: Jacobi, Gauss–Seidel, gradiente coniugato, GMRES.
+
+## Interpolazione e integrazione {.unnumbered}
+
+→ @sec-interpolazione
+
+$$
+\text{trapezi: }h\left(\tfrac{f_0}2+f_1+\dots+f_{n-1}+\tfrac{f_n}2\right)\qquad\text{Simpson: }\tfrac h3(f_0+4f_1+2f_2+\dots+4f_{n-1}+f_n)
+$$
+
+- Errori proporzionali a $h^2$ e $h^4$. Per Simpson $n$ è pari.
+- Tanti punti equidistanti: meglio una spline di un polinomio.
+
+## Equazioni differenziali {.unnumbered}
+
+→ @sec-differenziali
+
+$$
+y'=ky\ \Rightarrow\ y=y_0e^{kt}\qquad\text{Eulero: }y_{n+1}=y_n+h\,f(t_n,y_n)\qquad\text{stabile per }y'=-\lambda y\text{ se }h<\frac2\lambda
+$$
+
+## Quale funzione usare {.unnumbered}
+
+| Serve | SciPy o NumPy |
+|---|---|
+| zero in un intervallo | `scipy.optimize.brentq` |
+| minimo | `scipy.optimize.minimize` |
+| sistema lineare | `np.linalg.solve` |
+| minimi quadrati | `np.linalg.lstsq` |
+| fattorizzazioni | `scipy.linalg.lu_factor`, `cho_factor`, `qr` |
+| interpolazione | `np.interp`, `scipy.interpolate.CubicSpline` |
+| integrale | `scipy.integrate.quad` |
+| equazione differenziale | `scipy.integrate.solve_ivp` |
+
+## Mettetevi alla prova {.unnumbered}
+
+1. Perché `0.1 + 0.2 == 0.3` è falso?
+2. Un residuo piccolo garantisce una soluzione precisa?
+3. Quando la bisezione è preferibile a Newton?
+4. Perché per i minimi quadrati si preferisce QR alle equazioni normali?
+5. Perché conviene conservare la fattorizzazione LU?
+6. Ridurre sempre più il passo migliora sempre il risultato?
+
+::: {.callout-tip collapse="true"}
+## Risposte
+
+1. Nessuno dei tre numeri è rappresentabile esattamente in base 2, e gli arrotondamenti non si compensano.
+2. No, se la matrice è mal condizionata.
+3. Quando la derivata manca o la partenza è incerta, e si dispone di un intervallo con cambio di segno.
+4. Perché $A^TA$ eleva al quadrato il numero di condizionamento.
+5. Per risolvere altri sistemi con la stessa matrice a un costo molto minore.
+6. No: sotto una certa soglia prevale l'arrotondamento, come nella derivata numerica.
+:::
+
+## Fine del libro {.unnumbered}
+
+Con questo capitolo il percorso è completo: dalla logica al calcolo numerico. Per un ripasso generale bastano le cinque pagine di sintesi: @sec-ripasso-discreta, @sec-ripasso-analisi, @sec-ripasso-algebra-lineare, @sec-ripasso-probabilita e questa.

@@ -21,7 +21,7 @@ il suo branch e la sua pull request:
 - [x] 2. Analisi
 - [x] 3. Algebra lineare
 - [x] 4. Probabilità e statistica
-- [ ] 5. Cenni di calcolo numerico
+- [x] 5. Cenni di calcolo numerico
 
 **Come si procede:** Massimo dà un prompt con i contenuti del capitolo, Claude
 lo realizza, il merge si fa solo dopo l'ok di Massimo. Le regole sono in

@@ -1,0 +1,178 @@
+# Equazioni differenziali: un cenno {#sec-differenziali}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** Un'equazione differenziale descrive **come cambia** una grandezza: la velocità di crescita, di raffreddamento, di contagio. La soluzione è una funzione, cioè tutta l'evoluzione nel tempo. Il **metodo di Eulero** la ricostruisce a piccoli passi: si guarda la pendenza, si avanza un po', si ripete. Se il passo è troppo grande il risultato non è solo impreciso: esplode.
+:::
+
+## Che cosa sono
+
+::: {.definizione}
+**Definizione.** Un'**equazione differenziale** (del primo ordine) lega una funzione incognita $y(t)$ alla sua derivata:
+$$
+y'(t)=f(t,y(t)),\qquad y(0)=y_0 .
+$$
+La condizione iniziale $y_0$ seleziona una soluzione tra le infinite possibili.
+:::
+
+Se $f$ è abbastanza regolare la soluzione esiste ed è unica, almeno per un certo tempo.
+
+| Equazione | Significato | Soluzione |
+|---|---|---|
+| $y'=ky$ | crescita proporzionale a quanto c'è | $y_0e^{kt}$ |
+| $y'=-ky$ | decadimento, smaltimento | $y_0e^{-kt}$ |
+| $y'=-k(y-T)$ | avvicinamento a un livello $T$ | $T+(y_0-T)e^{-kt}$ |
+| $y'=ky\left(1-\frac yM\right)$ | crescita con un limite $M$ (**logistica**) | curva a S |
+
+La prima si controlla derivando: $(y_0e^{kt})'=k\,y_0e^{kt}$. È il motivo per cui l'esponenziale compare ovunque. La logistica descrive bene la diffusione di una novità: rapida all'inizio, poi satura. Con $M=1$ ha la forma della sigmoide (@sec-funzioni).
+
+::: {.esempio-svolto}
+**Esempio svolto.** Un componente a 80 °C si raffredda in una stanza a 20 °C, con $k=0{,}1$ al minuto. $y(t)=20+60e^{-0{,}1t}$. Quando arriva a 35 °C? $60e^{-0{,}1t}=15$, quindi $t=\frac{\ln4}{0{,}1}\approx13{,}9$ minuti.
+:::
+
+Per la maggior parte delle equazioni una formula non c'è, e si procede numericamente.
+
+## Il metodo di Eulero
+
+Per un tratto breve $h$ la curva si confonde con la tangente (@sec-derivate).
+
+::: {.definizione}
+**Metodo di Eulero.** Con passo $h>0$ e $t_n=nh$:
+$$
+y_{n+1}=y_n+h\,f(t_n,y_n) .
+$$
+:::
+
+```python
+def eulero(f, y, h, passi):
+    t, valori = 0.0, [y]
+    for n in range(passi):
+        y = y + h * f(n * h, y)
+        valori.append(y)
+    return valori
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** $y'=-y$, $y(0)=1$: il valore esatto in $t=1$ è $e^{-1}\approx0{,}3679$. Ogni passo moltiplica per $1-h$.
+
+- $h=0{,}5$: $1\to0{,}5\to0{,}25$. Errore $0{,}118$.
+- $h=0{,}1$: $0{,}9^{10}\approx0{,}3487$. Errore $0{,}019$.
+- $h=0{,}01$: $0{,}99^{100}\approx0{,}3660$. Errore $0{,}0018$.
+:::
+
+Eulero è di **ordine 1**: su un intervallo fissato, dividendo il passo per 10 anche l'errore si divide circa per 10.
+
+## Stabilità
+
+```{python}
+#| label: fig-eulero
+#| fig-cap: "Eulero (in arancione) per y′ = −2y e la soluzione esatta (in blu). Muovete il cursore: con passi piccoli l'accordo è buono, oltre h = 0,5 si oscilla, oltre h = 1 l'errore cresce senza limite."
+t = np.linspace(0, 6, 300); fig = go.Figure(); fig.add_scatter(x=t, y=np.exp(-2*t), mode="lines", line=dict(color=BLU, width=3), hoverinfo="skip")
+hh = [.05, .1, .25, .5, .75, .95, 1.1]; tit = []
+for h in hh:
+    n = int(6/h + 1e-9); y = (1 - 2*h)**np.arange(n + 1)
+    fig.add_scatter(x=h*np.arange(n + 1), y=y, mode="lines+markers", line=dict(color=ARANCIO, width=2.2), marker=dict(size=7), hovertemplate="t = %{x:.2f}<br>y = %{y:.3f}<extra></extra>")
+    s = "preciso" if h <= .1 else "impreciso" if h <= .5 else "oscilla" if h < 1 else "instabile"
+    tit.append(f"h = {h:g}: {s}".replace(".", ","))
+cursore(fig, [1]*len(hh), [f"{h:g}".replace(".", ",") for h in hh], tit, attivo=2, prefisso="h = ", fissi=1)
+fig.update_xaxes(range=[0, 6.1], fixedrange=True, zerolinecolor=TENUE); fig.update_yaxes(range=[-2.7, 2.7], fixedrange=True, zerolinecolor=TENUE)
+interattivo(fig, 440)
+```
+
+Per $y'=-\lambda y$ con $\lambda>0$ ogni passo moltiplica per $1-h\lambda$. La soluzione numerica si spegne, come quella vera, solo se $|1-h\lambda|<1$, cioè
+$$
+0<h<\frac2\lambda .
+$$
+
+È la stessa condizione trovata per la discesa del gradiente in @sec-autovalori, e non è un caso: **la discesa del gradiente è il metodo di Eulero applicato a** $\mathbf x'=-\nabla f(\mathbf x)$, con il passo $\eta$ al posto di $h$.
+
+Quando in un problema convivono fenomeni rapidissimi e lenti (**equazioni rigide**, *stiff*), questo limite costringe a passi minuscoli. Il rimedio è **Eulero implicito**, $y_{n+1}=y_n+h\,f(t_{n+1},y_{n+1})$: a ogni passo va risolta un'equazione, per esempio con Newton (@sec-zeri), ma per $y'=-\lambda y$ il fattore diventa $\frac1{1+h\lambda}$, minore di 1 per ogni $h>0$.
+
+## Metodi migliori
+
+Eulero usa solo la pendenza all'inizio del passo. Il metodo di **Runge–Kutta** classico (RK4) ne combina quattro:
+$$
+\begin{aligned}
+k_1&=f(t_n,\,y_n), & k_2&=f\left(t_n+\tfrac h2,\ y_n+\tfrac h2k_1\right),\\
+k_3&=f\left(t_n+\tfrac h2,\ y_n+\tfrac h2k_2\right), & k_4&=f(t_n+h,\ y_n+hk_3),
+\end{aligned}
+$$
+$$
+y_{n+1}=y_n+\frac h6(k_1+2k_2+2k_3+k_4).
+$$
+È di **ordine 4**: dimezzando il passo l'errore si divide circa per 16. Per $y'=-y$ un **solo** passo con $h=1$ dà $0{,}375$, già meglio di dieci passi di Eulero.
+
+In pratica si usa `scipy.integrate.solve_ivp`, che adatta il passo da solo; per le equazioni rigide si sceglie `method="BDF"` o `"Radau"`.
+
+## Sistemi: più grandezze insieme
+
+Le formule valgono anche se $\mathbf y$ è un vettore. Le equazioni di ordine superiore si riducono a questo caso: per una forza si usano posizione e velocità, $x'=v$ e $v'=\frac Fm$. È così che un motore fisico muove gli oggetti di un videogioco, un fotogramma alla volta.
+
+::: {.esempio-svolto}
+**Esempio: la diffusione di un virus** (biologico o informatico). La popolazione è divisa in quote: suscettibili $S$, infetti $I$, guariti $R$, con $S+I+R=1$:
+$$
+S'=-\beta SI,\qquad I'=\beta SI-\gamma I,\qquad R'=\gamma I .
+$$
+$\beta$ misura il contagio, $\gamma$ la guarigione. All'inizio $S\approx1$ e gli infetti crescono se $\beta>\gamma$: il rapporto $R_0=\frac\beta\gamma$ è il numero medio di persone contagiate da ciascun infetto.
+:::
+
+```{python}
+#| label: fig-sir
+#| fig-cap: "Il modello SIR risolto con RK4, con β = 0,4 e γ = 0,1 al giorno (R₀ = 4), partendo da un infetto su mille."
+f = lambda y: np.array([-.4*y[0]*y[1], .4*y[0]*y[1] - .1*y[1], .1*y[1]])
+y = np.array([.999, .001, 0]); h = .25; Y = [y]
+for _ in range(400):
+    a = f(y); b = f(y + h/2*a); c = f(y + h/2*b); d = f(y + h*c); y = y + h/6*(a + 2*b + 2*c + d); Y.append(y)
+Y = np.array(Y); t = h*np.arange(401); assert np.allclose(Y.sum(1), 1)
+fig, ax = plt.subplots(figsize=(7, 3.3))
+for k, c, n, p in ((0, BLU, "suscettibili", (19, .8)), (1, ARANCIO, "infetti", (33, .42)), (2, VERDE, "guariti", (60, .9))):
+    ax.plot(t, Y[:, k], color=c); ax.text(*p, n)
+ax.set(xlabel="giorni", xlim=(0, 100), ylim=(0, 1.02), yticks=[0, .25, .5, .75, 1]); ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"]); ax.grid(axis="y")
+plt.show()
+```
+
+La conclusione è la stessa di tutta questa parte: un modello è un'approssimazione, i suoi parametri sono stimati, il metodo aggiunge un suo errore. Un buon risultato dice anche **quanto** ci si può fidare.
+
+## Punti chiave
+
+- Un'equazione differenziale dà la velocità di cambiamento; la soluzione è una funzione.
+- $y'=ky$ ha soluzione $y_0e^{kt}$.
+- Eulero: nuovo valore = vecchio + passo × pendenza. Ordine 1.
+- Passo troppo grande: instabilità, non solo imprecisione.
+- Discesa del gradiente = Eulero su $-\nabla f$.
+- RK4: ordine 4; in pratica `solve_ivp`.
+
+## Da collegare
+
+- Derivata e tangente: @sec-derivate; esponenziale: @sec-funzioni.
+- Discesa del gradiente: @sec-hessiana; soglia sul passo: @sec-autovalori.
+- Fonte: @fnc.
+
+## Esercizi
+
+**Esercizio 49.1.** Fate due passi di Eulero con $h=0{,}5$ per $y'=2t$, $y(0)=1$, e confrontate con la soluzione esatta in $t=1$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$y_1=1+0{,}5\cdot0=1$; $y_2=1+0{,}5\cdot1=1{,}5$. La soluzione è $y=t^2+1$, che in $t=1$ vale $2$.
+:::
+
+**Esercizio 49.2.** Per $y'=-50y$, qual è il passo massimo con cui Eulero non esplode?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$h<\frac2{50}=0{,}04$. Per evitare anche le oscillazioni serve $h\leq\frac1{50}=0{,}02$.
+:::
+
+**Esercizio 49.3.** Un archivio contiene 100 GB e cresce del 5% al mese in modo continuo, $y'=0{,}05y$. Dopo quanto raddoppia?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$e^{0{,}05t}=2$, quindi $t=\frac{\ln2}{0{,}05}\approx13{,}9$ mesi.
+:::

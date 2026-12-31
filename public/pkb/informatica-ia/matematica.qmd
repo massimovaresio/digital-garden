@@ -1,8 +1,8 @@
 ---
 title: "Fondamenti di matematica per l'informatica"
-description: "La matematica che serve per capire l'informatica, spiegata in modo semplice e pronta da ripassare. Disponibili le prime quattro parti: logica e matematica discreta, analisi, algebra lineare, probabilità e statistica."
+description: "La matematica che serve per capire l'informatica, spiegata in modo semplice e pronta da ripassare. Cinque parti: logica e matematica discreta, analisi, algebra lineare, probabilità e statistica, calcolo numerico."
 date: 2026-12-31
-categories: [libri, matematica, logica, matematica discreta, analisi, algebra lineare, probabilità, statistica]
+categories: [libri, matematica, logica, matematica discreta, analisi, algebra lineare, probabilità, statistica, calcolo numerico]
 image: /public/assets/images/matematica-copertina.png
 ---
 
@@ -13,8 +13,8 @@ Questo libro raccoglie gli argomenti di matematica utili a **capire l'informatic
 Ogni capitolo ha un riassunto iniziale, definizioni ed esempi svolti, grafici (alcuni con un cursore da muovere), i punti chiave e brevi esercizi con la soluzione nascosta. Ogni parte si chiude con un capitolo di ripasso che riunisce formule e concetti.
 
 :::{.callout-note}
-## Un libro in crescita
-Le parti vengono pubblicate una alla volta. Per ora sono disponibili le prime quattro.
+## Il libro è completo
+Tutte e cinque le parti sono disponibili. Si possono leggere in ordine oppure consultare partendo dall'indice.
 :::
 
 ::: {.text-center}
@@ -29,4 +29,4 @@ Le parti vengono pubblicate una alla volta. Per ora sono disponibili le prime qu
 | II. Analisi | geometria analitica, trigonometria, funzioni, successioni e ordini di crescita, limiti, derivate, studio di funzione, integrali, funzioni di due variabili, matrice hessiana |
 | III. Algebra lineare | vettori, matrici, trasformazioni lineari, sistemi, determinante e inversa, basi e rango, autovalori, proiezioni e minimi quadrati |
 | IV. Probabilità e statistica | probabilità e teorema di Bayes, variabili aleatorie, distribuzioni, statistica descrittiva, verosimiglianza, intervalli e test, ANOVA e regressione, Monte Carlo, bootstrap, catene di Markov |
-| V. Cenni di calcolo numerico | in preparazione |
+| V. Cenni di calcolo numerico | numeri in virgola mobile ed errori, ricerca di zeri, fattorizzazioni LU, Cholesky e QR, metodi iterativi, interpolazione, integrazione numerica, equazioni differenziali |

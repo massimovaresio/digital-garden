@@ -83,8 +83,14 @@ book:
         - 42-monte-carlo-bootstrap.qmd
         - 43-catene-markov.qmd
         - 44-ripasso-probabilita.qmd
-    # Parti in preparazione: diventano "part:" quando arrivano i capitoli.
-    - parte-5.qmd
+    - part: parte-5.qmd
+      chapters:
+        - 45-virgola-mobile.qmd
+        - 46-zeri.qmd
+        - 47-fattorizzazioni.qmd
+        - 48-interpolazione-integrazione.qmd
+        - 49-equazioni-differenziali.qmd
+        - 50-ripasso-numerico.qmd
     - fonti.qmd
 
 bibliography: fonti.bib
