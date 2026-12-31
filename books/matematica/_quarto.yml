@@ -43,8 +43,21 @@ book:
         - 08-numeri.qmd
         - 09-grafi.qmd
         - 10-ripasso-discreta.qmd
+    - part: parte-2.qmd
+      chapters:
+        - 11-geometria.qmd
+        - 12-trigonometria.qmd
+        - 13-funzioni.qmd
+        - 14-successioni.qmd
+        - 15-limiti.qmd
+        - 16-derivate.qmd
+        - 17-studio-funzione.qmd
+        - 18-integrali.qmd
+        - 19-due-variabili.qmd
+        - 20-hessiana.qmd
+        - 21-integrali-impropri-doppi.qmd
+        - 22-ripasso-analisi.qmd
     # Parti in preparazione: diventano "part:" quando arrivano i capitoli.
-    - parte-2.qmd
     - parte-3.qmd
     - parte-4.qmd
     - parte-5.qmd

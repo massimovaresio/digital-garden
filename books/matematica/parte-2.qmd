@@ -1,7 +1,25 @@
 # Parte II. Analisi {.unnumbered}
 
-::: {.callout-note}
-## In preparazione
-Questa parte del libro non è ancora disponibile. Nel frattempo si può
-leggere la [prima parte](parte-1.qmd).
-:::
+La matematica discreta conta oggetti separati; l'**analisi** studia ciò che varia con continuità. Le sue due domande sono semplici:
+*quanto velocemente cambia una quantità?* (derivata) e *quanto se n'è accumulato in tutto?* (integrale).
+
+In informatica l'analisi compare in tre situazioni ricorrenti: confrontare i costi degli algoritmi quando i dati crescono,
+descrivere forme, movimenti e segnali, e **ottimizzare**, cioè cercare i valori che rendono minimo un errore. Quest'ultima è il
+cuore dell'apprendimento automatico.
+
+| Capitolo | A che cosa serve in informatica |
+|---|---|
+| @sec-geometria | grafica, collisioni, separare i dati con una retta |
+| @sec-trigonometria | rotazioni, segnali audio, angoli |
+| @sec-funzioni | leggere e costruire modelli |
+| @sec-successioni | processi iterativi, costo degli algoritmi |
+| @sec-limiti | comportamento al crescere dei dati, ricerca di zeri |
+| @sec-derivate | sensibilità, regola della catena, reti neurali |
+| @sec-studio | massimi, minimi, approssimazioni |
+| @sec-integrali | quantità accumulate, medie, probabilità |
+| @sec-due-variabili | funzioni di errore con più parametri |
+| @sec-hessiana | riconoscere i minimi, discesa del gradiente |
+| @sec-impropri-doppi | densità di probabilità, volumi |
+| @sec-ripasso-analisi | formule e concetti in una sola pagina |
+
+I primi tre capitoli ripassano ciò che serve per leggere un grafico. Chi li conosce già può partire da @sec-successioni.

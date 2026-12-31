@@ -48,3 +48,34 @@ def interattivo(fig, altezza=440):
     codice = fig.to_html(full_html=False, include_plotlyjs="cdn", include_mathjax=False,
                          config={"displayModeBar": False, "responsive": True})
     display(HTML(f'<div class="grafico-interattivo">{codice}</div>'))
+
+
+def assi_centrati(ax, x=(-5, 5), y=(-5, 5), uguali=False):
+    """Assi che si incrociano nell'origine, con griglia leggera."""
+    ax.set(xlim=x, ylim=y)
+    if uguali:
+        ax.set_aspect("equal")
+    ax.axhline(0, color=TENUE, lw=1, zorder=1)
+    ax.axvline(0, color=TENUE, lw=1, zorder=1)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.grid(True)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0)
+
+
+def cursore(fig, gruppi, etichette, titoli, attivo=0, prefisso="", fissi=0):
+    """Aggiunge un cursore: ``gruppi[i]`` è il numero di tracce del passo i.
+
+    Le prime ``fissi`` tracce della figura restano sempre visibili.
+    """
+    passi, inizio, totale = [], fissi, fissi + sum(gruppi)
+    for g, e, t in zip(gruppi, etichette, titoli):
+        vis = [i < fissi or inizio <= i < inizio + g for i in range(totale)]
+        passi.append(dict(method="update", label=e, args=[{"visible": vis}, {"title.text": t}]))
+        inizio += g
+    for traccia, v in zip(fig.data, passi[attivo]["args"][0]["visible"]):
+        traccia.visible = v
+    fig.update_layout(title=dict(text=titoli[attivo], font_size=15),
+                      sliders=[dict(active=attivo, steps=passi, pad=dict(t=35),
+                                    currentvalue=dict(prefix=prefisso))])

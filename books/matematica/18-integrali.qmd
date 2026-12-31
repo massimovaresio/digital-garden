@@ -1,0 +1,176 @@
+# Integrali {#sec-integrali}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** L'integrale somma infiniti contributi piccolissimi: è l'area sotto un grafico, o la quantità totale quando se ne conosce la velocità. Il **teorema fondamentale del calcolo** dice che integrare è l'operazione inversa di derivare, e
+trasforma il calcolo di un'area nella ricerca di una funzione. In informatica serve per totali, medie e probabilità.
+:::
+
+## L'area come somma
+
+Un server riceve dati a velocità variabile $f(t)$ megabyte al secondo. Quanti ne riceve in tutto tra $a$ e $b$? Se la velocità fosse costante basterebbe moltiplicarla per il tempo. Se varia, si divide il tempo in intervalli brevi, in cui è quasi costante, e si
+sommano i prodotti.
+
+::: {.definizione}
+**Definizione.** Sia $f$ continua su $[a,b]$. Si divide $[a,b]$ in $n$ parti di ampiezza $\Delta x=\frac{b-a}n$ e in ciascuna si sceglie un punto $x_i$. L'**integrale definito** è
+$$
+\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^n f(x_i)\,\Delta x .
+$$
+:::
+
+Il simbolo $\int$ è una S allungata, per "somma". Il risultato è l'area tra il grafico e l'asse $x$, contata **negativa** dove $f$ è sotto l'asse.
+
+```{python}
+#| label: fig-riemann
+#| fig-cap: "L'area sotto y = x² tra 0 e 3 approssimata con rettangoli, presi all'altezza del punto medio. Muovete il cursore: aumentando i rettangoli la somma si avvicina al valore esatto, 9."
+f = lambda x: x**2
+x = np.linspace(0, 3.2, 200)
+fig = go.Figure()
+nn = [1, 2, 3, 5, 10, 20, 50]; titoli = []
+for n in nn:
+    d = 3/n; m = (np.arange(n) + .5)*d; s = float(np.sum(f(m))*d)
+    fig.add_bar(x=m, y=f(m), width=d, marker=dict(color="#cce3fd", line=dict(color=BLU, width=1)), hovertemplate="altezza %{y:.2f}<extra></extra>")
+    titoli.append(f"{n} rettangol{'o' if n == 1 else 'i'}   somma = {s:.4f}".replace(".", ","))
+cursore(fig, [1]*len(nn), [str(n) for n in nn], titoli, attivo=2, prefisso="n = ")
+for p in fig.layout.sliders[0].steps:       # la curva, aggiunta per ultima, resta sempre visibile
+    p.args[0]["visible"] = list(p.args[0]["visible"]) + [True]
+fig.add_scatter(x=x, y=f(x), mode="lines", line=dict(color=ARANCIO, width=3), hoverinfo="skip")
+fig.update_xaxes(range=[0, 3.2], fixedrange=True); fig.update_yaxes(range=[0, 10], fixedrange=True)
+interattivo(fig, 440)
+```
+
+**Proprietà.** L'integrale si comporta come una somma:
+$$
+\int_a^b(cf+g)\,dx=c\int_a^bf\,dx+\int_a^bg\,dx,\qquad
+\int_a^bf\,dx=\int_a^cf\,dx+\int_c^bf\,dx,\qquad
+\int_b^af\,dx=-\int_a^bf\,dx .
+$$
+Su $[-a,a]$ una funzione dispari ha integrale $0$, una pari il doppio di quello su $[0,a]$.
+
+**Media di una funzione**: $\ \displaystyle\bar f=\frac1{b-a}\int_a^bf(x)\,dx$. È l'altezza del rettangolo con la stessa area.
+
+## Il teorema fondamentale
+
+::: {.definizione}
+**Definizione.** $F$ è una **primitiva** di $f$ su un intervallo se $F'=f$. Le primitive differiscono solo per una costante, e il loro insieme è l'**integrale indefinito** $\displaystyle\int f(x)\,dx=F(x)+C$.
+
+**Teorema fondamentale del calcolo.** Sia $f$ continua su $[a,b]$.
+
+1. La funzione $A(x)=\displaystyle\int_a^xf(t)\,dt$ è derivabile e $A'(x)=f(x)$.
+2. Se $F$ è una primitiva di $f$, allora $\displaystyle\int_a^bf(x)\,dx=F(b)-F(a)$.
+:::
+
+**Perché.** Spostando $x$ di un tratto $h$ piccolo, l'area aumenta di una strisciolina larga $h$ e alta circa $f(x)$. Dunque $\frac{A(x+h)-A(x)}h\approx f(x)$: la velocità con cui cresce l'area è l'altezza del grafico.
+
+$F(b)-F(a)$ si scrive $\big[F(x)\big]_a^b$. Per la figura: $\int_0^3x^2\,dx=\left[\frac{x^3}3\right]_0^3=9$.
+
+| $f(x)$ | $\int f(x)\,dx$ | | $f(x)$ | $\int f(x)\,dx$ |
+|---|---|---|---|---|
+| $x^\alpha$, $\alpha\neq-1$ | $\frac{x^{\alpha+1}}{\alpha+1}+C$ | | $\sin x$ | $-\cos x+C$ |
+| $\frac1x$ | $\ln\lvert x\rvert+C$ | | $\cos x$ | $\sin x+C$ |
+| $e^x$ | $e^x+C$ | | $\frac1{1+x^2}$ | $\arctan x+C$ |
+| $a^x$, $a>0$, $a\neq1$ | $\frac{a^x}{\ln a}+C$ | | $1+\tan^2x$ | $\tan x+C$ |
+
+La tabella è quella delle derivate letta al contrario. Un risultato si controlla sempre **derivandolo**.
+
+## Due tecniche
+
+### Sostituzione
+
+È la regola della catena al contrario:
+$$
+\int f(g(x))\,g'(x)\,dx=\int f(u)\,du,\qquad u=g(x),\ du=g'(x)\,dx .
+$$
+Conviene quando si riconosce una funzione accanto alla propria derivata.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $\displaystyle\int_0^22x\,e^{x^2}dx$. Con $u=x^2$ si ha $du=2x\,dx$, e gli estremi diventano $0$ e $4$:
+$$
+\int_0^4e^u\,du=e^4-1\approx53{,}6 .
+$$
+:::
+
+### Per parti
+
+È la regola del prodotto al contrario:
+$$
+\int f(x)\,g'(x)\,dx=f(x)g(x)-\int f'(x)\,g(x)\,dx .
+$$
+Conviene quando derivare $f$ la semplifica: per esempio se $f$ è un polinomio o un logaritmo.
+
+::: {.esempio-svolto}
+**Esempi svolti.**
+
+- $\displaystyle\int xe^x\,dx=xe^x-\int e^x\,dx=(x-1)e^x+C$.
+- $\displaystyle\int\ln x\,dx=\int\ln x\cdot1\,dx=x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x+C$.
+:::
+
+Non tutte le funzioni hanno una primitiva esprimibile con funzioni elementari: per $e^{-x^2}$, fondamentale in statistica, non esiste. In questi casi l'integrale si calcola numericamente, con somme come quelle della figura.
+
+## Applicazioni
+
+**Area tra due curve.** Se $f\geq g$ su $[a,b]$, l'area compresa è $\displaystyle\int_a^b(f(x)-g(x))\,dx$.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Area tra $y=x$ e $y=x^2$. Le curve si incontrano in $0$ e $1$, e in mezzo $x\geq x^2$:
+$$
+\int_0^1(x-x^2)\,dx=\left[\frac{x^2}2-\frac{x^3}3\right]_0^1=\frac16 .
+$$
+:::
+
+**Dalla velocità al totale.** L'integrale di una velocità di variazione è la variazione totale: $\int_a^bF'(t)\,dt=F(b)-F(a)$. Se un servizio riceve $r(t)=100+60t$ richieste al minuto, nei primi 10 minuti ne arrivano
+$\int_0^{10}(100+60t)\,dt=1000+3000=4000$.
+
+**Stimare somme.** Se $f$ è crescente, la somma $\sum_{i=1}^nf(i)$ è vicina a $\int f$. Per esempio $\ln(n!)=\sum_{i=1}^n\ln i\approx\int_1^n\ln x\,dx=n\ln n-n+1$. Da qui segue che $\log_2(n!)$ cresce come $n\log_2n$: è il motivo per cui un
+ordinamento basato su confronti non può fare meglio di $n\log n$ nel caso peggiore.
+
+## Punti chiave
+
+- L'integrale definito è un numero (area con segno); quello indefinito è una famiglia di funzioni.
+- $\int_a^bf=F(b)-F(a)$, con $F'=f$.
+- La derivata dell'area accumulata è la funzione stessa.
+- Sostituzione = catena al contrario; per parti = prodotto al contrario.
+- Si controlla una primitiva derivandola.
+- Integrale di una velocità = variazione totale.
+
+## Da collegare
+
+- Sommatorie: @sec-algebra e @sec-successioni; derivate: @sec-derivate.
+- Intervalli infiniti e integrali doppi: @sec-impropri-doppi.
+- Fonti: @calcolo1 e, per le tecniche, @calcolo2.
+
+## Esercizi
+
+**Esercizio 18.1.** Calcolate: (a) $\displaystyle\int_1^2(3x^2-2x)\,dx$; (b) $\displaystyle\int_0^\pi\sin x\,dx$; (c) $\displaystyle\int_1^e\frac1x\,dx$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) $[x^3-x^2]_1^2=4-0=4$. (b) $[-\cos x]_0^\pi=1+1=2$. (c) $[\ln x]_1^e=1$.
+:::
+
+**Esercizio 18.2.** Calcolate $\displaystyle\int\frac{x}{x^2+1}\,dx$ e $\displaystyle\int x\cos x\,dx$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Con $u=x^2+1$: $\frac12\ln(x^2+1)+C$. Per parti, derivando $x$: $x\sin x-\int\sin x\,dx=x\sin x+\cos x+C$.
+:::
+
+**Esercizio 18.3.** $\displaystyle\int_{-1}^1x^3\,dx=0$. L'area tra il grafico e l'asse è zero?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+No: le parti positiva e negativa si compensano. L'area è $\int_{-1}^1|x^3|\,dx=2\int_0^1x^3\,dx=\frac12$.
+:::
+
+**Esercizio 18.4.** Il carico di una CPU in un'ora è $c(t)=30+40\sin^2(\pi t)$ per cento, con $t$ in ore tra 0 e 1. Qual è il carico medio?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\sin^2(\pi t)=\frac{1-\cos2\pi t}2$, e il coseno su un periodo intero ha integrale nullo: la media di $\sin^2$ è $\frac12$. Il carico medio è $30+20=50\%$.
+:::

@@ -1,0 +1,193 @@
+# Matrice hessiana e ottimizzazione {#sec-hessiana}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** In una variabile la derivata seconda distingue un minimo da un massimo. In due variabili lo stesso compito è svolto da una tabella $2\times2$ di derivate seconde, la **matrice hessiana**. Oltre a minimi e massimi esistono i punti di **sella**. Quando le
+equazioni non si risolvono a mano si scende un passo alla volta seguendo il gradiente: è il metodo con cui si addestrano i modelli.
+:::
+
+## Punti stazionari
+
+Come in una variabile, in un massimo o minimo locale interno al dominio, se $f$ ha derivate parziali, la superficie è "piatta":
+$$
+\nabla f=(0,0),\qquad\text{cioè } f_x=0\ \text{ e }\ f_y=0 .
+$$
+I punti che soddisfano il sistema si chiamano **stazionari**. Possono essere minimi, massimi oppure **selle**: punti in cui si sale in una direzione e si scende in un'altra, come su un valico di montagna.
+
+```{python}
+#| label: fig-selle
+#| fig-cap: "Tre superfici con un punto stazionario nell'origine. Scegliete il caso con il cursore e trascinate la figura per ruotarla."
+u = np.linspace(-1.5, 1.5, 41); X, Y = np.meshgrid(u, u)
+casi = [("minimo", "Minimo: z = x² + y²", X**2 + Y**2), ("sella", "Sella: z = x² − y²", X**2 - Y**2), ("massimo", "Massimo: z = −x² − y²", -X**2 - Y**2)]
+fig = go.Figure()
+for _, _, Z in casi:
+    fig.add_surface(x=u, y=u, z=Z, showscale=False, colorscale=[[0, "#0f4a96"], [.5, "#6aabf1"], [1, "#e8f2fe"]],
+                    contours=dict(z=dict(show=True, color="white", width=1)), hovertemplate="x = %{x:.2f}<br>y = %{y:.2f}<br>z = %{z:.2f}<extra></extra>")
+    fig.add_scatter3d(x=[0], y=[0], z=[0], mode="markers", marker=dict(size=6, color=ARANCIO), hoverinfo="skip")
+cursore(fig, [2]*3, [c[0] for c in casi], [c[1] for c in casi], attivo=1)
+fig.update_layout(scene=dict(aspectmode="cube", dragmode="orbit", camera=dict(eye=dict(x=1.75, y=-1.85, z=1.05), center=dict(x=0, y=0, z=-.12)),
+                             zaxis=dict(range=[-4.5, 4.5], title="z", tickvals=[-4, 0, 4]),
+                             xaxis=dict(title="x", tickvals=[-1, 0, 1]), yaxis=dict(title="y", tickvals=[-1, 0, 1])))
+interattivo(fig, 520)
+```
+
+## La matrice hessiana
+
+Derivando ancora le derivate parziali si ottengono quattro derivate seconde:
+$$
+f_{xx}=\frac{\partial^2f}{\partial x^2},\qquad f_{yy}=\frac{\partial^2f}{\partial y^2},\qquad f_{xy}=\frac{\partial}{\partial y}\frac{\partial f}{\partial x},\qquad f_{yx}=\frac{\partial}{\partial x}\frac{\partial f}{\partial y} .
+$$
+
+::: {.definizione}
+**Definizione.** La **matrice hessiana** di $f$ è
+$$
+H_f=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix},\qquad \det H_f=f_{xx}f_{yy}-f_{xy}f_{yx} .
+$$
+
+**Teorema di Schwarz.** Se $f_{xy}$ e $f_{yx}$ sono continue, sono uguali: l'ordine di derivazione non conta. Allora la matrice è simmetrica e $\det H_f=f_{xx}f_{yy}-f_{xy}^2$.
+:::
+
+$f_{xx}$ e $f_{yy}$ dicono come la superficie curva lungo gli assi; $f_{xy}$ dice quanto le due direzioni si influenzano. Il **determinante** decide se le curvature sono concordi in tutte le direzioni.
+
+::: {.definizione}
+**Test della derivata seconda in due variabili.** Sia $(x_0,y_0)$ un punto stazionario, con derivate seconde continue vicino al punto, e sia $\Delta=\det H_f(x_0,y_0)$.
+
+| $\Delta$ | $f_{xx}$ | Il punto è |
+|:-:|:-:|---|
+| $>0$ | $>0$ | minimo locale |
+| $>0$ | $<0$ | massimo locale |
+| $<0$ | qualsiasi | sella |
+| $=0$ | qualsiasi | il test non decide |
+:::
+
+**Da dove viene.** Vicino a un punto stazionario Taylor dà, per uno spostamento $(h,k)$,
+$$
+f(x_0+h,y_0+k)-f(x_0,y_0)\approx\frac12\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\right).
+$$
+È un polinomio di secondo grado in $h$ e $k$. Se $f_{xx}f_{yy}-f_{xy}^2>0$ ha sempre lo stesso segno, quello di $f_{xx}$; se è negativo cambia segno secondo la direzione, quindi c'è una sella.
+
+::: {.esempio-svolto}
+**Esempio svolto: $f(x,y)=x^3-3x+y^2$.**
+
+*Punti stazionari.* $f_x=3x^2-3=0$ dà $x=\pm1$; $f_y=2y=0$ dà $y=0$. Sono $(1,0)$ e $(-1,0)$.
+
+*Hessiana.* $H=\begin{pmatrix}6x&0\\0&2\end{pmatrix}$, $\det H=12x$.
+
+- In $(1,0)$: $\det H=12>0$ e $f_{xx}=6>0$: **minimo locale**, con valore $-2$.
+- In $(-1,0)$: $\det H=-12<0$: **sella**.
+
+Il minimo non è globale: per $x\to-\infty$ la funzione scende senza limite.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto: $f(x,y)=x^2+xy+y^2-3x$.**
+
+$f_x=2x+y-3=0$ e $f_y=x+2y=0$ danno $x=2$, $y=-1$. $H=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $\det H=3>0$, $f_{xx}=2>0$: minimo, con valore $-3$. Poiché l'hessiana è la stessa ovunque e soddisfa sempre queste condizioni, la funzione è convessa e il minimo è **globale**.
+:::
+
+In generale, se in ogni punto del piano $f_{xx}\geq0$, $f_{yy}\geq0$ e $\det H\geq0$, la funzione è **convessa**, e ogni punto stazionario è un minimo globale. Con più di due variabili si usa la stessa matrice, più grande, e si guardano i suoi *autovalori*, che saranno spiegati nella parte di algebra lineare.
+
+## La discesa del gradiente
+
+Con milioni di parametri il sistema $\nabla f=0$ di solito non si risolve direttamente. Si parte da un punto qualsiasi e si ripete un piccolo passo in discesa:
+$$
+(x_{n+1},y_{n+1})=(x_n,y_n)-\eta\,\nabla f(x_n,y_n) .
+$$
+$\eta>0$ (*eta*) è il **passo**, o *learning rate*. Va scelto con cura.
+
+```{python}
+#| label: fig-discesa
+#| fig-cap: "Discesa del gradiente su f(x, y) = x² + 3y² partendo da (−4, 2), 15 passi. Muovete il cursore: con un passo troppo piccolo si avanza lentamente, con uno troppo grande si rimbalza e infine ci si allontana dal minimo."
+u, v = np.linspace(-5, 5, 80), np.linspace(-4, 4, 70)
+Z = u[None, :]**2 + 3*v[:, None]**2
+fig = go.Figure(go.Contour(x=u, y=v, z=Z, showscale=False, contours=dict(start=1, end=61, size=6, coloring="lines"),
+                           colorscale=[[0, "#9dc8f7"], [1, "#1757ac"]], line_width=1.3, hoverinfo="skip"))
+eta = [.01, .05, .1, .2, .3, .33, .34]; titoli = []
+for e in eta:
+    p = [(-4.0, 2.0)]
+    for _ in range(15):
+        a, b = p[-1]; p.append((a - e*2*a, b - e*6*b))
+    val = p[-1][0]**2 + 3*p[-1][1]**2
+    fig.add_scatter(x=[q[0] for q in p], y=[q[1] for q in p], mode="lines+markers", line=dict(color=ARANCIO, width=2), marker=dict(size=8, color=ARANCIO, line=dict(color="white", width=1)),
+                    hovertemplate="(%{x:.2f}, %{y:.2f})<extra></extra>")
+    titoli.append((f"η = {e:g}   dopo 15 passi f = " + (f"{val:.3f}" if val >= .001 else "meno di 0.001")).replace(".", ","))
+cursore(fig, [1]*len(eta), [f"{e:g}".replace(".", ",") for e in eta], titoli, attivo=2, prefisso="η = ", fissi=1)
+fig.update_xaxes(range=[-5, 5], fixedrange=True, zeroline=False); fig.update_yaxes(range=[-4, 4], fixedrange=True, zeroline=False)
+interattivo(fig, 480)
+```
+
+Per questa funzione ogni passo moltiplica $x$ per $1-2\eta$ e $y$ per $1-6\eta$. Si converge solo se entrambi i fattori sono, in valore assoluto, minori di 1, cioè se $0<\eta<\frac13$. La direzione più curva impone un passo piccolo, che rallenta le altre.
+
+::: {.esempio-svolto}
+**Esempio svolto: un passo.** Nel problema della retta di @sec-due-variabili, da $m=1$, $q=1$ il gradiente era $\left(-\frac{10}3,-2\right)$. Con $\eta=0{,}1$ si ottiene $m=1+\frac13\approx1{,}333$ e $q=1{,}2$. L'errore scende da $\frac53\approx1{,}667$ a circa $0{,}514$.
+:::
+
+Tre avvertenze:
+
+- il metodo trova un minimo **locale**, che dipende dal punto di partenza; con una funzione convessa il problema non c'è;
+- con molti dati il gradiente si stima ogni volta su un piccolo campione: è la discesa **stocastica**;
+- per massimizzare si sale invece di scendere, cioè si cambia il segno.
+
+## Ottimizzare con un vincolo
+
+Spesso le variabili sono legate da una condizione $g(x,y)=0$. Se è semplice, si ricava una variabile e si **sostituisce**. Altrimenti si usano i **moltiplicatori di Lagrange**: nei punti cercati i gradienti di $f$ e $g$ sono paralleli, quindi, se $\nabla g\neq(0,0)$, esiste $\lambda$ con
+$$
+\nabla f=\lambda\,\nabla g,\qquad g=0 .
+$$
+Il motivo: muovendosi lungo il vincolo $f$ non deve poter crescere, quindi la curva di livello di $f$ è tangente al vincolo.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Il punto della retta $x+y=2$ più vicino all'origine: si minimizza $f=x^2+y^2$ con $g=x+y-2$. $(2x,2y)=\lambda(1,1)$ dà $x=y$, e il vincolo $x=y=1$. È un **minimo**: sostituendo $y=2-x$ si ha $2x^2-4x+4$, una parabola rivolta verso l'alto. Il massimo non
+esiste, perché sulla retta ci si può allontanare quanto si vuole.
+:::
+
+## Punti chiave
+
+- Candidati interni: i punti in cui $\nabla f=(0,0)$.
+- $\det H>0$: minimo se $f_{xx}>0$, massimo se $f_{xx}<0$. $\det H<0$: sella. $\det H=0$: non decide.
+- $f_{xy}=f_{yx}$ se sono continue.
+- Funzione convessa: ogni punto stazionario è un minimo globale.
+- Discesa del gradiente: nuovo punto = vecchio punto $-\ \eta\nabla f$; $\eta$ troppo grande fa divergere.
+- Con un vincolo: sostituire, oppure $\nabla f=\lambda\nabla g$.
+
+## Da collegare
+
+- Derivata seconda in una variabile: @sec-studio; gradiente: @sec-due-variabili.
+- Determinanti e autovalori saranno ripresi nella parte di algebra lineare.
+- Fonti: @calcolo3 per il test, @mml per la discesa del gradiente.
+
+## Esercizi
+
+**Esercizio 20.1.** Classificate i punti stazionari di $f(x,y)=x^3+y^3-3xy$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$3x^2-3y=0$ e $3y^2-3x=0$ danno $y=x^2$ e $x=y^2$, quindi $x=x^4$: i punti sono $(0,0)$ e $(1,1)$. $H=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}$, $\det H=36xy-9$. In $(0,0)$ vale $-9$: sella. In $(1,1)$ vale $27$ con $f_{xx}=6>0$: minimo locale, di valore $-1$.
+:::
+
+**Esercizio 20.2.** Il test decide in $(0,0)$ per $f=x^4+y^4$ e $g=x^4-y^4$? Che punti sono?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+No: in entrambi i casi l'hessiana nell'origine è nulla. $f\geq0=f(0,0)$: minimo globale. $g$ è positiva sull'asse $x$ e negativa sull'asse $y$: sella.
+:::
+
+**Esercizio 20.3.** Fate due passi di discesa del gradiente per $f(x,y)=x^2+y^2$ da $(4,-2)$ con $\eta=0{,}25$. Che cosa accade con $\eta=0{,}5$? E con $\eta=1$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Ogni passo moltiplica le coordinate per $1-2\eta=0{,}5$: $(2,-1)$, poi $(1,-0{,}5)$. Con $\eta=0{,}5$ il fattore è $0$: si arriva al minimo in un passo. Con $\eta=1$ il fattore è $-1$: si continua a saltare, senza mai fermarsi, tra $(4,-2)$ e $(-4,2)$.
+:::
+
+**Esercizio 20.4.** Dividete 12 ore tra due attività per massimizzare il risultato $f(x,y)=xy^2$, con $x+y=12$ e $x,y\geq0$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$(y^2,2xy)=\lambda(1,1)$ dà $y^2=2xy$, quindi $y=0$ oppure $y=2x$. Con $y=2x$ e $x+y=12$: $x=4$, $y=8$, $f=256$. Agli estremi ($x=0$ o $y=0$) il risultato è $0$, quindi $256$ è il massimo.
+:::

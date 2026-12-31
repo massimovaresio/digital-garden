@@ -1,0 +1,195 @@
+# Derivate {#sec-derivate}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** La derivata misura quanto velocemente cambia una funzione in un punto: è la pendenza della retta tangente al grafico. Si calcola con poche regole. La più importante per l'informatica è la **regola della catena**,
+perché permette di derivare una funzione composta un pezzo alla volta: è ciò che fa una rete neurale quando impara.
+:::
+
+## Dalla velocità media a quella istantanea
+
+Se in 2 ore si percorrono 180 km la velocità media è 90 km/h, ma il tachimetro segna altro, istante per istante. Per una funzione $f$ la variazione media tra $x$ e $x+h$ è il **rapporto incrementale**
+$$
+\frac{f(x+h)-f(x)}h ,
+$$
+cioè la pendenza della retta che unisce i due punti del grafico (*secante*). Riducendo $h$ si ottiene la velocità di variazione in quel punto.
+
+::: {.definizione}
+**Definizione.** La **derivata** di $f$ in $x$ è
+$$
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h ,
+$$
+se il limite esiste ed è finito. In tal caso $f$ si dice **derivabile** in $x$. Si scrive anche $\dfrac{df}{dx}$.
+
+La **retta tangente** al grafico in $(a,f(a))$ è $y=f(a)+f'(a)(x-a)$.
+:::
+
+```{python}
+#| label: fig-secante
+#| fig-cap: "La secante per i punti di ascissa 1 e 1 + h sulla curva y = x²/2. Muovete il cursore: quando h si riduce, la secante si avvicina alla tangente tratteggiata, che ha pendenza 1."
+f = lambda x: x**2/2
+x = np.linspace(-1.5, 4, 200)
+fig = go.Figure()
+fig.add_scatter(x=x, y=f(x), mode="lines", line=dict(color=BLU, width=3), hovertemplate="x = %{x:.2f}<br>y = %{y:.2f}<extra></extra>")
+fig.add_scatter(x=[-1.5, 4], y=[.5 + (v - 1) for v in (-1.5, 4)], mode="lines", line=dict(color=TENUE, width=2, dash="dash"), hoverinfo="skip")
+hh = [2.5, 2, 1.5, 1, .5, .25, .1, .01]
+titoli = []
+for h in hh:
+    m = (f(1 + h) - f(1))/h
+    fig.add_scatter(x=[-1.5, 4], y=[.5 + m*(v - 1) for v in (-1.5, 4)], mode="lines", line=dict(color=ARANCIO, width=2.5), hoverinfo="skip")
+    fig.add_scatter(x=[1, 1 + h], y=[f(1), f(1 + h)], mode="markers", marker=dict(size=12, color=ARANCIO, line=dict(color="white", width=2)),
+                    hovertemplate="(%{x:.2f}, %{y:.2f})<extra></extra>")
+    titoli.append(f"h = {h:g}   pendenza = {m:g}".replace(".", ","))
+cursore(fig, [2]*len(hh), [f"{h:g}".replace(".", ",") for h in hh], titoli, prefisso="h = ", fissi=2)
+fig.update_xaxes(range=[-1.5, 4], fixedrange=True, zerolinecolor=TENUE)
+fig.update_yaxes(range=[-2, 7], fixedrange=True, zerolinecolor=TENUE)
+interattivo(fig, 460)
+```
+
+::: {.esempio-svolto}
+**Esempio svolto, con la definizione.** Per $f(x)=x^2$:
+$$
+\frac{(x+h)^2-x^2}h=\frac{2xh+h^2}h=2x+h\ \longrightarrow\ 2x .
+$$
+:::
+
+## Le derivate da ricordare
+
+| $f(x)$ | $f'(x)$ | | $f(x)$ | $f'(x)$ |
+|---|---|---|---|---|
+| $c$ (costante) | $0$ | | $e^x$ | $e^x$ |
+| $x^\alpha$ | $\alpha x^{\alpha-1}$ | | $a^x$ | $a^x\ln a$ |
+| $\sqrt x$ | $\frac1{2\sqrt x}$ | | $\ln x$ | $\frac1x$ |
+| $\frac1x$ | $-\frac1{x^2}$ | | $\log_a x$ | $\frac1{x\ln a}$ |
+| $\sin x$ | $\cos x$ | | $\tan x$ | $1+\tan^2x$ |
+| $\cos x$ | $-\sin x$ | | $\arctan x$ | $\frac1{1+x^2}$ |
+
+Ciascuna vale dove la funzione e la derivata sono definite. $e^x$ è uguale alla propria derivata: è la ragione per cui $e$ compare ovunque.
+
+## Le regole
+
+::: {.definizione}
+**Regole di derivazione.** Se $f$ e $g$ sono derivabili:
+$$
+\begin{aligned}
+(cf)'&=c\,f' & (f+g)'&=f'+g'\\
+(fg)'&=f'g+fg' & \left(\frac fg\right)'&=\frac{f'g-fg'}{g^2}\quad(g\neq0)
+\end{aligned}
+$$
+**Regola della catena**: $\ (g\circ f)'(x)=g'(f(x))\cdot f'(x)$.
+:::
+
+La derivata di un prodotto **non** è il prodotto delle derivate. La regola della catena dice che le velocità si moltiplicano: se $y$ cambia 3 volte più in fretta di $u$, e $u$ 2 volte più in fretta di $x$, allora $y$ cambia 6 volte più
+in fretta di $x$. Con l'altra notazione: $\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$.
+
+::: {.esempio-svolto}
+**Esempi svolti.**
+
+- $(x^2\sin x)'=2x\sin x+x^2\cos x$.
+- $\left(e^{-x^2}\right)'=e^{-x^2}\cdot(-2x)$.
+- $\big(\ln(1+x^2)\big)'=\dfrac{2x}{1+x^2}$.
+- Sigmoide $\sigma(x)=(1+e^{-x})^{-1}$: $\ \sigma'(x)=\dfrac{e^{-x}}{(1+e^{-x})^2}=\sigma(x)\big(1-\sigma(x)\big)$.
+:::
+
+L'ultima formula è molto comoda: conoscendo già il valore di $\sigma$, la derivata costa una moltiplicazione.
+
+### La regola della catena nelle reti neurali
+
+Prendiamo un solo neurone: riceve $x$, calcola $z=wx+b$, poi $a=\sigma(z)$, e lo si confronta con il valore desiderato $y$ tramite l'errore $E=(a-y)^2$. Come cambia l'errore se si modifica $w$? Si moltiplicano le derivate dei singoli
+passaggi, dall'ultimo al primo:
+$$
+\frac{dE}{dw}=\frac{dE}{da}\cdot\frac{da}{dz}\cdot\frac{dz}{dw}=2(a-y)\cdot a(1-a)\cdot x .
+$$
+
+::: {.esempio-svolto}
+**Esempio svolto.** Con $x=2$, $w=0{,}5$, $b=-1$, $y=1$: $z=0$, $a=0{,}5$, $E=0{,}25$. Allora
+$$
+\frac{dE}{dw}=2(-0{,}5)\cdot0{,}25\cdot2=-0{,}5 .
+$$
+La derivata è negativa: aumentando un po' $w$ l'errore diminuisce. Ripetere questo calcolo per tutti i pesi di una rete, riutilizzando i risultati intermedi, è la **retropropagazione** (*backpropagation*).
+:::
+
+## Quando la derivata non esiste
+
+Una funzione derivabile è continua. **Il viceversa è falso**: $|x|$ è continua, ma in $0$ ha un angolo. Da sinistra la pendenza è $-1$, da destra $1$, quindi il limite non esiste. Lo stesso vale per la funzione
+$\mathrm{ReLU}(x)=\max(0,x)$, molto usata nelle reti neurali: in $0$ i programmi scelgono per convenzione un valore, di solito $0$.
+
+La derivata manca anche dove la tangente è verticale, come in $\sqrt[3]x$ in $0$, e dove la funzione non è continua.
+
+## Approssimare con la tangente
+
+Vicino ad $a$ la curva e la tangente quasi coincidono:
+$$
+f(a+h)\approx f(a)+f'(a)\,h .
+$$
+Per esempio $\sqrt{4{,}1}\approx\sqrt4+\frac1{2\sqrt4}\cdot0{,}1=2{,}025$; il valore esatto è $2{,}02485\dots$
+
+La stessa idea stima gli **errori**: se $x$ è noto con un errore $\Delta x$ piccolo, quello su $f(x)$ è circa $|f'(x)|\,\Delta x$.
+
+**Al calcolatore** la derivata si approssima bene con la differenza centrata $\frac{f(x+h)-f(x-h)}{2h}$. $h$ non deve essere troppo piccolo: sottraendo numeri quasi uguali si perdono cifre. Serve soprattutto a
+controllare derivate calcolate a mano.
+
+## La regola di De L'Hôpital
+
+Se $\frac{f(x)}{g(x)}$ è una forma $\frac00$ o $\frac\infty\infty$ per $x\to a$ (anche $a=\pm\infty$), $f$ e $g$ sono derivabili vicino ad $a$ con $g'\neq0$, e il limite di $\frac{f'}{g'}$ esiste, allora
+$$
+\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)} .
+$$
+Per esempio $\displaystyle\lim_{x\to+\infty}\frac{\ln x}x=\lim_{x\to+\infty}\frac{1/x}1=0$. Si derivano numeratore e denominatore **separatamente**; non è la regola del quoziente.
+
+## Derivate successive
+
+La derivata di $f'$ è la **derivata seconda** $f''$: misura come cambia la pendenza. Se $f$ è la posizione, $f'$ è la velocità e $f''$ l'accelerazione. Il suo significato sul grafico è in @sec-studio. Quando la funzione dipende da più variabili si fa una derivata per
+ciascuna: sono le **derivate parziali**, trattate in @sec-due-variabili.
+
+## Punti chiave
+
+- $f'(a)$ è la pendenza della tangente in $a$.
+- Segno di $f'$: positivo se la funzione cresce, negativo se decresce.
+- Prodotto: $f'g+fg'$. Catena: $g'(f(x))\cdot f'(x)$.
+- $\sigma'=\sigma(1-\sigma)$.
+- Derivabile implica continua, non viceversa.
+- $f(a+h)\approx f(a)+f'(a)h$ per $h$ piccolo.
+
+## Da collegare
+
+- La pendenza di una retta: @sec-geometria; composizione: @sec-relazioni.
+- Massimi, minimi e polinomi di Taylor: @sec-studio.
+- Derivate parziali e gradiente: @sec-due-variabili.
+- Fonti: @calcolo1; per la retropropagazione, @mml.
+
+## Esercizi
+
+**Esercizio 16.1.** Derivate: (a) $3x^4-2\sqrt x+7$; (b) $xe^x$; (c) $\dfrac{x}{x^2+1}$; (d) $\sin(3x^2)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) $12x^3-\frac1{\sqrt x}$. (b) $e^x+xe^x=(1+x)e^x$. (c) $\frac{(x^2+1)-2x^2}{(x^2+1)^2}=\frac{1-x^2}{(x^2+1)^2}$. (d) $6x\cos(3x^2)$.
+:::
+
+**Esercizio 16.2.** Scrivete la tangente a $y=\ln x$ in $x=1$ e usatela per stimare $\ln1{,}05$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$f(1)=0$, $f'(1)=1$: la tangente è $y=x-1$. Stima: $0{,}05$; il valore è $0{,}04879\dots$
+:::
+
+**Esercizio 16.3.** Calcolate $\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+È $\frac00$. Applicando due volte De L'Hôpital: $\frac{e^x-1}{2x}$, ancora $\frac00$, poi $\frac{e^x}2\to\frac12$.
+:::
+
+**Esercizio 16.4.** Nel neurone dell'esempio calcolate $\frac{dE}{db}$ e dite in che direzione conviene muovere $b$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Cambia solo l'ultimo fattore, $\frac{dz}{db}=1$: $\frac{dE}{db}=2(-0{,}5)\cdot0{,}25\cdot1=-0{,}25$. È negativa, quindi conviene **aumentare** $b$.
+:::

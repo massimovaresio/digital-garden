@@ -1,0 +1,199 @@
+# Trigonometria {#sec-trigonometria}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+```
+
+::: {.in-breve}
+**In breve.** Seno e coseno sono le coordinate di un punto che gira su una circonferenza di raggio 1. Da questa sola idea seguono valori, segni, formule e
+grafici. Servono a due cose: passare da angoli a coordinate (rotazioni, grafica, robotica) e descrivere tutto ciò che si ripete (suoni, onde,
+stagionalità).
+:::
+
+## Angoli in radianti
+
+::: {.definizione}
+**Definizione.** La misura in **radianti** di un angolo è la lunghezza dell'arco che esso taglia su una circonferenza di raggio 1. Il giro completo è $2\pi$, quindi
+$$
+180^\circ=\pi\ \text{rad},\qquad \alpha_{\text{rad}}=\alpha_{\text{gradi}}\cdot\frac{\pi}{180}.
+$$
+:::
+
+Con i radianti le formule dell'analisi sono più semplici, per esempio la derivata del seno (@sec-derivate). Le funzioni `sin` e `cos` di quasi tutti i linguaggi li
+**pretendono**: `math.sin(90)` non vale 1. Bisogna scrivere `math.sin(math.radians(90))`.
+
+## Seno, coseno e tangente
+
+::: {.definizione}
+**Definizione.** Si parte dal punto $(1,0)$ e si percorre la circonferenza unitaria in senso antiorario per un angolo $\alpha$. Le coordinate del punto di arrivo sono
+$(\cos\alpha,\sin\alpha)$. La **tangente** è $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}$, quando $\cos\alpha\neq0$.
+:::
+
+```{python}
+#| label: fig-circonferenza
+#| fig-cap: "Muovete il cursore: a sinistra il punto gira sulla circonferenza, a destra la sua altezza disegna il grafico del seno. Il segmento arancione, sin α, è lo stesso nei due grafici; quello verde è cos α."
+fig = make_subplots(cols=2, rows=1, column_widths=[.42, .58], horizontal_spacing=.08)
+t = np.linspace(0, 2*np.pi, 181)
+fig.add_scatter(x=np.cos(t), y=np.sin(t), mode="lines", line=dict(color=TENUE, width=1.5), hoverinfo="skip", row=1, col=1)
+fig.add_scatter(x=np.degrees(t), y=np.sin(t), mode="lines", line=dict(color="#9dc8f7", width=2), hoverinfo="skip", row=1, col=2)
+gradi = list(range(0, 361, 15))
+for g in gradi:
+    a = np.radians(g); c, s = np.cos(a), np.sin(a)
+    fig.add_scatter(x=[0, c], y=[0, s], mode="lines", line=dict(color=BLU, width=2.5), hoverinfo="skip", row=1, col=1)
+    fig.add_scatter(x=[0, c], y=[0, 0], mode="lines", line=dict(color=VERDE, width=4), hoverinfo="skip", row=1, col=1)
+    fig.add_scatter(x=[c, c], y=[0, s], mode="lines", line=dict(color=ARANCIO, width=4), hoverinfo="skip", row=1, col=1)
+    fig.add_scatter(x=[g, g], y=[0, s], mode="lines+markers", line=dict(color=ARANCIO, width=4), marker=dict(size=[0, 11]), hoverinfo="skip", row=1, col=2)
+f = lambda v: f"{v + 0:.2f}".replace("-0.00", "0.00").replace(".", ",").replace("-", "−")
+cursore(fig, [4]*len(gradi), [f"{g}°" for g in gradi],
+        [f"cos α = {f(np.cos(np.radians(g)))}   sin α = {f(np.sin(np.radians(g)))}" for g in gradi],
+        attivo=3, prefisso="α = ", fissi=2)
+fig.update_xaxes(range=[-1.2, 1.2], fixedrange=True, zerolinecolor=TENUE, tickvals=[-1, 0, 1], row=1, col=1)
+fig.update_yaxes(range=[-1.2, 1.2], fixedrange=True, zerolinecolor=TENUE, tickvals=[-1, 0, 1], scaleanchor="x", scaleratio=1, row=1, col=1)
+fig.update_xaxes(range=[0, 365], fixedrange=True, tickvals=[0, 90, 180, 270, 360], ticksuffix="°", row=1, col=2)
+fig.update_yaxes(range=[-1.2, 1.2], fixedrange=True, zerolinecolor=TENUE, tickvals=[-1, 0, 1], matches="y", row=1, col=2)
+interattivo(fig, 420)
+```
+
+Dalla definizione si leggono subito molte proprietà:
+
+- $-1\leq\sin\alpha\leq1$ e $-1\leq\cos\alpha\leq1$;
+- $\sin^2\alpha+\cos^2\alpha=1$, il teorema di Pitagora sul raggio (con $\sin^2\alpha$ si intende $(\sin\alpha)^2$);
+- $\sin(\alpha+2\pi)=\sin\alpha$, e lo stesso per il coseno: dopo un giro si ricomincia;
+- $\sin(-\alpha)=-\sin\alpha$ e $\cos(-\alpha)=\cos\alpha$.
+
+| $\alpha$ | $0$ | $\frac\pi6$ (30°) | $\frac\pi4$ (45°) | $\frac\pi3$ (60°) | $\frac\pi2$ (90°) | $\pi$ (180°) |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| $\sin\alpha$ | $0$ | $\frac12$ | $\frac{\sqrt2}2$ | $\frac{\sqrt3}2$ | $1$ | $0$ |
+| $\cos\alpha$ | $1$ | $\frac{\sqrt3}2$ | $\frac{\sqrt2}2$ | $\frac12$ | $0$ | $-1$ |
+| $\tan\alpha$ | $0$ | $\frac{\sqrt3}3$ | $1$ | $\sqrt3$ | non esiste | $0$ |
+
+## Triangoli
+
+In un triangolo **rettangolo**, per un angolo acuto $\alpha$:
+$$
+\sin\alpha=\frac{\text{cateto opposto}}{\text{ipotenusa}},\qquad
+\cos\alpha=\frac{\text{cateto adiacente}}{\text{ipotenusa}},\qquad
+\tan\alpha=\frac{\text{opposto}}{\text{adiacente}} .
+$$
+
+In un triangolo **qualsiasi** di lati $a,b,c$, con $\gamma$ angolo opposto a $c$, vale il **teorema del coseno**:
+$$
+c^2=a^2+b^2-2ab\cos\gamma .
+$$
+Con $\gamma=90^\circ$ si ritrova Pitagora.
+
+La tangente è anche la **pendenza**: una retta che forma un angolo $\alpha$ con l'asse $x$ ha coefficiente angolare $m=\tan\alpha$. Una strada con pendenza del
+10% sale di un angolo $\arctan0{,}1\approx5{,}7^\circ$.
+
+## Formule da ricordare
+
+$$
+\begin{aligned}
+\sin(\alpha+\beta)&=\sin\alpha\cos\beta+\cos\alpha\sin\beta\\
+\cos(\alpha+\beta)&=\cos\alpha\cos\beta-\sin\alpha\sin\beta\\
+\sin2\alpha&=2\sin\alpha\cos\alpha\\
+\cos2\alpha&=\cos^2\alpha-\sin^2\alpha
+\end{aligned}
+$$
+
+Le ultime due seguono dalle prime con $\beta=\alpha$.
+
+::: {.esempio-svolto}
+**Esempio svolto: ruotare un punto.** Un punto a distanza $r$ dall'origine e con angolo $\alpha$ è $(x,y)=(r\cos\alpha,r\sin\alpha)$. Ruotandolo di $\theta$ l'angolo
+diventa $\alpha+\theta$. Con le formule di addizione:
+$$
+x'=x\cos\theta-y\sin\theta,\qquad y'=x\sin\theta+y\cos\theta .
+$$
+Ruotando $(2,1)$ di $90^\circ$ si ottiene $(-1,2)$. È la formula con cui un programma ruota un'immagine o un personaggio.
+:::
+
+## Dalle coordinate all'angolo
+
+Il seno non è iniettivo: valori uguali si ripetono all'infinito. Per invertirlo si restringe il dominio (@sec-funzioni):
+
+- $\arcsin:[-1,1]\to[-\frac\pi2,\frac\pi2]$;
+- $\arccos:[-1,1]\to[0,\pi]$;
+- $\arctan:\mathbb{R}\to(-\frac\pi2,\frac\pi2)$.
+
+Le **coordinate polari** descrivono un punto con distanza e angolo: $r=\sqrt{x^2+y^2}$ e, per $x>0$, $\alpha=\arctan\frac yx$. Il rapporto $\frac yx$ però non distingue $(1,1)$ da
+$(-1,-1)$. Per questo i linguaggi offrono `atan2(y, x)`, che guarda i due segni separatamente e restituisce l'angolo corretto in tutti i quadranti.
+
+## Onde e segnali
+
+Una grandezza che oscilla si descrive con
+$$
+f(t)=A\sin(2\pi\nu t+\varphi),
+$$
+dove $A$ è l'**ampiezza** (quanto oscilla), $\nu$ la **frequenza** (quante oscillazioni al secondo, in hertz) e $\varphi$ la **fase** (da dove parte). Il **periodo** è $T=\frac1\nu$.
+
+```{python}
+#| label: fig-onde
+#| fig-cap: "In alto due onde di frequenza 2 e 5 Hz; in basso la loro somma. Un suono reale è una somma di molte onde."
+t = np.linspace(0, 1, 600)
+a, b = np.sin(2*np.pi*2*t), .5*np.sin(2*np.pi*5*t)
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(7, 4), sharex=True)
+a1.plot(t, a, color=BLU, label="2 Hz, ampiezza 1")
+a1.plot(t, b, color=ARANCIO, label="5 Hz, ampiezza 0,5")
+a1.legend(loc="upper right", bbox_to_anchor=(1, 1.32), ncols=2, frameon=False, fontsize=9)
+a2.plot(t, a + b, color=VERDE)
+a2.set(xlabel="tempo (secondi)", xlim=(0, 1))
+a1.set_ylabel("onde"); a2.set_ylabel("somma")
+for ax in (a1, a2):
+    ax.axhline(0, color=TENUE, lw=.8); ax.grid(axis="y"); ax.set_ylim(-1.6, 1.6)
+plt.show()
+```
+
+Scomporre un segnale nelle onde che lo formano è l'idea dell'**analisi di Fourier**, su cui si basano la compressione audio (MP3) e, con una trasformazione vicina, quella delle immagini
+(JPEG). Per registrare una frequenza $\nu$ bisogna misurare il segnale **più di** $2\nu$ volte al secondo: ecco perché l'audio dei CD usa 44 100 campioni al secondo, dato che l'orecchio
+arriva a circa 20 000 Hz.
+
+## Punti chiave
+
+- $(\cos\alpha,\sin\alpha)$ è un punto della circonferenza di raggio 1.
+- $\sin^2\alpha+\cos^2\alpha=1$.
+- $\pi$ radianti sono 180°; nel codice si usano i radianti.
+- $\tan\alpha$ è la pendenza della retta con angolo $\alpha$.
+- Rotazione: $x'=x\cos\theta-y\sin\theta$, $y'=x\sin\theta+y\cos\theta$.
+- Per trovare un angolo dalle coordinate si usa `atan2(y, x)`.
+- Ampiezza, frequenza e fase descrivono un'onda.
+
+## Da collegare
+
+- Circonferenza e rette: @sec-geometria.
+- Funzioni inverse e periodiche: @sec-funzioni.
+- Le rotazioni come matrici saranno riprese nella parte di algebra lineare.
+- Fonte: @openstax; per le funzioni trigonometriche nell'analisi, @calcolo1.
+
+## Esercizi
+
+**Esercizio 12.1.** Convertite 135° in radianti e $\frac{5\pi}6$ in gradi. Quanto vale $\cos135^\circ$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$135\cdot\frac\pi{180}=\frac{3\pi}4$; $\frac{5\pi}6=150^\circ$. Il punto a 135° è simmetrico a quello di 45° rispetto all'asse $y$: $\cos135^\circ=-\frac{\sqrt2}2$.
+:::
+
+**Esercizio 12.2.** $\sin\alpha=\frac35$ e $\alpha$ è tra 90° e 180°. Trovate coseno e tangente.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\cos^2\alpha=1-\frac9{25}=\frac{16}{25}$. Nel secondo quadrante il coseno è negativo: $\cos\alpha=-\frac45$. Quindi $\tan\alpha=-\frac34$.
+:::
+
+**Esercizio 12.3.** Un drone si trova a 50 m di distanza orizzontale e lo si vede con un angolo di 60° sull'orizzontale. A che altezza vola?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$h=50\tan60^\circ=50\sqrt3\approx86{,}6$ m (rispetto agli occhi di chi guarda).
+:::
+
+**Esercizio 12.4.** Risolvete $2\sin x=1$ per $0\leq x<2\pi$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\sin x=\frac12$: i punti della circonferenza ad altezza $\frac12$ sono due, $x=\frac\pi6$ e $x=\pi-\frac\pi6=\frac{5\pi}6$. La funzione `asin` restituisce solo il primo.
+:::
