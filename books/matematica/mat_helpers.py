@@ -1,0 +1,50 @@
+"""Stile comune dei grafici del libro (Matplotlib e Plotly).
+
+Le pagine importano da qui colori e funzioni. I grafici interattivi diventano
+HTML autonomo: il sito è statico e non serve un server Python.
+"""
+
+import matplotlib.pyplot as plt
+from IPython.display import HTML, display
+
+BLU, ARANCIO, VERDE = "#257de0", "#f47230", "#00b894"
+CHIARO = "#cce3fd"  # riempimento tenue
+TESTO, TENUE, GRIGLIA = "#191919", "#666666", "#e3e3e3"
+
+plt.rcParams.update({
+    "figure.dpi": 130, "figure.facecolor": "white", "axes.facecolor": "white",
+    "font.size": 10, "text.color": TESTO, "axes.labelcolor": TESTO,
+    "axes.edgecolor": TENUE, "xtick.color": TENUE, "ytick.color": TENUE,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.grid": False, "grid.color": GRIGLIA, "grid.linewidth": 0.8,
+    "lines.linewidth": 2,
+})
+
+
+def grafo(ax, G, pos, colori=CHIARO, archi=None, etichette_archi=None, dim=620):
+    """Disegna un grafo; ``archi`` è l'elenco degli archi da evidenziare."""
+    import networkx as nx
+    evid = {frozenset(e) for e in (archi or [])}
+    normali = [e for e in G.edges if frozenset(e) not in evid]
+    forti = [e for e in G.edges if frozenset(e) in evid]
+    nx.draw_networkx_edges(G, pos, normali, ax=ax, edge_color="#9a9a9a", width=1.4, node_size=dim)
+    nx.draw_networkx_edges(G, pos, forti, ax=ax, edge_color=ARANCIO, width=3, node_size=dim)
+    nx.draw_networkx_nodes(G, pos, ax=ax, node_color=colori, edgecolors=BLU,
+                           linewidths=1.5, node_size=dim)
+    nx.draw_networkx_labels(G, pos, ax=ax, font_size=10, font_color=TESTO)
+    if etichette_archi:
+        nx.draw_networkx_edge_labels(G, pos, etichette_archi, ax=ax, font_size=9, rotate=False)
+    ax.set_axis_off()
+    ax.margins(0.12)
+
+
+def interattivo(fig, altezza=440):
+    """Mostra una figura Plotly come HTML, senza MathJax né RequireJS."""
+    fig.update_layout(
+        height=altezza, template="plotly_white", showlegend=False,
+        font=dict(size=13, color=TESTO), margin=dict(l=50, r=20, t=60, b=40),
+        paper_bgcolor="white", plot_bgcolor="white", dragmode=False,
+    )
+    codice = fig.to_html(full_html=False, include_plotlyjs="cdn", include_mathjax=False,
+                         config={"displayModeBar": False, "responsive": True})
+    display(HTML(f'<div class="grafico-interattivo">{codice}</div>'))

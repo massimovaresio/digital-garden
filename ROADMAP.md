@@ -16,7 +16,7 @@ I 5 grandi capitoli si scrivono e si pubblicano uno alla volta, ciascuno con
 il suo branch e la sua pull request:
 
 - [x] Esame dei materiali e impostazione del lavoro
-- [ ] 1. Logica e matematica discreta (con l'impianto del libro: progetto
+- [x] 1. Logica e matematica discreta (con l'impianto del libro: progetto
       Quarto in `books/matematica/`, notazione comune, scheda nel sito)
 - [ ] 2. Analisi
 - [ ] 3. Algebra lineare

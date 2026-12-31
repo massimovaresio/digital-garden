@@ -1,0 +1,224 @@
+# Relazioni e funzioni {#sec-relazioni}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import networkx as nx
+```
+
+::: {.in-breve}
+**In breve.** Una relazione dice quali elementi sono collegati tra loro ed è
+semplicemente un insieme di coppie: come una tabella con due colonne. Due tipi
+sono speciali: le relazioni di **equivalenza**, che raggruppano ciò che si considera
+uguale, e quelle d'**ordine**, che mettono in fila. Una **funzione** è una relazione che
+a ogni ingresso associa esattamente un'uscita.
+:::
+
+## Relazioni
+
+::: {.definizione}
+**Definizione.** Una **relazione** tra $A$ e $B$ è un sottoinsieme
+$R\subseteq A\times B$. Si scrive $a\,R\,b$ al posto di $(a,b)\in R$. Se $A=B$ si parla
+di relazione *su* $A$.
+:::
+
+Per esempio, con gli studenti Ada e Ugo e i corsi di reti e di basi di dati, la
+relazione "segue" può essere formata da tre coppie: (Ada, reti), (Ugo, reti),
+(Ugo, basi di dati).
+Una tabella di una base di dati **relazionale** è proprio questo: un insieme di
+righe, cioè di elementi di un prodotto cartesiano.
+
+Una relazione su $A$ può avere queste proprietà:
+
+| Proprietà | Condizione, per tutti gli $a,b,c\in A$ | Esempio | Non vale per |
+|---|---|---|---|
+| riflessiva | $a\,R\,a$ | $\leq$ | $<$ |
+| simmetrica | se $a\,R\,b$ allora $b\,R\,a$ | "è collega di" | $\leq$ |
+| antisimmetrica | se $a\,R\,b$ e $b\,R\,a$ allora $a=b$ | $\leq$ | "ha la stessa età di" |
+| transitiva | se $a\,R\,b$ e $b\,R\,c$ allora $a\,R\,c$ | $<$ | "è amico di" |
+
+"Antisimmetrica" non vuol dire "non simmetrica": l'uguaglianza è simmetrica
+**e** antisimmetrica.
+
+## Equivalenze: raggruppare
+
+::: {.definizione}
+**Definizione.** Una relazione riflessiva, simmetrica e transitiva è una **relazione di
+equivalenza**. La **classe di equivalenza** di $a$ è l'insieme
+$[a]=\{x\in A\mid x\,R\,a\}$.
+:::
+
+Due classi o coincidono o sono disgiunte, quindi le classi formano una
+**partizione**: ogni elemento sta in una e una sola. Vale anche il
+viceversa: ogni divisione in gruppi definisce un'equivalenza, "stare nello stesso
+gruppo".
+
+::: {.esempio-svolto}
+**Esempio svolto.** Su $\{0,1,\dots,8\}$ diciamo che $a\,R\,b$ se $a$ e $b$ danno lo
+stesso resto divisi per 3. È un'equivalenza, perché "avere lo stesso resto" è
+riflessiva, simmetrica e transitiva. Le classi sono tre:
+$$
+[0]=\{0,3,6\},\qquad [1]=\{1,4,7\},\qquad [2]=\{2,5,8\}.
+$$
+È il principio con cui una tabella hash distribuisce le chiavi negli scomparti, e la
+base dell'aritmetica modulare (@sec-numeri).
+:::
+
+## Ordini: mettere in fila
+
+::: {.definizione}
+**Definizione.** Una relazione riflessiva, antisimmetrica e transitiva è un
+**ordine parziale**. Se inoltre due elementi qualsiasi sono sempre confrontabili
+($a\,R\,b$ oppure $b\,R\,a$) è un **ordine totale**.
+:::
+
+$\leq$ sui numeri è un ordine totale. L'inclusione $\subseteq$ è solo parziale:
+$\{1\}$ e $\{2\}$ non sono contenuti l'uno nell'altro. Anche "divide" è un ordine
+parziale sugli interi positivi: 4 e 6 non sono confrontabili.
+
+Un ordine parziale finito si disegna con il **diagramma di Hasse**: gli elementi più
+grandi in alto e una linea solo tra elementi *consecutivi*. I legami che seguono
+per transitività si lasciano sottintesi.
+
+```{python}
+#| label: fig-hasse
+#| fig-cap: "Diagramma di Hasse dei divisori di 12 ordinati per divisibilità. Si sale da un numero a un suo multiplo; 4 e 6 non sono confrontabili."
+G = nx.Graph([(1, 2), (1, 3), (2, 4), (2, 6), (3, 6), (4, 12), (6, 12)])
+pos = {1: (1, 0), 2: (0.4, 1), 3: (1.6, 1), 4: (0, 2), 6: (1.2, 2), 12: (0.7, 3)}
+fig, ax = plt.subplots(figsize=(4.4, 3.8))
+grafo(ax, G, pos)
+plt.show()
+```
+
+Le dipendenze tra attività sono un ordine parziale: alcune devono venire prima di
+altre, altre sono libere. Trovare una sequenza che le rispetti tutte si chiama
+*ordinamento topologico* (@sec-grafi).
+
+## Funzioni
+
+::: {.definizione}
+**Definizione.** Una **funzione** $f:A\to B$ associa a **ogni** elemento di $A$ (il
+**dominio**) **un solo** elemento di $B$ (il **codominio**). L'**immagine** di $f$ è
+l'insieme dei valori raggiunti: $\{f(a)\mid a\in A\}\subseteq B$.
+:::
+
+::: {.definizione}
+**Definizione.** Una funzione $f:A\to B$ è
+
+- **iniettiva** se elementi diversi hanno immagini diverse: da $f(x)=f(y)$ segue
+  $x=y$;
+- **suriettiva** se raggiunge tutto il codominio: per ogni $b\in B$ c'è almeno un
+  $a$ con $f(a)=b$;
+- **biiettiva** se è sia iniettiva sia suriettiva.
+:::
+
+```{python}
+#| label: fig-funzioni
+#| fig-cap: "Iniettiva: nessun arrivo ripetuto. Suriettiva: nessun arrivo scoperto. Biiettiva: un accoppiamento perfetto."
+casi = [("iniettiva, non suriettiva", 3, 4, [0, 1, 3]),
+        ("suriettiva, non iniettiva", 4, 3, [0, 1, 1, 2]),
+        ("biiettiva", 3, 3, [1, 0, 2])]
+fig, assi = plt.subplots(1, 3, figsize=(8, 2.9))
+for ax, (t, na, nb, f) in zip(assi, casi):
+    ya = [-(i - (na - 1)/2) for i in range(na)]
+    yb = [-(i - (nb - 1)/2) for i in range(nb)]
+    for i, j in enumerate(f):
+        ax.annotate("", (1.93, yb[j]), (0.07, ya[i]),
+                    arrowprops=dict(arrowstyle="-|>", color=TENUE, lw=1.4))
+    ax.plot([0]*na, ya, "o", color=BLU, ms=11)
+    for j in range(nb):
+        ax.plot(2, yb[j], "o", ms=11, mec=ARANCIO, mew=2, color=ARANCIO if j in f else "white")
+    ax.text(0, 1.95, "A", ha="center"); ax.text(2, 1.95, "B", ha="center")
+    ax.set_title(t, fontsize=10)
+    ax.set(xlim=(-.4, 2.4), ylim=(-1.9, 2.4))
+    ax.set_axis_off()
+fig.tight_layout()
+plt.show()
+```
+
+Dominio e codominio fanno parte della funzione. $f(x)=x^2$ da $\mathbb{R}$ a
+$\mathbb{R}$ non è iniettiva ($f(-2)=f(2)$) né suriettiva ($-1$ non è raggiunto). La
+stessa formula sui reali $\geq 0$, con arrivo nei reali $\geq0$, è biiettiva.
+
+**Tra insiemi finiti** le proprietà danno informazioni sul numero di elementi: se $f:A\to B$ è
+iniettiva allora $|A|\leq|B|$, se è suriettiva $|A|\geq|B|$, se è
+biiettiva $|A|=|B|$. Una funzione hash manda moltissimi testi in un numero
+limitato di valori: non può essere iniettiva, quindi le **collisioni** sono
+inevitabili.
+
+## Composizione e inversa
+
+La **composizione** applica una funzione dopo l'altra: $(g\circ f)(x)=g(f(x))$. Si
+legge da destra a sinistra, e l'ordine conta: con $f(x)=x+1$ e $g(x)=2x$ si ha
+$(g\circ f)(3)=8$ ma $(f\circ g)(3)=7$.
+
+Se $f:A\to B$ è biiettiva esiste l'**inversa** $f^{-1}:B\to A$, che torna indietro:
+$f^{-1}(b)=a$ quando $f(a)=b$. Senza iniettività non si saprebbe da dove si è
+partiti; senza suriettività alcuni elementi di $B$ non avrebbero un'origine.
+Una codifica o una cifratura che si vuole poter decodificare deve essere
+almeno iniettiva.
+
+::: {.callout-note}
+## Funzioni matematiche e funzioni dei programmi
+In matematica lo stesso ingresso dà sempre la stessa uscita. Una funzione di un
+programma può invece leggere l'orario, modificare un file o non terminare. Quando si
+comporta come una funzione matematica si dice **pura**, ed è più facile da
+verificare e da riutilizzare.
+:::
+
+## Punti chiave
+
+- Una relazione è un insieme di coppie; una tabella è una relazione.
+- Equivalenza = riflessiva + simmetrica + transitiva: divide in classi disgiunte.
+- Ordine parziale = riflessiva + antisimmetrica + transitiva: possono esserci
+  elementi non confrontabili.
+- Funzione: per ogni ingresso, esattamente un'uscita.
+- Iniettiva: niente collisioni. Suriettiva: tutto raggiunto. Biiettiva: invertibile.
+- In $g\circ f$ si applica prima $f$.
+
+## Da collegare
+
+- Prodotto cartesiano: @sec-insiemi.
+- La congruenza, l'equivalenza più usata: @sec-numeri.
+- Una relazione su un insieme si disegna come grafo orientato: @sec-grafi.
+- Fonti: @mcs e @levin.
+
+## Esercizi
+
+**Esercizio 3.1.** Su $\{1,2,3\}$ sia $R=\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3)\}$. Quali
+proprietà ha?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+È **riflessiva**: ci sono $(1,1),(2,2),(3,3)$. Non è simmetrica: c'è $(2,3)$ ma non
+$(3,2)$. Non è antisimmetrica: ci sono $(1,2)$ e $(2,1)$ con $1\neq 2$. Non è
+transitiva: ci sono $(1,2)$ e $(2,3)$ ma non $(1,3)$.
+:::
+
+**Esercizio 3.2.** Dite se sono iniettive e suriettive:
+(a) $f:\mathbb{Z}\to\mathbb{Z}$, $f(n)=n+5$; (b) $g:\mathbb{N}\to\mathbb{N}$,
+$g(n)=2n$; (c) $h:\mathbb{N}\to\mathbb{N}$, $h(n)=\lfloor n/2\rfloor$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) Biiettiva, con inversa $f^{-1}(n)=n-5$. (b) Iniettiva; non suriettiva, perché i
+dispari non sono raggiunti. (c) Non iniettiva, perché $h(0)=h(1)=0$; suriettiva,
+perché $h(2m)=m$ per ogni $m$.
+:::
+
+**Esercizio 3.3.** Quante sono le funzioni da un insieme di 3 elementi a uno di 2? E
+quelle suriettive?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Per ognuno dei 3 ingressi si sceglie una di 2 uscite: $2^3=8$. Le uniche non
+suriettive sono le due costanti, quindi le suriettive sono $6$.
+:::
+
+**Esercizio 3.4.** Se $f$ e $g$ sono iniettive, lo è anche $g\circ f$? Dimostratelo.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Sì. Se $g(f(x))=g(f(y))$, l'iniettività di $g$ dà $f(x)=f(y)$, e quella di $f$ dà
+$x=y$.
+:::

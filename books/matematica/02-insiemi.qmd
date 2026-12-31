@@ -1,0 +1,270 @@
+# Insiemi e insiemi numerici {#sec-insiemi}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+from matplotlib.patches import Circle, FancyBboxPatch
+```
+
+::: {.in-breve}
+**In breve.** Un insieme è una collezione di oggetti distinti, senza ordine né
+ripetizioni. Con unione, intersezione, differenza e complemento si combinano
+insiemi come con *o*, *e*, *non* si combinano condizioni. Gli insiemi numerici
+$\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}$ nascono
+ciascuno per rendere possibile un'operazione che nel precedente non lo era.
+:::
+
+## Descrivere un insieme
+
+::: {.definizione}
+**Definizione.** Un **insieme** è determinato dai suoi elementi. $x\in A$ significa
+che $x$ è un elemento di $A$, $x\notin A$ che non lo è. Due insiemi sono uguali
+quando hanno gli stessi elementi. L'insieme senza elementi è l'**insieme vuoto**
+$\emptyset$.
+:::
+
+Si può descrivere per **elencazione**, $A=\{2,4,6\}$, o per **proprietà**,
+$A=\{x\in\mathbb{N}\mid x \text{ è pari e } 0<x<8\}$. Ordine e ripetizioni non
+contano: $\{2,4,6\}=\{6,2,4,2\}$. È lo stesso comportamento del tipo `set` di
+Python, dove la seconda scrittura diventa `{x for x in range(1, 8) if x % 2 == 0}`.
+
+::: {.definizione}
+**Definizione.** $A$ è **sottoinsieme** di $B$, $A\subseteq B$, se ogni elemento di
+$A$ sta anche in $B$. Se inoltre $A\neq B$ si scrive $A\subset B$. L'**insieme delle
+parti** $\mathcal{P}(A)$ è l'insieme di tutti i sottoinsiemi di $A$.
+:::
+
+Per ogni insieme valgono $\emptyset\subseteq A$ e $A\subseteq A$. Per dimostrare
+$A=B$ di solito si mostrano le due inclusioni $A\subseteq B$ e $B\subseteq A$.
+
+::: {.callout-warning}
+## Appartenere non è essere contenuto
+$\in$ collega un elemento a un insieme, $\subseteq$ collega due insiemi. Con
+$A=\{1,2\}$: $1\in A$ e $\{1\}\subseteq A$ sono vere, $\{1\}\in A$ è falsa. Anche
+$\emptyset$ e $\{\emptyset\}$ sono diversi: il secondo ha un elemento, come una
+scatola che contiene una scatola vuota.
+:::
+
+**Quanti sono i sottoinsiemi?** Per costruirne uno si decide, per ogni elemento, se
+metterlo o no. Con $n$ elementi sono $n$ scelte a due vie, quindi
+$|\mathcal{P}(A)|=2^n$. Per $A=\{a,b\}$ sono quattro:
+$\emptyset,\{a\},\{b\},\{a,b\}$.
+
+## Operazioni
+
+::: {.definizione}
+**Definizione.** Dati $A$ e $B$ in un universo $U$:
+
+- **unione** $A\cup B=\{x\mid x\in A \text{ o } x\in B\}$;
+- **intersezione** $A\cap B=\{x\mid x\in A \text{ e } x\in B\}$;
+- **differenza** $A\setminus B=\{x\mid x\in A \text{ e } x\notin B\}$;
+- **complemento** $\overline{A}=U\setminus A$.
+
+Se $A\cap B=\emptyset$ i due insiemi si dicono **disgiunti**.
+:::
+
+```{python}
+#| label: fig-venn
+#| fig-cap: "Diagrammi di Venn delle quattro operazioni. L'area colorata è il risultato; il rettangolo è l'universo."
+#| fig-alt: "Quattro diagrammi con due cerchi sovrapposti: unione, intersezione, differenza A meno B e complemento di A."
+xx, yy = np.meshgrid(np.linspace(-2.1, 2.1, 500), np.linspace(-1.4, 1.4, 340))
+A = (xx + .6)**2 + yy**2 < 1
+B = (xx - .6)**2 + yy**2 < 1
+casi = [("Unione $A \\cup B$", A | B), ("Intersezione $A \\cap B$", A & B),
+        ("Differenza $A \\setminus B$", A & ~B), ("Complemento $\\overline{A}$", ~A)]
+fig, assi = plt.subplots(2, 2, figsize=(6.6, 4.8))
+for ax, (t, z) in zip(assi.flat, casi):
+    ax.contourf(xx, yy, z, levels=[.5, 1.5], colors=["#84b9f3"])
+    for cx, nome in ((-.6, "A"), (.6, "B")):
+        ax.add_patch(Circle((cx, 0), 1, fill=False, ec=TESTO, lw=1.4))
+        ax.text(cx*2, 0, nome, ha="center", va="center", fontsize=12)
+    ax.add_patch(plt.Rectangle((-2.1, -1.4), 4.2, 2.8, fill=False, ec=TENUE, lw=1.4))
+    ax.set_title(t, fontsize=11)
+    ax.set(xlim=(-2.15, 2.15), ylim=(-1.45, 1.45), aspect="equal")
+    ax.set_axis_off()
+fig.tight_layout()
+plt.show()
+```
+
+Le leggi più usate sono queste, in coppia:
+
+| Legge | Con l'unione | Con l'intersezione |
+|---|---|---|
+| distributiva | $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$ | $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$ |
+| assorbimento | $A\cup(A\cap B)=A$ | $A\cap(A\cup B)=A$ |
+| De Morgan | $\overline{A\cup B}=\overline{A}\cap\overline{B}$ | $\overline{A\cap B}=\overline{A}\cup\overline{B}$ |
+
+Le leggi di De Morgan si leggono bene a parole: chi non sta in "A o B" non sta in
+A *e* non sta in B. Le stesse leggi torneranno, identiche, per la logica
+(@sec-proposizionale).
+
+## Contare un'unione
+
+Sommando $|A|$ e $|B|$ gli elementi comuni si contano due volte; vanno tolti una:
+$$
+|A\cup B|=|A|+|B|-|A\cap B| .
+$$
+
+::: {.esempio-svolto}
+**Esempio svolto.** Su 100 utenti, 60 usano l'app da telefono, 55 dal computer e 25
+da entrambi. Quanti non la usano mai?
+
+$|T\cup C|=60+55-25=90$. Quindi non la usano $100-90=10$ utenti.
+:::
+
+## Prodotto cartesiano
+
+::: {.definizione}
+**Definizione.** Il **prodotto cartesiano** $A\times B$ è l'insieme delle coppie
+ordinate $(a,b)$ con $a\in A$ e $b\in B$. Se $A$ e $B$ sono finiti,
+$|A\times B|=|A|\cdot|B|$.
+:::
+
+In una coppia l'ordine conta: $(1,2)\neq(2,1)$, mentre $\{1,2\}=\{2,1\}$. Una
+griglia di pixel $1920\times 1080$ è un prodotto cartesiano, e una riga di una
+tabella è un elemento di un prodotto di più insiemi, uno per colonna.
+
+## Insiemi come sequenze di bit
+
+Se l'universo è piccolo e ordinato, un sottoinsieme si rappresenta con un bit per
+elemento: 1 se c'è, 0 se non c'è. Con $U=\{0,1,2,3,4,5,6,7\}$, scrivendo a destra
+il bit dell'elemento 0:
+
+| Insieme | Bit | Operazione |
+|---|---|---|
+| $A=\{1,3,4\}$ | `00011010` | |
+| $B=\{0,3,4,6\}$ | `01011001` | |
+| $A\cup B=\{0,1,3,4,6\}$ | `01011011` | OR bit a bit |
+| $A\cap B=\{3,4\}$ | `00011000` | AND bit a bit |
+| $A\setminus B=\{1\}$ | `00000010` | A AND (NOT B) |
+
+Il processore svolge ciascuna di queste operazioni in un colpo solo. È il modo in
+cui spesso si memorizzano i permessi o le opzioni attive. Mostra anche perché
+i sottoinsiemi sono $2^n$: tanti quante le sequenze di $n$ bit.
+
+## Gli insiemi numerici
+
+| Insieme | Elementi | Perché serve |
+|---|---|---|
+| $\mathbb{N}$ | $0,1,2,3,\dots$ | contare |
+| $\mathbb{Z}$ | $\dots,-2,-1,0,1,2,\dots$ | sottrarre sempre |
+| $\mathbb{Q}$ | frazioni $\frac{p}{q}$ con $p,q\in\mathbb{Z}$, $q\neq0$ | dividere (non per zero) |
+| $\mathbb{R}$ | tutti i punti della retta | misurare: $\sqrt2$, $\pi$ |
+
+```{python}
+#| label: fig-numeri
+#| fig-cap: "Ogni insieme numerico contiene il precedente. Gli esempi stanno nell'insieme più piccolo che li contiene."
+#| fig-alt: "Quattro riquadri uno dentro l'altro: N dentro Z, dentro Q, dentro R."
+fig, ax = plt.subplots(figsize=(7, 3.4))
+dati = [(0, 10, "$\\mathbb{R}$", "$\\sqrt{2},\\ \\pi,\\ e$", "#ffffff"),
+        (0, 7.6, "$\\mathbb{Q}$", "$\\frac{1}{2},\\ -0{,}75$", "#e8f2fe"),
+        (0, 5.1, "$\\mathbb{Z}$", "$-1,\\ -42$", "#cce3fd"),
+        (0, 2.7, "$\\mathbb{N}$", "$0,\\ 1,\\ 42$", "#9dc8f7")]
+for i, (x0, w, nome, es, col) in enumerate(dati):
+    m = .28*i
+    ax.add_patch(FancyBboxPatch((x0 + m, m), w, 4.4 - 2*m, boxstyle="round,pad=0,rounding_size=.3",
+                                fc=col, ec=BLU, lw=1.4))
+    dx = x0 + m + w - (1.05 if i < 3 else 1.35)
+    ax.text(dx, 3.15, nome, ha="center", fontsize=16)
+    ax.text(dx, 1.9, es, ha="center", fontsize=12)
+ax.set(xlim=(-.1, 10.1), ylim=(-.1, 4.5))
+ax.set_axis_off()
+plt.show()
+```
+
+I numeri **razionali** hanno uno sviluppo decimale finito o periodico:
+$\frac34=0{,}75$, $\frac13=0{,}333\dots$ Gli **irrazionali**, come $\sqrt2$ e
+$\pi$, ne hanno uno infinito e non periodico. Che $\sqrt2$ non sia una frazione si
+dimostra in @sec-dimostrazioni.
+
+Tra due razionali diversi ce n'è sempre un altro, per esempio la loro media: si dice
+che $\mathbb{Q}$ è **denso**. Eppure sulla retta lascia dei "buchi", che i
+reali riempiono.
+
+Gli **intervalli** sono i sottoinsiemi di $\mathbb{R}$ senza interruzioni:
+$[a,b]=\{x\mid a\leq x\leq b\}$ comprende gli estremi, $(a,b)$ li esclude,
+$[a,b)$ comprende solo il primo. L'ultimo tipo è quello di `range(a, b)`: il vantaggio
+è che $[a,b)$ e $[b,c)$ si affiancano senza sovrapporsi.
+
+::: {.callout-note}
+## I numeri del calcolatore
+Un tipo intero a 32 bit con segno rappresenta solo gli interi da $-2^{31}$ a
+$2^{31}-1$, e i numeri in virgola mobile sono un insieme finito di razionali. Per
+questo in quasi tutti i linguaggi `0.1 + 0.2 == 0.3` risulta falso. Il
+calcolatore approssima $\mathbb{R}$, non lo contiene.
+:::
+
+## Infiniti diversi
+
+Due insiemi hanno la stessa **cardinalità** se i loro elementi si possono accoppiare
+uno a uno. Per gli insiemi infiniti il risultato sorprende: i numeri pari sono
+"tanti quanti" i naturali, con l'accoppiamento $n\leftrightarrow 2n$.
+
+Un insieme infinito i cui elementi si possono mettere in fila (primo, secondo,
+terzo…) si dice **numerabile**. $\mathbb{N}$, $\mathbb{Z}$ e $\mathbb{Q}$ lo
+sono, $\mathbb{R}$ no: ogni elenco di numeri reali ne lascia fuori qualcuno.
+
+C'è una conseguenza per l'informatica. I programmi sono testi finiti, quindi sono
+un'infinità numerabile. Le funzioni da $\mathbb{N}$ a $\{0,1\}$ invece non
+sono numerabili. Esistono dunque funzioni che **nessun programma** può calcolare.
+
+## Punti chiave
+
+- Un insieme non ha ordine né ripetizioni; una coppia ordinata sì.
+- $\in$ riguarda gli elementi, $\subseteq$ gli insiemi.
+- Un insieme di $n$ elementi ha $2^n$ sottoinsiemi.
+- $|A\cup B|=|A|+|B|-|A\cap B|$.
+- De Morgan: il complemento scambia unione e intersezione.
+- $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}$; $\mathbb{R}$ non è
+  numerabile.
+
+## Da collegare
+
+- Relazioni e funzioni come insiemi di coppie: @sec-relazioni.
+- Le stesse leggi per i connettivi: @sec-proposizionale.
+- Contare insiemi più complicati: @sec-combinatoria.
+- Fonti: @levin e @mcs, che come questo libro considerano lo zero un naturale.
+
+## Esercizi
+
+**Esercizio 2.1.** Con $A=\{1,2,3,4\}$ e $B=\{3,4,5\}$ calcolate $A\cup B$,
+$A\cap B$, $A\setminus B$, $B\setminus A$ e $|A\times B|$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$A\cup B=\{1,2,3,4,5\}$, $A\cap B=\{3,4\}$, $A\setminus B=\{1,2\}$,
+$B\setminus A=\{5\}$, $|A\times B|=4\cdot3=12$.
+:::
+
+**Esercizio 2.2.** Vero o falso, con $A=\{1,\{2\}\}$: (a) $2\in A$;
+(b) $\{2\}\in A$; (c) $\{1\}\subseteq A$; (d) $\emptyset\in A$;
+(e) $\emptyset\subseteq A$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) Falso: gli elementi di $A$ sono $1$ e $\{2\}$. (b) Vero. (c) Vero. (d) Falso:
+$\emptyset$ non è elencato tra gli elementi. (e) Vero, per ogni insieme.
+:::
+
+**Esercizio 2.3.** Dimostrate che $A\setminus B=A\cap\overline{B}$ e usatelo per
+semplificare $A\setminus(A\setminus B)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$x\in A\setminus B$ significa $x\in A$ e $x\notin B$, cioè $x\in A$ e
+$x\in\overline{B}$. Allora
+$$
+A\setminus(A\setminus B)=A\cap\overline{A\cap\overline B}
+=A\cap(\overline A\cup B)=(A\cap\overline A)\cup(A\cap B)=A\cap B,
+$$
+usando prima De Morgan, poi la distributiva e $A\cap\overline A=\emptyset$.
+:::
+
+**Esercizio 2.4.** In una classe di 30 studenti 18 conoscono Python, 15 Java e 5 nessuno
+dei due. Quanti conoscono entrambi?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Almeno un linguaggio lo conoscono in $30-5=25$. Da $25=18+15-x$ si ricava $x=8$.
+:::

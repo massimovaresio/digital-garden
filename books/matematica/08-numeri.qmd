@@ -1,0 +1,309 @@
+# Teoria dei numeri elementare {#sec-numeri}
+
+```{python}
+#| include: false
+from mat_helpers import *
+from math import gcd, cos, sin, pi
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** Si studiano gli interi e la divisione con resto. I numeri primi sono i mattoni con cui si
+costruiscono tutti gli altri; l'**algoritmo di Euclide** trova il massimo comune divisore in
+pochi passi; l'**aritmetica modulare** è quella dell'orologio, in cui contano solo i resti. Da qui
+nascono le basi numeriche, le funzioni hash, i codici di controllo e la crittografia RSA.
+:::
+
+## Divisibilità e resto
+
+::: {.definizione}
+**Definizione.** Dati gli interi $a$ e $b$, $a$ **divide** $b$, $a\mid b$, se esiste un intero $k$ con
+$b=ak$.
+
+**Divisione con resto.** Dati $a\in\mathbb{Z}$ e $n>0$ esistono, unici, un quoziente $q$ e un resto
+$r$ tali che
+$$
+a=nq+r,\qquad 0\leq r<n .
+$$
+Il resto si indica con $a \bmod n$.
+:::
+
+Per esempio $17=5\cdot3+2$, quindi $17\bmod5=2$. Con i negativi serve attenzione:
+$-17=5\cdot(-4)+3$, quindi $-17\bmod5=3$. Python segue questa definizione (`-17 % 5` vale `3`);
+in C e in Java lo stesso calcolo dà `-2`.
+
+## Numeri primi
+
+::: {.definizione}
+**Definizione.** Un intero $p>1$ è **primo** se i suoi soli divisori positivi sono $1$ e $p$.
+
+**Teorema fondamentale dell'aritmetica.** Ogni intero $n>1$ si scrive come prodotto di primi, in
+un solo modo a parte l'ordine dei fattori.
+:::
+
+Per esempio $360=2^3\cdot3^2\cdot5$. L'unicità è il motivo per cui $1$ non è considerato
+primo: altrimenti si potrebbero aggiungere fattori $1$ a piacere.
+
+**I primi sono infiniti.** Dato un elenco finito $p_1,\dots,p_k$, il numero
+$N=p_1p_2\cdots p_k+1$ dà resto $1$ diviso per ciascuno di essi. Un fattore primo di $N$
+quindi non è nell'elenco, che perciò non era completo.
+
+**Riconoscerli.** Se $n=ab$, uno dei due fattori è al più $\sqrt n$. Per sapere se $n$ è primo
+basta quindi provare i primi fino a $\sqrt n$: per $97$ bastano $2,3,5,7$. Per trovare **tutti** i primi fino
+a $N$ si usa il **crivello di Eratostene**: si scorrono i numeri e di ogni primo si cancellano i
+multipli.
+
+```{python}
+#| label: fig-crivello
+#| fig-cap: "Crivello di Eratostene fino a 100. Bastano i multipli di 2, 3, 5 e 7: i 25 numeri evidenziati sono i primi."
+#| fig-alt: "Griglia dei numeri da 1 a 100 con i 25 numeri primi evidenziati in blu."
+N = 100
+primo = [False, False] + [True]*(N - 1)
+for p in range(2, 11):
+    if primo[p]:
+        for m in range(p*p, N + 1, p):
+            primo[m] = False
+fig, ax = plt.subplots(figsize=(5.4, 5.4))
+for k in range(1, N + 1):
+    r, c = divmod(k - 1, 10)
+    ax.add_patch(plt.Rectangle((c + .04, -r + .04), .92, .92, fc=BLU if primo[k] else "#f1f1f1"))
+    ax.text(c + .5, -r + .5, k, ha="center", va="center", fontsize=10,
+            color="white" if primo[k] else TENUE, fontweight="bold" if primo[k] else "normal")
+ax.set(xlim=(0, 10), ylim=(-9, 1), aspect="equal")
+ax.set_axis_off()
+plt.show()
+```
+
+## Massimo comune divisore
+
+$\gcd(a,b)$ è il più grande intero che divide sia $a$ sia $b$ (in italiano MCD). Se vale $1$, i
+due numeri si dicono **coprimi**. Il minimo comune multiplo si ricava con
+$\operatorname{lcm}(a,b)=\dfrac{ab}{\gcd(a,b)}$, per $a,b>0$.
+
+L'**algoritmo di Euclide** si basa su un'osservazione: chi divide $a$ e $b$ divide anche
+$a\bmod b$, e viceversa. Quindi
+$$
+\gcd(a,b)=\gcd(b,\,a\bmod b),\qquad\gcd(a,0)=a .
+$$
+
+```python
+def mcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+```
+
+::: {.esempio-svolto}
+**Esempio svolto: $\gcd(252,198)$.**
+$$
+\begin{aligned}
+252&=1\cdot198+54\\ 198&=3\cdot54+36\\ 54&=1\cdot36+18\\ 36&=2\cdot18+0
+\end{aligned}
+$$
+L'ultimo resto non nullo è $18$. Non è servito scomporre i numeri: su interi di centinaia di cifre
+Euclide è rapidissimo, mentre non si conosce un algoritmo classico che li scomponga in fattori in
+modo efficiente.
+:::
+
+**Identità di Bézout.** Esistono sempre due interi $x,y$ con $ax+by=\gcd(a,b)$. Si trovano
+ripercorrendo i passaggi all'indietro (*algoritmo di Euclide esteso*):
+$$
+18=54-36=54-(198-3\cdot54)=4\cdot54-198=4(252-198)-198=4\cdot252-5\cdot198 .
+$$
+
+## Aritmetica modulare
+
+::: {.definizione}
+**Definizione.** $a$ e $b$ sono **congruenti modulo** $n$, $a\equiv b\pmod n$, se $n\mid(a-b)$,
+cioè se hanno lo stesso resto nella divisione per $n$.
+:::
+
+È l'aritmetica dell'orologio: 5 ore dopo le 22 sono le 3, perché $27\equiv3\pmod{24}$. La
+congruenza è un'equivalenza (@sec-relazioni) compatibile con somma, differenza e
+prodotto: se $a\equiv a'$ e $b\equiv b'$, allora $a+b\equiv a'+b'$ e
+$ab\equiv a'b'\pmod n$. **Si può quindi ridurre a ogni passaggio** e tenere i numeri
+piccoli.
+
+::: {.esempio-svolto}
+**Esempio svolto: $7^{13}\bmod11$.** Si calcolano i quadrati ripetuti, riducendo sempre:
+$$
+7^2=49\equiv5,\qquad 7^4\equiv5^2=25\equiv3,\qquad 7^8\equiv3^2=9 \pmod{11}.
+$$
+Poiché $13=8+4+1$, $7^{13}\equiv9\cdot3\cdot7=189\equiv2\pmod{11}$. In Python:
+`pow(7, 13, 11)`.
+:::
+
+### Dividere: l'inverso modulare
+
+Con le congruenze non si può semplificare liberamente: $2\cdot3\equiv2\cdot0\pmod6$, ma
+$3\not\equiv0$. Per "dividere per $a$" serve un **inverso**, cioè un $x$ con
+$ax\equiv1\pmod n$.
+
+::: {.definizione}
+**Teorema.** $a$ ha un inverso modulo $n$ se e solo se $\gcd(a,n)=1$. In tal caso l'inverso è il
+coefficiente di $a$ nell'identità di Bézout.
+:::
+
+Quando $\gcd(a,n)=1$, moltiplicare per $a$ mescola i resti senza sovrapporli; altrimenti più
+resti finiscono nello stesso punto e non si può tornare indietro.
+
+```{python}
+#| label: fig-orologio
+#| fig-cap: "Moltiplicare per a sull'orologio di 12 ore: ogni segmento unisce k al resto di a·k. I punti pieni sono i resti raggiunti. Muovete il cursore: si raggiungono tutti solo quando a e 12 non hanno divisori comuni (1, 5, 7, 11)."
+n = 12
+P = [(sin(2*pi*k/n), cos(2*pi*k/n)) for k in range(n)]
+fig = go.Figure()
+t = [2*pi*i/120 for i in range(121)]
+fig.add_scatter(x=[sin(u) for u in t], y=[cos(u) for u in t], mode="lines",
+                line=dict(color=GRIGLIA, width=1), hoverinfo="skip")
+passi = []
+for a in range(1, n):
+    sx, sy = [], []
+    for k in range(n):
+        j = a*k % n
+        if j != k:
+            sx += [P[k][0], P[j][0], None]; sy += [P[k][1], P[j][1], None]
+    raggiunti = {a*k % n for k in range(n)}
+    fig.add_scatter(x=sx, y=sy, mode="lines", line=dict(color="#84b9f3", width=2),
+                    hoverinfo="skip", visible=a == 4)
+    fig.add_scatter(x=[p[0] for p in P], y=[p[1] for p in P], mode="markers", visible=a == 4,
+                    marker=dict(size=17, color=[ARANCIO if k in raggiunti else "white" for k in range(n)],
+                                line=dict(color=ARANCIO, width=2)),
+                    hovertext=[f"{a} · {k} = {a*k}, resto {a*k % n}" for k in range(n)], hoverinfo="text")
+    d = gcd(a, n)
+    titolo = f"MCD({a}, 12) = {d}: {len(raggiunti)} resti su 12"
+    passi.append(dict(method="update", label=str(a),
+                      args=[{"visible": [True] + [i // 2 == a - 1 for i in range(2*(n - 1))] + [True]},
+                            {"title.text": titolo}]))
+fig.add_scatter(x=[1.17*p[0] for p in P], y=[1.17*p[1] for p in P], mode="text",
+                text=[str(k) for k in range(n)], hoverinfo="skip")
+fig.update_layout(title=dict(text=passi[3]["args"][1]["title.text"], font_size=15),
+                  sliders=[dict(active=3, steps=passi, currentvalue=dict(prefix="a = "), pad=dict(t=10))])
+fig.update_xaxes(visible=False, range=[-1.35, 1.35], fixedrange=True)
+fig.update_yaxes(visible=False, range=[-1.35, 1.35], scaleanchor="x", fixedrange=True)
+interattivo(fig, 520)
+```
+
+::: {.esempio-svolto}
+**Esempio svolto: l'inverso di 3 modulo 40.** Da $40=13\cdot3+1$ si ha
+$1=40-13\cdot3$, quindi $3\cdot(-13)\equiv1\pmod{40}$. Poiché $-13\equiv27$, l'inverso è
+$27$. Verifica: $3\cdot27=81=2\cdot40+1$.
+:::
+
+### Fermat ed Eulero
+
+::: {.definizione}
+**Piccolo teorema di Fermat.** Se $p$ è primo e non divide $a$, allora
+$a^{p-1}\equiv1\pmod p$.
+
+**Teorema di Eulero.** Se $\gcd(a,n)=1$, allora $a^{\varphi(n)}\equiv1\pmod n$, dove
+$\varphi(n)$ è il numero di interi tra $1$ e $n$ coprimi con $n$.
+:::
+
+Per $p$ primo $\varphi(p)=p-1$, e per due primi distinti $\varphi(pq)=(p-1)(q-1)$. Questi teoremi
+permettono di ridurre anche gli **esponenti**: poiché $7^{10}\equiv1\pmod{11}$, si ha
+$7^{13}\equiv7^3=343\equiv2$, come sopra.
+
+## Scrivere i numeri: le basi
+
+In base $b$ ogni cifra moltiplica una potenza di $b$:
+$$
+(1101)_2=1\cdot2^3+1\cdot2^2+0\cdot2^1+1\cdot2^0=13 .
+$$
+Per passare **da decimale a base $b$** si divide ripetutamente per $b$ e si leggono i resti dall'ultimo al
+primo. Per $13$: $13=2\cdot6+1$, $6=2\cdot3+0$, $3=2\cdot1+1$, $1=2\cdot0+1$, cioè `1101`.
+
+Con $k$ cifre in base $b$ si scrivono i numeri da $0$ a $b^k-1$; per scrivere $n\geq1$ in binario
+servono $\lfloor\log_2 n\rfloor+1$ bit. L'**esadecimale** (base 16, cifre `0`–`9` e `A`–`F`) è
+comodo perché ogni cifra vale esattamente 4 bit: $(1010\,1111)_2=(\text{AF})_{16}=175$.
+
+I negativi si rappresentano in **complemento a due**, cioè lavorando modulo $2^k$. Con 8 bit $-1$ è
+rappresentato come $2^8-1=255$, `11111111`. Così lo stesso circuito somma numeri positivi e negativi.
+
+## Applicazione: RSA
+
+RSA permette di ricevere messaggi cifrati da chiunque pubblicando una chiave e tenendone segreta un'altra.
+
+1. Si scelgono due primi distinti $p,q$ e si pone $n=pq$, $\varphi(n)=(p-1)(q-1)$.
+2. Si sceglie $e$ coprimo con $\varphi(n)$. La chiave **pubblica** è $(n,e)$.
+3. Si calcola $d$, inverso di $e$ modulo $\varphi(n)$. È la chiave **privata**.
+4. Per cifrare $m<n$: $c=m^e\bmod n$. Per decifrare: $m=c^d\bmod n$.
+
+::: {.esempio-svolto}
+**Esempio svolto, con numeri minuscoli.** $p=5$, $q=11$: $n=55$, $\varphi(n)=40$. Con $e=3$ l'inverso
+modulo 40 è $d=27$, calcolato sopra. Il messaggio $m=9$ diventa $c=9^3=729\equiv14\pmod{55}$. Chi
+conosce $d$ calcola $14^{27}\bmod55=9$ e ritrova il messaggio.
+:::
+
+**Perché funziona.** $ed=1+k\,\varphi(n)$ per qualche $k$, quindi, per $m$ coprimo con $n$,
+$c^d\equiv m^{ed}=m\cdot(m^{\varphi(n)})^k\equiv m$ per il teorema di Eulero. Si può dimostrare che vale
+anche per gli altri $m$.
+
+**Perché è sicuro.** Per ricavare $d$ servirebbe $\varphi(n)$, e quindi in pratica i fattori di $n$.
+Moltiplicare due primi è facile, ritrovarli dal prodotto no, se sono enormi. Le raccomandazioni del NIST
+associano a un modulo di 2048 bit una sicurezza di 112 bit e a uno di 3072 bit una sicurezza di 128 bit
+[@nist]. Un grande calcolatore quantistico cambierebbe la situazione, perché saprebbe fattorizzare in
+modo efficiente.
+
+::: {.callout-warning}
+## Solo per capire
+Questo è lo schema di principio. I sistemi reali aggiungono un riempimento casuale del messaggio e molte altre
+protezioni: per proteggere dati veri si usano librerie verificate, mai codice scritto a mano.
+:::
+
+## Punti chiave
+
+- $a=nq+r$ con $0\leq r<n$: il resto non è mai negativo.
+- Ogni intero $>1$ ha una sola scomposizione in primi; per la primalità bastano i divisori fino a $\sqrt n$.
+- Euclide: $\gcd(a,b)=\gcd(b,a\bmod b)$.
+- Con le congruenze si può ridurre a ogni passo di somme e prodotti.
+- $a$ è invertibile modulo $n$ se e solo se $\gcd(a,n)=1$.
+- RSA: cifrare è elevare a potenza modulo $n$; la sicurezza sta nella difficoltà di fattorizzare.
+
+## Da collegare
+
+- Classi di equivalenza: @sec-relazioni.
+- L'elevamento a potenza veloce e la dimostrazione dell'esistenza della scomposizione: @sec-dimostrazioni.
+- Logaritmi e numero di cifre: @sec-algebra.
+- Fonti: @mcs e @nist.
+
+## Esercizi
+
+**Esercizio 8.1.** Calcolate $\gcd(1071,462)$ con l'algoritmo di Euclide.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$1071=2\cdot462+147$; $462=3\cdot147+21$; $147=7\cdot21+0$. Il risultato è $21$.
+:::
+
+**Esercizio 8.2.** Scrivete $200$ in binario e in esadecimale.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$200=128+64+8$, quindi $(1100\,1000)_2$. A gruppi di 4 bit: $1100=\text C$, $1000=8$, cioè
+$(\text{C8})_{16}$. Verifica: $12\cdot16+8=200$.
+:::
+
+**Esercizio 8.3.** Che giorno della settimana sarà tra 1000 giorni, se oggi è lunedì?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$1000=7\cdot142+6$, quindi $1000\equiv6\pmod7$: sei giorni dopo lunedì è domenica.
+:::
+
+**Esercizio 8.4.** Risolvete $5x\equiv3\pmod{12}$. Che cosa cambia con $4x\equiv3\pmod{12}$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\gcd(5,12)=1$ e $5\cdot5=25\equiv1$: l'inverso di 5 è 5. Quindi $x\equiv15\equiv3\pmod{12}$.
+Verifica: $5\cdot3=15\equiv3$. Nel secondo caso $\gcd(4,12)=4$: $4x$ è sempre multiplo di 4 e, modulo 12, vale
+$0$, $4$ o $8$. Non ci sono soluzioni.
+:::
+
+**Esercizio 8.5.** Con RSA, $p=3$, $q=11$, $e=7$: trovate $d$ e cifrate $m=2$. Poi decifrate.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$n=33$, $\varphi(n)=20$. Serve $7d\equiv1\pmod{20}$: $7\cdot3=21$, quindi $d=3$. Cifratura:
+$2^7=128=3\cdot33+29$, cioè $c=29$. Decifratura: $29\equiv-4$, e $(-4)^3=-64\equiv2\pmod{33}$.
+:::

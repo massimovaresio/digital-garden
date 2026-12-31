@@ -1,0 +1,324 @@
+# Teoria dei grafi elementare {#sec-grafi}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import networkx as nx
+```
+
+::: {.in-breve}
+**In breve.** Un grafo è fatto di punti (**nodi**) e collegamenti (**archi**). È il modello di tutto ciò che è
+fatto di relazioni: strade, reti di computer, pagine web, amicizie, dipendenze tra moduli. Con
+poche nozioni (grado, cammino, connessione, albero) si formulano problemi come "qual è il percorso più
+breve?" o "in che ordine eseguo queste attività?", e per molti di essi esistono algoritmi
+veloci.
+:::
+
+## Che cos'è un grafo
+
+::: {.definizione}
+**Definizione.** Un **grafo** $G=(V,E)$ è formato da un insieme finito $V$ di **nodi** (o vertici) e da un
+insieme $E$ di **archi**, cioè di coppie non ordinate $\{u,v\}$ di nodi distinti. Due nodi uniti da un arco sono
+**adiacenti**. Il **grado** $\deg(v)$ è il numero di archi che toccano $v$.
+:::
+
+Altre varianti:
+
+- grafo **orientato**: gli archi sono coppie ordinate $(u,v)$, con un verso, e si distinguono grado in
+  *entrata* e in *uscita*;
+- grafo **pesato**: ogni arco ha un numero, per esempio una distanza;
+- **multigrafo**: tra due nodi possono esserci più archi.
+
+```{python}
+#| label: fig-tipi-grafo
+#| fig-cap: "Lo stesso insieme di nodi con archi semplici, orientati e pesati."
+pos = {"A": (0, 1), "B": (1, 1), "C": (0, 0), "D": (1, 0)}
+archi = [("A", "B"), ("A", "C"), ("B", "C"), ("C", "D")]
+fig, assi = plt.subplots(1, 3, figsize=(8, 2.7))
+grafo(assi[0], nx.Graph(archi), pos)
+grafo(assi[1], nx.DiGraph(archi), pos)
+grafo(assi[2], nx.Graph(archi), pos, etichette_archi=dict(zip(archi, (3, 5, 1, 2))))
+for ax, t in zip(assi, ("non orientato", "orientato", "pesato")):
+    ax.set_title(t, fontsize=10)
+fig.tight_layout()
+plt.show()
+```
+
+::: {.definizione}
+**Lemma delle strette di mano.** In ogni grafo la somma dei gradi è il doppio del numero di archi:
+$$
+\sum_{v\in V}\deg(v)=2|E| .
+$$
+:::
+
+Il motivo è che ogni arco ha due estremi e contribuisce due volte. Ne segue che i nodi di grado **dispari** sono sempre
+in numero pari. Nel primo grafo della figura i gradi sono $2,2,3,1$: la somma è $8$ e gli archi sono $4$.
+
+Il **grafo completo** $K_n$ ha tutti gli archi possibili, $\binom n2=\frac{n(n-1)}2$. Collegare a due a
+due 100 computer richiederebbe $4950$ cavi: per questo le reti usano nodi intermedi.
+
+## Rappresentare un grafo
+
+| | Lista di adiacenza | Matrice di adiacenza |
+|---|---|---|
+| idea | per ogni nodo, i suoi vicini | tabella con 1 se l'arco c'è, 0 altrimenti |
+| spazio | proporzionale a $\lvert V\rvert+\lvert E\rvert$ | $\lvert V\rvert^2$ |
+| "c'è l'arco $uv$?" | si scorrono i vicini di $u$ | risposta immediata |
+| adatta a | grafi con pochi archi | grafi piccoli o densi |
+
+Per il grafo non orientato della @fig-tipi-grafo, con i nodi in ordine $A,B,C,D$:
+
+```python
+vicini = {"A": ["B", "C"], "B": ["A", "C"], "C": ["A", "B", "D"], "D": ["C"]}
+```
+
+$$
+M=\begin{pmatrix}0&1&1&0\\1&0&1&0\\1&1&0&1\\0&0&1&0\end{pmatrix}
+$$
+
+La matrice di un grafo non orientato è simmetrica, e la somma di una riga è il grado del nodo.
+
+## Cammini e connessione
+
+::: {.definizione}
+**Definizione.** Un **cammino** è una sequenza di nodi distinti in cui ciascuno è adiacente al successivo; la sua
+**lunghezza** è il numero di archi. Un **ciclo** torna al nodo di partenza senza ripetere altri
+nodi né archi. La **distanza** tra due nodi è la lunghezza del cammino più corto. Un grafo è **connesso** se tra due nodi
+qualsiasi c'è un cammino.
+:::
+
+Essere collegati da un cammino è una relazione di equivalenza: le sue classi sono le **componenti connesse**, i pezzi
+separati del grafo.
+
+### Visita in ampiezza
+
+La **visita in ampiezza** (BFS) esplora il grafo a strati: prima il nodo di partenza, poi i suoi vicini, poi i vicini dei
+vicini. Trova così le distanze, in numero di archi, da un nodo a tutti gli altri.
+
+```python
+from collections import deque
+
+def distanze(vicini, partenza):
+    dist = {partenza: 0}
+    coda = deque([partenza])
+    while coda:
+        u = coda.popleft()
+        for v in vicini[u]:
+            if v not in dist:        # primo arrivo = percorso più corto
+                dist[v] = dist[u] + 1
+                coda.append(v)
+    return dist
+```
+
+```{python}
+#| label: fig-bfs
+#| fig-cap: "Visita in ampiezza da S. Dentro ogni nodo, sotto il nome, c'è la distanza da S; il colore si scurisce strato dopo strato. Gli archi evidenziati formano un cammino minimo da S a G."
+G = nx.Graph([("S", "A"), ("S", "B"), ("A", "C"), ("B", "C"), ("B", "D"), ("C", "E"), ("D", "E"), ("D", "F"), ("E", "G"), ("F", "G")])
+pos = {"S": (0, 1), "A": (1, 2), "B": (1, 0), "C": (2, 2), "D": (2, 0), "E": (3, 1.5), "F": (3, 0), "G": (4, 1)}
+d = nx.single_source_shortest_path_length(G, "S")
+assert d["G"] == 4
+rampa = ["#ffffff", "#e8f2fe", "#cce3fd", "#9dc8f7", "#6aabf1"]
+via = ["S", "B", "D", "F", "G"]
+assert nx.is_path(G, via) and len(via) - 1 == d["G"]
+fig, ax = plt.subplots(figsize=(7, 3.4))
+H = nx.relabel_nodes(G, {v: f"{v}\n{d[v]}" for v in G})
+grafo(ax, H, {f"{v}\n{d[v]}": p for v, p in pos.items()}, colori=[rampa[d[v]] for v in G],
+      archi=[(f"{a}\n{d[a]}", f"{b}\n{d[b]}") for a, b in zip(via, via[1:])], dim=900)
+plt.show()
+```
+
+La **visita in profondità** (DFS) invece segue una strada finché può, poi torna indietro. È utile per trovare cicli e
+componenti connesse. Entrambe guardano ogni nodo e ogni arco un numero costante di volte.
+
+### Cammini con pesi: Dijkstra
+
+Se gli archi hanno pesi **non negativi**, il percorso più corto può avere più archi. L'**algoritmo di
+Dijkstra** sceglie ogni volta il nodo non ancora definitivo con la distanza provvisoria minore, lo rende definitivo e
+prova a migliorare i suoi vicini.
+
+```{python}
+#| label: fig-dijkstra
+#| fig-cap: "Grafo pesato dell'esempio. In evidenza il cammino minimo da A a E, di lunghezza 11."
+pesi = {("A", "B"): 4, ("A", "C"): 1, ("B", "C"): 2, ("B", "D"): 5, ("C", "D"): 8, ("D", "E"): 3}
+G = nx.Graph()
+for (a, b), w in pesi.items():
+    G.add_edge(a, b, weight=w)
+via = nx.dijkstra_path(G, "A", "E")
+assert via == ["A", "C", "B", "D", "E"] and nx.dijkstra_path_length(G, "A", "E") == 11
+fig, ax = plt.subplots(figsize=(6.2, 2.9))
+grafo(ax, G, {"A": (0, .5), "B": (1, 1), "C": (1, 0), "D": (2, .5), "E": (3, .5)},
+      archi=list(zip(via, via[1:])), etichette_archi=pesi)
+plt.show()
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** Distanze da $A$; in grassetto quella che diventa definitiva:
+
+| Passo | A | B | C | D | E |
+|---|:-:|:-:|:-:|:-:|:-:|
+| inizio | **0** | ∞ | ∞ | ∞ | ∞ |
+| dopo A | | 4 | **1** | ∞ | ∞ |
+| dopo C | | **3** | | 9 | ∞ |
+| dopo B | | | | **8** | ∞ |
+| dopo D | | | | | **11** |
+
+L'arco diretto $AB$ costa 4, ma passando da $C$ si spende $1+2=3$. Con pesi negativi l'algoritmo può sbagliare,
+perché una distanza dichiarata definitiva potrebbe ancora migliorare.
+:::
+
+## Alberi
+
+::: {.definizione}
+**Definizione.** Un **albero** è un grafo connesso e senza cicli.
+
+**Teorema.** Per un grafo $G$ con $n\geq1$ nodi sono equivalenti: (1) $G$ è un albero; (2) $G$ è connesso e ha $n-1$ archi;
+(3) tra due nodi qualsiasi c'è esattamente un cammino.
+:::
+
+Un albero è il modo più economico di tenere tutto collegato: togliendo un arco si divide, aggiungendone uno si crea un
+ciclo. Che un albero abbia $n-1$ archi si vede per induzione: con un nodo gli archi sono 0; con più nodi c'è sempre
+una **foglia** (nodo di grado 1), e togliendola si tolgono un nodo e un arco.
+
+Spesso si sceglie una **radice**: ogni altro nodo ha un genitore e può avere figli. Sono così le cartelle
+di un disco, il DOM di una pagina web, l'albero sintattico di un programma. In un **albero binario** ogni nodo ha al più
+due figli. Se l'**altezza** $h$ è il numero massimo di archi tra la radice e una foglia, i nodi sono al massimo
+$1+2+\dots+2^h=2^{h+1}-1$. Un albero binario ben bilanciato con un milione di nodi ha quindi altezza intorno a 20, e una
+ricerca richiede circa 20 passi.
+
+Un **albero ricoprente** di un grafo connesso ne collega tutti i nodi usando solo alcuni archi. Quello di peso minimo
+si trova con l'algoritmo di **Kruskal**: si considerano gli archi dal più leggero e si prende ciascuno, se non chiude un
+ciclo. Nel grafo della @fig-dijkstra si scelgono $AC$ (1), $BC$ (2), $DE$ (3), si scarta $AB$ (4) che chiuderebbe un ciclo, e
+si prende $BD$ (5): peso totale 11.
+
+## Grafi orientati e dipendenze
+
+Un grafo orientato **senza cicli** (DAG) descrive dipendenze: un arco $u\to v$ dice che $u$ va fatto prima di $v$. Un **ordinamento
+topologico** mette i nodi in fila rispettando tutti gli archi. Esiste **se e solo se** non ci sono cicli.
+
+Per trovarlo si toglie ripetutamente un nodo senza archi in entrata. Se a un certo punto non ce ne sono più ma restano dei nodi, c'è un
+ciclo.
+
+```{python}
+#| label: fig-dag
+#| fig-cap: "Dipendenze per pubblicare un'applicazione. Un ordine valido: codice, librerie, compilazione, test, documenti, rilascio."
+D = nx.DiGraph([("codice", "compilazione"), ("librerie", "compilazione"), ("compilazione", "test"),
+                ("codice", "documenti"), ("test", "rilascio"), ("documenti", "rilascio")])
+ordine = ["codice", "librerie", "compilazione", "test", "documenti", "rilascio"]
+assert all(ordine.index(a) < ordine.index(b) for a, b in D.edges)
+pos = {"codice": (0, 0), "librerie": (0, 1), "compilazione": (1.3, 1), "test": (2.5, 1), "documenti": (1.6, 0), "rilascio": (3.6, .5)}
+fig, ax = plt.subplots(figsize=(7.4, 2.6))
+ax.set(xlim=(-.5, 4.1), ylim=(-.4, 1.4))
+riquadri = {v: ax.text(x, y, v, ha="center", va="center", fontsize=10,
+                       bbox=dict(boxstyle="round,pad=.45", fc=CHIARO, ec=BLU, lw=1.4)) for v, (x, y) in pos.items()}
+fig.canvas.draw()
+for a, b in D.edges:
+    ax.annotate("", pos[b], pos[a], arrowprops=dict(arrowstyle="-|>", color=TENUE, lw=1.4, shrinkA=2, shrinkB=2,
+                patchA=riquadri[a].get_bbox_patch(), patchB=riquadri[b].get_bbox_patch()))
+ax.set_axis_off()
+plt.show()
+```
+
+È ciò che fanno `make`, i gestori di pacchetti e i fogli di calcolo quando ricalcolano le celle. L'errore "dipendenza circolare"
+significa che è stato trovato un ciclo.
+
+## Percorsi euleriani e hamiltoniani
+
+Königsberg aveva quattro zone unite da sette ponti. Si può fare una passeggiata che attraversi ogni ponte una volta sola? Nel 1736 Eulero
+rispose di no, con un'idea che si considera l'inizio della teoria dei grafi: ogni volta che si passa da una zona si
+usa un ponte per entrare e uno per uscire.
+
+::: {.definizione}
+**Teorema (Eulero).** Un grafo connesso, o un multigrafo, ha un percorso chiuso che usa ogni arco esattamente una volta se e solo se
+tutti i nodi hanno grado pari. Ha un percorso di questo tipo **aperto** se e solo se i nodi di grado dispari sono esattamente
+due: sono l'inizio e la fine.
+:::
+
+```{python}
+#| label: fig-ponti
+#| fig-cap: "I sette ponti di Königsberg come multigrafo. Accanto a ogni zona c'è il suo grado: sono tutti dispari, quindi la passeggiata è impossibile."
+from matplotlib.patches import FancyArrowPatch
+P = {"N": (0, 1), "I": (0, 0), "S": (0, -1), "E": (1.7, 0)}
+ponti = [("N", "I", .3), ("N", "I", -.3), ("S", "I", .3), ("S", "I", -.3), ("N", "E", 0), ("I", "E", 0), ("S", "E", 0)]
+gr = {v: sum(v in p[:2] for p in ponti) for v in P}
+assert gr == {"N": 3, "I": 5, "S": 3, "E": 3}
+fig, ax = plt.subplots(figsize=(4.8, 3.4))
+for a, b, c in ponti:
+    ax.add_patch(FancyArrowPatch(P[a], P[b], connectionstyle=f"arc3,rad={c}", arrowstyle="-", color="#9a9a9a", lw=1.8))
+for v, (x, y) in P.items():
+    ax.plot(x, y, "o", ms=26, color=CHIARO, mec=BLU, mew=1.5, zorder=3)
+    ax.text(x, y, v, ha="center", va="center", zorder=4)
+    ax.text(x + (-.26 if v != "E" else .26), y, f"grado {gr[v]}", ha="right" if v != "E" else "left", va="center", fontsize=9)
+ax.set(xlim=(-1, 2.6), ylim=(-1.3, 1.3))
+ax.set_axis_off()
+plt.show()
+```
+
+La domanda sembra simile per i **nodi**: esiste un ciclo che visiti ogni nodo esattamente una volta (*ciclo hamiltoniano*)? Eppure per questo problema
+non si conosce un algoritmo efficiente in generale: è un problema NP-completo. Due problemi quasi uguali a parole possono essere
+lontanissimi per difficoltà.
+
+## Colorazioni e grafi bipartiti
+
+Una **colorazione** assegna un colore a ogni nodo in modo che nodi adiacenti abbiano colori diversi. Serve quando ci sono conflitti: esami che
+non possono essere nello stesso giorno, variabili che non possono stare nello stesso registro del processore. I nodi sono gli esami, gli
+archi i conflitti, i colori i giorni.
+
+Un grafo è **bipartito** se bastano due colori, cioè se i nodi si dividono in due gruppi e gli archi vanno solo da un gruppo all'altro, come
+tra studenti e corsi. Un grafo è bipartito **se e solo se** non contiene cicli di lunghezza dispari, e si
+controlla con una visita in ampiezza, alternando i colori strato per strato.
+
+Un grafo che si disegna nel piano senza incroci si dice **planare**. Se è connesso e il disegno ha $F$ regioni, compresa quella esterna, vale la
+formula di Eulero $|V|-|E|+F=2$. Per i grafi planari bastano sempre quattro colori.
+
+## Punti chiave
+
+- La somma dei gradi è $2|E|$; un grafo completo ha $\frac{n(n-1)}2$ archi.
+- BFS dà le distanze in numero di archi; Dijkstra con pesi non negativi.
+- Albero = connesso senza cicli; ha $n-1$ archi.
+- Un ordinamento topologico esiste solo se non ci sono cicli.
+- Percorso euleriano chiuso: tutti i gradi pari (grafo connesso).
+- Bipartito = 2-colorabile = senza cicli dispari.
+
+## Da collegare
+
+- Relazioni, ordini parziali e classi di equivalenza: @sec-relazioni.
+- Induzione sugli alberi e somma delle potenze di 2: @sec-dimostrazioni.
+- Fonti: @mcs e @levin.
+
+## Esercizi
+
+**Esercizio 9.1.** Può esistere un grafo con 5 nodi di gradi $3,3,2,2,1$? E uno con gradi $4,1,1,1,1$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Il primo no: la somma è $11$, dispari. Il secondo sì: un nodo centrale collegato agli altri quattro. La somma è $8=2\cdot4$.
+:::
+
+**Esercizio 9.2.** Un grafo connesso ha 10 nodi e 12 archi. Quanti archi bisogna togliere per ottenere un albero ricoprente?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Un albero con 10 nodi ha 9 archi, quindi se ne tolgono $12-9=3$, scegliendo ogni volta un arco che sta su un ciclo.
+:::
+
+**Esercizio 9.3.** Per quali $n\geq3$ il grafo completo $K_n$ ha un percorso euleriano chiuso?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Ogni nodo ha grado $n-1$, che è pari quando $n$ è **dispari**.
+:::
+
+**Esercizio 9.4.** Trovate un ordinamento topologico per $a\to c$, $b\to c$, $c\to d$, $b\to e$, $e\to d$. Che cosa succede aggiungendo $d\to b$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Per esempio $a,b,c,e,d$; anche $b,e,a,c,d$ va bene. Con $d\to b$ si forma il ciclo $b\to c\to d\to b$ e l'ordinamento non esiste più.
+:::
+
+**Esercizio 9.5.** Cinque esami hanno questi conflitti: 1–2, 1–3, 2–3, 3–4, 4–5. Quanti giorni servono almeno?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Gli esami 1, 2 e 3 sono in conflitto a due a due (un ciclo di lunghezza 3), quindi servono almeno 3 giorni. Tre bastano: giorno A = {1, 4}, giorno B =
+{2, 5}, giorno C = {3}.
+:::
