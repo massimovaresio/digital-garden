@@ -1,0 +1,8 @@
+# Fonti {.unnumbered}
+
+Testi usati per controllare definizioni, enunciati e convenzioni, e adatti
+per approfondire. Sono tutti consultabili gratuitamente in rete. Spiegazioni,
+esempi ed esercizi del libro sono rielaborati o scritti da zero.
+
+::: {#refs}
+:::

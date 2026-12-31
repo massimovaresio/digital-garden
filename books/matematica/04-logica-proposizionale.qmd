@@ -1,0 +1,227 @@
+# Logica proposizionale {#sec-proposizionale}
+
+::: {.in-breve}
+**In breve.** Una proposizione è una frase vera o falsa. I connettivi *non*, *e*, *o*,
+*se… allora*, *se e solo se* la combinano con altre, e il valore del risultato si
+calcola con una **tavola di verità**. Due formule con la stessa tavola sono
+equivalenti: è ciò che permette di semplificare la condizione di un `if` o un
+circuito senza cambiarne il comportamento.
+:::
+
+## Proposizioni e connettivi
+
+"7 è primo" è una proposizione (vera). "Il disco è pieno" lo è: in ogni momento è
+vera o falsa. "Chiudi la porta!" e "$x>3$" non lo sono: la prima è un ordine, la
+seconda dipende da $x$ (se ne occupa @sec-predicati).
+
+::: {.definizione}
+**Definizione.** Date le proposizioni $p$ e $q$, i **connettivi** sono definiti da
+questa tavola (V = vero, F = falso):
+
+| $p$ | $q$ | $\neg p$ | $p\land q$ | $p\lor q$ | $p\oplus q$ | $p\rightarrow q$ | $p\leftrightarrow q$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| V | V | F | V | V | F | V | V |
+| V | F | F | F | V | V | F | F |
+| F | V | V | F | V | V | V | F |
+| F | F | V | F | F | F | V | V |
+
+Si leggono: *non* $p$; $p$ *e* $q$; $p$ *o* $q$; o $p$ o $q$ *ma non entrambe*; *se* $p$
+*allora* $q$; $p$ *se e solo se* $q$.
+:::
+
+La "o" della logica è **inclusiva**: $p\lor q$ è vera anche quando lo sono entrambe. Per
+quella esclusiva c'è $\oplus$ (XOR).
+
+Le parentesi si risparmiano con le precedenze: prima $\neg$, poi $\land$, poi $\lor$,
+infine $\rightarrow$ e $\leftrightarrow$. Quindi $\neg p\lor q\land r$ si legge
+$(\neg p)\lor(q\land r)$. Nel dubbio, meglio una parentesi in più.
+
+## L'implicazione
+
+$p\rightarrow q$ è una promessa: "se piove, porto l'ombrello". È infranta in un solo
+caso, quando piove e l'ombrello non c'è. Se non piove, la promessa è mantenuta
+comunque. Per questo un'implicazione con la premessa falsa è **vera**.
+
+Da $p\rightarrow q$ si formano altre tre implicazioni:
+
+| Nome | Formula | Equivale all'originale? |
+|---|---|:-:|
+| contronominale | $\neg q\rightarrow\neg p$ | **sì** |
+| inversa | $q\rightarrow p$ | no |
+| contraria | $\neg p\rightarrow\neg q$ | no |
+
+::: {.esempio-svolto}
+**Esempio svolto.** "Se il server è spento, il sito non risponde." Il sito non risponde:
+il server è spento?
+
+Non è detto. Con $p$ = "server spento" e $q$ = "il sito non risponde" si conosce
+$p\rightarrow q$ e si osserva $q$. Dedurre $p$ significherebbe usare l'inversa: il guasto
+può essere nella rete. Se invece il sito **risponde** ($\neg q$), la contronominale
+permette di concludere $\neg p$: il server è acceso.
+:::
+
+In $p\rightarrow q$, $p$ è condizione **sufficiente** per $q$ (basta), e $q$ è condizione
+**necessaria** per $p$ (senza, $p$ non può valere). "$p$ se e solo se $q$" dice che
+ciascuna è necessaria e sufficiente per l'altra.
+
+## Tavole di verità
+
+Con $n$ variabili le righe sono $2^n$. Si calcolano le sottoformule una colonna alla
+volta. Per $(p\rightarrow q)\land p\rightarrow q$:
+
+| $p$ | $q$ | $p\rightarrow q$ | $(p\rightarrow q)\land p$ | $(p\rightarrow q)\land p\rightarrow q$ |
+|:-:|:-:|:-:|:-:|:-:|
+| V | V | V | V | **V** |
+| V | F | F | F | **V** |
+| F | V | V | F | **V** |
+| F | F | V | F | **V** |
+
+::: {.definizione}
+**Definizione.** Una formula è
+
+- una **tautologia** se è vera in tutte le righe;
+- una **contraddizione** se è falsa in tutte;
+- **soddisfacibile** se è vera in almeno una.
+
+Due formule sono **equivalenti**, $\varphi\equiv\psi$, se hanno la stessa tavola di
+verità.
+:::
+
+La tavola qui sopra è tutta vera: è una tautologia, e corrisponde alla regola di
+ragionamento più semplice, il *modus ponens* ("se $p$ allora $q$; $p$; dunque $q$").
+
+## Equivalenze utili
+
+| Nome | Equivalenza |
+|---|---|
+| doppia negazione | $\neg\neg p\equiv p$ |
+| De Morgan | $\neg(p\land q)\equiv\neg p\lor\neg q$ e $\neg(p\lor q)\equiv\neg p\land\neg q$ |
+| distributiva | $p\land(q\lor r)\equiv(p\land q)\lor(p\land r)$ e $p\lor(q\land r)\equiv(p\lor q)\land(p\lor r)$ |
+| assorbimento | $p\land(p\lor q)\equiv p$ e $p\lor(p\land q)\equiv p$ |
+| implicazione | $p\rightarrow q\equiv\neg p\lor q$ |
+| negazione dell'implicazione | $\neg(p\rightarrow q)\equiv p\land\neg q$ |
+| contronominale | $p\rightarrow q\equiv\neg q\rightarrow\neg p$ |
+
+Commutatività e associatività valgono per $\land$ e $\lor$ come per somma e
+prodotto. Sono le stesse leggi degli insiemi: $\cap$ corrisponde a $\land$, $\cup$ a
+$\lor$, il complemento a $\neg$.
+
+::: {.esempio-svolto}
+**Esempio svolto: semplificare una condizione.**
+
+```python
+if not (utente is None or not utente.attivo):
+```
+
+Siano $n$ = "utente è `None`" e $a$ = "utente attivo". La condizione è
+$\neg(n\lor\neg a)$. Per De Morgan e doppia negazione diventa $\neg n\land a$:
+
+```python
+if utente is not None and utente.attivo:
+```
+:::
+
+::: {.callout-note}
+## Nei linguaggi di programmazione
+In Python, Java, C e molti altri `and` e `or` sono valutati **in corto circuito**: se il primo operando
+decide già il risultato, il secondo non viene calcolato. Nell'esempio si evita così
+di leggere `utente.attivo` quando l'utente è `None`. In logica $p\land q$ e $q\land p$
+sono equivalenti; in un programma scambiare i due controlli può causare un errore.
+:::
+
+## Forme normali e circuiti
+
+Un **letterale** è una variabile o la sua negazione. Una formula è in **forma normale
+congiuntiva** (CNF) se è una congiunzione di disgiunzioni di letterali, come
+$(p\lor\neg q)\land(q\lor r)$. È in **forma normale disgiuntiva** (DNF) se è una
+disgiunzione di congiunzioni, come $(p\land q)\lor(\neg p\land r)$. Ogni formula ha
+una forma equivalente di entrambi i tipi.
+
+La DNF si legge dalla tavola di verità: si scrive una congiunzione per ogni riga vera
+e si uniscono con $\lor$. Per lo XOR le righe vere sono due:
+$$
+p\oplus q\equiv(p\land\neg q)\lor(\neg p\land q).
+$$
+
+Ne segue che $\neg,\land,\lor$ bastano per **qualsiasi** funzione di bit: è il
+motivo per cui un processore si può costruire con poche porte logiche. Basterebbe
+anche la sola porta NAND, $\neg(p\land q)$: per esempio $\neg p\equiv\neg(p\land p)$.
+
+::: {.esempio-svolto}
+**Esempio svolto: sommare due bit.** Sommando i bit $a$ e $b$ si ottengono una cifra $s$
+e un riporto $r$. Il riporto è 1 solo se sono entrambi 1, la cifra solo se sono
+diversi:
+$$
+r=a\land b,\qquad s=a\oplus b .
+$$
+Con $a=b=1$: $r=1$, $s=0$, cioè $10$ in binario, che vale due. Questo circuito si chiama
+*semisommatore*; collegandone più d'uno si sommano numeri interi.
+:::
+
+Decidere se una formula è **soddisfacibile** è il problema SAT. Con la tavola di verità servono
+$2^n$ righe, e non si conosce un metodo che sia veloce su tutte le formule. Gli
+algoritmi usati in pratica sono spiegati nel libro di
+[logica computazionale](../rclc/04-dpll-walksat.html).
+
+## Punti chiave
+
+- $p\lor q$ è inclusiva; $p\rightarrow q$ è falsa solo con $p$ vera e $q$ falsa.
+- Implicazione e contronominale sono equivalenti; l'inversa no.
+- $p\rightarrow q\equiv\neg p\lor q$ e la sua negazione è $p\land\neg q$.
+- De Morgan: negando, *e* e *o* si scambiano.
+- $n$ variabili, $2^n$ righe.
+- Con $\neg,\land,\lor$ si scrive qualunque funzione di bit.
+
+## Da collegare
+
+- Le stesse leggi per gli insiemi: @sec-insiemi.
+- Frasi con variabili e quantificatori: @sec-predicati.
+- Contronominale e assurdo come tecniche di dimostrazione: @sec-dimostrazioni.
+- Conseguenza logica e inferenza automatica: libro di
+  [logica computazionale](../rclc/01-logica-kr.html).
+- Fonte: @forallx.
+
+## Esercizi
+
+**Esercizio 4.1.** Negate, senza usare "non è vero che": (a) "Il file esiste ed è
+leggibile"; (b) "Se il test passa, il codice viene pubblicato".
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) Per De Morgan: "Il file non esiste **o** non è leggibile". (b) La negazione di
+$p\rightarrow q$ è $p\land\neg q$: "Il test passa **e** il codice non viene
+pubblicato".
+:::
+
+**Esercizio 4.2.** Tautologia, contraddizione o né l'una né l'altra?
+(a) $p\lor\neg p$; (b) $(p\rightarrow q)\land(p\land\neg q)$;
+(c) $(p\rightarrow q)\rightarrow(q\rightarrow p)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) Tautologia. (b) Contraddizione: $p\land\neg q$ è la negazione di
+$p\rightarrow q$. (c) Né l'una né l'altra: è falsa con $p$ falsa e $q$ vera, vera negli
+altri casi.
+:::
+
+**Esercizio 4.3.** Semplificate $(p\land q)\lor(p\land\neg q)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Raccogliendo $p$: $p\land(q\lor\neg q)\equiv p$, perché $q\lor\neg q$ è sempre
+vera. Se in un programma due rami fanno la stessa cosa per $q$ e per $\neg q$, il
+controllo su $q$ si può togliere.
+:::
+
+**Esercizio 4.4.** Scrivete in DNF la funzione "maggioranza" di tre bit, vera quando
+almeno due sono veri, e semplificatela.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Le righe vere sono quattro:
+$$
+(p\land q\land r)\lor(p\land q\land\neg r)\lor(p\land\neg q\land r)\lor(\neg p\land q\land r).
+$$
+Unendo la prima con ciascuna delle altre (si può ripetere, perché
+$x\lor x\equiv x$) si ottiene $(p\land q)\lor(p\land r)\lor(q\land r)$.
+:::

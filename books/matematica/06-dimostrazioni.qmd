@@ -1,0 +1,235 @@
+# Dimostrazioni, induzione e ricorsione {#sec-dimostrazioni}
+
+::: {.in-breve}
+**In breve.** Provare un programma su mille casi non garantisce il millesimo e uno: una
+dimostrazione sì. Le tecniche di base sono quattro: diretta, per contronominale, per
+assurdo e per **induzione**. L'ultima è la controparte matematica della ricorsione: si
+sistema il caso più piccolo e si mostra come passare da un caso al successivo.
+:::
+
+## Quattro modi di dimostrare
+
+Quasi tutti gli enunciati hanno la forma "per ogni $x$, se $P(x)$ allora $Q(x)$". Si
+comincia con "sia $x$ qualsiasi" e poi si sceglie una strada:
+
+| Tecnica | Si suppone | Si arriva a | Conviene quando |
+|---|---|---|---|
+| diretta | $P$ | $Q$ | l'ipotesi dà qualcosa su cui calcolare |
+| contronominale | $\neg Q$ | $\neg P$ | $\neg Q$ è più concreta di $P$ |
+| per assurdo | $P$ e $\neg Q$ | una contraddizione | si deve provare che qualcosa *non* esiste |
+| per casi | $P$, un caso alla volta | $Q$ in ogni caso | i casi sono pochi e coprono tutto |
+
+::: {.esempio-svolto}
+**Diretta: la somma di due numeri dispari è pari.** Siano $m=2a+1$ e $n=2b+1$, con $a,b$
+interi. Allora $m+n=2a+2b+2=2(a+b+1)$, che è pari. $\blacksquare$
+:::
+
+::: {.esempio-svolto}
+**Contronominale: se $n^2$ è pari, allora $n$ è pari.** Dimostriamo che, se $n$ è
+dispari, $n^2$ è dispari. Con $n=2k+1$ si ha $n^2=4k^2+4k+1=2(2k^2+2k)+1$, che è
+dispari. $\blacksquare$
+:::
+
+::: {.esempio-svolto}
+**Per assurdo: $\sqrt2$ è irrazionale.** Supponiamo $\sqrt2=\frac pq$, con la frazione
+ridotta ai minimi termini. Elevando al quadrato, $p^2=2q^2$: quindi $p^2$ è pari e,
+per l'esempio precedente, $p$ è pari, $p=2k$. Sostituendo, $4k^2=2q^2$, cioè
+$q^2=2k^2$: anche $q$ è pari. Ma allora la frazione si poteva semplificare per 2, contro
+l'ipotesi. $\blacksquare$
+:::
+
+Per dimostrare che un'affermazione universale è **falsa** basta un controesempio.
+"$n^2+n+41$ è primo per ogni naturale $n$" regge per $n=0,1,\dots,39$, ma con
+$n=40$ si ottiene $1681=41^2$. Quaranta conferme non sono una dimostrazione.
+
+::: {.callout-warning}
+## Ragionamenti che non funzionano
+- Partire dalla tesi e arrivare a qualcosa di vero: anche da $1=-1$, elevando al
+  quadrato, si ottiene $1=1$.
+- Verificare alcuni esempi e generalizzare.
+- Dimostrare l'implicazione inversa al posto di quella richiesta.
+:::
+
+## Induzione
+
+::: {.definizione}
+**Principio di induzione.** Sia $P(n)$ un'affermazione sui naturali. Se
+
+1. **caso base**: $P(n_0)$ è vera;
+2. **passo induttivo**: per ogni $n\geq n_0$, se $P(n)$ è vera allora è vera
+   $P(n+1)$;
+
+allora $P(n)$ è vera per ogni $n\geq n_0$.
+:::
+
+È una fila di tessere del domino: la prima cade, e ciascuna fa cadere la successiva. Nel
+passo non si suppone ciò che si vuole dimostrare: si suppone $P(n)$ per **un** $n$
+generico (*ipotesi induttiva*) e se ne ricava $P(n+1)$.
+
+::: {.esempio-svolto}
+**La somma dei primi $n$ interi:** $\displaystyle\sum_{i=1}^n i=\frac{n(n+1)}2$ per
+$n\geq1$.
+
+*Base.* Con $n=1$ i due membri valgono $1$.
+
+*Passo.* Supponiamo la formula vera per $n$. Allora
+$$
+\sum_{i=1}^{n+1}i=\frac{n(n+1)}2+(n+1)=\frac{n(n+1)+2(n+1)}{2}=\frac{(n+1)(n+2)}2,
+$$
+che è la formula con $n+1$ al posto di $n$. $\blacksquare$
+:::
+
+::: {.esempio-svolto}
+**La somma geometrica:** $\displaystyle\sum_{i=0}^{n-1}r^i=\frac{r^n-1}{r-1}$ per
+$r\neq1$ e $n\geq1$.
+
+*Base.* Con $n=1$ entrambi i membri valgono $1$.
+
+*Passo.* Aggiungendo il termine $r^n$:
+$$
+\frac{r^n-1}{r-1}+r^n=\frac{r^n-1+r^{n+1}-r^n}{r-1}=\frac{r^{n+1}-1}{r-1}. \qquad\blacksquare
+$$
+Con $r=2$ si ottiene $1+2+4+\dots+2^{n-1}=2^n-1$.
+:::
+
+## Induzione forte
+
+A volte il caso precedente non basta. Nell'**induzione forte** il passo può usare
+$P(k)$ per **tutti** i $k$ da $n_0$ a $n$.
+
+::: {.esempio-svolto}
+**Ogni intero $n\geq2$ è un prodotto di primi** (anche di uno solo).
+
+*Base.* $2$ è primo.
+
+*Passo.* Supponiamo la tesi vera per tutti gli interi da $2$ a $n$ e consideriamo $n+1$. Se è
+primo, abbiamo finito. Altrimenti $n+1=ab$ con $a$ e $b$ compresi tra $2$ e $n$: per
+ipotesi entrambi sono prodotti di primi, quindi lo è anche $ab$. $\blacksquare$
+:::
+
+## Ricorsione
+
+Una **definizione ricorsiva** ha la stessa forma dell'induzione: un caso base e una
+regola che riporta a casi più piccoli.
+$$
+0!=1,\quad n!=n\cdot(n-1)!\qquad\qquad F_0=0,\ F_1=1,\ F_n=F_{n-1}+F_{n-2}.
+$$
+
+Per questo le funzioni ricorsive si dimostrano corrette per induzione:
+
+```python
+def potenza(a, n):          # n intero, n >= 0
+    if n == 0:
+        return 1
+    m = potenza(a, n // 2)
+    return m * m if n % 2 == 0 else a * m * m
+```
+
+*Tesi:* `potenza(a, n)` restituisce $a^n$. *Base:* per $n=0$ restituisce $1$. *Passo:* per
+$n\geq 1$ il valore $\lfloor n/2\rfloor$ è minore di $n$, quindi per induzione forte
+$m=a^{\lfloor n/2\rfloor}$. Se $n$ è pari, $m^2=a^n$; se è dispari,
+$a\cdot m^2=a^{1+(n-1)}=a^n$. L'esponente cala a ogni chiamata, quindi la funzione
+termina.
+
+### Dalla ricorrenza al costo
+
+Quante mosse servono per la torre di Hanoi con $n$ dischi? Si spostano $n-1$ dischi
+sul piolo di appoggio, poi il più grande, poi di nuovo gli $n-1$:
+$$
+T(0)=0,\qquad T(n)=2\,T(n-1)+1 .
+$$
+I primi valori sono $0,1,3,7,15$: si intuisce $T(n)=2^n-1$. L'induzione lo conferma:
+$2(2^{n}-1)+1=2^{n+1}-1$. Con 64 dischi, a una mossa al secondo, servirebbero circa 585
+miliardi di anni.
+
+La funzione `potenza` invece dimezza $n$ ogni volta:
+$T(n)=T(\lfloor n/2\rfloor)+1$ con $T(0)=0$. Il numero di chiamate con $n\geq1$ è
+$\lfloor\log_2 n\rfloor+1$. **Togliere uno** e **dimezzare** portano a costi del tutto
+diversi.
+
+## Invarianti di ciclo
+
+Per i programmi iterativi l'induzione prende la forma di un **invariante**: un'affermazione
+vera prima del ciclo e conservata da ogni giro.
+
+```python
+def massimo(a):             # a non vuota
+    m = a[0]
+    for i in range(1, len(a)):
+        # invariante: m è il massimo di a[0], ..., a[i-1]
+        if a[i] > m:
+            m = a[i]
+    return m
+```
+
+All'inizio $m=a[0]$ è il massimo del solo primo elemento. Se l'invariante vale prima di
+un giro, dopo il confronto $m$ è il massimo anche includendo $a[i]$. Alla fine sono
+stati considerati tutti gli elementi, quindi $m$ è il massimo della lista.
+
+## Punti chiave
+
+- Per un "per ogni" serve un ragionamento generale; per smentirlo basta un controesempio.
+- Contronominale: si parte da $\neg Q$ e si arriva a $\neg P$.
+- Assurdo: si nega la tesi e si cerca una contraddizione.
+- Induzione: caso base **e** passo; senza uno dei due la dimostrazione non vale.
+- Ricorsione e induzione sono la stessa idea: una costruisce, l'altra dimostra.
+- L'invariante di ciclo è un'induzione sul numero di giri.
+
+## Da collegare
+
+- La contronominale: @sec-proposizionale; i quantificatori: @sec-predicati.
+- L'unicità della scomposizione in primi: @sec-numeri.
+- Proprietà degli alberi dimostrate per induzione: @sec-grafi.
+- Fonti: @mcs e @levin.
+
+## Esercizi
+
+**Esercizio 6.1.** Dimostrate che il prodotto di due numeri dispari è dispari.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$(2a+1)(2b+1)=4ab+2a+2b+1=2(2ab+a+b)+1$, che è dispari.
+:::
+
+**Esercizio 6.2.** Dimostrate per induzione che $\displaystyle\sum_{i=1}^n(2i-1)=n^2$ per
+$n\geq1$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+*Base:* $n=1$ dà $1=1$. *Passo:* il termine successivo è $2(n+1)-1=2n+1$, e
+$n^2+2n+1=(n+1)^2$.
+:::
+
+**Esercizio 6.3.** Dimostrate che $2^n>n$ per ogni naturale $n$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+*Base:* $2^0=1>0$. *Passo:* da $2^n>n$, trattandosi di interi, segue $2^n\geq n+1$.
+Inoltre $2^n\geq1$. Quindi $2^{n+1}=2^n+2^n\geq(n+1)+1>n+1$.
+:::
+
+**Esercizio 6.4.** Dov'è l'errore? "Tutti i computer di un gruppo hanno la stessa marca. Per
+$n=1$ è ovvio. Dati $n+1$ computer, i primi $n$ hanno la stessa marca per ipotesi, e così
+gli ultimi $n$; i due gruppi si sovrappongono, quindi la marca è unica."
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Il passo da $n=1$ a $n+1=2$ fallisce: il gruppo dei primi 1 e quello degli ultimi 1
+**non si sovrappongono**. Il passo induttivo deve valere per ogni $n\geq n_0$, a
+partire dal primo.
+:::
+
+**Esercizio 6.5.** Una procedura su $n$ elementi costa $T(1)=1$ e $T(n)=2T(n/2)+n$, con $n$
+potenza di 2. Calcolate $T(2),T(4),T(8)$ e verificate che
+$T(n)=n\log_2 n+n$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$T(2)=2+2=4$, $T(4)=8+4=12$, $T(8)=24+8=32$. La formula dà
+$2\cdot1+2=4$, $4\cdot2+4=12$, $8\cdot3+8=32$. In generale, supponendola vera per $n/2$:
+$$
+2\left(\tfrac n2\log_2\tfrac n2+\tfrac n2\right)+n=n(\log_2 n-1)+n+n=n\log_2n+n .
+$$
+È la ricorrenza tipica degli algoritmi che dividono i dati a metà e poi li fondono, come il
+*merge sort*.
+:::

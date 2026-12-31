@@ -1,0 +1,195 @@
+# Logica dei predicati {#sec-predicati}
+
+::: {.in-breve}
+**In breve.** La logica proposizionale non sa dire "tutti" ed "esiste". La logica dei
+predicati aggiunge le variabili, i **predicati** (proprietà e relazioni) e due
+quantificatori: $\forall$ (per ogni) ed $\exists$ (esiste). È il linguaggio con cui si
+scrivono definizioni e specifiche. Le due abilità da avere sono tradurre
+frasi in formule e negare correttamente.
+:::
+
+## Predicati e quantificatori
+
+"$x>3$" non è vera né falsa finché non si sa quanto vale $x$. È un **predicato**:
+una funzione che, dato un valore, restituisce vero o falso. Per
+ottenere una proposizione si sostituisce un valore, oppure si **quantifica**.
+
+::: {.definizione}
+**Definizione.** Sia $P(x)$ un predicato su un dominio $D$ non vuoto.
+
+- $\forall x\,P(x)$ è vera se $P(x)$ è vera per **ogni** $x\in D$.
+- $\exists x\,P(x)$ è vera se $P(x)$ è vera per **almeno un** $x\in D$.
+:::
+
+Il dominio va sempre dichiarato, perché può cambiare la risposta:
+$\exists x\,(2x=1)$ è vera in $\mathbb{Q}$ e falsa in $\mathbb{Z}$. Si scrive anche
+$\forall x\in\mathbb{Z}\;P(x)$.
+
+Su un dominio finito i quantificatori sono solo grandi "e" e grandi "o":
+$$
+\forall x\,P(x)\equiv P(a_1)\land\dots\land P(a_n),\qquad
+\exists x\,P(x)\equiv P(a_1)\lor\dots\lor P(a_n).
+$$
+In Python sono `all(P(x) for x in D)` e `any(P(x) for x in D)`. Per smentire un
+$\forall$ basta un **controesempio**; per dimostrare un $\exists$ basta un esempio.
+
+Una variabile quantificata è **legata** e si può rinominare, come il parametro di una
+funzione: $\forall x\,P(x)$ e $\forall y\,P(y)$ dicono la stessa cosa. Una variabile non
+quantificata è **libera**, e la formula resta un predicato.
+
+## Tradurre le frasi
+
+Due schemi coprono la maggior parte dei casi:
+
+| Frase | Formula | Connettivo |
+|---|---|---|
+| ogni $A$ è $B$ | $\forall x\,(A(x)\rightarrow B(x))$ | $\forall$ va con $\rightarrow$ |
+| qualche $A$ è $B$ | $\exists x\,(A(x)\land B(x))$ | $\exists$ va con $\land$ |
+| nessun $A$ è $B$ | $\forall x\,(A(x)\rightarrow\neg B(x))$ | |
+| solo gli $A$ sono $B$ | $\forall x\,(B(x)\rightarrow A(x))$ | attenzione al verso |
+
+::: {.callout-warning}
+## L'errore più comune
+$\forall x\,(A(x)\land B(x))$ non dice "ogni $A$ è $B$": dice che **tutto** nel
+dominio è sia $A$ sia $B$. E $\exists x\,(A(x)\rightarrow B(x))$ è vera appena esiste
+qualcosa che non è $A$: quasi mai ciò che si intende.
+:::
+
+Una conseguenza da ricordare: se non esistono $A$, la frase "ogni $A$ è $B$" è vera
+(*vera a vuoto*), perché non c'è un controesempio. Per la stessa ragione in Python
+`all([])` vale `True`.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Il dominio è formato da utenti e file; $U(x)$: $x$ è un utente,
+$F(x)$: $x$ è un file, $L(x,y)$: $x$ può leggere $y$.
+
+- "Ogni utente può leggere almeno un file":
+  $\forall x\,(U(x)\rightarrow\exists y\,(F(y)\land L(x,y)))$.
+- "C'è un file che tutti gli utenti possono leggere":
+  $\exists y\,(F(y)\land\forall x\,(U(x)\rightarrow L(x,y)))$.
+- "Nessun utente può leggere tutti i file":
+  $\neg\exists x\,(U(x)\land\forall y\,(F(y)\rightarrow L(x,y)))$.
+:::
+
+## L'ordine dei quantificatori
+
+Le prime due frasi dell'esempio differiscono per l'ordine dei quantificatori, e non sono equivalenti.
+In $\forall x\,\exists y$ la $y$ può **dipendere** da $x$; in $\exists y\,\forall x$ la
+stessa $y$ deve andare bene per tutti.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Sugli interi:
+
+- $\forall x\,\exists y\;(y>x)$ è **vera**: dato $x$, si prende $y=x+1$.
+- $\exists y\,\forall x\;(y>x)$ è **falsa**: direbbe che esiste un intero più grande di
+  tutti, compreso se stesso.
+:::
+
+La forma $\exists\forall$ implica la forma $\forall\exists$, non viceversa. Scambiare
+due quantificatori **dello stesso tipo**, invece, è sempre lecito.
+
+## Negare
+
+Negando, il quantificatore cambia e la negazione passa all'interno:
+$$
+\neg\forall x\,P(x)\equiv\exists x\,\neg P(x),\qquad
+\neg\exists x\,P(x)\equiv\forall x\,\neg P(x).
+$$
+"Non tutti i test passano" significa "esiste un test che non passa", non "nessun test
+passa". Sono le leggi di De Morgan estese a tutto il dominio.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Neghiamo "ogni richiesta riceve una risposta entro un secondo",
+$\forall x\,(R(x)\rightarrow\exists y\,(S(y,x)\land T(y)))$, dove $S(y,x)$ dice che $y$ è
+una risposta a $x$ e $T(y)$ che arriva in tempo:
+$$
+\begin{aligned}
+\neg\forall x\,(R(x)\rightarrow\exists y\,(S(y,x)\land T(y)))
+&\equiv\exists x\,\neg(R(x)\rightarrow\exists y\,(S(y,x)\land T(y)))\\
+&\equiv\exists x\,(R(x)\land\neg\exists y\,(S(y,x)\land T(y)))\\
+&\equiv\exists x\,(R(x)\land\forall y\,(S(y,x)\rightarrow\neg T(y))).
+\end{aligned}
+$$
+A parole: c'è una richiesta le cui eventuali risposte arrivano tutte in ritardo. L'ultimo
+passo usa $\neg(a\land b)\equiv a\rightarrow\neg b$.
+:::
+
+## A che cosa serve
+
+**Specifiche.** "La lista $a$ di lunghezza $n$ è ordinata" si scrive
+$\forall i\,(0\leq i<n-1\rightarrow a[i]\leq a[i+1])$. Una frase così si può controllare,
+trasformare in test o dimostrare.
+
+**Basi di dati.** `EXISTS` in SQL è il quantificatore $\exists$. SQL non ha un operatore generale
+"per ogni riga di una sottointerrogazione vale questa condizione", quindi di solito si usa l'equivalenza
+$\forall x\,P\equiv\neg\exists x\,\neg P$, cioè un `NOT EXISTS` con la condizione
+negata.
+
+**Unicità.** "Esiste un solo $x$ con $P(x)$", abbreviato $\exists!x\,P(x)$, si esprime
+con $\exists x\,(P(x)\land\forall y\,(P(y)\rightarrow y=x))$. È il significato di una
+chiave primaria: per ogni valore c'è al più una riga.
+
+## Punti chiave
+
+- Un predicato diventa vero o falso quando si fissano o quantificano le variabili.
+- $\forall$ va con $\rightarrow$, $\exists$ va con $\land$.
+- $\forall x\,\exists y$ e $\exists y\,\forall x$ sono diverse: nella prima $y$ dipende
+  da $x$.
+- Negando, $\forall$ diventa $\exists$ e viceversa.
+- "Tutti gli elementi di un insieme vuoto…" è sempre vera.
+
+## Da collegare
+
+- I connettivi: @sec-proposizionale.
+- Come si dimostrano $\forall$ ed $\exists$: @sec-dimostrazioni.
+- Interpretazioni, modelli e programmazione logica: libro di
+  [logica computazionale](../rclc/05-fol.html).
+- Fonti: @forallx e @mcs.
+
+## Esercizi
+
+**Esercizio 5.1.** Vero o falso? (a) $\forall x\in\mathbb{R}\;(x^2\geq x)$;
+(b) $\forall x\in\mathbb{Z}\;(x^2\geq x)$;
+(c) $\exists x\in\mathbb{N}\;\forall y\in\mathbb{N}\;(x\leq y)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) Falso: con $x=\frac12$ si ha $\frac14<\frac12$. (b) Vero: per $x\leq 0$ si ha
+$x^2\geq0\geq x$; per $x\geq1$ si moltiplica $x\geq1$ per $x$. (c) Vero: $x=0$.
+:::
+
+**Esercizio 5.2.** Con $S(x)$ "$x$ è uno studente", $E(y)$ "$y$ è un esame", $P(x,y)$ "$x$ ha
+superato $y$", scrivete: (a) "qualche studente ha superato tutti gli esami"; (b) "ogni
+esame è stato superato da qualche studente".
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) $\exists x\,(S(x)\land\forall y\,(E(y)\rightarrow P(x,y)))$.
+(b) $\forall y\,(E(y)\rightarrow\exists x\,(S(x)\land P(x,y)))$.
+La prima implica la seconda; il viceversa non vale, perché esami diversi possono essere
+stati superati da studenti diversi.
+:::
+
+**Esercizio 5.3.** Negate $\forall\varepsilon>0\;\exists n\in\mathbb{N}\;
+(\tfrac1n<\varepsilon \land n>0)$ e dite quale delle due è vera, con $\varepsilon$ reale.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Negazione: $\exists\varepsilon>0\;\forall n\in\mathbb{N}\;
+(n>0\rightarrow\tfrac1n\geq\varepsilon)$. È vera l'originale: dato
+$\varepsilon$, basta un naturale $n>\frac1\varepsilon$.
+:::
+
+**Esercizio 5.4.** Che cosa calcola questa espressione, in termini di quantificatori? Quanto
+vale se `righe` è vuota?
+
+```python
+all(any(x > 0 for x in riga) for riga in righe)
+```
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\forall r\in\text{righe}\;\exists x\in r\;(x>0)$: ogni riga contiene almeno un
+numero positivo. Con `righe` vuota vale `True`, a vuoto. Se invece c'è una riga vuota
+vale `False`, perché lì un elemento positivo non esiste.
+:::

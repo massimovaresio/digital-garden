@@ -1,0 +1,119 @@
+# Ripasso: logica e matematica discreta {#sec-ripasso-discreta}
+
+Una pagina da scorrere quando serve ritrovare una formula o controllare una definizione. Le spiegazioni sono nei capitoli
+indicati.
+
+## Algebra {.unnumbered}
+
+→ @sec-algebra
+
+$$
+a^m a^n=a^{m+n}\qquad (a^m)^n=a^{mn}\qquad a^{-n}=\frac1{a^n}\qquad a^{m/n}=\sqrt[n]{a^m}
+$$
+$$
+\log(xy)=\log x+\log y\qquad \log x^k=k\log x\qquad \log_b x=\frac{\log_c x}{\log_c b}
+$$
+$$
+(a\pm b)^2=a^2\pm2ab+b^2\qquad a^2-b^2=(a-b)(a+b)\qquad x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+$$
+$$
+\sum_{i=1}^n i=\frac{n(n+1)}2\qquad \sum_{i=0}^{n-1}2^i=2^n-1\qquad \sum_{i=0}^{n-1}r^i=\frac{r^n-1}{r-1}\ (r\neq1)
+$$
+
+## Insiemi, relazioni, funzioni {.unnumbered}
+
+→ @sec-insiemi, @sec-relazioni
+
+| Concetto | Da ricordare |
+|---|---|
+| sottoinsiemi | $\lvert\mathcal P(A)\rvert=2^{\lvert A\rvert}$ |
+| unione | $\lvert A\cup B\rvert=\lvert A\rvert+\lvert B\rvert-\lvert A\cap B\rvert$ |
+| De Morgan | $\overline{A\cup B}=\overline A\cap\overline B$, $\ \overline{A\cap B}=\overline A\cup\overline B$ |
+| equivalenza | riflessiva, simmetrica, transitiva → partizione in classi |
+| ordine parziale | riflessiva, antisimmetrica, transitiva |
+| iniettiva | $f(x)=f(y)\Rightarrow x=y$ |
+| suriettiva | ogni elemento del codominio è raggiunto |
+| biiettiva | iniettiva e suriettiva → invertibile |
+
+## Logica {.unnumbered}
+
+→ @sec-proposizionale, @sec-predicati
+
+| Concetto | Da ricordare |
+|---|---|
+| implicazione | $p\rightarrow q\equiv\neg p\lor q\equiv\neg q\rightarrow\neg p$ |
+| sua negazione | $\neg(p\rightarrow q)\equiv p\land\neg q$ |
+| De Morgan | $\neg(p\land q)\equiv\neg p\lor\neg q$, $\ \neg(p\lor q)\equiv\neg p\land\neg q$ |
+| quantificatori negati | $\neg\forall x\,P\equiv\exists x\,\neg P$, $\ \neg\exists x\,P\equiv\forall x\,\neg P$ |
+| "ogni A è B" | $\forall x\,(A(x)\rightarrow B(x))$ |
+| "qualche A è B" | $\exists x\,(A(x)\land B(x))$ |
+
+## Dimostrazioni {.unnumbered}
+
+→ @sec-dimostrazioni
+
+- **Diretta**: da $P$ a $Q$. **Contronominale**: da $\neg Q$ a $\neg P$. **Assurdo**: da $P\land\neg Q$ a una contraddizione.
+- **Induzione**: caso base $P(n_0)$, poi $P(n)\Rightarrow P(n+1)$ per ogni $n\geq n_0$.
+- **Invariante**: vero prima del ciclo, conservato da ogni giro, utile alla fine.
+
+## Combinatoria {.unnumbered}
+
+→ @sec-combinatoria
+
+| Scegliere $k$ da $n$ | L'ordine conta | L'ordine non conta |
+|---|---|---|
+| con ripetizione | $n^k$ | $\binom{n+k-1}k$ |
+| senza ripetizione | $\frac{n!}{(n-k)!}$ | $\binom nk=\frac{n!}{k!(n-k)!}$ |
+
+$$
+\binom nk=\binom n{n-k}\qquad \binom nk=\binom{n-1}{k-1}+\binom{n-1}k\qquad \sum_{k=0}^n\binom nk=2^n
+$$
+
+## Numeri interi {.unnumbered}
+
+→ @sec-numeri
+
+| Concetto | Da ricordare |
+|---|---|
+| resto | $a=nq+r$, $0\leq r<n$ |
+| Euclide | $\gcd(a,b)=\gcd(b,a\bmod b)$, $\ \gcd(a,0)=a$ |
+| Bézout | $ax+by=\gcd(a,b)$ ha sempre soluzioni intere |
+| inverso modulo $n$ | esiste se e solo se $\gcd(a,n)=1$ |
+| Fermat | $a^{p-1}\equiv1\pmod p$, con $p$ primo e $p\nmid a$ |
+| Eulero | $a^{\varphi(n)}\equiv1\pmod n$, con $\gcd(a,n)=1$ |
+| bit per scrivere $n\geq1$ | $\lfloor\log_2n\rfloor+1$ |
+
+## Grafi {.unnumbered}
+
+→ @sec-grafi
+
+| Concetto | Da ricordare |
+|---|---|
+| somma dei gradi | $2\lvert E\rvert$ |
+| archi di $K_n$ | $\frac{n(n-1)}2$ |
+| albero | connesso, senza cicli, $n-1$ archi |
+| cammini minimi | BFS senza pesi, Dijkstra con pesi $\geq0$ |
+| percorso euleriano chiuso | connesso e gradi tutti pari |
+| bipartito | nessun ciclo dispari |
+| ordinamento topologico | esiste se e solo se non ci sono cicli |
+| planare connesso | $\lvert V\rvert-\lvert E\rvert+F=2$ |
+
+## Mettetevi alla prova {.unnumbered}
+
+1. Perché $p\rightarrow q$ è vera quando $p$ è falsa?
+2. Qual è la negazione di "tutti i server rispondono"?
+3. Perché una funzione hash ha per forza delle collisioni?
+4. Quanti confronti fa al massimo la ricerca binaria su 1000 elementi?
+5. Quando $a$ ha un inverso modulo $n$?
+6. Che cosa significa "dipendenza circolare", in termini di grafi?
+
+::: {.callout-tip collapse="true"}
+## Risposte
+
+1. Perché è falsa solo se la premessa è vera e la conclusione no: con $p$ falsa la promessa non è infranta.
+2. "Almeno un server non risponde", non "nessun server risponde".
+3. Perché i possibili ingressi sono più delle uscite: per il principio dei cassetti due ingressi diversi hanno la stessa immagine.
+4. $\lfloor\log_2 1000\rfloor+1=10$.
+5. Quando $\gcd(a,n)=1$.
+6. Che il grafo delle dipendenze contiene un ciclo, quindi non esiste un ordinamento topologico.
+:::

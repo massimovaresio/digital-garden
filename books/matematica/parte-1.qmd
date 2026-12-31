@@ -1,0 +1,26 @@
+# Logica e matematica discreta {.unnumbered}
+
+Un calcolatore lavora con oggetti separati e contabili: bit, interi, stringhe,
+nodi di una rete. La matematica che li descrive si chiama **discreta**, in
+contrapposizione a quella del continuo, fatta di curve e variazioni graduali.
+
+Questa parte costruisce il linguaggio di base. Si parte dai calcoli, si passa
+al vocabolario comune (insiemi, relazioni, funzioni, logica), si impara a
+giustificare un'affermazione e infine si applica tutto a tre campi centrali
+per l'informatica: contare, lavorare con gli interi, ragionare sui grafi.
+
+| Capitolo | A che cosa serve in informatica |
+|---|---|
+| @sec-algebra | manipolare formule, leggere i costi degli algoritmi |
+| @sec-insiemi | strutture dati, tipi, interrogazioni |
+| @sec-relazioni | basi di dati relazionali, funzioni, ordinamenti |
+| @sec-proposizionale | condizioni nei programmi, circuiti |
+| @sec-predicati | specifiche, invarianti, interrogazioni |
+| @sec-dimostrazioni | correttezza dei programmi, ricorsione |
+| @sec-combinatoria | contare casi, password, tempi di calcolo |
+| @sec-numeri | basi numeriche, hash, crittografia |
+| @sec-grafi | reti, percorsi, dipendenze |
+| @sec-ripasso-discreta | formule e concetti in una sola pagina |
+
+I capitoli seguono un ordine logico, ma chi ripassa può leggerli da soli: i
+rimandi indicano che cosa serve prima.
