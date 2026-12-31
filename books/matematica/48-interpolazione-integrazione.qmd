@@ -1,0 +1,173 @@
+# Interpolazione e integrazione numerica {#sec-interpolazione}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+from scipy.interpolate import CubicSpline, BarycentricInterpolator
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** Si conoscono solo alcuni valori di una funzione: come ricostruire quelli in mezzo? L'**interpolazione** trova una curva che passa per i punti. Un polinomio di grado alto può oscillare in modo disastroso; tanti polinomi semplici uniti bene (**spline**) funzionano meglio. Dalla stessa idea nascono le formule per calcolare un'area quando manca la primitiva:
+**trapezi** e **Simpson**.
+:::
+
+## Interpolare
+
+**Interpolare** significa passare **esattamente** per i punti dati. È diverso dalla regressione (@sec-anova), che cerca la tendenza e accetta degli scarti: con dati rumorosi si usa la regressione, con dati affidabili l'interpolazione.
+
+### Lineare a tratti
+
+Si uniscono i punti con segmenti. Tra $(x_0,y_0)$ e $(x_1,y_1)$:
+$$
+y=y_0+\frac{y_1-y_0}{x_1-x_0}\,(x-x_0) .
+$$
+È semplice e robusta: è ciò che fa `np.interp`, e in due direzioni (*bilineare*) serve a ingrandire le immagini. Nell'animazione si usa la forma $(1-t)\,A+t\,B$ con $t$ tra 0 e 1, detta *lerp*.
+
+### Polinomiale
+
+::: {.definizione}
+**Teorema.** Per $n+1$ punti con ascisse distinte passa **uno e un solo** polinomio di grado al massimo $n$.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto.** Punti $(0,1)$, $(1,3)$, $(2,2)$. Si costruisce aggiungendo un termine alla volta, che non disturba i precedenti:
+$$
+p(x)=1+2x+c\,x(x-1).
+$$
+I primi due punti sono già a posto. Da $p(2)=1+4+2c=2$ si ha $c=-\frac32$. Sviluppando, $p(x)=1+\frac72x-\frac32x^2$.
+:::
+
+Sembra naturale che più punti diano un risultato migliore. Con punti **equidistanti** può accadere il contrario.
+
+```{python}
+#| label: fig-runge
+#| fig-cap: "La funzione 1/(1 + 25x²) (in blu) e il polinomio che passa per n punti equidistanti (in arancione). Muovete il cursore: al centro l'accordo migliora, ai bordi le oscillazioni esplodono. È il fenomeno di Runge."
+f = lambda x: 1/(1 + 25*x**2); x = np.linspace(-1, 1, 401); nn = [3, 5, 7, 9, 11, 15]
+fig = go.Figure(); fig.add_scatter(x=x, y=f(x), mode="lines", line=dict(color=BLU, width=3), hoverinfo="skip"); tit = []
+for n in nn:
+    t = np.linspace(-1, 1, n); y = BarycentricInterpolator(t, f(t))(x); e = abs(y - f(x)).max()
+    fig.add_scatter(x=x, y=y, mode="lines", line=dict(color=ARANCIO, width=2.5), hoverinfo="skip")
+    fig.add_scatter(x=t, y=f(t), mode="markers", marker=dict(size=9, color=TESTO), hoverinfo="skip")
+    tit.append(f"{n} punti   errore massimo {e:.2f}".replace(".", ","))
+cursore(fig, [2]*len(nn), [str(n) for n in nn], tit, attivo=1, prefisso="punti: ", fissi=1)
+fig.update_xaxes(range=[-1.02, 1.02], fixedrange=True, zerolinecolor=TENUE); fig.update_yaxes(range=[-1.2, 2.1], fixedrange=True, zerolinecolor=TENUE)
+interattivo(fig, 440)
+```
+
+Due rimedi:
+
+- scegliere punti più fitti ai bordi (nodi di **Chebyshev**), quando si possono scegliere;
+- usare polinomi di grado basso su tratti brevi.
+
+### Spline
+
+::: {.definizione}
+**Definizione.** Una **spline cubica** è formata da un polinomio di grado al massimo 3 in ogni intervallo tra due punti, raccordati in modo che la funzione, la derivata prima e la derivata seconda siano continue.
+:::
+
+La curva è liscia e non oscilla come un polinomio di grado alto. I coefficienti si trovano risolvendo un sistema lineare con pochissimi elementi non nulli (@sec-fattorizzazioni). Curve di questa famiglia disegnano caratteri tipografici, traiettorie e forme nella grafica.
+
+```{python}
+#| label: fig-spline
+#| fig-cap: "Gli stessi 11 punti interpolati con segmenti e con una spline cubica. La spline è quasi indistinguibile dalla funzione vera (tratteggiata)."
+f = lambda x: 1/(1 + 25*x**2); x = np.linspace(-1, 1, 401); t = np.linspace(-1, 1, 11)
+fig, assi = plt.subplots(1, 2, figsize=(8, 3), sharey=True)
+for ax, y, n in ((assi[0], np.interp(x, t, f(t)), "lineare a tratti"), (assi[1], CubicSpline(t, f(t))(x), "spline cubica")):
+    ax.plot(x, y, color=ARANCIO); ax.plot(x, f(x), color=BLU, lw=1.3, ls="--"); ax.plot(t, f(t), "o", color=TESTO, ms=5)
+    ax.set_title(f"{n}: errore massimo {abs(y - f(x)).max():.3f}".replace(".", ","), fontsize=10); ax.grid(axis="y")
+fig.tight_layout()
+plt.show()
+```
+
+::: {.callout-warning}
+## Estrapolare è un'altra cosa
+Fuori dall'intervallo dei dati nessuna di queste curve è affidabile: un polinomio va rapidamente all'infinito.
+:::
+
+## Integrare
+
+Molte funzioni non hanno una primitiva elementare (@sec-integrali), oppure se ne conoscono solo dei valori misurati. Si integra allora una funzione semplice che le somiglia.
+
+::: {.definizione}
+**Formule composite.** Si divide $[a,b]$ in $n$ parti uguali, $h=\frac{b-a}n$, $x_i=a+ih$, $f_i=f(x_i)$.
+
+**Trapezi** (interpolazione lineare a tratti):
+$$
+\int_a^bf\,dx\approx h\left(\frac{f_0}2+f_1+f_2+\dots+f_{n-1}+\frac{f_n}2\right).
+$$
+
+**Simpson** (parabole, con $n$ **pari**):
+$$
+\int_a^bf\,dx\approx\frac h3\left(f_0+4f_1+2f_2+4f_3+\dots+4f_{n-1}+f_n\right).
+$$
+:::
+
+Per funzioni regolari l'errore dei trapezi è proporzionale a $h^2$, quello di Simpson a $h^4$. **Raddoppiando $n$ il primo si divide per 4, il secondo per 16.** Simpson è esatto per i polinomi fino al grado 3.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $\int_0^1e^{-x^2}dx$, con $n=4$ e $h=0{,}25$. I valori sono $1$, $0{,}93941$, $0{,}77880$, $0{,}56978$ e $0{,}36788$.
+
+- Trapezi: $0{,}25\,(0{,}5+0{,}93941+0{,}77880+0{,}56978+0{,}18394)\approx0{,}74298$.
+- Simpson: $\frac{0{,}25}3(1+3{,}75765+1{,}55760+2{,}27913+0{,}36788)\approx0{,}74686$.
+
+Il valore è $0{,}746824$. Con gli stessi cinque valori Simpson sbaglia circa 120 volte meno.
+:::
+
+```{python}
+#| label: fig-errore-integrale
+#| fig-cap: "Errore su ∫₀¹ e^(−x²) dx al crescere degli intervalli, in scala logaritmica. La pendenza delle rette è l'ordine del metodo. Per confronto, l'errore tipico di Monte Carlo con n punti."
+from scipy.special import erf
+E = np.sqrt(np.pi)/2*erf(1); g = lambda x: np.exp(-x**2); nn = 2**np.arange(1, 11); et, es = [], []
+for n in nn:
+    y = g(np.linspace(0, 1, n + 1)); h = 1/n
+    et.append(abs(h*(y.sum() - (y[0] + y[-1])/2) - E)); es.append(abs(h/3*(y[0] + y[-1] + 4*y[1:-1:2].sum() + 2*y[2:-1:2].sum()) - E))
+fig, ax = plt.subplots(figsize=(7, 3.4))
+u = np.random.default_rng(0).random(200000); mc = g(u).std()/np.sqrt(nn)
+for e, c, t, dy in ((mc, VERDE, "Monte Carlo", 2.2), (et, BLU, "trapezi", 2.5), (es, ARANCIO, "Simpson", 3)):
+    ax.loglog(nn, e, "o-", ms=4, color=c); ax.text(nn[6], e[6]*dy, t)
+ax.set(xlabel="n", ylabel="errore", ylim=(1e-15, 1)); ax.grid(True); ax.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1000"])
+plt.show()
+```
+
+In una variabile queste formule battono nettamente Monte Carlo. In molte variabili la situazione si rovescia: una griglia con 10 punti per lato in 20 dimensioni ne richiede $10^{20}$, mentre l'errore di Monte Carlo resta $\frac1{\sqrt n}$ (@sec-simulazione).
+
+In pratica si usa `scipy.integrate.quad`, che infittisce i punti dove la funzione varia di più e fornisce anche una stima dell'errore. Se si hanno solo dati misurati, `np.trapezoid` (nelle versioni precedenti a NumPy 2, `np.trapz`) o `scipy.integrate.simpson`.
+
+## Punti chiave
+
+- Interpolazione: passa per i punti. Regressione: segue la tendenza.
+- $n+1$ punti determinano un solo polinomio di grado $\leq n$.
+- Grado alto e punti equidistanti: oscillazioni ai bordi.
+- Spline cubica: liscia e affidabile.
+- Trapezi: errore $\propto h^2$; Simpson: $\propto h^4$.
+- In molte dimensioni si torna a Monte Carlo.
+
+## Da collegare
+
+- Somme e aree: @sec-integrali; polinomi di Taylor: @sec-studio.
+- Fonte: @fnc.
+
+## Esercizi
+
+**Esercizio 48.1.** Un sensore segna 18 °C alle 10 e 24 °C alle 13. Stimate la temperatura alle 11 con l'interpolazione lineare.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$18+\frac{24-18}3\cdot1=20$ °C.
+:::
+
+**Esercizio 48.2.** Applicate Simpson con $n=2$ a $\int_0^2x^3dx$. Quanto vale l'errore?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\frac13(0+4\cdot1+8)=4$, uguale al valore esatto $\frac{16}4=4$: per un polinomio di grado 3 l'errore è zero.
+:::
+
+**Esercizio 48.3.** Con $n=100$ i trapezi hanno un errore di $8\cdot10^{-6}$. Quanti intervalli servono per scendere circa a $5\cdot10^{-7}$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Serve un fattore 16, e l'errore va come $\frac1{n^2}$: $n$ va moltiplicato per 4, quindi 400.
+:::

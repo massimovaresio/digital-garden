@@ -1,0 +1,174 @@
+# Numeri al calcolatore ed errori {#sec-virgola-mobile}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Un calcolatore rappresenta i numeri reali con un numero fisso di cifre binarie: quasi tutti vengono arrotondati. L'errore iniziale è minuscolo, ma alcune operazioni lo ingrandiscono, soprattutto la **sottrazione di numeri quasi uguali**. Conviene distinguere due cause: un problema può essere delicato di suo (**condizionamento**), oppure può essere il metodo a rovinare il
+risultato (**stabilità**).
+:::
+
+## La virgola mobile
+
+::: {.definizione}
+**Definizione.** Un numero in **virgola mobile** (*floating point*) normalizzato ha la forma
+$$
+\pm\,(1{,}b_1b_2\dots b_{p-1})_2\cdot2^e ,
+$$
+con $p$ cifre binarie significative (**mantissa**) e un esponente intero $e$ in un intervallo limitato.
+:::
+
+È la notazione scientifica in base 2. La precisione è **relativa**: lo stesso numero di cifre significative per numeri grandi e piccoli. I numeri rappresentabili sono quindi fitti vicino allo zero e sempre più radi allontanandosi.
+
+| Formato | Bit totali | Cifre binarie $p$ | Cifre decimali | Massimo (circa) |
+|---|:-:|:-:|:-:|:-:|
+| `float16` | 16 | 11 | circa 3 | 65 504 |
+| `float32` | 32 | 24 | circa 7 | $3{,}4\cdot10^{38}$ |
+| `float64` (il `float` di Python) | 64 | 53 | circa 16 | $1{,}8\cdot10^{308}$ |
+
+I formati piccoli occupano meno memoria e sono più veloci: le reti neurali si addestrano spesso a 16 bit, perché tollerano bene l'imprecisione.
+
+```{python}
+#| label: fig-densita
+#| fig-cap: "Tutti i numeri positivi normalizzati di un formato giocattolo con 3 cifre binarie ed esponente da −1 a 2. La distanza tra due numeri vicini raddoppia a ogni potenza di 2."
+v = sorted((1 + m/4)*2.**e for e in (-1, 0, 1, 2) for m in range(4))
+fig, ax = plt.subplots(figsize=(7.4, 1.5))
+ax.axhline(0, color=TENUE, lw=1); ax.plot(v, [0]*len(v), "|", ms=22, mew=2, color=BLU)
+pot = [x for x in v if np.log2(x) % 1 == 0]; ax.plot(pot, [0]*len(pot), "|", ms=34, mew=2.5, color=ARANCIO)
+ax.set(xlim=(0, 7.3), ylim=(-1, 1), yticks=[]); ax.set_xticks([0, 1, 2, 3, 4, 5, 6, 7])
+for s in ("left", "bottom"): ax.spines[s].set_visible(False)
+fig.tight_layout()
+plt.show()
+```
+
+In arancione le potenze di 2.
+
+### Perché `0.1 + 0.2` non fa `0.3`
+
+$\frac1{10}$ in base 2 è periodico, come $\frac13$ in base 10: va troncato.
+
+```python
+>>> 0.1 + 0.2
+0.30000000000000004
+>>> 0.1 + 0.2 == 0.3
+False
+>>> 0.5 + 0.25 == 0.75      # frazioni con denominatore potenza di 2: esatte
+True
+```
+
+Tre regole pratiche:
+
+- non si confrontano i float con `==`, ma con una tolleranza: `math.isclose(a, b)`;
+- per il **denaro** si usano interi (i centesimi) o il tipo `Decimal`;
+- gli interi sono esatti in `float64` solo fino a $2^{53}\approx9\cdot10^{15}$. Oltre, alcuni mancano: un identificativo molto lungo letto come float può cambiare.
+
+::: {.definizione}
+**Definizione.** La **precisione di macchina** $\varepsilon$ è la distanza tra 1 e il numero rappresentabile successivo. In `float64` $\varepsilon=2^{-52}\approx2{,}2\cdot10^{-16}$. Arrotondando al più vicino, l'errore relativo è al massimo $\frac\varepsilon2$ (se non si esce dall'intervallo dei numeri normalizzati).
+:::
+
+Lo standard IEEE 754 garantisce che ogni operazione elementare dia il risultato esatto arrotondato. Il problema nasce concatenandole. L'ordine conta: `(1e16 + 1) - 1e16` dà `0.0`, perché l'1 si perde nell'arrotondamento. Per sommare molti numeri con cura c'è `math.fsum`.
+
+Esistono anche valori speciali: `inf` per un risultato troppo grande e `nan` ("non è un numero") per operazioni come $\infty-\infty$. `nan` è diverso anche da se stesso: si riconosce con `math.isnan`.
+
+## Misurare l'errore
+
+::: {.definizione}
+**Definizione.** Se $\tilde x$ approssima $x$: l'**errore assoluto** è $|\tilde x-x|$, l'**errore relativo** è $\dfrac{|\tilde x-x|}{|x|}$, per $x\neq0$.
+:::
+
+Sbagliare di 1 metro è grave per una stanza, irrilevante per la distanza dalla Luna: di solito conta l'errore relativo. Un errore relativo di $10^{-k}$ corrisponde a circa $k$ cifre decimali corrette.
+
+Gli errori hanno origini diverse: dati misurati male, modello semplificato, **arrotondamento** (cifre finite) e **troncamento** (un procedimento infinito fermato prima, come una serie). Gli ultimi due spesso si contrastano.
+
+## La cancellazione
+
+Sottraendo due numeri quasi uguali le cifre in comune spariscono, e restano quelle già sporcate dall'arrotondamento.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $\sqrt{x+1}-\sqrt x$ per $x=10^{12}$. Il valore corretto è $4{,}99999999999875\cdot10^{-7}$. Il calcolo diretto dà $5{,}00003807\dots\cdot10^{-7}$: solo cinque cifre buone su sedici.
+
+Moltiplicando e dividendo per la somma si evita la sottrazione:
+$$
+\sqrt{x+1}-\sqrt x=\frac1{\sqrt{x+1}+\sqrt x} .
+$$
+Le due formule sono uguali sulla carta, ma non al calcolatore: la seconda è corretta quasi fino all'ultima cifra.
+:::
+
+Lo stesso accade nella formula delle equazioni di secondo grado, se $b^2$ è molto maggiore di $4ac$. Si calcola prima la radice senza cancellazione, poi l'altra dal prodotto $x_1x_2=\frac ca$.
+
+Le librerie offrono versioni sicure dei casi più frequenti: `math.expm1(x)` per $e^x-1$, `math.log1p(x)` per $\ln(1+x)$.
+
+### Il passo migliore non è il più piccolo
+
+La derivata numerica $\frac{f(x+h)-f(x)}h$ (@sec-derivate) mostra il conflitto tra troncamento e arrotondamento.
+
+```{python}
+#| label: fig-passo
+#| fig-cap: "Errore nella derivata di sin x in x = 1 al variare del passo h, in scala logaritmica. Riducendo h l'errore prima cala, per il troncamento, poi risale, per la cancellazione."
+h = np.logspace(-16, 0, 161); x = 1.
+a = abs((np.sin(x + h) - np.sin(x))/h - np.cos(x)); c = abs((np.sin(x + h) - np.sin(x - h))/(2*h) - np.cos(x))
+fig, ax = plt.subplots(figsize=(7, 3.5))
+ax.loglog(h, np.maximum(a, 1e-13), color=BLU); ax.loglog(h, np.maximum(c, 1e-13), color=ARANCIO)
+ax.set(xlabel="passo h", ylabel="errore", xlim=(1e-16, 1), ylim=(1e-13, 3)); ax.grid(True)
+ax.text(2e-3, 3e-2, "in avanti", ha="right"); ax.text(1.2e-2, 2e-7, "centrata")
+plt.show()
+```
+
+Con `float64` la formula in avanti è migliore per $h\approx10^{-8}$, circa $\sqrt\varepsilon$; quella centrata per $h\approx10^{-5}$, e arriva a errori molto più piccoli. Per questo, nell'apprendimento automatico, le derivate si calcolano con la regola della catena (*differenziazione automatica*) e non con le differenze.
+
+## Condizionamento e stabilità
+
+::: {.definizione}
+**Condizionamento**: quanto la **soluzione esatta** di un problema cambia se cambiano di poco i dati. Dipende dal problema, non dal metodo.
+
+**Stabilità**: un **algoritmo** è stabile se gli arrotondamenti hanno sul risultato un effetto paragonabile a quello di una piccola modifica dei dati.
+:::
+
+| | Metodo stabile | Metodo instabile |
+|---|---|---|
+| **problema ben condizionato** | risultato affidabile | risultato rovinato: cambiare metodo |
+| **problema mal condizionato** | risultato incerto: servono dati migliori | nessuna speranza |
+
+$\sqrt{x+1}-\sqrt x$ è un problema ben condizionato risolto male; il sistema fragile di @sec-determinante è mal condizionato. Per una funzione $f$, il numero di condizionamento relativo è $\left|\frac{x\,f'(x)}{f(x)}\right|$: indica di quanto si amplifica l'errore relativo. Se vale $10^k$, si perdono circa $k$ cifre.
+
+Per un sistema $A\mathbf x=\mathbf b$ il ruolo è svolto da $\kappa(A)=\frac{\sigma_{\max}}{\sigma_{\min}}$, il rapporto tra il massimo e il minimo valore singolare (@sec-proiezioni). Con $\kappa=10^{10}$ e 16 cifre, ne restano affidabili circa 6.
+
+## Punti chiave
+
+- I float hanno precisione relativa: circa 16 cifre in `float64`, 7 in `float32`.
+- Mai confrontare float con `==`.
+- Cancellazione: sottrarre numeri quasi uguali distrugge cifre; si riscrive la formula.
+- Un passo troppo piccolo peggiora la derivata numerica.
+- Condizionamento: colpa del problema. Stabilità: colpa del metodo.
+
+## Da collegare
+
+- Numeri in base 2: @sec-numeri; derivate: @sec-derivate; polinomi di Taylor: @sec-studio.
+- Sistemi mal condizionati: @sec-determinante e @sec-fattorizzazioni.
+- Fonti: @goldberg e @fnc.
+
+## Esercizi
+
+**Esercizio 45.1.** Quali sono rappresentabili esattamente in `float64`? $0{,}5$; $0{,}2$; $0{,}375$; $2^{53}+1$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$0{,}5=2^{-1}$ e $0{,}375=\frac38$ sì. $0{,}2=\frac15$ no: il denominatore non è una potenza di 2. $2^{53}+1$ no: richiederebbe 54 cifre binarie.
+:::
+
+**Esercizio 45.2.** Riscrivete senza cancellazione, per $x$ vicino a 0: $1-\cos x$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$1-\cos x=2\sin^2\frac x2$. Con $x=10^{-8}$ la formula diretta dà $0$, questa $5\cdot10^{-17}$, corretto.
+:::
+
+**Esercizio 45.3.** Perché un ciclo `x = 0; while x != 1: x += 0.1` non termina? Come si corregge?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Dopo 10 somme $x$ vale `0.9999999999999999`, non 1, e poi lo supera. Si conta con un intero: `for i in range(11): x = i / 10`.
+:::

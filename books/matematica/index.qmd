@@ -5,7 +5,7 @@ l'informatica**: quella che compare quando si analizza un algoritmo, si
 progetta una base di dati, si cifra un messaggio o si addestra un modello.
 Non è un trattato: la teoria si ferma dove smette di essere utile.
 
-È un libro unico in cinque parti, pubblicate una alla volta. Si può usare in
+È un libro unico in cinque parti. Si può usare in
 due modi:
 
 - **per imparare**, leggendo i capitoli in ordine e provando gli esercizi;
@@ -20,7 +20,7 @@ due modi:
 | II. Analisi | geometria analitica, trigonometria, funzioni, successioni, limiti, derivate, integrali, funzioni di due variabili | disponibile |
 | III. Algebra lineare | vettori, matrici, trasformazioni, sistemi, determinante, basi e rango, autovalori, minimi quadrati | disponibile |
 | IV. Probabilità e statistica | probabilità, Bayes, variabili aleatorie, distribuzioni, statistica descrittiva, verosimiglianza, test, ANOVA, Monte Carlo, bootstrap, catene di Markov | disponibile |
-| V. Cenni di calcolo numerico | | in preparazione |
+| V. Cenni di calcolo numerico | numeri al calcolatore, ricerca di zeri, fattorizzazioni e sistemi lineari, interpolazione e integrazione, equazioni differenziali | disponibile |
 
 ## Come è fatto ogni capitolo
 
@@ -49,6 +49,7 @@ due modi:
 | $A^T$, $A^{-1}$, $\det A$ | trasposta, inversa, determinante di una matrice |
 | $P(A)$, $P(A\mid B)$ | probabilità di $A$; probabilità di $A$ sapendo $B$ |
 | $E[X]$, $\operatorname{Var}(X)$, $X\sim\dots$ | valore atteso, varianza, "$X$ ha distribuzione…" |
+| $x\approx y$, $\varepsilon$ | circa uguale; precisione di macchina (in altri capitoli, una tolleranza) |
 | $\log_2 x$, $\ln x$ | logaritmo in base 2, logaritmo naturale (base $e$) |
 | $a \mid b$, $a \equiv b \pmod n$ | $a$ divide $b$; $a$ e $b$ sono congruenti modulo $n$ |
 

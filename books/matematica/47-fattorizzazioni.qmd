@@ -1,0 +1,212 @@
+# Fattorizzazioni e sistemi lineari {#sec-fattorizzazioni}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Per risolvere $A\mathbf x=\mathbf b$ non si calcola l'inversa: si scrive $A$ come prodotto di matrici facili. **LU** è l'eliminazione di Gauss memorizzata, e serve per i sistemi quadrati; **Cholesky** è la sua versione rapida per le matrici simmetriche definite positive; **QR** usa matrici ortogonali ed è la scelta stabile per i minimi quadrati. Se la matrice è enorme e piena
+di zeri si passa ai metodi **iterativi**.
+:::
+
+## I sistemi facili
+
+Se la matrice è **triangolare** il sistema si risolve per sostituzione, un'incognita alla volta, con circa $n^2$ operazioni. Se è **ortogonale** basta la trasposta: $Q\mathbf x=\mathbf b$ dà $\mathbf x=Q^T\mathbf b$. Tutta la strategia consiste nel ridursi a questi casi.
+
+## La fattorizzazione LU
+
+::: {.definizione}
+**Definizione.** $A=LU$, con $L$ triangolare inferiore con 1 sulla diagonale (*lower*) e $U$ triangolare superiore (*upper*).
+:::
+
+$U$ è la matrice a scala dell'eliminazione di Gauss (@sec-sistemi). $L$ contiene i **moltiplicatori**: nel posto $(i,j)$ c'è il numero per cui si è moltiplicata la riga $j$ prima di sottrarla dalla riga $i$.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $A=\begin{pmatrix}2&1&1\\4&3&3\\8&7&9\end{pmatrix}$.
+
+1. $R_2-\mathbf2R_1$ e $R_3-\mathbf4R_1$: restano $(0,1,1)$ e $(0,3,5)$.
+2. $R_3-\mathbf3R_2$: resta $(0,0,2)$.
+$$
+A=\begin{pmatrix}1&0&0\\2&1&0\\4&3&1\end{pmatrix}\begin{pmatrix}2&1&1\\0&1&1\\0&0&2\end{pmatrix}.
+$$
+
+Per risolvere $A\mathbf x=(4,10,24)$ si procede in due tempi:
+
+- $L\mathbf y=\mathbf b$, **in avanti**: $y_1=4$, $y_2=10-8=2$, $y_3=24-16-6=2$;
+- $U\mathbf x=\mathbf y$, **all'indietro**: $x_3=1$, $x_2=2-1=1$, $x_1=\frac{4-1-1}2=1$.
+
+La soluzione è $(1,1,1)$.
+:::
+
+**Perché conviene.** Trovare $L$ e $U$ costa circa $\frac23n^3$ operazioni, ogni soluzione successiva solo $2n^2$. Con $n=1000$ e 100 termini noti diversi: $6{,}7\cdot10^8+2\cdot10^8\approx9\cdot10^8$ operazioni, contro $6{,}7\cdot10^{10}$ ripartendo ogni volta da capo.
+
+Inoltre $\det A$ è il prodotto della diagonale di $U$ (qui $4$), a meno del segno se si sono scambiate righe.
+
+### Il pivoting
+
+La LU senza scambi si blocca se trova un pivot nullo, e perde precisione se il pivot è molto piccolo.
+
+::: {.esempio-svolto}
+**Esempio svolto: un pivot minuscolo.** $\begin{pmatrix}10^{-20}&1\\1&1\end{pmatrix}\mathbf x=\begin{pmatrix}1\\2\end{pmatrix}$ ha soluzione quasi esattamente $(1,1)$, ed è ben condizionato.
+
+Senza scambi il moltiplicatore è $10^{20}$, e la seconda riga diventa $(0,\ 1-10^{20}\mid2-10^{20})$. In `float64` l'1 e il 2 si perdono: si ottiene $x_2=1$ e poi $x_1=\frac{1-1}{10^{-20}}=0$. Sbagliato.
+
+Scambiando prima le righe il moltiplicatore è $10^{-20}$, e il risultato è $(1,1)$.
+:::
+
+Si porta quindi ogni volta in alto il pivot di valore assoluto maggiore. In formula $PA=LU$, dove $P$ è una **permutazione**: l'identità con le righe riordinate. Per una matrice invertibile esiste sempre, e in pratica è affidabile. È ciò che fa `np.linalg.solve`.
+
+```python
+from scipy.linalg import lu_factor, lu_solve
+fatt = lu_factor(A)          # una volta sola
+x1 = lu_solve(fatt, b1)      # poi, per ogni termine noto
+x2 = lu_solve(fatt, b2)
+```
+
+## Cholesky
+
+::: {.definizione}
+**Definizione.** Se $A$ è simmetrica e **definita positiva** (autovalori tutti positivi), si scrive in un solo modo $A=LL^T$, con $L$ triangolare inferiore e diagonale positiva.
+:::
+
+Costa la metà della LU, circa $\frac13n^3$, ed è stabile senza scambi di righe. Matrici così sono frequenti: covarianze, hessiane in un minimo, $A^TA$ con colonne indipendenti. Se il calcolo fallisce, la matrice non è definita positiva: è anche il modo più rapido per verificarlo.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $\begin{pmatrix}4&2\\2&5\end{pmatrix}=\begin{pmatrix}2&0\\1&2\end{pmatrix}\begin{pmatrix}2&1\\0&2\end{pmatrix}$. Si trova così: $l_{11}=\sqrt4=2$, $l_{21}=\frac22=1$, $l_{22}=\sqrt{5-1^2}=2$.
+:::
+
+Cholesky serve anche a simulare dati correlati: se $\mathbf z$ ha componenti normali standard indipendenti, $L\mathbf z$ ha matrice di covarianza $LL^T$.
+
+## La fattorizzazione QR
+
+::: {.definizione}
+**Definizione.** Una matrice $A$, $m\times n$ con $m\geq n$ e colonne indipendenti, si scrive $A=QR$, con $Q$ ($m\times n$) a colonne **ortonormali** e $R$ ($n\times n$) triangolare superiore invertibile.
+:::
+
+Le colonne di $Q$ sono una base ortonormale dello spazio delle colonne di $A$: è il procedimento di Gram–Schmidt (@sec-proiezioni), con i conti registrati in $R$.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $A=\begin{pmatrix}3&1\\4&2\end{pmatrix}$.
+
+1. La prima colonna ha norma $r_{11}=5$, quindi $\mathbf q_1=(0{,}6;\ 0{,}8)$.
+2. $r_{12}=\mathbf q_1\cdot(1,2)=0{,}6+1{,}6=2{,}2$.
+3. Si toglie la proiezione: $(1,2)-2{,}2\,\mathbf q_1=(-0{,}32;\ 0{,}24)$, di norma $r_{22}=0{,}4$. Quindi $\mathbf q_2=(-0{,}8;\ 0{,}6)$.
+$$
+A=\begin{pmatrix}0{,}6&-0{,}8\\0{,}8&0{,}6\end{pmatrix}\begin{pmatrix}5&2{,}2\\0&0{,}4\end{pmatrix}.
+$$
+:::
+
+**Risolvere.** $A\mathbf x=\mathbf b$ diventa $R\,\mathbf x=Q^T\mathbf b$: un prodotto e una sostituzione all'indietro. **La stessa formula dà anche la soluzione ai minimi quadrati** quando le equazioni sono più delle incognite.
+
+**Perché non bastano le equazioni normali?** Risolvere $A^TA\hat{\mathbf x}=A^T\mathbf b$ costa circa la metà quando $m$ è molto maggiore di $n$, ma il condizionamento viene **elevato al quadrato**: $\kappa(A^TA)=\kappa(A)^2$. Se $\kappa(A)=10^8$, con 16 cifre non resta quasi nulla. QR lavora direttamente su $A$, e le matrici ortogonali non ingrandiscono gli errori.
+
+::: {.callout-note}
+## Gram–Schmidt sulla carta, Householder al calcolatore
+In virgola mobile il procedimento classico di Gram–Schmidt può produrre vettori non più ortogonali. Le librerie ottengono $Q$ con una sequenza di riflessioni (**Householder**), molto più stabile.
+:::
+
+QR ha un secondo uso importante. Ripetendo "fattorizza $A_k=Q_kR_k$, poi poni $A_{k+1}=R_kQ_k$" gli autovalori non cambiano, e in molti casi compaiono sulla diagonale. È la base dell'**algoritmo QR**, con cui le librerie calcolano gli autovalori (@sec-autovalori).
+
+## Metodi iterativi
+
+Una matrice con un milione di righe ha $10^{12}$ elementi: in `float64` sono 8 terabyte. Spesso però è **sparsa**, con pochi elementi non nulli per riga: reti, grafi, simulazioni fisiche. LU riempirebbe parte degli zeri. I metodi iterativi usano solo prodotti $A\mathbf x$, che costano poco, e migliorano un'approssimazione un passo alla volta.
+
+**Jacobi.** Da ogni equazione si ricava la "sua" incognita, usando per le altre i valori del passo precedente. **Gauss–Seidel** usa subito i valori appena aggiornati.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $4x+y=6$, $x+3y=7$, con soluzione $(1,2)$. Si scrive $x=\frac{6-y}4$, $y=\frac{7-x}3$ e si parte da $(0,0)$.
+
+| Passo | Jacobi | Gauss–Seidel |
+|:-:|---|---|
+| 1 | (1,5; 2,3333) | (1,5; 1,8333) |
+| 2 | (0,9167; 1,8333) | (1,0417; 1,9861) |
+| 3 | (1,0417; 2,0278) | (1,0035; 1,9988) |
+:::
+
+Non convergono sempre. Una condizione sufficiente è che la matrice sia **a diagonale dominante**: in ogni riga l'elemento diagonale supera, in valore assoluto, la somma degli altri. Gauss–Seidel converge anche per tutte le matrici simmetriche definite positive.
+
+**Gradiente coniugato.** Per $A$ simmetrica definita positiva, risolvere $A\mathbf x=\mathbf b$ equivale a trovare il minimo di $\frac12\mathbf x^TA\mathbf x-\mathbf b^T\mathbf x$, il cui gradiente è $A\mathbf x-\mathbf b$. Invece di scendere sempre lungo il gradiente (@sec-hessiana), si scelgono direzioni che non rovinano i progressi già fatti. In aritmetica esatta arriva alla soluzione in al massimo $n$
+passi; in pratica ne bastano spesso molti meno.
+
+```{python}
+#| label: fig-iterativi
+#| fig-cap: "Errore relativo su un sistema sparso di 400 equazioni (una griglia 20 × 20, come nella diffusione del calore), in scala logaritmica. Il gradiente coniugato è enormemente più rapido."
+k = 20; T = 2*np.eye(k) - np.eye(k, k=1) - np.eye(k, k=-1); A = np.kron(T, np.eye(k)) + np.kron(np.eye(k), T)
+v = np.random.default_rng(1).normal(size=k*k); b = A @ v; er = lambda x: np.linalg.norm(x - v)/np.linalg.norm(v); N = 200
+D = np.diag(A); x = np.zeros_like(b); ej = [1.]
+for _ in range(N): x = x + (b - A @ x)/D; ej.append(er(x))
+L = np.tril(A); x = np.zeros_like(b); eg = [1.]
+for _ in range(N): x = x + np.linalg.solve(L, b - A @ x); eg.append(er(x))
+x = np.zeros_like(b); r = b.copy(); p = r.copy(); ec = [1.]
+for _ in range(75):
+    q = A @ p; a = r @ r/(p @ q); x = x + a*p; n = r - a*q; p = n + (n @ n)/(r @ r)*p; r = n; ec.append(er(x))
+fig, ax = plt.subplots(figsize=(7, 3.4))
+for e, c, t, pos in ((ej, BLU, "Jacobi", (150, 2.2e-1)), (eg, ARANCIO, "Gauss–Seidel", (150, 4e-4)), (ec, VERDE, "gradiente coniugato", (68, 1e-8))):
+    ax.semilogy(e, color=c); ax.text(*pos, t)
+ax.set(xlabel="passo", ylabel="errore relativo", xlim=(0, N), ylim=(1e-12, 2)); ax.grid(axis="y")
+plt.show()
+```
+
+Con matrici non simmetriche si usano metodi analoghi, come **GMRES**. La velocità dipende dal condizionamento; un **precondizionatore**, cioè una trasformazione che rende il problema più "rotondo", spesso fa la differenza tra pochi passi e migliaia.
+
+## Quale metodo?
+
+| Situazione | Metodo | Nel codice |
+|---|---|---|
+| quadrata, generica | LU con pivoting | `np.linalg.solve` |
+| stessa matrice, molti termini noti | LU, riutilizzata | `scipy.linalg.lu_factor` |
+| simmetrica definita positiva | Cholesky | `scipy.linalg.cho_factor` |
+| più equazioni che incognite | QR | `np.linalg.qr` |
+| colonne quasi dipendenti | SVD | `np.linalg.lstsq` |
+| grande, sparsa, simmetrica definita positiva | gradiente coniugato | `scipy.sparse.linalg.cg` |
+| grande e sparsa, generica | LU sparsa o GMRES | `scipy.sparse.linalg.spsolve`, `gmres` |
+
+**Come controllare il risultato.** Si calcola il **residuo** $\mathbf r=\mathbf b-A\tilde{\mathbf x}$. Un residuo piccolo dice che le equazioni sono quasi soddisfatte, **non** che la soluzione è precisa. L'errore relativo può essere più grande del residuo relativo fino a un fattore $\kappa(A)$. Vanno guardati entrambi.
+
+## Punti chiave
+
+- Mai calcolare l'inversa per risolvere un sistema.
+- LU: Gauss memorizzata; una fattorizzazione, molte soluzioni.
+- Il pivoting evita divisioni per numeri piccoli.
+- Cholesky: simmetrica definita positiva, metà del costo.
+- QR: stabile, ideale per i minimi quadrati; le equazioni normali elevano al quadrato il condizionamento.
+- Matrici grandi e sparse: metodi iterativi.
+- Residuo piccolo non vuol dire errore piccolo.
+
+## Da collegare
+
+- Eliminazione di Gauss: @sec-sistemi; condizionamento: @sec-determinante e @sec-virgola-mobile.
+- Minimi quadrati e SVD: @sec-proiezioni.
+- Fonte: @fnc.
+
+## Esercizi
+
+**Esercizio 47.1.** Fattorizzate $A=\begin{pmatrix}3&1\\6&5\end{pmatrix}$ in LU e risolvete $A\mathbf x=(5,16)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Moltiplicatore $2$: $L=\begin{pmatrix}1&0\\2&1\end{pmatrix}$, $U=\begin{pmatrix}3&1\\0&3\end{pmatrix}$. In avanti $\mathbf y=(5,6)$; all'indietro $x_2=2$, $x_1=\frac{5-2}3=1$.
+:::
+
+**Esercizio 47.2.** Con la QR dell'esempio risolvete $A\mathbf x=(5,8)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$Q^T\mathbf b=(3+6{,}4;\ -4+4{,}8)=(9{,}4;\ 0{,}8)$. Da $0{,}4x_2=0{,}8$: $x_2=2$; da $5x_1+4{,}4=9{,}4$: $x_1=1$.
+:::
+
+**Esercizio 47.3.** $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ ammette la fattorizzazione di Cholesky?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+No: $l_{11}=1$, $l_{21}=2$ e poi servirebbe $\sqrt{1-4}$. Gli autovalori sono $3$ e $-1$: non è definita positiva.
+:::
+
+**Esercizio 47.4.** Un sistema ha $\kappa(A)=10^6$ e i dati sono noti con errore relativo $10^{-4}$. Che cosa ci si può aspettare dalla soluzione?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Nel caso peggiore l'errore relativo può arrivare all'ordine di $10^6\cdot10^{-4}=100$: nessuna cifra affidabile. Nessun algoritmo può rimediare: servono dati più precisi o un problema formulato meglio.
+:::
