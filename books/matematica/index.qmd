@@ -5,7 +5,8 @@ l'informatica**: quella che compare quando si analizza un algoritmo, si
 progetta una base di dati, si cifra un messaggio o si addestra un modello.
 Non è un trattato: la teoria si ferma dove smette di essere utile.
 
-Si può usare in due modi:
+È un libro unico in cinque parti, pubblicate una alla volta. Si può usare in
+due modi:
 
 - **per imparare**, leggendo i capitoli in ordine e provando gli esercizi;
 - **per ripassare**, andando dritti all'argomento che serve, oppure al

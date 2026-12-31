@@ -1,4 +1,4 @@
-# Logica e matematica discreta {.unnumbered}
+# Parte I. Logica e matematica discreta {.unnumbered}
 
 Un calcolatore lavora con oggetti separati e contabili: bit, interi, stringhe,
 nodi di una rete. La matematica che li descrive si chiama **discreta**, in

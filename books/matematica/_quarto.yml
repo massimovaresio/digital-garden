@@ -3,6 +3,8 @@ project:
   output-dir: _book
 
 lang: it
+language:
+  title-block-author-single: "Autore"
 
 book:
   title: "Fondamenti di matematica per l'informatica"
@@ -41,6 +43,11 @@ book:
         - 08-numeri.qmd
         - 09-grafi.qmd
         - 10-ripasso-discreta.qmd
+    # Parti in preparazione: diventano "part:" quando arrivano i capitoli.
+    - parte-2.qmd
+    - parte-3.qmd
+    - parte-4.qmd
+    - parte-5.qmd
     - fonti.qmd
 
 bibliography: fonti.bib

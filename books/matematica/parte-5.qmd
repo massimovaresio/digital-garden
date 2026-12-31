@@ -1,0 +1,7 @@
+# Parte V. Cenni di calcolo numerico {.unnumbered}
+
+::: {.callout-note}
+## In preparazione
+Questa parte del libro non è ancora disponibile. Nel frattempo si può
+leggere la [prima parte](parte-1.qmd).
+:::
