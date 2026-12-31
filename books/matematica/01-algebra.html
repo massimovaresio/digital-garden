@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Algebra elementare – Fondamenti di matematica per l'informatica</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./02-insiemi.html" rel="next">
+<link href="./parte-1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a9bb03c083310fa6e234ab4619ac64f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d364821a3744f7c75e9efcd6bbdf0d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a9bb03c083310fa6e234ab4619ac64f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Fondamenti di matematica per l’informatica</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../../index.html"> 
+<span class="menu-text">← Digital garden</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./../../public/pkb/informatica-ia/index.html"> 
+<span class="menu-text">Informatica e IA</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra degli strumenti">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-1.html">Parte I. Logica e matematica discreta</a></li><li class="breadcrumb-item"><a href="./01-algebra.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Algebra elementare</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benvenuti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I. Logica e matematica discreta</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Attiva/disattiva sezione: Parte I. Logica e matematica discreta">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-algebra.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Algebra elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-insiemi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Insiemi e insiemi numerici</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-relazioni-funzioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Relazioni e funzioni</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-logica-proposizionale.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Logica proposizionale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-logica-predicati.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Logica dei predicati</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-dimostrazioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dimostrazioni, induzione e ricorsione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-combinatoria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Calcolo combinatorio</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-numeri.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Teoria dei numeri elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-grafi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Teoria dei grafi elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-ripasso-discreta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ripasso: logica e matematica discreta</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte II. Analisi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte III. Algebra lineare</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte IV. Probabilità e statistica</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte V. Cenni di calcolo numerico</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fonti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fonti</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questo capitolo</h2>
+   
+  <ul>
+  <li><a href="#le-regole-del-gioco" id="toc-le-regole-del-gioco" class="nav-link active" data-scroll-target="#le-regole-del-gioco"><span class="header-section-number">1.1</span> Le regole del gioco</a></li>
+  <li><a href="#potenze-e-radici" id="toc-potenze-e-radici" class="nav-link" data-scroll-target="#potenze-e-radici"><span class="header-section-number">1.2</span> Potenze e radici</a></li>
+  <li><a href="#logaritmi" id="toc-logaritmi" class="nav-link" data-scroll-target="#logaritmi"><span class="header-section-number">1.3</span> Logaritmi</a></li>
+  <li><a href="#prodotti-notevoli-e-scomposizione" id="toc-prodotti-notevoli-e-scomposizione" class="nav-link" data-scroll-target="#prodotti-notevoli-e-scomposizione"><span class="header-section-number">1.4</span> Prodotti notevoli e scomposizione</a></li>
+  <li><a href="#equazioni" id="toc-equazioni" class="nav-link" data-scroll-target="#equazioni"><span class="header-section-number">1.5</span> Equazioni</a></li>
+  <li><a href="#disequazioni-e-valore-assoluto" id="toc-disequazioni-e-valore-assoluto" class="nav-link" data-scroll-target="#disequazioni-e-valore-assoluto"><span class="header-section-number">1.6</span> Disequazioni e valore assoluto</a></li>
+  <li><a href="#sistemi-lineari-di-due-equazioni" id="toc-sistemi-lineari-di-due-equazioni" class="nav-link" data-scroll-target="#sistemi-lineari-di-due-equazioni"><span class="header-section-number">1.7</span> Sistemi lineari di due equazioni</a></li>
+  <li><a href="#sommatorie-e-parti-intere" id="toc-sommatorie-e-parti-intere" class="nav-link" data-scroll-target="#sommatorie-e-parti-intere"><span class="header-section-number">1.8</span> Sommatorie e parti intere</a></li>
+  <li><a href="#punti-chiave" id="toc-punti-chiave" class="nav-link" data-scroll-target="#punti-chiave"><span class="header-section-number">1.9</span> Punti chiave</a></li>
+  <li><a href="#da-collegare" id="toc-da-collegare" class="nav-link" data-scroll-target="#da-collegare"><span class="header-section-number">1.10</span> Da collegare</a></li>
+  <li><a href="#esercizi" id="toc-esercizi" class="nav-link" data-scroll-target="#esercizi"><span class="header-section-number">1.11</span> Esercizi</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-1.html">Parte I. Logica e matematica discreta</a></li><li class="breadcrumb-item"><a href="./01-algebra.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Algebra elementare</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-algebra" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Algebra elementare</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="in-breve">
+<p><strong>In breve.</strong> L’algebra è l’arte di trasformare un’espressione in un’altra equivalente ma più comoda. Servono poche regole: le proprietà delle operazioni, le potenze, i logaritmi, la scomposizione in fattori. Con queste si risolvono equazioni e disequazioni e si leggono le formule che descrivono il costo di un algoritmo, in cui logaritmi, potenze e somme compaiono di continuo.</p>
+</div>
+<section id="le-regole-del-gioco" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="le-regole-del-gioco"><span class="header-section-number">1.1</span> Le regole del gioco</h2>
+<p>Tutto il calcolo letterale si regge su tre proprietà:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Proprietà</th>
+<th>Somma</th>
+<th>Prodotto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>commutativa</td>
+<td><span class="math inline">a+b=b+a</span></td>
+<td><span class="math inline">ab=ba</span></td>
+</tr>
+<tr class="even">
+<td>associativa</td>
+<td><span class="math inline">(a+b)+c=a+(b+c)</span></td>
+<td><span class="math inline">(ab)c=a(bc)</span></td>
+</tr>
+<tr class="odd">
+<td>distributiva</td>
+<td><span class="math inline">a(b+c)=ab+ac</span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>La distributiva si usa in due versi: da sinistra a destra si <strong>sviluppa</strong>, da destra a sinistra si <strong>raccoglie</strong>. Quasi ogni semplificazione è una delle due.</p>
+<p>Per le frazioni, con denominatori diversi da zero: <span class="math display">
+\frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd},\qquad
+\frac{a}{b}\cdot\frac{c}{d}=\frac{ac}{bd},\qquad
+\frac{a}{b}:\frac{c}{d}=\frac{a}{b}\cdot\frac{d}{c}\quad (c\neq 0).
+</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avviso</span>Errori frequenti
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Si semplificano i <strong>fattori</strong>, non gli addendi: <span class="math inline">\dfrac{a+b}{a}</span> non è <span class="math inline">b</span>, ma <span class="math inline">1+\dfrac{b}{a}</span>.</li>
+<li><span class="math inline">(a+b)^2</span> non è <span class="math inline">a^2+b^2</span>: manca il doppio prodotto <span class="math inline">2ab</span>.</li>
+<li><span class="math inline">\sqrt{a+b}</span> non è <span class="math inline">\sqrt a+\sqrt b</span>: con <span class="math inline">a=9</span>, <span class="math inline">b=16</span> si ha <span class="math inline">5</span>, non <span class="math inline">7</span>.</li>
+<li><span class="math inline">\sqrt{x^2}=|x|</span>, non <span class="math inline">x</span>: con <span class="math inline">x=-3</span> si ottiene <span class="math inline">3</span>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="potenze-e-radici" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="potenze-e-radici"><span class="header-section-number">1.2</span> Potenze e radici</h2>
+<div class="definizione">
+<p><strong>Definizione.</strong> Per <span class="math inline">a</span> reale e <span class="math inline">n</span> intero positivo, <span class="math inline">a^n</span> è il prodotto di <span class="math inline">n</span> fattori uguali ad <span class="math inline">a</span>. Per <span class="math inline">a \neq 0</span> si pone <span class="math inline">a^0=1</span> e <span class="math inline">a^{-n}=\dfrac{1}{a^n}</span>. Per <span class="math inline">a&gt;0</span> si pone <span class="math inline">a^{m/n}=\sqrt[n]{a^m}</span>, con <span class="math inline">m</span> intero.</p>
+</div>
+<p>Con basi positive valgono sempre queste regole: <span class="math display">
+a^m a^n=a^{m+n},\qquad \frac{a^m}{a^n}=a^{m-n},\qquad (a^m)^n=a^{mn},\qquad
+(ab)^n=a^n b^n .
+</span></p>
+<p>Le definizioni di <span class="math inline">a^0</span> e <span class="math inline">a^{-n}</span> non sono arbitrarie: sono le uniche che mantengono vera la prima regola. Infatti <span class="math inline">a^n\cdot a^0</span> deve dare <span class="math inline">a^{n+0}=a^n</span>, quindi <span class="math inline">a^0</span> deve valere <span class="math inline">1</span>.</p>
+<p>In informatica la base più comune è 2. Conviene ricordare <span class="math inline">2^{10}=1024</span>, cioè circa mille: così <span class="math inline">2^{32}=2^2\cdot 2^{30}</span> è circa 4 miliardi, il numero di indirizzi distinti che si scrivono con 32 bit.</p>
+</section>
+<section id="logaritmi" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="logaritmi"><span class="header-section-number">1.3</span> Logaritmi</h2>
+<div class="definizione">
+<p><strong>Definizione.</strong> Per <span class="math inline">b&gt;0</span>, <span class="math inline">b\neq 1</span> e <span class="math inline">x&gt;0</span>, il <strong>logaritmo</strong> in base <span class="math inline">b</span> di <span class="math inline">x</span> è l’esponente da dare a <span class="math inline">b</span> per ottenere <span class="math inline">x</span>: <span class="math display">
+\log_b x = y \iff b^y=x .
+</span></p>
+</div>
+<p>Il logaritmo risponde alla domanda “quante volte devo moltiplicare per <span class="math inline">b</span>?” o, letta al contrario, “quante volte posso dividere per <span class="math inline">b</span> prima di arrivare a 1?”. Poiché i logaritmi sono esponenti, le regole delle potenze diventano: <span class="math display">
+\log_b(xy)=\log_b x+\log_b y,\qquad
+\log_b\frac{x}{y}=\log_b x-\log_b y,\qquad
+\log_b x^k=k\log_b x,\qquad
+\log_b x=\frac{\log_c x}{\log_c b}.
+</span></p>
+<p>L’ultima formula è il <strong>cambio di base</strong>: due logaritmi in basi diverse differiscono solo per un fattore costante.</p>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: la ricerca binaria.</strong> In un elenco ordinato di <span class="math inline">n</span> nomi si guarda quello centrale e si scarta la metà che non serve. Nel caso peggiore, quanti confronti occorrono con <span class="math inline">n=1\,000\,000</span>?</p>
+<p>A ogni confronto gli elementi rimasti si dimezzano. Con <span class="math inline">k</span> confronti si gestiscono fino a <span class="math inline">2^k-1</span> elementi. Poiché <span class="math inline">2^{19}=524\,288</span> e <span class="math inline">2^{20}=1\,048\,576</span>, ne bastano <strong>20</strong>. In generale servono <span class="math inline">\lfloor\log_2 n\rfloor+1</span> confronti. Raddoppiare l’elenco ne aggiunge uno solo.</p>
+</div>
+<div id="cell-fig-logaritmo" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-logaritmo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-logaritmo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="01-algebra_files/figure-html/fig-logaritmo-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1.1: Confronti necessari alla ricerca binaria nel caso peggiore. Ogni volta che n raddoppia si aggiunge un solo confronto: per questo la curva si appiattisce."><img src="01-algebra_files/figure-html/fig-logaritmo-output-1.png" width="791" height="420" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-logaritmo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.1: Confronti necessari alla ricerca binaria nel caso peggiore. Ogni volta che n raddoppia si aggiunge un solo confronto: per questo la curva si appiattisce.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="prodotti-notevoli-e-scomposizione" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="prodotti-notevoli-e-scomposizione"><span class="header-section-number">1.4</span> Prodotti notevoli e scomposizione</h2>
+<p><span class="math display">
+\begin{aligned}
+(a\pm b)^2&amp;=a^2\pm 2ab+b^2 &amp;\qquad (a+b)(a-b)&amp;=a^2-b^2\\
+(a\pm b)^3&amp;=a^3\pm 3a^2b+3ab^2\pm b^3 &amp;\qquad a^3\pm b^3&amp;=(a\pm b)(a^2\mp ab+b^2)
+\end{aligned}
+</span></p>
+<p>Letti da destra a sinistra servono a <strong>scomporre in fattori</strong>. Il vantaggio è la <em>legge di annullamento del prodotto</em>: un prodotto è zero se e solo se è zero almeno uno dei fattori. Per il trinomio <span class="math inline">x^2+sx+p</span> si cercano due numeri con somma <span class="math inline">s</span> e prodotto <span class="math inline">p</span>. Per esempio <span class="math inline">x^2-5x+6=(x-2)(x-3)</span>, perché <span class="math inline">-2</span> e <span class="math inline">-3</span> hanno somma <span class="math inline">-5</span> e prodotto <span class="math inline">6</span>.</p>
+</section>
+<section id="equazioni" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="equazioni"><span class="header-section-number">1.5</span> Equazioni</h2>
+<p>Un’equazione si risolve trasformandola in altre <strong>equivalenti</strong>, cioè con le stesse soluzioni. È sempre lecito sommare la stessa quantità ai due membri, o moltiplicarli per la stessa quantità <strong>diversa da zero</strong>. Elevare al quadrato invece può introdurre soluzioni false, che vanno controllate alla fine.</p>
+<p>L’equazione di primo grado <span class="math inline">ax+b=0</span>, con <span class="math inline">a\neq 0</span>, ha come unica soluzione <span class="math inline">x=-b/a</span>. Per il secondo grado:</p>
+<div class="definizione">
+<p><strong>Formula risolutiva.</strong> L’equazione <span class="math inline">ax^2+bx+c=0</span>, con <span class="math inline">a\neq 0</span>, dipende dal <strong>discriminante</strong> <span class="math inline">\Delta=b^2-4ac</span>:</p>
+<ul>
+<li>se <span class="math inline">\Delta&gt;0</span> ha due soluzioni reali distinte, <span class="math inline">x=\dfrac{-b\pm\sqrt{\Delta}}{2a}</span>;</li>
+<li>se <span class="math inline">\Delta=0</span> ne ha una sola (doppia), <span class="math inline">x=-\dfrac{b}{2a}</span>;</li>
+<li>se <span class="math inline">\Delta&lt;0</span> non ne ha tra i numeri reali.</li>
+</ul>
+</div>
+<p>La formula si ottiene completando il quadrato: moltiplicando per <span class="math inline">4a</span> e aggiungendo <span class="math inline">b^2</span> ai due membri si arriva a <span class="math inline">(2ax+b)^2=\Delta</span>. Un quadrato non è mai negativo, e da qui vengono i tre casi. Geometricamente si cercano i punti in cui una parabola incontra l’asse orizzontale.</p>
+<div id="cell-fig-parabola" class="cell" data-execution_count="3">
+<div id="fig-parabola" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-parabola-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="grafico-interattivo"><div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="93af614b-d727-403a-837e-2e8ceffc7c89" class="plotly-graph-div" style="height:470px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("93af614b-d727-403a-837e-2e8ceffc7c89")) {                    Plotly.newPlot(                        "93af614b-d727-403a-837e-2e8ceffc7c89",                        [{"hovertemplate":"x = %{x:.2f}\u003cbr\u003ey = %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":3},"mode":"lines","visible":true,"x":{"dtype":"f8","bdata":"AAAAAAAACMCamZmZmZkHwDMzMzMzMwfAzczMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmpmZmZmZBcAzMzMzMzMFwM3MzMzMzATAZmZmZmZmBMAAAAAAAAAEwJqZmZmZmQPAMzMzMzMzA8DNzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCamZmZmZkBwDMzMzMzMwHAzczMzMzMAMBmZmZmZmYAwAAAAAAAAADAMzMzMzMz\u002f79mZmZmZmb+v5mZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzMzMzMzM\u002fu\u002fZmZmZmZm+r+ZmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8zMzMzMzP3v2ZmZmZmZva\u002fmZmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMzMzMzMz879mZmZmZmbyv5mZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2RmZmZmZu6\u002fzMzMzMzM7L80MzMzMzPrv5iZmZmZmem\u002fAAAAAAAA6L9kZmZmZmbmv8zMzMzMzOS\u002fMDMzMzMz47+YmZmZmZnhvwAAAAAAAOC\u002fyMzMzMzM3L+YmZmZmZnZv2BmZmZmZta\u002fMDMzMzMz078AAAAAAADQv5CZmZmZmcm\u002fMDMzMzMzw7+AmZmZmZm5v4CZmZmZmam\u002fAAAAAAAAAADAmZmZmZmpP6CZmZmZmbk\u002fQDMzMzMzwz+gmZmZmZnJPwAAAAAAANA\u002fODMzMzMz0z9oZmZmZmbWP6CZmZmZmdk\u002f0MzMzMzM3D8AAAAAAADgP5yZmZmZmeE\u002fNDMzMzMz4z\u002fQzMzMzMzkP2hmZmZmZuY\u002fAAAAAAAA6D+cmZmZmZnpPzQzMzMzM+s\u002f0MzMzMzM7D9oZmZmZmbuPwAAAAAAAPA\u002fzMzMzMzM8D+cmZmZmZnxP2hmZmZmZvI\u002fNDMzMzMz8z8AAAAAAAD0P8zMzMzMzPQ\u002fnJmZmZmZ9T9oZmZmZmb2PzQzMzMzM\u002fc\u002fAAAAAAAA+D\u002fMzMzMzMz4P5yZmZmZmfk\u002faGZmZmZm+j80MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+cmZmZmZn9P2hmZmZmZv4\u002fNDMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBAzszMzMzMAEA0MzMzMzMBQJqZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQM7MzMzMzAJANDMzMzMzA0CamZmZmZkDQAAAAAAAAARAaGZmZmZmBEDOzMzMzMwEQDQzMzMzMwVAmpmZmZmZBUAAAAAAAAAGQGhmZmZmZgZAzszMzMzMBkA0MzMzMzMHQJqZmZmZmQdAAAAAAAAACEBoZmZmZmYIQM7MzMzMzAhANDMzMzMzCUCamZmZmZkJQAAAAAAAAApAaGZmZmZmCkDOzMzMzMwKQDQzMzMzMwtAmpmZmZmZC0AAAAAAAAAMQGhmZmZmZgxAzszMzMzMDEA0MzMzMzMNQJqZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQM7MzMzMzA5ANDMzMzMzD0CamZmZmZkPQAAAAAAAABBANDMzMzMzEEBnZmZmZmYQQJqZmZmZmRBAzczMzMzMEEAAAAAAAAARQDQzMzMzMxFAZ2ZmZmZmEUCamZmZmZkRQM3MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGdmZmZmZhJAmpmZmZmZEkDNzMzMzMwSQAAAAAAAABNANDMzMzMzE0BnZmZmZmYTQJqZmZmZmRNAzczMzMzME0AAAAAAAAAUQA=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKEAVrkfhejQnQOxRuB6FayZAhutRuB6lJUDgehSuR+EkQAAAAAAAICRA4noUrkdhI0CF61G4HqUiQOxRuB6F6yFAFK5H4Xo0IUAAAAAAAIAgQF6PwvUonB9APArXo3A9HkCkcD0K1+McQI7C9ShcjxtAAAAAAABAGkD4KFyPwvUYQHA9CtejsBdAcD0K16NwFkD0KFyPwjUVQAAAAAAAABRAj8L1KFzPEkCkcD0K16MRQDwK16NwfRBAth6F61G4DkAAAAAAAIAMQFC4HoXrUQpArEfhehQuCEAUrkfhehQGQITrUbgeBQRAAAAAAAAAAkCE61G4HgUAQChcj8L1KPw\u002fWI\u002fC9Shc+D+gcD0K16P0PwAAAAAAAPE\u002f4HoUrkfh6j\u002foUbgehevjPzAK16NwPdo\u002f0FG4HoXryT8AAAAAAAAAAHDhehSuR8m\u002fAClcj8L12L94FK5H4Xriv1i4HoXrUei\u002fAAAAAAAA7r\u002fH9Shcj8Lxv3I9CtejcPS\u002fD9ejcD0K97+SwvUoXI\u002f5vwAAAAAAAPy\u002fYI\u002fC9Shc\u002fr9SuB6F61EAwO5RuB6FawHAfBSuR+F6AsAAAAAAAIADwHwUrkfhegTA7FG4HoVrBcBUuB6F61EGwK9H4XoULgfAAAAAAAAACMBJ4XoUrscIwIbrUbgehQnAuh6F61E4CsDiehSuR+EKwAAAAAAAgAvAFa5H4XoUDMAfhetRuJ4MwCCF61G4Hg3AFa5H4XqUDcAAAAAAAAAOwOJ6FK5HYQ7AuB6F61G4DsCG61G4HgUPwEjhehSuRw\u002fAAAAAAACAD8CuR+F6FK4PwFK4HoXr0Q\u002fA7FG4HoXrD8B7FK5H4foPwAAAAAAAABDAexSuR+H6D8DsUbgehesPwFK4HoXr0Q\u002fArkfhehSuD8AAAAAAAIAPwEjhehSuRw\u002fAhOtRuB4FD8C4HoXrUbgOwOF6FK5HYQ7AAAAAAAAADsAVrkfhepQNwB2F61G4Hg3AHoXrUbieDMAUrkfhehQMwAAAAAAAgAvA33oUrkfhCsC2HoXrUTgKwITrUbgehQnAR+F6FK7HCMAAAAAAAAAIwKpH4XoULgfAULgehetRBsDqUbgehWsFwHoUrkfhegTAAAAAAACAA8B2FK5H4XoCwOhRuB6FawHAULgehetRAMBYj8L1KFz+vwAAAAAAAPy\u002fhML1KFyP+b8E16NwPQr3v2w9CtejcPS\u002fwPUoXI\u002fC8b8AAAAAAADuvzi4HoXrUei\u002fcBSuR+F64r\u002fgKFyPwvXYv0DhehSuR8m\u002fAAAAAAAAAABAUrgehevJP2AK16NwPdo\u002fAFK4HoXr4z\u002fwehSuR+HqPwAAAAAAAPE\u002fsHA9Ctej9D9oj8L1KFz4PzBcj8L1KPw\u002fiOtRuB4FAEAAAAAAAAACQIzrUbgeBQRAHK5H4XoUBkC0R+F6FC4IQFS4HoXrUQpAAAAAAACADEDAHoXrUbgOQEAK16NwfRBApnA9CtejEUCQwvUoXM8SQAAAAAAAABRA\u002fChcj8I1FUB2PQrXo3AWQHQ9CtejsBdA9ihcj8L1GEAAAAAAAEAaQJTC9ShcjxtApnA9CtfjHEBACtejcD0eQF6PwvUonB9AAAAAAACAIEAYrkfhejQhQO1RuB6F6yFAhutRuB6lIkDjehSuR2EjQAAAAAAAICRA5HoUrkfhJECH61G4HqUlQO5RuB6FayZAFa5H4Xo0J0AAAAAAAAAoQA=="},"type":"scatter"},{"hovertemplate":"soluzione x = %{x:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","line":{"color":"white","width":2},"size":13},"mode":"markers","visible":true,"x":[-1.0,3.0],"y":[0,0],"type":"scatter"},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003ey = %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":3},"mode":"lines","visible":false,"x":{"dtype":"f8","bdata":"AAAAAAAACMCamZmZmZkHwDMzMzMzMwfAzczMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmpmZmZmZBcAzMzMzMzMFwM3MzMzMzATAZmZmZmZmBMAAAAAAAAAEwJqZmZmZmQPAMzMzMzMzA8DNzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCamZmZmZkBwDMzMzMzMwHAzczMzMzMAMBmZmZmZmYAwAAAAAAAAADAMzMzMzMz\u002f79mZmZmZmb+v5mZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzMzMzMzM\u002fu\u002fZmZmZmZm+r+ZmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8zMzMzMzP3v2ZmZmZmZva\u002fmZmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMzMzMzMz879mZmZmZmbyv5mZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2RmZmZmZu6\u002fzMzMzMzM7L80MzMzMzPrv5iZmZmZmem\u002fAAAAAAAA6L9kZmZmZmbmv8zMzMzMzOS\u002fMDMzMzMz47+YmZmZmZnhvwAAAAAAAOC\u002fyMzMzMzM3L+YmZmZmZnZv2BmZmZmZta\u002fMDMzMzMz078AAAAAAADQv5CZmZmZmcm\u002fMDMzMzMzw7+AmZmZmZm5v4CZmZmZmam\u002fAAAAAAAAAADAmZmZmZmpP6CZmZmZmbk\u002fQDMzMzMzwz+gmZmZmZnJPwAAAAAAANA\u002fODMzMzMz0z9oZmZmZmbWP6CZmZmZmdk\u002f0MzMzMzM3D8AAAAAAADgP5yZmZmZmeE\u002fNDMzMzMz4z\u002fQzMzMzMzkP2hmZmZmZuY\u002fAAAAAAAA6D+cmZmZmZnpPzQzMzMzM+s\u002f0MzMzMzM7D9oZmZmZmbuPwAAAAAAAPA\u002fzMzMzMzM8D+cmZmZmZnxP2hmZmZmZvI\u002fNDMzMzMz8z8AAAAAAAD0P8zMzMzMzPQ\u002fnJmZmZmZ9T9oZmZmZmb2PzQzMzMzM\u002fc\u002fAAAAAAAA+D\u002fMzMzMzMz4P5yZmZmZmfk\u002faGZmZmZm+j80MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+cmZmZmZn9P2hmZmZmZv4\u002fNDMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBAzszMzMzMAEA0MzMzMzMBQJqZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQM7MzMzMzAJANDMzMzMzA0CamZmZmZkDQAAAAAAAAARAaGZmZmZmBEDOzMzMzMwEQDQzMzMzMwVAmpmZmZmZBUAAAAAAAAAGQGhmZmZmZgZAzszMzMzMBkA0MzMzMzMHQJqZmZmZmQdAAAAAAAAACEBoZmZmZmYIQM7MzMzMzAhANDMzMzMzCUCamZmZmZkJQAAAAAAAAApAaGZmZmZmCkDOzMzMzMwKQDQzMzMzMwtAmpmZmZmZC0AAAAAAAAAMQGhmZmZmZgxAzszMzMzMDEA0MzMzMzMNQJqZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQM7MzMzMzA5ANDMzMzMzD0CamZmZmZkPQAAAAAAAABBANDMzMzMzEEBnZmZmZmYQQJqZmZmZmRBAzczMzMzMEEAAAAAAAAARQDQzMzMzMxFAZ2ZmZmZmEUCamZmZmZkRQM3MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGdmZmZmZhJAmpmZmZmZEkDNzMzMzMwSQAAAAAAAABNANDMzMzMzE0BnZmZmZmYTQJqZmZmZmRNAzczMzMzME0AAAAAAAAAUQA=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKkAVrkfhejQpQOxRuB6FayhAhutRuB6lJ0DgehSuR+EmQAAAAAAAICZA4noUrkdhJUCF61G4HqUkQOxRuB6F6yNAFK5H4Xo0I0AAAAAAAIAiQK9H4XoUziFAHoXrUbgeIUBSuB6F63EgQI7C9Shcjx9AAAAAAABAHkD4KFyPwvUcQHA9CtejsBtAcD0K16NwGkD0KFyPwjUZQAAAAAAAABhAj8L1KFzPFkCkcD0K16MVQDwK16NwfRRAW4\u002fC9ShcE0AAAAAAAEASQChcj8L1KBFA1qNwPQoXEEAUrkfhehQOQITrUbgeBQxAAAAAAAAACkCE61G4HgUIQBSuR+F6FAZArEfhehQuBEBQuB6F61ECQAAAAAAAgABAcD0K16Nw\u002fT\u002f0KFyPwvX5P4zC9Shcj\u002fY\u002fOgrXo3A98z8AAAAAAADwP6RH4XoUruk\u002fgOtRuB6F4z8Q16NwPQrbP6AehetRuM4\u002fAAAAAAAAsD9wXI\u002fC9Si8v8j1KFyPwtG\u002fPFyPwvUo3L8khetRuB7jvwAAAAAAAOi\u002fwB6F61G47L+lcD0K16Pwv9yjcD0K1\u002fK\u002f+Chcj8L19L8AAAAAAAD3v\u002fgoXI\u002fC9fi\u002f2KNwPQrX+r+ncD0K16P8v16PwvUoXP6\u002fAAAAAAAAAMBJ4XoUrscAwIbrUbgehQHAuh6F61E4AsDiehSuR+ECwAAAAAAAgAPAFa5H4XoUBMAfhetRuJ4EwCCF61G4HgXAFa5H4XqUBcAAAAAAAAAGwOJ6FK5HYQbAuB6F61G4BsCG61G4HgUHwEjhehSuRwfAAAAAAACAB8CuR+F6FK4HwFK4HoXr0QfA7FG4HoXrB8B7FK5H4foHwAAAAAAAAAjAexSuR+H6B8DsUbgehesHwFK4HoXr0QfArkfhehSuB8AAAAAAAIAHwEjhehSuRwfAhOtRuB4FB8C4HoXrUbgGwOF6FK5HYQbAAAAAAAAABsAVrkfhepQFwB2F61G4HgXAHoXrUbieBMAUrkfhehQEwAAAAAAAgAPA33oUrkfhAsC2HoXrUTgCwITrUbgehQHAR+F6FK7HAMAAAAAAAAAAwFSPwvUoXP6\u002foHA9Ctej\u002fL\u002fUo3A9Ctf6v\u002fQoXI\u002fC9fi\u002fAAAAAAAA97\u002fsKFyPwvX0v9CjcD0K1\u002fK\u002foHA9Ctej8L+wHoXrUbjsvwAAAAAAAOi\u002fCIXrUbge478QXI\u002fC9Sjcv7D1KFyPwtG\u002fAFyPwvUovL8AAAAAAACwPyAfhetRuM4\u002fINejcD0K2z+Q61G4HoXjP7BH4XoUruk\u002fAAAAAAAA8D9ICtejcD3zP5jC9Shcj\u002fY\u002fAClcj8L1+T94PQrXo3D9PwAAAAAAgABAWLgehetRAkC0R+F6FC4EQBiuR+F6FAZAiOtRuB4FCEAAAAAAAAAKQIzrUbgeBQxAHK5H4XoUDkDao3A9ChcQQCpcj8L1KBFAAAAAAABAEkBgj8L1KFwTQEAK16NwfRRApnA9CtejFUCQwvUoXM8WQAAAAAAAABhA\u002fChcj8I1GUB2PQrXo3AaQHQ9CtejsBtA9ihcj8L1HEAAAAAAAEAeQJTC9Shcjx9AU7gehetxIEAghetRuB4hQK9H4XoUziFAAAAAAACAIkAYrkfhejQjQO1RuB6F6yNAhutRuB6lJEDjehSuR2ElQAAAAAAAICZA5HoUrkfhJkCH61G4HqUnQO5RuB6FayhAFa5H4Xo0KUAAAAAAAAAqQA=="},"type":"scatter"},{"hovertemplate":"soluzione x = %{x:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","line":{"color":"white","width":2},"size":13},"mode":"markers","visible":false,"x":[-0.7320508075688772,2.732050807568877],"y":[0,0],"type":"scatter"},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003ey = %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":3},"mode":"lines","visible":false,"x":{"dtype":"f8","bdata":"AAAAAAAACMCamZmZmZkHwDMzMzMzMwfAzczMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmpmZmZmZBcAzMzMzMzMFwM3MzMzMzATAZmZmZmZmBMAAAAAAAAAEwJqZmZmZmQPAMzMzMzMzA8DNzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCamZmZmZkBwDMzMzMzMwHAzczMzMzMAMBmZmZmZmYAwAAAAAAAAADAMzMzMzMz\u002f79mZmZmZmb+v5mZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzMzMzMzM\u002fu\u002fZmZmZmZm+r+ZmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8zMzMzMzP3v2ZmZmZmZva\u002fmZmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMzMzMzMz879mZmZmZmbyv5mZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2RmZmZmZu6\u002fzMzMzMzM7L80MzMzMzPrv5iZmZmZmem\u002fAAAAAAAA6L9kZmZmZmbmv8zMzMzMzOS\u002fMDMzMzMz47+YmZmZmZnhvwAAAAAAAOC\u002fyMzMzMzM3L+YmZmZmZnZv2BmZmZmZta\u002fMDMzMzMz078AAAAAAADQv5CZmZmZmcm\u002fMDMzMzMzw7+AmZmZmZm5v4CZmZmZmam\u002fAAAAAAAAAADAmZmZmZmpP6CZmZmZmbk\u002fQDMzMzMzwz+gmZmZmZnJPwAAAAAAANA\u002fODMzMzMz0z9oZmZmZmbWP6CZmZmZmdk\u002f0MzMzMzM3D8AAAAAAADgP5yZmZmZmeE\u002fNDMzMzMz4z\u002fQzMzMzMzkP2hmZmZmZuY\u002fAAAAAAAA6D+cmZmZmZnpPzQzMzMzM+s\u002f0MzMzMzM7D9oZmZmZmbuPwAAAAAAAPA\u002fzMzMzMzM8D+cmZmZmZnxP2hmZmZmZvI\u002fNDMzMzMz8z8AAAAAAAD0P8zMzMzMzPQ\u002fnJmZmZmZ9T9oZmZmZmb2PzQzMzMzM\u002fc\u002fAAAAAAAA+D\u002fMzMzMzMz4P5yZmZmZmfk\u002faGZmZmZm+j80MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+cmZmZmZn9P2hmZmZmZv4\u002fNDMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBAzszMzMzMAEA0MzMzMzMBQJqZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQM7MzMzMzAJANDMzMzMzA0CamZmZmZkDQAAAAAAAAARAaGZmZmZmBEDOzMzMzMwEQDQzMzMzMwVAmpmZmZmZBUAAAAAAAAAGQGhmZmZmZgZAzszMzMzMBkA0MzMzMzMHQJqZmZmZmQdAAAAAAAAACEBoZmZmZmYIQM7MzMzMzAhANDMzMzMzCUCamZmZmZkJQAAAAAAAAApAaGZmZmZmCkDOzMzMzMwKQDQzMzMzMwtAmpmZmZmZC0AAAAAAAAAMQGhmZmZmZgxAzszMzMzMDEA0MzMzMzMNQJqZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQM7MzMzMzA5ANDMzMzMzD0CamZmZmZkPQAAAAAAAABBANDMzMzMzEEBnZmZmZmYQQJqZmZmZmRBAzczMzMzMEEAAAAAAAAARQDQzMzMzMxFAZ2ZmZmZmEUCamZmZmZkRQM3MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGdmZmZmZhJAmpmZmZmZEkDNzMzMzMwSQAAAAAAAABNANDMzMzMzE0BnZmZmZmYTQJqZmZmZmRNAzczMzMzME0AAAAAAAAAUQA=="},"y":{"dtype":"f8","bdata":"AAAAAAAALEAVrkfhejQrQOxRuB6FaypAhutRuB6lKUDgehSuR+EoQAAAAAAAIChA4noUrkdhJ0CF61G4HqUmQOxRuB6F6yVAFK5H4Xo0JUAAAAAAAIAkQK9H4XoUziNAHoXrUbgeI0BSuB6F63EiQEfhehSuxyFAAAAAAAAgIUB8FK5H4XogQHA9CtejsB9AcD0K16NwHkD0KFyPwjUdQAAAAAAAABxAj8L1KFzPGkCkcD0K16MZQDwK16NwfRhAW4\u002fC9ShcF0AAAAAAAEAWQChcj8L1KBVA1qNwPQoXFEAK16NwPQoTQML1KFyPAhJAAAAAAAAAEUDC9ShcjwIQQBSuR+F6FA5ArEfhehQuDEBQuB6F61EKQAAAAAAAgAhAuB6F61G4BkB6FK5H4foEQEbhehSuRwNAHYXrUbieAUAAAAAAAAAAQNKjcD0K1\u002fw\u002fwPUoXI\u002fC+T\u002fE9Shcj8L2P9SjcD0K1\u002fM\u002fAAAAAAAA8T9yFK5H4XrsPxyF61G4Huc\u002f4lG4HoXr4T+49Shcj8LZPwAAAAAAANA\u002fAArXo3A9uj+gFK5H4Xqkv9wehetRuMa\u002f4KNwPQrX078AAAAAAADcv\u002fFRuB6F6+G\u002fsEfhehSu5b9P4XoUrkfpv7wehetRuOy\u002fAAAAAAAA8L+SwvUoXI\u002fxvwvXo3A9CvO\u002fcz0K16Nw9L\u002fE9Shcj8L1vwAAAAAAAPe\u002fKlyPwvUo+L8+CtejcD35v0AK16NwPfq\u002fKlyPwvUo+78AAAAAAAD8v8T1KFyPwvy\u002fcT0K16Nw\u002fb8L16NwPQr+v5DC9Shcj\u002f6\u002fAAAAAAAA\u002f79cj8L1KFz\u002fv6RwPQrXo\u002f+\u002f2KNwPQrX\u002f7\u002f2KFyPwvX\u002fvwAAAAAAAADA9ihcj8L1\u002f7\u002fXo3A9Ctf\u002fv6NwPQrXo\u002f+\u002fXI\u002fC9Shc\u002f78AAAAAAAD\u002fv5DC9Shcj\u002f6\u002fCdejcD0K\u002fr9vPQrXo3D9v8L1KFyPwvy\u002fAAAAAAAA\u002fL8qXI\u002fC9Sj7vzoK16NwPfq\u002fPArXo3A9+b8oXI\u002fC9Sj4vwAAAAAAAPe\u002fvvUoXI\u002fC9b9sPQrXo3D0vwjXo3A9CvO\u002fjsL1KFyP8b8AAAAAAADwv6gehetRuOy\u002fQOF6FK5H6b+oR+F6FK7lv+hRuB6F6+G\u002fAAAAAAAA3L+wo3A9CtfTv4AehetRuMa\u002fABSuR+F6pL+ACtejcD26PwAAAAAAANA\u002f8PUoXI\u002fC2T\u002f4UbgehevhPyiF61G4Huc\u002fgBSuR+F67D8AAAAAAADxP+SjcD0K1\u002fM\u002fyPUoXI\u002fC9j\u002fI9Shcj8L5P9ijcD0K1\u002fw\u002fAAAAAAAAAEAkhetRuJ4BQEzhehSuRwNAgBSuR+H6BEC8HoXrUbgGQAAAAAAAgAhAWLgehetRCkC0R+F6FC4MQBiuR+F6FA5AxPUoXI8CEEAAAAAAAAARQMb1KFyPAhJADtejcD0KE0Dao3A9ChcUQCpcj8L1KBVAAAAAAABAFkBgj8L1KFwXQEAK16NwfRhApnA9CtejGUCQwvUoXM8aQAAAAAAAABxA\u002fChcj8I1HUB2PQrXo3AeQHQ9CtejsB9AexSuR+F6IEAAAAAAACAhQErhehSuxyFAU7gehetxIkAghetRuB4jQK9H4XoUziNAAAAAAACAJEAYrkfhejQlQO1RuB6F6yVAhutRuB6lJkDjehSuR2EnQAAAAAAAIChA5HoUrkfhKECH61G4HqUpQO5RuB6FaypAFa5H4Xo0K0AAAAAAAAAsQA=="},"type":"scatter"},{"hovertemplate":"soluzione x = %{x:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","line":{"color":"white","width":2},"size":13},"mode":"markers","visible":false,"x":[-0.41421356237309515,2.414213562373095],"y":[0,0],"type":"scatter"},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003ey = %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":3},"mode":"lines","visible":false,"x":{"dtype":"f8","bdata":"AAAAAAAACMCamZmZmZkHwDMzMzMzMwfAzczMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmpmZmZmZBcAzMzMzMzMFwM3MzMzMzATAZmZmZmZmBMAAAAAAAAAEwJqZmZmZmQPAMzMzMzMzA8DNzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCamZmZmZkBwDMzMzMzMwHAzczMzMzMAMBmZmZmZmYAwAAAAAAAAADAMzMzMzMz\u002f79mZmZmZmb+v5mZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzMzMzMzM\u002fu\u002fZmZmZmZm+r+ZmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8zMzMzMzP3v2ZmZmZmZva\u002fmZmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMzMzMzMz879mZmZmZmbyv5mZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2RmZmZmZu6\u002fzMzMzMzM7L80MzMzMzPrv5iZmZmZmem\u002fAAAAAAAA6L9kZmZmZmbmv8zMzMzMzOS\u002fMDMzMzMz47+YmZmZmZnhvwAAAAAAAOC\u002fyMzMzMzM3L+YmZmZmZnZv2BmZmZmZta\u002fMDMzMzMz078AAAAAAADQv5CZmZmZmcm\u002fMDMzMzMzw7+AmZmZmZm5v4CZmZmZmam\u002fAAAAAAAAAADAmZmZmZmpP6CZmZmZmbk\u002fQDMzMzMzwz+gmZmZmZnJPwAAAAAAANA\u002fODMzMzMz0z9oZmZmZmbWP6CZmZmZmdk\u002f0MzMzMzM3D8AAAAAAADgP5yZmZmZmeE\u002fNDMzMzMz4z\u002fQzMzMzMzkP2hmZmZmZuY\u002fAAAAAAAA6D+cmZmZmZnpPzQzMzMzM+s\u002f0MzMzMzM7D9oZmZmZmbuPwAAAAAAAPA\u002fzMzMzMzM8D+cmZmZmZnxP2hmZmZmZvI\u002fNDMzMzMz8z8AAAAAAAD0P8zMzMzMzPQ\u002fnJmZmZmZ9T9oZmZmZmb2PzQzMzMzM\u002fc\u002fAAAAAAAA+D\u002fMzMzMzMz4P5yZmZmZmfk\u002faGZmZmZm+j80MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+cmZmZmZn9P2hmZmZmZv4\u002fNDMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBAzszMzMzMAEA0MzMzMzMBQJqZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQM7MzMzMzAJANDMzMzMzA0CamZmZmZkDQAAAAAAAAARAaGZmZmZmBEDOzMzMzMwEQDQzMzMzMwVAmpmZmZmZBUAAAAAAAAAGQGhmZmZmZgZAzszMzMzMBkA0MzMzMzMHQJqZmZmZmQdAAAAAAAAACEBoZmZmZmYIQM7MzMzMzAhANDMzMzMzCUCamZmZmZkJQAAAAAAAAApAaGZmZmZmCkDOzMzMzMwKQDQzMzMzMwtAmpmZmZmZC0AAAAAAAAAMQGhmZmZmZgxAzszMzMzMDEA0MzMzMzMNQJqZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQM7MzMzMzA5ANDMzMzMzD0CamZmZmZkPQAAAAAAAABBANDMzMzMzEEBnZmZmZmYQQJqZmZmZmRBAzczMzMzMEEAAAAAAAAARQDQzMzMzMxFAZ2ZmZmZmEUCamZmZmZkRQM3MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGdmZmZmZhJAmpmZmZmZEkDNzMzMzMwSQAAAAAAAABNANDMzMzMzE0BnZmZmZmYTQJqZmZmZmRNAzczMzMzME0AAAAAAAAAUQA=="},"y":{"dtype":"f8","bdata":"AAAAAAAALkAVrkfhejQtQOxRuB6FayxAhutRuB6lK0DgehSuR+EqQAAAAAAAICpA4noUrkdhKUCF61G4HqUoQOxRuB6F6ydAFK5H4Xo0J0AAAAAAAIAmQK9H4XoUziVAHoXrUbgeJUBSuB6F63EkQEfhehSuxyNAAAAAAAAgI0B8FK5H4XoiQLgehetR2CFAuB6F61E4IUB6FK5H4ZogQAAAAAAAACBAj8L1KFzPHkCkcD0K16MdQDwK16NwfRxAW4\u002fC9ShcG0AAAAAAAEAaQChcj8L1KBlA1qNwPQoXGEAK16NwPQoXQML1KFyPAhZAAAAAAAAAFUDC9ShcjwIUQArXo3A9ChNA1qNwPQoXEkAoXI\u002fC9SgRQAAAAAAAQBBAuB6F61G4DkB6FK5H4foMQEbhehSuRwtAHYXrUbieCUAAAAAAAAAIQOlRuB6FawZA4HoUrkfhBEDiehSuR2EDQOpRuB6F6wFAAAAAAACAAEA5CtejcD3+P47C9Shcj\u002fs\u002f8Shcj8L1+D9uPQrXo3D2PwAAAAAAAPQ\u002foHA9Ctej8T+2HoXrUbjuP0m4HoXrUeo\u002fEK5H4XoU5j8AAAAAAADiPx5cj8L1KNw\u002foHA9Ctej1D\u002fFehSuR+HKPyMK16NwPbo\u002fAAAAAAAAAAAaKVyPwvW4v1i4HoXrUci\u002fzfUoXI\u002fC0b8P16NwPQrXvwAAAAAAANy\u002fVbgehetR4L98FK5H4Xriv38UrkfheuS\u002fVLgehetR5r8AAAAAAADov4jrUbgehem\u002f4noUrkfh6r8WrkfhehTsvyCF61G4Hu2\u002fAAAAAAAA7r+5HoXrUbjuv0jhehSuR++\u002fr0fhehSu77\u002fsUbgehevvvwAAAAAAAPC\u002f7FG4HoXr77+uR+F6FK7vv0bhehSuR++\u002fuB6F61G47r8AAAAAAADuvyCF61G4Hu2\u002fEq5H4XoU7L\u002feehSuR+Hqv4TrUbgehem\u002fAAAAAAAA6L9UuB6F61Hmv3QUrkfheuS\u002feBSuR+F64r9QuB6F61HgvwAAAAAAANy\u002f+NajcD0K17+w9Shcj8LRv0C4HoXrUci\u002f4Chcj8L1uL8AAAAAAAAAAMAK16NwPbo\u002fAHsUrkfhyj+wcD0K16PUPzBcj8L1KNw\u002fAAAAAAAA4j8orkfhehTmP2C4HoXrUeo\u002fwB6F61G47j+ocD0K16PxPwAAAAAAAPQ\u002ffD0K16Nw9j\u002f8KFyPwvX4P5TC9Shcj\u002fs\u002fQArXo3A9\u002fj8AAAAAAIAAQPJRuB6F6wFA5HoUrkdhA0DkehSuR+EEQOxRuB6FawZAAAAAAAAACEAkhetRuJ4JQEzhehSuRwtAgBSuR+H6DEC8HoXrUbgOQAAAAAAAQBBALFyPwvUoEUDao3A9ChcSQAzXo3A9ChNAxPUoXI8CFEAAAAAAAAAVQMb1KFyPAhZADtejcD0KF0Dao3A9ChcYQCpcj8L1KBlAAAAAAABAGkBgj8L1KFwbQEAK16NwfRxApnA9CtejHUCQwvUoXM8eQAAAAAAAACBAfhSuR+GaIEC7HoXrUTghQLoehetR2CFAexSuR+F6IkAAAAAAACAjQErhehSuxyNAU7gehetxJEAghetRuB4lQK9H4XoUziVAAAAAAACAJkAYrkfhejQnQO1RuB6F6ydAhutRuB6lKEDjehSuR2EpQAAAAAAAICpA5HoUrkfhKkCH61G4HqUrQO5RuB6FayxAFa5H4Xo0LUAAAAAAAAAuQA=="},"type":"scatter"},{"hovertemplate":"soluzione x = %{x:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","line":{"color":"white","width":2},"size":13},"mode":"markers","visible":false,"x":[0.0,2.0],"y":[0,0],"type":"scatter"},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003ey = %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":3},"mode":"lines","visible":false,"x":{"dtype":"f8","bdata":"AAAAAAAACMCamZmZmZkHwDMzMzMzMwfAzczMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmpmZmZmZBcAzMzMzMzMFwM3MzMzMzATAZmZmZmZmBMAAAAAAAAAEwJqZmZmZmQPAMzMzMzMzA8DNzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCamZmZmZkBwDMzMzMzMwHAzczMzMzMAMBmZmZmZmYAwAAAAAAAAADAMzMzMzMz\u002f79mZmZmZmb+v5mZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzMzMzMzM\u002fu\u002fZmZmZmZm+r+ZmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8zMzMzMzP3v2ZmZmZmZva\u002fmZmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMzMzMzMz879mZmZmZmbyv5mZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2RmZmZmZu6\u002fzMzMzMzM7L80MzMzMzPrv5iZmZmZmem\u002fAAAAAAAA6L9kZmZmZmbmv8zMzMzMzOS\u002fMDMzMzMz47+YmZmZmZnhvwAAAAAAAOC\u002fyMzMzMzM3L+YmZmZmZnZv2BmZmZmZta\u002fMDMzMzMz078AAAAAAADQv5CZmZmZmcm\u002fMDMzMzMzw7+AmZmZmZm5v4CZmZmZmam\u002fAAAAAAAAAADAmZmZmZmpP6CZmZmZmbk\u002fQDMzMzMzwz+gmZmZmZnJPwAAAAAAANA\u002fODMzMzMz0z9oZmZmZmbWP6CZmZmZmdk\u002f0MzMzMzM3D8AAAAAAADgP5yZmZmZmeE\u002fNDMzMzMz4z\u002fQzMzMzMzkP2hmZmZmZuY\u002fAAAAAAAA6D+cmZmZmZnpPzQzMzMzM+s\u002f0MzMzMzM7D9oZmZmZmbuPwAAAAAAAPA\u002fzMzMzMzM8D+cmZmZmZnxP2hmZmZmZvI\u002fNDMzMzMz8z8AAAAAAAD0P8zMzMzMzPQ\u002fnJmZmZmZ9T9oZmZmZmb2PzQzMzMzM\u002fc\u002fAAAAAAAA+D\u002fMzMzMzMz4P5yZmZmZmfk\u002faGZmZmZm+j80MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+cmZmZmZn9P2hmZmZmZv4\u002fNDMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBAzszMzMzMAEA0MzMzMzMBQJqZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQM7MzMzMzAJANDMzMzMzA0CamZmZmZkDQAAAAAAAAARAaGZmZmZmBEDOzMzMzMwEQDQzMzMzMwVAmpmZmZmZBUAAAAAAAAAGQGhmZmZmZgZAzszMzMzMBkA0MzMzMzMHQJqZmZmZmQdAAAAAAAAACEBoZmZmZmYIQM7MzMzMzAhANDMzMzMzCUCamZmZmZkJQAAAAAAAAApAaGZmZmZmCkDOzMzMzMwKQDQzMzMzMwtAmpmZmZmZC0AAAAAAAAAMQGhmZmZmZgxAzszMzMzMDEA0MzMzMzMNQJqZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQM7MzMzMzA5ANDMzMzMzD0CamZmZmZkPQAAAAAAAABBANDMzMzMzEEBnZmZmZmYQQJqZmZmZmRBAzczMzMzMEEAAAAAAAAARQDQzMzMzMxFAZ2ZmZmZmEUCamZmZmZkRQM3MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGdmZmZmZhJAmpmZmZmZEkDNzMzMzMwSQAAAAAAAABNANDMzMzMzE0BnZmZmZmYTQJqZmZmZmRNAzczMzMzME0AAAAAAAAAUQA=="},"y":{"dtype":"f8","bdata":"AAAAAAAAMEAVrkfhejQvQOxRuB6Fay5AhutRuB6lLUDgehSuR+EsQAAAAAAAICxA4noUrkdhK0CF61G4HqUqQOxRuB6F6ylAFK5H4Xo0KUAAAAAAAIAoQK9H4XoUzidAHoXrUbgeJ0BSuB6F63EmQEfhehSuxyVAAAAAAAAgJUB8FK5H4XokQLgehetR2CNAuB6F61E4I0B6FK5H4ZoiQAAAAAAAACJASOF6FK5nIUBSuB6F69EgQB6F61G4PiBAW4\u002fC9ShcH0AAAAAAAEAeQChcj8L1KB1A1qNwPQoXHEAK16NwPQobQML1KFyPAhpAAAAAAAAAGUDC9ShcjwIYQArXo3A9ChdA1qNwPQoXFkAoXI\u002fC9SgVQAAAAAAAQBRAXI\u002fC9ShcE0A9CtejcH0SQKNwPQrXoxFAjsL1KFzPEEAAAAAAAAAQQOlRuB6Faw5A4HoUrkfhDEDiehSuR2ELQOpRuB6F6wlAAAAAAACACEAchetRuB4HQEfhehSuxwVAeBSuR+F6BEC3HoXrUTgDQAAAAAAAAAJAULgehevRAEBbj8L1KFz\u002fPyRcj8L1KP0\u002fCNejcD0K+z8AAAAAAAD5PwjXo3A9Cvc\u002fKFyPwvUo9T9Zj8L1KFzzP6JwPQrXo\u002fE\u002fAAAAAAAA8D\u002fdehSuR+HsP+pRuB6F6+k\u002fGoXrUbge5z94FK5H4XrkPwAAAAAAAOI\u002fVo\u002fC9Shc3z8I16NwPQrbPwLXo3A9Ctc\u002fWI\u002fC9Shc0z8AAAAAAADQP+BRuB6F68k\u002feBSuR+F6xD9Qj8L1KFy\u002fPwDXo3A9Crc\u002fAAAAAAAAsD9wFK5H4XqkPwDXo3A9Cpc\u002fQBSuR+F6hD8AFK5H4XpkPwAAAAAAAAAAABSuR+F6ZD+AFK5H4XqEP0DXo3A9Cpc\u002fgBSuR+F6pD8AAAAAAACwPwDXo3A9Crc\u002fcI\u002fC9Shcvz+IFK5H4XrEP\u002fBRuB6F68k\u002fAAAAAAAA0D9Yj8L1KFzTPxjXo3A9Ctc\u002fENejcD0K2z9gj8L1KFzfPwAAAAAAAOI\u002fhBSuR+F65D8ohetRuB7nP\u002fBRuB6F6+k\u002f5HoUrkfh7D8AAAAAAADwP6xwPQrXo\u002fE\u002fYI\u002fC9Shc8z8sXI\u002fC9Sj1PwzXo3A9Cvc\u002fAAAAAAAA+T8U16NwPQr7PzBcj8L1KP0\u002fYI\u002fC9Shc\u002fz9UuB6F69EAQAAAAAAAAAJAvh6F61E4A0B+FK5H4XoEQErhehSuxwVAIIXrUbgeB0AAAAAAAIAIQPJRuB6F6wlA5HoUrkdhC0DkehSuR+EMQOxRuB6Faw5AAAAAAAAAEECSwvUoXM8QQKZwPQrXoxFAQArXo3B9EkBej8L1KFwTQAAAAAAAQBRALFyPwvUoFUDao3A9ChcWQAzXo3A9ChdAxPUoXI8CGEAAAAAAAAAZQMb1KFyPAhpADtejcD0KG0Dao3A9ChccQCpcj8L1KB1AAAAAAABAHkBgj8L1KFwfQCCF61G4PiBAU7gehevRIEBI4XoUrmchQAAAAAAAACJAfhSuR+GaIkC7HoXrUTgjQLoehetR2CNAexSuR+F6JEAAAAAAACAlQErhehSuxyVAU7gehetxJkAghetRuB4nQK9H4XoUzidAAAAAAACAKEAYrkfhejQpQO1RuB6F6ylAhutRuB6lKkDjehSuR2ErQAAAAAAAICxA5HoUrkfhLECH61G4HqUtQO5RuB6Fay5AFa5H4Xo0L0AAAAAAAAAwQA=="},"type":"scatter"},{"hovertemplate":"soluzione x = %{x:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","line":{"color":"white","width":2},"size":13},"mode":"markers","visible":false,"x":[1.0],"y":[0],"type":"scatter"},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003ey = %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":3},"mode":"lines","visible":false,"x":{"dtype":"f8","bdata":"AAAAAAAACMCamZmZmZkHwDMzMzMzMwfAzczMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmpmZmZmZBcAzMzMzMzMFwM3MzMzMzATAZmZmZmZmBMAAAAAAAAAEwJqZmZmZmQPAMzMzMzMzA8DNzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCamZmZmZkBwDMzMzMzMwHAzczMzMzMAMBmZmZmZmYAwAAAAAAAAADAMzMzMzMz\u002f79mZmZmZmb+v5mZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzMzMzMzM\u002fu\u002fZmZmZmZm+r+ZmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8zMzMzMzP3v2ZmZmZmZva\u002fmZmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMzMzMzMz879mZmZmZmbyv5mZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2RmZmZmZu6\u002fzMzMzMzM7L80MzMzMzPrv5iZmZmZmem\u002fAAAAAAAA6L9kZmZmZmbmv8zMzMzMzOS\u002fMDMzMzMz47+YmZmZmZnhvwAAAAAAAOC\u002fyMzMzMzM3L+YmZmZmZnZv2BmZmZmZta\u002fMDMzMzMz078AAAAAAADQv5CZmZmZmcm\u002fMDMzMzMzw7+AmZmZmZm5v4CZmZmZmam\u002fAAAAAAAAAADAmZmZmZmpP6CZmZmZmbk\u002fQDMzMzMzwz+gmZmZmZnJPwAAAAAAANA\u002fODMzMzMz0z9oZmZmZmbWP6CZmZmZmdk\u002f0MzMzMzM3D8AAAAAAADgP5yZmZmZmeE\u002fNDMzMzMz4z\u002fQzMzMzMzkP2hmZmZmZuY\u002fAAAAAAAA6D+cmZmZmZnpPzQzMzMzM+s\u002f0MzMzMzM7D9oZmZmZmbuPwAAAAAAAPA\u002fzMzMzMzM8D+cmZmZmZnxP2hmZmZmZvI\u002fNDMzMzMz8z8AAAAAAAD0P8zMzMzMzPQ\u002fnJmZmZmZ9T9oZmZmZmb2PzQzMzMzM\u002fc\u002fAAAAAAAA+D\u002fMzMzMzMz4P5yZmZmZmfk\u002faGZmZmZm+j80MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+cmZmZmZn9P2hmZmZmZv4\u002fNDMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBAzszMzMzMAEA0MzMzMzMBQJqZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQM7MzMzMzAJANDMzMzMzA0CamZmZmZkDQAAAAAAAAARAaGZmZmZmBEDOzMzMzMwEQDQzMzMzMwVAmpmZmZmZBUAAAAAAAAAGQGhmZmZmZgZAzszMzMzMBkA0MzMzMzMHQJqZmZmZmQdAAAAAAAAACEBoZmZmZmYIQM7MzMzMzAhANDMzMzMzCUCamZmZmZkJQAAAAAAAAApAaGZmZmZmCkDOzMzMzMwKQDQzMzMzMwtAmpmZmZmZC0AAAAAAAAAMQGhmZmZmZgxAzszMzMzMDEA0MzMzMzMNQJqZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQM7MzMzMzA5ANDMzMzMzD0CamZmZmZkPQAAAAAAAABBANDMzMzMzEEBnZmZmZmYQQJqZmZmZmRBAzczMzMzMEEAAAAAAAAARQDQzMzMzMxFAZ2ZmZmZmEUCamZmZmZkRQM3MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGdmZmZmZhJAmpmZmZmZEkDNzMzMzMwSQAAAAAAAABNANDMzMzMzE0BnZmZmZmYTQJqZmZmZmRNAzczMzMzME0AAAAAAAAAUQA=="},"y":{"dtype":"f8","bdata":"AAAAAAAAMUAK16NwPZowQPYoXI\u002fCNTBAhutRuB6lL0DgehSuR+EuQAAAAAAAIC5A4noUrkdhLUCF61G4HqUsQOxRuB6F6ytAFK5H4Xo0K0AAAAAAAIAqQK9H4XoUzilAHoXrUbgeKUBSuB6F63EoQEfhehSuxydAAAAAAAAgJ0B8FK5H4XomQLgehetR2CVAuB6F61E4JUB6FK5H4ZokQAAAAAAAACRASOF6FK5nI0BSuB6F69EiQB6F61G4PiJArkfhehSuIUAAAAAAACAhQBSuR+F6lCBA61G4HoULIEAK16NwPQofQML1KFyPAh5AAAAAAAAAHUDC9ShcjwIcQArXo3A9ChtA1qNwPQoXGkAoXI\u002fC9SgZQAAAAAAAQBhAXI\u002fC9ShcF0A9CtejcH0WQKNwPQrXoxVAjsL1KFzPFEAAAAAAAAAUQPQoXI\u002fCNRNAcD0K16NwEkBxPQrXo7ARQPUoXI\u002fC9RBAAAAAAABAEEAchetRuB4PQEfhehSuxw1AeBSuR+F6DEC3HoXrUTgLQAAAAAAAAApAULgehevRCECuR+F6FK4HQBKuR+F6lAZAhOtRuB6FBUAAAAAAAIAEQITrUbgehQNAFK5H4XqUAkCsR+F6FK4BQFG4HoXr0QBAAAAAAAAAAEBuPQrXo3D+P\u002fUoXI\u002fC9fw\u002fjcL1KFyP+z88CtejcD36PwAAAAAAAPk\u002f1qNwPQrX9z\u002fC9Shcj8L2P8D1KFyPwvU\u002f1qNwPQrX9D8AAAAAAAD0PzwK16NwPfM\u002fj8L1KFyP8j\u002f1KFyPwvXxP3A9CtejcPE\u002fAAAAAAAA8T+kcD0K16PwP1yPwvUoXPA\u002fKFyPwvUo8D8K16NwPQrwPwAAAAAAAPA\u002fCtejcD0K8D8pXI\u002fC9SjwP12PwvUoXPA\u002fpHA9Ctej8D8AAAAAAADxP3A9CtejcPE\u002f9yhcj8L18T+RwvUoXI\u002fyPz4K16NwPfM\u002fAAAAAAAA9D\u002fWo3A9Ctf0P8b1KFyPwvU\u002fxPUoXI\u002fC9j\u002fYo3A9Ctf3PwAAAAAAAPk\u002fQgrXo3A9+j+UwvUoXI\u002f7P\u002fgoXI\u002fC9fw\u002fcj0K16Nw\u002fj8AAAAAAAAAQFa4HoXr0QBAsEfhehSuAUAWrkfhepQCQIbrUbgehQNAAAAAAACABECK61G4HoUFQBiuR+F6lAZAsEfhehSuB0BUuB6F69EIQAAAAAAAAApAvh6F61E4C0B+FK5H4XoMQErhehSuxw1AIIXrUbgeD0AAAAAAAEAQQPkoXI\u002fC9RBAcj0K16OwEUByPQrXo3ASQPYoXI\u002fCNRNAAAAAAAAAFECSwvUoXM8UQKZwPQrXoxVAQArXo3B9FkBej8L1KFwXQAAAAAAAQBhALFyPwvUoGUDao3A9ChcaQAzXo3A9ChtAxPUoXI8CHEAAAAAAAAAdQMb1KFyPAh5ADtejcD0KH0DtUbgehQsgQBWuR+F6lCBAAAAAAAAgIUCwR+F6FK4hQCCF61G4PiJAU7gehevRIkBI4XoUrmcjQAAAAAAAACRAfhSuR+GaJEC7HoXrUTglQLoehetR2CVAexSuR+F6JkAAAAAAACAnQErhehSuxydAU7gehetxKEAghetRuB4pQK9H4XoUzilAAAAAAACAKkAYrkfhejQrQO1RuB6F6ytAhutRuB6lLEDjehSuR2EtQAAAAAAAIC5A5HoUrkfhLkCH61G4HqUvQPcoXI\u002fCNTBACtejcD2aMEAAAAAAAAAxQA=="},"type":"scatter"},{"hovertemplate":"soluzione x = %{x:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","line":{"color":"white","width":2},"size":13},"mode":"markers","visible":false,"x":[],"y":[],"type":"scatter"},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003ey = %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":3},"mode":"lines","visible":false,"x":{"dtype":"f8","bdata":"AAAAAAAACMCamZmZmZkHwDMzMzMzMwfAzczMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmpmZmZmZBcAzMzMzMzMFwM3MzMzMzATAZmZmZmZmBMAAAAAAAAAEwJqZmZmZmQPAMzMzMzMzA8DNzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCamZmZmZkBwDMzMzMzMwHAzczMzMzMAMBmZmZmZmYAwAAAAAAAAADAMzMzMzMz\u002f79mZmZmZmb+v5mZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzMzMzMzM\u002fu\u002fZmZmZmZm+r+ZmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8zMzMzMzP3v2ZmZmZmZva\u002fmZmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMzMzMzMz879mZmZmZmbyv5mZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2RmZmZmZu6\u002fzMzMzMzM7L80MzMzMzPrv5iZmZmZmem\u002fAAAAAAAA6L9kZmZmZmbmv8zMzMzMzOS\u002fMDMzMzMz47+YmZmZmZnhvwAAAAAAAOC\u002fyMzMzMzM3L+YmZmZmZnZv2BmZmZmZta\u002fMDMzMzMz078AAAAAAADQv5CZmZmZmcm\u002fMDMzMzMzw7+AmZmZmZm5v4CZmZmZmam\u002fAAAAAAAAAADAmZmZmZmpP6CZmZmZmbk\u002fQDMzMzMzwz+gmZmZmZnJPwAAAAAAANA\u002fODMzMzMz0z9oZmZmZmbWP6CZmZmZmdk\u002f0MzMzMzM3D8AAAAAAADgP5yZmZmZmeE\u002fNDMzMzMz4z\u002fQzMzMzMzkP2hmZmZmZuY\u002fAAAAAAAA6D+cmZmZmZnpPzQzMzMzM+s\u002f0MzMzMzM7D9oZmZmZmbuPwAAAAAAAPA\u002fzMzMzMzM8D+cmZmZmZnxP2hmZmZmZvI\u002fNDMzMzMz8z8AAAAAAAD0P8zMzMzMzPQ\u002fnJmZmZmZ9T9oZmZmZmb2PzQzMzMzM\u002fc\u002fAAAAAAAA+D\u002fMzMzMzMz4P5yZmZmZmfk\u002faGZmZmZm+j80MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+cmZmZmZn9P2hmZmZmZv4\u002fNDMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBAzszMzMzMAEA0MzMzMzMBQJqZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQM7MzMzMzAJANDMzMzMzA0CamZmZmZkDQAAAAAAAAARAaGZmZmZmBEDOzMzMzMwEQDQzMzMzMwVAmpmZmZmZBUAAAAAAAAAGQGhmZmZmZgZAzszMzMzMBkA0MzMzMzMHQJqZmZmZmQdAAAAAAAAACEBoZmZmZmYIQM7MzMzMzAhANDMzMzMzCUCamZmZmZkJQAAAAAAAAApAaGZmZmZmCkDOzMzMzMwKQDQzMzMzMwtAmpmZmZmZC0AAAAAAAAAMQGhmZmZmZgxAzszMzMzMDEA0MzMzMzMNQJqZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQM7MzMzMzA5ANDMzMzMzD0CamZmZmZkPQAAAAAAAABBANDMzMzMzEEBnZmZmZmYQQJqZmZmZmRBAzczMzMzMEEAAAAAAAAARQDQzMzMzMxFAZ2ZmZmZmEUCamZmZmZkRQM3MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGdmZmZmZhJAmpmZmZmZEkDNzMzMzMwSQAAAAAAAABNANDMzMzMzE0BnZmZmZmYTQJqZmZmZmRNAzczMzMzME0AAAAAAAAAUQA=="},"y":{"dtype":"f8","bdata":"AAAAAAAAMkAK16NwPZoxQPYoXI\u002fCNTFAw\u002fUoXI\u002fSMEBwPQrXo3AwQAAAAAAAEDBA4noUrkdhL0CF61G4HqUuQOxRuB6F6y1AFK5H4Xo0LUAAAAAAAIAsQK9H4XoUzitAHoXrUbgeK0BSuB6F63EqQEfhehSuxylAAAAAAAAgKUB8FK5H4XooQLgehetR2CdAuB6F61E4J0B6FK5H4ZomQAAAAAAAACZASOF6FK5nJUBSuB6F69EkQB6F61G4PiRArkfhehSuI0AAAAAAACAjQBSuR+F6lCJA61G4HoULIkCF61G4HoUhQOF6FK5HASFAAAAAAACAIEDhehSuRwEgQArXo3A9Ch9A1qNwPQoXHkAoXI\u002fC9SgdQAAAAAAAQBxAXI\u002fC9ShcG0A9CtejcH0aQKNwPQrXoxlAjsL1KFzPGEAAAAAAAAAYQPQoXI\u002fCNRdAcD0K16NwFkBxPQrXo7AVQPUoXI\u002fC9RRAAAAAAABAFECOwvUoXI8TQKRwPQrX4xJAPArXo3A9EkBcj8L1KJwRQAAAAAAAABFAKFyPwvVoEECuR+F6FK4PQBKuR+F6lA5AhOtRuB6FDUAAAAAAAIAMQITrUbgehQtAFK5H4XqUCkCsR+F6FK4JQFG4HoXr0QhAAAAAAAAACEC3HoXrUTgHQHoUrkfhegZARuF6FK7HBUAehetRuB4FQAAAAAAAgARA61G4HoXrA0DhehSuR2EDQOB6FK5H4QJA61G4HoVrAkAAAAAAAAACQB6F61G4ngFASOF6FK5HAUB6FK5H4foAQLgehetRuABAAAAAAACAAEBSuB6F61EAQK5H4XoULgBAFK5H4XoUAECF61G4HgUAQAAAAAAAAABAhetRuB4FAEAUrkfhehQAQK5H4XoULgBAUrgehetRAEAAAAAAAIAAQLgehetRuABAfBSuR+H6AEBI4XoUrkcBQB+F61G4ngFAAAAAAAAAAkDrUbgehWsCQON6FK5H4QJA4noUrkdhA0DsUbgehesDQAAAAAAAgARAIYXrUbgeBUBK4XoUrscFQHwUrkfhegZAuR6F61E4B0AAAAAAAAAIQFa4HoXr0QhAsEfhehSuCUAWrkfhepQKQIbrUbgehQtAAAAAAACADECK61G4HoUNQBiuR+F6lA5AsEfhehSuD0AqXI\u002fC9WgQQAAAAAAAABFAX4\u002fC9SicEUA\u002fCtejcD0SQKVwPQrX4xJAkML1KFyPE0AAAAAAAEAUQPkoXI\u002fC9RRAcj0K16OwFUByPQrXo3AWQPYoXI\u002fCNRdAAAAAAAAAGECSwvUoXM8YQKZwPQrXoxlAQArXo3B9GkBej8L1KFwbQAAAAAAAQBxALFyPwvUoHUDao3A9ChceQAzXo3A9Ch9A4noUrkcBIEAAAAAAAIAgQON6FK5HASFAh+tRuB6FIUDtUbgehQsiQBWuR+F6lCJAAAAAAAAgI0CwR+F6FK4jQCCF61G4PiRAU7gehevRJEBI4XoUrmclQAAAAAAAACZAfhSuR+GaJkC7HoXrUTgnQLoehetR2CdAexSuR+F6KEAAAAAAACApQErhehSuxylAU7gehetxKkAghetRuB4rQK9H4XoUzitAAAAAAACALEAYrkfhejQtQO1RuB6F6y1AhutRuB6lLkDjehSuR2EvQAAAAAAAEDBAcj0K16NwMEDE9Shcj9IwQPcoXI\u002fCNTFACtejcD2aMUAAAAAAAAAyQA=="},"type":"scatter"},{"hovertemplate":"soluzione x = %{x:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","line":{"color":"white","width":2},"size":13},"mode":"markers","visible":false,"x":[],"y":[],"type":"scatter"},{"hovertemplate":"x = %{x:.2f}\u003cbr\u003ey = %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":3},"mode":"lines","visible":false,"x":{"dtype":"f8","bdata":"AAAAAAAACMCamZmZmZkHwDMzMzMzMwfAzczMzMzMBsBmZmZmZmYGwAAAAAAAAAbAmpmZmZmZBcAzMzMzMzMFwM3MzMzMzATAZmZmZmZmBMAAAAAAAAAEwJqZmZmZmQPAMzMzMzMzA8DNzMzMzMwCwGZmZmZmZgLAAAAAAAAAAsCamZmZmZkBwDMzMzMzMwHAzczMzMzMAMBmZmZmZmYAwAAAAAAAAADAMzMzMzMz\u002f79mZmZmZmb+v5mZmZmZmf2\u002fzMzMzMzM\u002fL8AAAAAAAD8vzMzMzMzM\u002fu\u002fZmZmZmZm+r+ZmZmZmZn5v8zMzMzMzPi\u002fAAAAAAAA+L8zMzMzMzP3v2ZmZmZmZva\u002fmZmZmZmZ9b\u002fMzMzMzMz0vwAAAAAAAPS\u002fMzMzMzMz879mZmZmZmbyv5mZmZmZmfG\u002fzMzMzMzM8L8AAAAAAADwv2RmZmZmZu6\u002fzMzMzMzM7L80MzMzMzPrv5iZmZmZmem\u002fAAAAAAAA6L9kZmZmZmbmv8zMzMzMzOS\u002fMDMzMzMz47+YmZmZmZnhvwAAAAAAAOC\u002fyMzMzMzM3L+YmZmZmZnZv2BmZmZmZta\u002fMDMzMzMz078AAAAAAADQv5CZmZmZmcm\u002fMDMzMzMzw7+AmZmZmZm5v4CZmZmZmam\u002fAAAAAAAAAADAmZmZmZmpP6CZmZmZmbk\u002fQDMzMzMzwz+gmZmZmZnJPwAAAAAAANA\u002fODMzMzMz0z9oZmZmZmbWP6CZmZmZmdk\u002f0MzMzMzM3D8AAAAAAADgP5yZmZmZmeE\u002fNDMzMzMz4z\u002fQzMzMzMzkP2hmZmZmZuY\u002fAAAAAAAA6D+cmZmZmZnpPzQzMzMzM+s\u002f0MzMzMzM7D9oZmZmZmbuPwAAAAAAAPA\u002fzMzMzMzM8D+cmZmZmZnxP2hmZmZmZvI\u002fNDMzMzMz8z8AAAAAAAD0P8zMzMzMzPQ\u002fnJmZmZmZ9T9oZmZmZmb2PzQzMzMzM\u002fc\u002fAAAAAAAA+D\u002fMzMzMzMz4P5yZmZmZmfk\u002faGZmZmZm+j80MzMzMzP7PwAAAAAAAPw\u002f0MzMzMzM\u002fD+cmZmZmZn9P2hmZmZmZv4\u002fNDMzMzMz\u002fz8AAAAAAAAAQGhmZmZmZgBAzszMzMzMAEA0MzMzMzMBQJqZmZmZmQFAAAAAAAAAAkBoZmZmZmYCQM7MzMzMzAJANDMzMzMzA0CamZmZmZkDQAAAAAAAAARAaGZmZmZmBEDOzMzMzMwEQDQzMzMzMwVAmpmZmZmZBUAAAAAAAAAGQGhmZmZmZgZAzszMzMzMBkA0MzMzMzMHQJqZmZmZmQdAAAAAAAAACEBoZmZmZmYIQM7MzMzMzAhANDMzMzMzCUCamZmZmZkJQAAAAAAAAApAaGZmZmZmCkDOzMzMzMwKQDQzMzMzMwtAmpmZmZmZC0AAAAAAAAAMQGhmZmZmZgxAzszMzMzMDEA0MzMzMzMNQJqZmZmZmQ1AAAAAAAAADkBoZmZmZmYOQM7MzMzMzA5ANDMzMzMzD0CamZmZmZkPQAAAAAAAABBANDMzMzMzEEBnZmZmZmYQQJqZmZmZmRBAzczMzMzMEEAAAAAAAAARQDQzMzMzMxFAZ2ZmZmZmEUCamZmZmZkRQM3MzMzMzBFAAAAAAAAAEkA0MzMzMzMSQGdmZmZmZhJAmpmZmZmZEkDNzMzMzMwSQAAAAAAAABNANDMzMzMzE0BnZmZmZmYTQJqZmZmZmRNAzczMzMzME0AAAAAAAAAUQA=="},"y":{"dtype":"f8","bdata":"AAAAAAAAM0AK16NwPZoyQPYoXI\u002fCNTJAw\u002fUoXI\u002fSMUBwPQrXo3AxQAAAAAAAEDFAcT0K16OwMEDC9Shcj1IwQOxRuB6F6y9AFK5H4Xo0L0AAAAAAAIAuQK9H4XoUzi1AHoXrUbgeLUBSuB6F63EsQEfhehSuxytAAAAAAAAgK0B8FK5H4XoqQLgehetR2ClAuB6F61E4KUB6FK5H4ZooQAAAAAAAAChASOF6FK5nJ0BSuB6F69EmQB6F61G4PiZArkfhehSuJUAAAAAAACAlQBSuR+F6lCRA61G4HoULJECF61G4HoUjQOF6FK5HASNAAAAAAACAIkDhehSuRwEiQIXrUbgehSFA61G4HoULIUAUrkfhepQgQAAAAAAAICBAXI\u002fC9ShcH0A9CtejcH0eQKNwPQrXox1AjsL1KFzPHEAAAAAAAAAcQPQoXI\u002fCNRtAcD0K16NwGkBxPQrXo7AZQPUoXI\u002fC9RhAAAAAAABAGECOwvUoXI8XQKRwPQrX4xZAPArXo3A9FkBcj8L1KJwVQAAAAAAAABVAKFyPwvVoFEDXo3A9CtcTQAnXo3A9ShNAwvUoXI\u002fCEkAAAAAAAEASQML1KFyPwhFACtejcD1KEUDWo3A9CtcQQClcj8L1aBBAAAAAAAAAEEC3HoXrUTgPQHoUrkfheg5ARuF6FK7HDUAehetRuB4NQAAAAAAAgAxA61G4HoXrC0DhehSuR2ELQOB6FK5H4QpA61G4HoVrCkAAAAAAAAAKQB6F61G4nglASOF6FK5HCUB6FK5H4foIQLgehetRuAhAAAAAAACACEBSuB6F61EIQK5H4XoULghAFK5H4XoUCECF61G4HgUIQAAAAAAAAAhAhetRuB4FCEAUrkfhehQIQK5H4XoULghAUrgehetRCEAAAAAAAIAIQLgehetRuAhAfBSuR+H6CEBI4XoUrkcJQB+F61G4nglAAAAAAAAACkDrUbgehWsKQON6FK5H4QpA4noUrkdhC0DsUbgehesLQAAAAAAAgAxAIYXrUbgeDUBK4XoUrscNQHwUrkfheg5AuR6F61E4D0AAAAAAAAAQQCtcj8L1aBBA2KNwPQrXEEAL16NwPUoRQMP1KFyPwhFAAAAAAABAEkDF9Shcj8ISQAzXo3A9ShNA2KNwPQrXE0AqXI\u002fC9WgUQAAAAAAAABVAX4\u002fC9SicFUA\u002fCtejcD0WQKVwPQrX4xZAkML1KFyPF0AAAAAAAEAYQPkoXI\u002fC9RhAcj0K16OwGUByPQrXo3AaQPYoXI\u002fCNRtAAAAAAAAAHECSwvUoXM8cQKZwPQrXox1AQArXo3B9HkBej8L1KFwfQAAAAAAAICBAFq5H4XqUIEDtUbgehQshQIbrUbgehSFA4noUrkcBIkAAAAAAAIAiQON6FK5HASNAh+tRuB6FI0DtUbgehQskQBWuR+F6lCRAAAAAAAAgJUCwR+F6FK4lQCCF61G4PiZAU7gehevRJkBI4XoUrmcnQAAAAAAAAChAfhSuR+GaKEC7HoXrUTgpQLoehetR2ClAexSuR+F6KkAAAAAAACArQErhehSuxytAU7gehetxLEAghetRuB4tQK9H4XoUzi1AAAAAAACALkAYrkfhejQvQO1RuB6F6y9Aw\u002fUoXI9SMEByPQrXo7AwQAAAAAAAEDFAcj0K16NwMUDE9Shcj9IxQPcoXI\u002fCNTJACtejcD2aMkAAAAAAAAAzQA=="},"type":"scatter"},{"hovertemplate":"soluzione x = %{x:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230","line":{"color":"white","width":2},"size":13},"mode":"markers","visible":false,"x":[],"y":[],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":15},"text":"c = \u22123   \u0394 = 16   due soluzioni"},"sliders":[{"active":0,"currentvalue":{"prefix":"c = "},"pad":{"t":35},"steps":[{"args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"c = \u22123   \u0394 = 16   due soluzioni"}],"label":"\u22123","method":"update"},{"args":[{"visible":[false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false]},{"title.text":"c = \u22122   \u0394 = 12   due soluzioni"}],"label":"\u22122","method":"update"},{"args":[{"visible":[false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false]},{"title.text":"c = \u22121   \u0394 = 8   due soluzioni"}],"label":"\u22121","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false]},{"title.text":"c = 0   \u0394 = 4   due soluzioni"}],"label":"0","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false]},{"title.text":"c = 1   \u0394 = 0   una soluzione (doppia)"}],"label":"1","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false]},{"title.text":"c = 2   \u0394 = \u22124   nessuna soluzione reale"}],"label":"2","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false]},{"title.text":"c = 3   \u0394 = \u22128   nessuna soluzione reale"}],"label":"3","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true]},{"title.text":"c = 4   \u0394 = \u221212   nessuna soluzione reale"}],"label":"4","method":"update"}]}],"xaxis":{"range":[-3,5],"zeroline":true,"zerolinecolor":"#666666","fixedrange":true},"yaxis":{"range":[-6,10],"zeroline":true,"zerolinecolor":"#666666","fixedrange":true},"font":{"size":13,"color":"#191919"},"margin":{"l":50,"r":20,"t":60,"b":40},"height":470,"showlegend":false,"paper_bgcolor":"white","plot_bgcolor":"white","dragmode":false},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-parabola-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.2: La parabola y = x² − 2x + c.&nbsp;Muovete il cursore: c sposta la curva in verticale e fa passare da due soluzioni a una e poi a nessuna.
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="disequazioni-e-valore-assoluto" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="disequazioni-e-valore-assoluto"><span class="header-section-number">1.6</span> Disequazioni e valore assoluto</h2>
+<p>Le disequazioni si trattano come le equazioni, con una differenza: <strong>moltiplicando o dividendo per un numero negativo il verso si inverte</strong>. Da <span class="math inline">2&lt;3</span> segue <span class="math inline">-2&gt;-3</span>.</p>
+<p>Per il secondo grado basta trovare le soluzioni dell’equazione e pensare alla parabola. Se <span class="math inline">a&gt;0</span> e <span class="math inline">\Delta&gt;0</span>, <span class="math inline">ax^2+bx+c</span> è negativo tra le due soluzioni e positivo all’esterno.</p>
+<div class="definizione">
+<p><strong>Definizione.</strong> Il <strong>valore assoluto</strong> di <span class="math inline">x</span> è <span class="math inline">|x|=x</span> se <span class="math inline">x\geq 0</span> e <span class="math inline">|x|=-x</span> se <span class="math inline">x&lt;0</span>. È la distanza di <span class="math inline">x</span> dallo zero, e <span class="math inline">|x-y|</span> è la distanza tra <span class="math inline">x</span> e <span class="math inline">y</span>.</p>
+</div>
+<p>Per <span class="math inline">r&gt;0</span>: <span class="math inline">|x|&lt;r</span> equivale a <span class="math inline">-r&lt;x&lt;r</span>, mentre <span class="math inline">|x|&gt;r</span> equivale a <span class="math inline">x&lt;-r</span> o <span class="math inline">x&gt;r</span>. Nei programmi il valore assoluto serve a dire che due numeri sono “abbastanza vicini”: <span class="math inline">|x-y|&lt;\varepsilon</span>, con una tolleranza <span class="math inline">\varepsilon</span> piccola.</p>
+</section>
+<section id="sistemi-lineari-di-due-equazioni" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="sistemi-lineari-di-due-equazioni"><span class="header-section-number">1.7</span> Sistemi lineari di due equazioni</h2>
+<p>Un sistema chiede valori che soddisfino <strong>tutte</strong> le equazioni insieme. Con due incognite ogni equazione è una retta, quindi i casi sono tre: rette incidenti (una soluzione), parallele (nessuna), coincidenti (infinite).</p>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto.</strong> Un servizio usa server piccoli da 4 GB e grandi da 16 GB. In tutto sono 10 server e 88 GB. Quanti per tipo?</p>
+<p><span class="math display">
+\begin{cases} p+g=10\\ 4p+16g=88 \end{cases}
+</span></p>
+<p>Dalla prima, <span class="math inline">p=10-g</span>. Sostituendo: <span class="math inline">40-4g+16g=88</span>, quindi <span class="math inline">12g=48</span> e <span class="math inline">g=4</span>. Allora <span class="math inline">p=6</span>. Verifica: <span class="math inline">6\cdot 4+4\cdot 16=24+64=88</span>.</p>
+</div>
+</section>
+<section id="sommatorie-e-parti-intere" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="sommatorie-e-parti-intere"><span class="header-section-number">1.8</span> Sommatorie e parti intere</h2>
+<p>Il simbolo <span class="math inline">\sum</span> è un ciclo <code>for</code> che accumula: <span class="math display">
+\sum_{i=1}^{n} a_i=a_1+a_2+\dots+a_n .
+</span> L’indice <span class="math inline">i</span> è una variabile locale, e una somma senza termini vale <span class="math inline">0</span>. Si possono raccogliere le costanti e spezzare le somme: <span class="math inline">\sum (c\,a_i+b_i)=c\sum a_i+\sum b_i</span>. Tre somme si incontrano di continuo: <span class="math display">
+\sum_{i=1}^{n} i=\frac{n(n+1)}{2},\qquad
+\sum_{i=0}^{n-1} 2^i=2^n-1,\qquad
+\sum_{i=0}^{n-1} r^i=\frac{r^n-1}{r-1}\quad (r\neq 1).
+</span></p>
+<p>La prima conta, per esempio, le esecuzioni di un doppio ciclo in cui quello interno si allunga di un passo ogni volta. La seconda è il più grande intero che si scrive con <span class="math inline">n</span> bit. Le dimostrazioni sono in <a href="06-dimostrazioni.html" class="quarto-xref"><span>Capitolo 6</span></a>.</p>
+<p>La <strong>parte intera inferiore</strong> <span class="math inline">\lfloor x\rfloor</span> è il più grande intero <span class="math inline">\leq x</span>, quella <strong>superiore</strong> <span class="math inline">\lceil x\rceil</span> il più piccolo intero <span class="math inline">\geq x</span>. Così <span class="math inline">\lfloor 3{,}7\rfloor=3</span>, <span class="math inline">\lceil 3{,}2\rceil=4</span> e, attenzione, <span class="math inline">\lfloor -3{,}2\rfloor=-4</span>. Per distribuire <span class="math inline">n</span> elementi in pagine da <span class="math inline">k</span> servono <span class="math inline">\lceil n/k\rceil</span> pagine.</p>
+</section>
+<section id="punti-chiave" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="punti-chiave"><span class="header-section-number">1.9</span> Punti chiave</h2>
+<ul>
+<li>Raccogliere e sviluppare sono la stessa proprietà, letta nei due versi.</li>
+<li><span class="math inline">a^m a^n=a^{m+n}</span> e <span class="math inline">\log(xy)=\log x+\log y</span> sono la stessa regola.</li>
+<li><span class="math inline">\log_2 n</span> dice quante volte si può dimezzare <span class="math inline">n</span>: cresce lentissimo.</li>
+<li>Il segno di <span class="math inline">\Delta=b^2-4ac</span> decide il numero di soluzioni reali.</li>
+<li>Moltiplicando una disequazione per un negativo il verso si inverte.</li>
+<li><span class="math inline">\sum_{i=1}^n i=\frac{n(n+1)}{2}</span> e <span class="math inline">\sum_{i=0}^{n-1}2^i=2^n-1</span>.</li>
+</ul>
+</section>
+<section id="da-collegare" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="da-collegare"><span class="header-section-number">1.10</span> Da collegare</h2>
+<ul>
+<li>Gli insiemi in cui vivono le soluzioni, <span class="math inline">\mathbb{Q}</span> e <span class="math inline">\mathbb{R}</span>: <a href="02-insiemi.html" class="quarto-xref"><span>Capitolo 2</span></a>.</li>
+<li>La dimostrazione delle formule sulle somme: <a href="06-dimostrazioni.html" class="quarto-xref"><span>Capitolo 6</span></a>.</li>
+<li>Potenze di 2 e scrittura binaria: <a href="08-numeri.html" class="quarto-xref"><span>Capitolo 8</span></a>.</li>
+<li>Per approfondire con molti esercizi: <span class="citation" data-cites="openstax">Abramson (<a href="fonti.html#ref-openstax" role="doc-biblioref">2021</a>)</span>.</li>
+</ul>
+</section>
+<section id="esercizi" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="esercizi"><span class="header-section-number">1.11</span> Esercizi</h2>
+<p><strong>Esercizio 1.1.</strong> Semplificate <span class="math inline">\dfrac{x^2-9}{x^2-6x+9}</span> e dite per quali <span class="math inline">x</span> ha senso.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Il numeratore è <span class="math inline">(x-3)(x+3)</span>, il denominatore <span class="math inline">(x-3)^2</span>. Per <span class="math inline">x\neq 3</span> la frazione vale <span class="math inline">\dfrac{x+3}{x-3}</span>. In <span class="math inline">x=3</span> non è definita.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 1.2.</strong> Calcolate senza calcolatrice: (a) <span class="math inline">\log_2 64</span>; (b) <span class="math inline">\log_2\frac{1}{8}</span>; (c) <span class="math inline">\log_4 32</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><span class="math inline">6</span>, perché <span class="math inline">2^6=64</span>. (b) <span class="math inline">-3</span>, perché <span class="math inline">2^{-3}=\frac18</span>. (c) Con il cambio di base, <span class="math inline">\log_4 32=\dfrac{\log_2 32}{\log_2 4}=\dfrac52</span>.</li>
+</ol>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 1.3.</strong> Risolvete <span class="math inline">2x^2-5x-3=0</span> e poi <span class="math inline">2x^2-5x-3\leq 0</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\Delta=25+24=49</span>, quindi <span class="math inline">x=\dfrac{5\pm 7}{4}</span>: le soluzioni sono <span class="math inline">3</span> e <span class="math inline">-\frac12</span>. La parabola è rivolta verso l’alto, quindi il trinomio è negativo o nullo tra le due: <span class="math inline">-\frac12\leq x\leq 3</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 1.4.</strong> Un algoritmo A compie <span class="math inline">n^2</span> operazioni, un algoritmo B ne compie <span class="math inline">8n\log_2 n</span>. Quale conviene per <span class="math inline">n=16</span>? E per <span class="math inline">n=1024</span>?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Per <span class="math inline">n=16</span>: A fa <span class="math inline">256</span> operazioni, B ne fa <span class="math inline">8\cdot16\cdot4=512</span>; conviene A. Per <span class="math inline">n=1024</span>: A ne fa <span class="math inline">1\,048\,576</span>, B <span class="math inline">8\cdot1024\cdot10=81\,920</span>; conviene B, che è circa 13 volte più veloce. Il costo di un algoritmo va confrontato sulle dimensioni che interessano davvero.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 1.5.</strong> Quante volte viene eseguita l’istruzione interna?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i):</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        istruzione()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Il ciclo interno fa <span class="math inline">i</span> giri, quindi il totale è <span class="math inline">\sum_{i=1}^n i=\dfrac{n(n+1)}{2}</span>. Con <span class="math inline">n=100</span> sono <span class="math inline">5050</span> esecuzioni.</p>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-openstax" class="csl-entry" role="listitem">
+Abramson, Jay. 2021. <em>College Algebra 2e</em>. OpenStax. <a href="https://openstax.org/books/college-algebra-2e/pages/preface">https://openstax.org/books/college-algebra-2e/pages/preface</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+<nav class="page-navigation" aria-label="Pagina">
+  <div class="nav-page nav-page-previous">
+      <a href="./parte-1.html" class="pagination-link" aria-label="Parte I. Logica e matematica discreta">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Parte I. Logica e matematica discreta</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./02-insiemi.html" class="pagination-link" aria-label="Insiemi e insiemi numerici">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Insiemi e insiemi numerici</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Massimo Varesio</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer"> <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;"> </a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Rilasciato sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

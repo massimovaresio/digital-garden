@@ -1,0 +1,1180 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Fondamenti di matematica per l’informatica",
+    "section": "",
+    "text": "Benvenuti\nQuesto libro raccoglie la matematica che serve per capire l’informatica: quella che compare quando si analizza un algoritmo, si progetta una base di dati, si cifra un messaggio o si addestra un modello. Non è un trattato: la teoria si ferma dove smette di essere utile.\nÈ un libro unico in cinque parti, pubblicate una alla volta. Si può usare in due modi:",
+    "crumbs": [
+      "Benvenuti"
+    ]
+  },
+  {
+    "objectID": "index.html#mappa-del-libro",
+    "href": "index.html#mappa-del-libro",
+    "title": "Fondamenti di matematica per l’informatica",
+    "section": "Mappa del libro",
+    "text": "Mappa del libro\n\n\n\n\n\n\n\n\nParte\nArgomenti\nStato\n\n\n\n\nI. Logica e matematica discreta\nalgebra elementare, insiemi, relazioni e funzioni, logica, dimostrazioni, combinatoria, numeri interi, grafi\ndisponibile\n\n\nII. Analisi\n\nin preparazione\n\n\nIII. Algebra lineare\n\nin preparazione\n\n\nIV. Probabilità e statistica\n\nin preparazione\n\n\nV. Cenni di calcolo numerico\n\nin preparazione",
+    "crumbs": [
+      "Benvenuti"
+    ]
+  },
+  {
+    "objectID": "index.html#come-è-fatto-ogni-capitolo",
+    "href": "index.html#come-è-fatto-ogni-capitolo",
+    "title": "Fondamenti di matematica per l’informatica",
+    "section": "Come è fatto ogni capitolo",
+    "text": "Come è fatto ogni capitolo\n\nIn breve: l’idea in poche righe.\nIl contenuto: definizioni evidenziate, esempi svolti e grafici. Alcuni grafici hanno un cursore: muovetelo e guardate che cosa cambia.\nPunti chiave: ciò che conviene ricordare.\nDa collegare: i rimandi agli altri capitoli e alle fonti.\nEsercizi, con la soluzione nascosta in un riquadro.",
+    "crumbs": [
+      "Benvenuti"
+    ]
+  },
+  {
+    "objectID": "index.html#notazione",
+    "href": "index.html#notazione",
+    "title": "Fondamenti di matematica per l’informatica",
+    "section": "Notazione",
+    "text": "Notazione\n\n\n\n\n\n\n\nSimbolo\nSi legge\n\n\n\n\n\\mathbb{N}, \\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\nnumeri naturali (zero compreso), interi, razionali, reali\n\n\nx \\in A, A \\subseteq B\nx appartiene ad A; A è contenuto in B (o uguale)\n\n\n\\lvert A \\rvert\nnumero di elementi di A (per un numero, il valore assoluto)\n\n\n\\neg,\\ \\land,\\ \\lor,\\ \\rightarrow,\\ \\leftrightarrow\nnon, e, o, se… allora, se e solo se\n\n\n\\forall,\\ \\exists\nper ogni, esiste\n\n\n\\Rightarrow,\\ \\Leftrightarrow\n“implica” e “equivale a”, nei ragionamenti\n\n\n\\sum,\\ \\prod\nsomma, prodotto\n\n\n\\lfloor x \\rfloor,\\ \\lceil x \\rceil\nparte intera inferiore e superiore\n\n\n\\log_2 x, \\ln x\nlogaritmo in base 2, logaritmo naturale (base e)\n\n\na \\mid b, a \\equiv b \\pmod n\na divide b; a e b sono congruenti modulo n\n\n\n\nI decimali si scrivono con la virgola nel testo e con il punto nel codice.",
+    "crumbs": [
+      "Benvenuti"
+    ]
+  },
+  {
+    "objectID": "parte-1.html",
+    "href": "parte-1.html",
+    "title": "Parte I. Logica e matematica discreta",
+    "section": "",
+    "text": "Un calcolatore lavora con oggetti separati e contabili: bit, interi, stringhe, nodi di una rete. La matematica che li descrive si chiama discreta, in contrapposizione a quella del continuo, fatta di curve e variazioni graduali.\nQuesta parte costruisce il linguaggio di base. Si parte dai calcoli, si passa al vocabolario comune (insiemi, relazioni, funzioni, logica), si impara a giustificare un’affermazione e infine si applica tutto a tre campi centrali per l’informatica: contare, lavorare con gli interi, ragionare sui grafi.\n\n\n\nCapitolo\nA che cosa serve in informatica\n\n\n\n\n1  Algebra elementare\nmanipolare formule, leggere i costi degli algoritmi\n\n\n2  Insiemi e insiemi numerici\nstrutture dati, tipi, interrogazioni\n\n\n3  Relazioni e funzioni\nbasi di dati relazionali, funzioni, ordinamenti\n\n\n4  Logica proposizionale\ncondizioni nei programmi, circuiti\n\n\n5  Logica dei predicati\nspecifiche, invarianti, interrogazioni\n\n\n6  Dimostrazioni, induzione e ricorsione\ncorrettezza dei programmi, ricorsione\n\n\n7  Calcolo combinatorio\ncontare casi, password, tempi di calcolo\n\n\n8  Teoria dei numeri elementare\nbasi numeriche, hash, crittografia\n\n\n9  Teoria dei grafi elementare\nreti, percorsi, dipendenze\n\n\n10  Ripasso: logica e matematica discreta\nformule e concetti in una sola pagina\n\n\n\nI capitoli seguono un ordine logico, ma chi ripassa può leggerli da soli: i rimandi indicano che cosa serve prima.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html",
+    "href": "01-algebra.html",
+    "title": "1  Algebra elementare",
+    "section": "",
+    "text": "1.1 Le regole del gioco\nTutto il calcolo letterale si regge su tre proprietà:\nLa distributiva si usa in due versi: da sinistra a destra si sviluppa, da destra a sinistra si raccoglie. Quasi ogni semplificazione è una delle due.\nPer le frazioni, con denominatori diversi da zero: \n\\frac{a}{b}+\\frac{c}{d}=\\frac{ad+bc}{bd},\\qquad\n\\frac{a}{b}\\cdot\\frac{c}{d}=\\frac{ac}{bd},\\qquad\n\\frac{a}{b}:\\frac{c}{d}=\\frac{a}{b}\\cdot\\frac{d}{c}\\quad (c\\neq 0).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html#le-regole-del-gioco",
+    "href": "01-algebra.html#le-regole-del-gioco",
+    "title": "1  Algebra elementare",
+    "section": "",
+    "text": "Proprietà\nSomma\nProdotto\n\n\n\n\ncommutativa\na+b=b+a\nab=ba\n\n\nassociativa\n(a+b)+c=a+(b+c)\n(ab)c=a(bc)\n\n\ndistributiva\na(b+c)=ab+ac\n\n\n\n\n\n\n\n\n\n\n\n\nAvvisoErrori frequenti\n\n\n\n\nSi semplificano i fattori, non gli addendi: \\dfrac{a+b}{a} non è b, ma 1+\\dfrac{b}{a}.\n(a+b)^2 non è a^2+b^2: manca il doppio prodotto 2ab.\n\\sqrt{a+b} non è \\sqrt a+\\sqrt b: con a=9, b=16 si ha 5, non 7.\n\\sqrt{x^2}=|x|, non x: con x=-3 si ottiene 3.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html#potenze-e-radici",
+    "href": "01-algebra.html#potenze-e-radici",
+    "title": "1  Algebra elementare",
+    "section": "1.2 Potenze e radici",
+    "text": "1.2 Potenze e radici\n\nDefinizione. Per a reale e n intero positivo, a^n è il prodotto di n fattori uguali ad a. Per a \\neq 0 si pone a^0=1 e a^{-n}=\\dfrac{1}{a^n}. Per a&gt;0 si pone a^{m/n}=\\sqrt[n]{a^m}, con m intero.\n\nCon basi positive valgono sempre queste regole: \na^m a^n=a^{m+n},\\qquad \\frac{a^m}{a^n}=a^{m-n},\\qquad (a^m)^n=a^{mn},\\qquad\n(ab)^n=a^n b^n .\n\nLe definizioni di a^0 e a^{-n} non sono arbitrarie: sono le uniche che mantengono vera la prima regola. Infatti a^n\\cdot a^0 deve dare a^{n+0}=a^n, quindi a^0 deve valere 1.\nIn informatica la base più comune è 2. Conviene ricordare 2^{10}=1024, cioè circa mille: così 2^{32}=2^2\\cdot 2^{30} è circa 4 miliardi, il numero di indirizzi distinti che si scrivono con 32 bit.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html#logaritmi",
+    "href": "01-algebra.html#logaritmi",
+    "title": "1  Algebra elementare",
+    "section": "1.3 Logaritmi",
+    "text": "1.3 Logaritmi\n\nDefinizione. Per b&gt;0, b\\neq 1 e x&gt;0, il logaritmo in base b di x è l’esponente da dare a b per ottenere x: \n\\log_b x = y \\iff b^y=x .\n\n\nIl logaritmo risponde alla domanda “quante volte devo moltiplicare per b?” o, letta al contrario, “quante volte posso dividere per b prima di arrivare a 1?”. Poiché i logaritmi sono esponenti, le regole delle potenze diventano: \n\\log_b(xy)=\\log_b x+\\log_b y,\\qquad\n\\log_b\\frac{x}{y}=\\log_b x-\\log_b y,\\qquad\n\\log_b x^k=k\\log_b x,\\qquad\n\\log_b x=\\frac{\\log_c x}{\\log_c b}.\n\nL’ultima formula è il cambio di base: due logaritmi in basi diverse differiscono solo per un fattore costante.\n\nEsempio svolto: la ricerca binaria. In un elenco ordinato di n nomi si guarda quello centrale e si scarta la metà che non serve. Nel caso peggiore, quanti confronti occorrono con n=1\\,000\\,000?\nA ogni confronto gli elementi rimasti si dimezzano. Con k confronti si gestiscono fino a 2^k-1 elementi. Poiché 2^{19}=524\\,288 e 2^{20}=1\\,048\\,576, ne bastano 20. In generale servono \\lfloor\\log_2 n\\rfloor+1 confronti. Raddoppiare l’elenco ne aggiunge uno solo.\n\n\n\n\n\n\n\n\n\nFigura 1.1: Confronti necessari alla ricerca binaria nel caso peggiore. Ogni volta che n raddoppia si aggiunge un solo confronto: per questo la curva si appiattisce.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html#prodotti-notevoli-e-scomposizione",
+    "href": "01-algebra.html#prodotti-notevoli-e-scomposizione",
+    "title": "1  Algebra elementare",
+    "section": "1.4 Prodotti notevoli e scomposizione",
+    "text": "1.4 Prodotti notevoli e scomposizione\n\n\\begin{aligned}\n(a\\pm b)^2&=a^2\\pm 2ab+b^2 &\\qquad (a+b)(a-b)&=a^2-b^2\\\\\n(a\\pm b)^3&=a^3\\pm 3a^2b+3ab^2\\pm b^3 &\\qquad a^3\\pm b^3&=(a\\pm b)(a^2\\mp ab+b^2)\n\\end{aligned}\n\nLetti da destra a sinistra servono a scomporre in fattori. Il vantaggio è la legge di annullamento del prodotto: un prodotto è zero se e solo se è zero almeno uno dei fattori. Per il trinomio x^2+sx+p si cercano due numeri con somma s e prodotto p. Per esempio x^2-5x+6=(x-2)(x-3), perché -2 e -3 hanno somma -5 e prodotto 6.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html#equazioni",
+    "href": "01-algebra.html#equazioni",
+    "title": "1  Algebra elementare",
+    "section": "1.5 Equazioni",
+    "text": "1.5 Equazioni\nUn’equazione si risolve trasformandola in altre equivalenti, cioè con le stesse soluzioni. È sempre lecito sommare la stessa quantità ai due membri, o moltiplicarli per la stessa quantità diversa da zero. Elevare al quadrato invece può introdurre soluzioni false, che vanno controllate alla fine.\nL’equazione di primo grado ax+b=0, con a\\neq 0, ha come unica soluzione x=-b/a. Per il secondo grado:\n\nFormula risolutiva. L’equazione ax^2+bx+c=0, con a\\neq 0, dipende dal discriminante \\Delta=b^2-4ac:\n\nse \\Delta&gt;0 ha due soluzioni reali distinte, x=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a};\nse \\Delta=0 ne ha una sola (doppia), x=-\\dfrac{b}{2a};\nse \\Delta&lt;0 non ne ha tra i numeri reali.\n\n\nLa formula si ottiene completando il quadrato: moltiplicando per 4a e aggiungendo b^2 ai due membri si arriva a (2ax+b)^2=\\Delta. Un quadrato non è mai negativo, e da qui vengono i tre casi. Geometricamente si cercano i punti in cui una parabola incontra l’asse orizzontale.\n\n\n\n\n                        \n                                            \n\n\nFigura 1.2: La parabola y = x² − 2x + c. Muovete il cursore: c sposta la curva in verticale e fa passare da due soluzioni a una e poi a nessuna.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html#disequazioni-e-valore-assoluto",
+    "href": "01-algebra.html#disequazioni-e-valore-assoluto",
+    "title": "1  Algebra elementare",
+    "section": "1.6 Disequazioni e valore assoluto",
+    "text": "1.6 Disequazioni e valore assoluto\nLe disequazioni si trattano come le equazioni, con una differenza: moltiplicando o dividendo per un numero negativo il verso si inverte. Da 2&lt;3 segue -2&gt;-3.\nPer il secondo grado basta trovare le soluzioni dell’equazione e pensare alla parabola. Se a&gt;0 e \\Delta&gt;0, ax^2+bx+c è negativo tra le due soluzioni e positivo all’esterno.\n\nDefinizione. Il valore assoluto di x è |x|=x se x\\geq 0 e |x|=-x se x&lt;0. È la distanza di x dallo zero, e |x-y| è la distanza tra x e y.\n\nPer r&gt;0: |x|&lt;r equivale a -r&lt;x&lt;r, mentre |x|&gt;r equivale a x&lt;-r o x&gt;r. Nei programmi il valore assoluto serve a dire che due numeri sono “abbastanza vicini”: |x-y|&lt;\\varepsilon, con una tolleranza \\varepsilon piccola.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html#sistemi-lineari-di-due-equazioni",
+    "href": "01-algebra.html#sistemi-lineari-di-due-equazioni",
+    "title": "1  Algebra elementare",
+    "section": "1.7 Sistemi lineari di due equazioni",
+    "text": "1.7 Sistemi lineari di due equazioni\nUn sistema chiede valori che soddisfino tutte le equazioni insieme. Con due incognite ogni equazione è una retta, quindi i casi sono tre: rette incidenti (una soluzione), parallele (nessuna), coincidenti (infinite).\n\nEsempio svolto. Un servizio usa server piccoli da 4 GB e grandi da 16 GB. In tutto sono 10 server e 88 GB. Quanti per tipo?\n\n\\begin{cases} p+g=10\\\\ 4p+16g=88 \\end{cases}\n\nDalla prima, p=10-g. Sostituendo: 40-4g+16g=88, quindi 12g=48 e g=4. Allora p=6. Verifica: 6\\cdot 4+4\\cdot 16=24+64=88.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html#sommatorie-e-parti-intere",
+    "href": "01-algebra.html#sommatorie-e-parti-intere",
+    "title": "1  Algebra elementare",
+    "section": "1.8 Sommatorie e parti intere",
+    "text": "1.8 Sommatorie e parti intere\nIl simbolo \\sum è un ciclo for che accumula: \n\\sum_{i=1}^{n} a_i=a_1+a_2+\\dots+a_n .\n L’indice i è una variabile locale, e una somma senza termini vale 0. Si possono raccogliere le costanti e spezzare le somme: \\sum (c\\,a_i+b_i)=c\\sum a_i+\\sum b_i. Tre somme si incontrano di continuo: \n\\sum_{i=1}^{n} i=\\frac{n(n+1)}{2},\\qquad\n\\sum_{i=0}^{n-1} 2^i=2^n-1,\\qquad\n\\sum_{i=0}^{n-1} r^i=\\frac{r^n-1}{r-1}\\quad (r\\neq 1).\n\nLa prima conta, per esempio, le esecuzioni di un doppio ciclo in cui quello interno si allunga di un passo ogni volta. La seconda è il più grande intero che si scrive con n bit. Le dimostrazioni sono in Capitolo 6.\nLa parte intera inferiore \\lfloor x\\rfloor è il più grande intero \\leq x, quella superiore \\lceil x\\rceil il più piccolo intero \\geq x. Così \\lfloor 3{,}7\\rfloor=3, \\lceil 3{,}2\\rceil=4 e, attenzione, \\lfloor -3{,}2\\rfloor=-4. Per distribuire n elementi in pagine da k servono \\lceil n/k\\rceil pagine.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html#punti-chiave",
+    "href": "01-algebra.html#punti-chiave",
+    "title": "1  Algebra elementare",
+    "section": "1.9 Punti chiave",
+    "text": "1.9 Punti chiave\n\nRaccogliere e sviluppare sono la stessa proprietà, letta nei due versi.\na^m a^n=a^{m+n} e \\log(xy)=\\log x+\\log y sono la stessa regola.\n\\log_2 n dice quante volte si può dimezzare n: cresce lentissimo.\nIl segno di \\Delta=b^2-4ac decide il numero di soluzioni reali.\nMoltiplicando una disequazione per un negativo il verso si inverte.\n\\sum_{i=1}^n i=\\frac{n(n+1)}{2} e \\sum_{i=0}^{n-1}2^i=2^n-1.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html#da-collegare",
+    "href": "01-algebra.html#da-collegare",
+    "title": "1  Algebra elementare",
+    "section": "1.10 Da collegare",
+    "text": "1.10 Da collegare\n\nGli insiemi in cui vivono le soluzioni, \\mathbb{Q} e \\mathbb{R}: Capitolo 2.\nLa dimostrazione delle formule sulle somme: Capitolo 6.\nPotenze di 2 e scrittura binaria: Capitolo 8.\nPer approfondire con molti esercizi: Abramson (2021).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "01-algebra.html#esercizi",
+    "href": "01-algebra.html#esercizi",
+    "title": "1  Algebra elementare",
+    "section": "1.11 Esercizi",
+    "text": "1.11 Esercizi\nEsercizio 1.1. Semplificate \\dfrac{x^2-9}{x^2-6x+9} e dite per quali x ha senso.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nIl numeratore è (x-3)(x+3), il denominatore (x-3)^2. Per x\\neq 3 la frazione vale \\dfrac{x+3}{x-3}. In x=3 non è definita.\n\n\n\nEsercizio 1.2. Calcolate senza calcolatrice: (a) \\log_2 64; (b) \\log_2\\frac{1}{8}; (c) \\log_4 32.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\n6, perché 2^6=64. (b) -3, perché 2^{-3}=\\frac18. (c) Con il cambio di base, \\log_4 32=\\dfrac{\\log_2 32}{\\log_2 4}=\\dfrac52.\n\n\n\n\nEsercizio 1.3. Risolvete 2x^2-5x-3=0 e poi 2x^2-5x-3\\leq 0.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\Delta=25+24=49, quindi x=\\dfrac{5\\pm 7}{4}: le soluzioni sono 3 e -\\frac12. La parabola è rivolta verso l’alto, quindi il trinomio è negativo o nullo tra le due: -\\frac12\\leq x\\leq 3.\n\n\n\nEsercizio 1.4. Un algoritmo A compie n^2 operazioni, un algoritmo B ne compie 8n\\log_2 n. Quale conviene per n=16? E per n=1024?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nPer n=16: A fa 256 operazioni, B ne fa 8\\cdot16\\cdot4=512; conviene A. Per n=1024: A ne fa 1\\,048\\,576, B 8\\cdot1024\\cdot10=81\\,920; conviene B, che è circa 13 volte più veloce. Il costo di un algoritmo va confrontato sulle dimensioni che interessano davvero.\n\n\n\nEsercizio 1.5. Quante volte viene eseguita l’istruzione interna?\nfor i in range(1, n + 1):\n    for j in range(i):\n        istruzione()\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nIl ciclo interno fa i giri, quindi il totale è \\sum_{i=1}^n i=\\dfrac{n(n+1)}{2}. Con n=100 sono 5050 esecuzioni.\n\n\n\n\n\n\n\nAbramson, Jay. 2021. College Algebra 2e. OpenStax. https://openstax.org/books/college-algebra-2e/pages/preface.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Algebra elementare</span>"
+    ]
+  },
+  {
+    "objectID": "02-insiemi.html",
+    "href": "02-insiemi.html",
+    "title": "2  Insiemi e insiemi numerici",
+    "section": "",
+    "text": "2.1 Descrivere un insieme\nSi può descrivere per elencazione, A=\\{2,4,6\\}, o per proprietà, A=\\{x\\in\\mathbb{N}\\mid x \\text{ è pari e } 0&lt;x&lt;8\\}. Ordine e ripetizioni non contano: \\{2,4,6\\}=\\{6,2,4,2\\}. È lo stesso comportamento del tipo set di Python, dove la seconda scrittura diventa {x for x in range(1, 8) if x % 2 == 0}.\nPer ogni insieme valgono \\emptyset\\subseteq A e A\\subseteq A. Per dimostrare A=B di solito si mostrano le due inclusioni A\\subseteq B e B\\subseteq A.\nQuanti sono i sottoinsiemi? Per costruirne uno si decide, per ogni elemento, se metterlo o no. Con n elementi sono n scelte a due vie, quindi |\\mathcal{P}(A)|=2^n. Per A=\\{a,b\\} sono quattro: \\emptyset,\\{a\\},\\{b\\},\\{a,b\\}.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Insiemi e insiemi numerici</span>"
+    ]
+  },
+  {
+    "objectID": "02-insiemi.html#descrivere-un-insieme",
+    "href": "02-insiemi.html#descrivere-un-insieme",
+    "title": "2  Insiemi e insiemi numerici",
+    "section": "",
+    "text": "Definizione. Un insieme è determinato dai suoi elementi. x\\in A significa che x è un elemento di A, x\\notin A che non lo è. Due insiemi sono uguali quando hanno gli stessi elementi. L’insieme senza elementi è l’insieme vuoto \\emptyset.\n\n\n\nDefinizione. A è sottoinsieme di B, A\\subseteq B, se ogni elemento di A sta anche in B. Se inoltre A\\neq B si scrive A\\subset B. L’insieme delle parti \\mathcal{P}(A) è l’insieme di tutti i sottoinsiemi di A.\n\n\n\n\n\n\n\n\nAvvisoAppartenere non è essere contenuto\n\n\n\n\\in collega un elemento a un insieme, \\subseteq collega due insiemi. Con A=\\{1,2\\}: 1\\in A e \\{1\\}\\subseteq A sono vere, \\{1\\}\\in A è falsa. Anche \\emptyset e \\{\\emptyset\\} sono diversi: il secondo ha un elemento, come una scatola che contiene una scatola vuota.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Insiemi e insiemi numerici</span>"
+    ]
+  },
+  {
+    "objectID": "02-insiemi.html#operazioni",
+    "href": "02-insiemi.html#operazioni",
+    "title": "2  Insiemi e insiemi numerici",
+    "section": "2.2 Operazioni",
+    "text": "2.2 Operazioni\n\nDefinizione. Dati A e B in un universo U:\n\nunione A\\cup B=\\{x\\mid x\\in A \\text{ o } x\\in B\\};\nintersezione A\\cap B=\\{x\\mid x\\in A \\text{ e } x\\in B\\};\ndifferenza A\\setminus B=\\{x\\mid x\\in A \\text{ e } x\\notin B\\};\ncomplemento \\overline{A}=U\\setminus A.\n\nSe A\\cap B=\\emptyset i due insiemi si dicono disgiunti.\n\n\n\n\n\n\n\n\n\nFigura 2.1: Diagrammi di Venn delle quattro operazioni. L’area colorata è il risultato; il rettangolo è l’universo.\n\n\n\n\n\nLe leggi più usate sono queste, in coppia:\n\n\n\n\n\n\n\n\nLegge\nCon l’unione\nCon l’intersezione\n\n\n\n\ndistributiva\nA\\cup(B\\cap C)=(A\\cup B)\\cap(A\\cup C)\nA\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C)\n\n\nassorbimento\nA\\cup(A\\cap B)=A\nA\\cap(A\\cup B)=A\n\n\nDe Morgan\n\\overline{A\\cup B}=\\overline{A}\\cap\\overline{B}\n\\overline{A\\cap B}=\\overline{A}\\cup\\overline{B}\n\n\n\nLe leggi di De Morgan si leggono bene a parole: chi non sta in “A o B” non sta in A e non sta in B. Le stesse leggi torneranno, identiche, per la logica (Capitolo 4).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Insiemi e insiemi numerici</span>"
+    ]
+  },
+  {
+    "objectID": "02-insiemi.html#contare-ununione",
+    "href": "02-insiemi.html#contare-ununione",
+    "title": "2  Insiemi e insiemi numerici",
+    "section": "2.3 Contare un’unione",
+    "text": "2.3 Contare un’unione\nSommando |A| e |B| gli elementi comuni si contano due volte; vanno tolti una: \n|A\\cup B|=|A|+|B|-|A\\cap B| .\n\n\nEsempio svolto. Su 100 utenti, 60 usano l’app da telefono, 55 dal computer e 25 da entrambi. Quanti non la usano mai?\n|T\\cup C|=60+55-25=90. Quindi non la usano 100-90=10 utenti.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Insiemi e insiemi numerici</span>"
+    ]
+  },
+  {
+    "objectID": "02-insiemi.html#prodotto-cartesiano",
+    "href": "02-insiemi.html#prodotto-cartesiano",
+    "title": "2  Insiemi e insiemi numerici",
+    "section": "2.4 Prodotto cartesiano",
+    "text": "2.4 Prodotto cartesiano\n\nDefinizione. Il prodotto cartesiano A\\times B è l’insieme delle coppie ordinate (a,b) con a\\in A e b\\in B. Se A e B sono finiti, |A\\times B|=|A|\\cdot|B|.\n\nIn una coppia l’ordine conta: (1,2)\\neq(2,1), mentre \\{1,2\\}=\\{2,1\\}. Una griglia di pixel 1920\\times 1080 è un prodotto cartesiano, e una riga di una tabella è un elemento di un prodotto di più insiemi, uno per colonna.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Insiemi e insiemi numerici</span>"
+    ]
+  },
+  {
+    "objectID": "02-insiemi.html#insiemi-come-sequenze-di-bit",
+    "href": "02-insiemi.html#insiemi-come-sequenze-di-bit",
+    "title": "2  Insiemi e insiemi numerici",
+    "section": "2.5 Insiemi come sequenze di bit",
+    "text": "2.5 Insiemi come sequenze di bit\nSe l’universo è piccolo e ordinato, un sottoinsieme si rappresenta con un bit per elemento: 1 se c’è, 0 se non c’è. Con U=\\{0,1,2,3,4,5,6,7\\}, scrivendo a destra il bit dell’elemento 0:\n\n\n\nInsieme\nBit\nOperazione\n\n\n\n\nA=\\{1,3,4\\}\n00011010\n\n\n\nB=\\{0,3,4,6\\}\n01011001\n\n\n\nA\\cup B=\\{0,1,3,4,6\\}\n01011011\nOR bit a bit\n\n\nA\\cap B=\\{3,4\\}\n00011000\nAND bit a bit\n\n\nA\\setminus B=\\{1\\}\n00000010\nA AND (NOT B)\n\n\n\nIl processore svolge ciascuna di queste operazioni in un colpo solo. È il modo in cui spesso si memorizzano i permessi o le opzioni attive. Mostra anche perché i sottoinsiemi sono 2^n: tanti quante le sequenze di n bit.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Insiemi e insiemi numerici</span>"
+    ]
+  },
+  {
+    "objectID": "02-insiemi.html#gli-insiemi-numerici",
+    "href": "02-insiemi.html#gli-insiemi-numerici",
+    "title": "2  Insiemi e insiemi numerici",
+    "section": "2.6 Gli insiemi numerici",
+    "text": "2.6 Gli insiemi numerici\n\n\n\n\n\n\n\n\nInsieme\nElementi\nPerché serve\n\n\n\n\n\\mathbb{N}\n0,1,2,3,\\dots\ncontare\n\n\n\\mathbb{Z}\n\\dots,-2,-1,0,1,2,\\dots\nsottrarre sempre\n\n\n\\mathbb{Q}\nfrazioni \\frac{p}{q} con p,q\\in\\mathbb{Z}, q\\neq0\ndividere (non per zero)\n\n\n\\mathbb{R}\ntutti i punti della retta\nmisurare: \\sqrt2, \\pi\n\n\n\n\n\n\n\n\n\n\n\nFigura 2.2: Ogni insieme numerico contiene il precedente. Gli esempi stanno nell’insieme più piccolo che li contiene.\n\n\n\n\n\nI numeri razionali hanno uno sviluppo decimale finito o periodico: \\frac34=0{,}75, \\frac13=0{,}333\\dots Gli irrazionali, come \\sqrt2 e \\pi, ne hanno uno infinito e non periodico. Che \\sqrt2 non sia una frazione si dimostra in Capitolo 6.\nTra due razionali diversi ce n’è sempre un altro, per esempio la loro media: si dice che \\mathbb{Q} è denso. Eppure sulla retta lascia dei “buchi”, che i reali riempiono.\nGli intervalli sono i sottoinsiemi di \\mathbb{R} senza interruzioni: [a,b]=\\{x\\mid a\\leq x\\leq b\\} comprende gli estremi, (a,b) li esclude, [a,b) comprende solo il primo. L’ultimo tipo è quello di range(a, b): il vantaggio è che [a,b) e [b,c) si affiancano senza sovrapporsi.\n\n\n\n\n\n\nNotaI numeri del calcolatore\n\n\n\nUn tipo intero a 32 bit con segno rappresenta solo gli interi da -2^{31} a 2^{31}-1, e i numeri in virgola mobile sono un insieme finito di razionali. Per questo in quasi tutti i linguaggi 0.1 + 0.2 == 0.3 risulta falso. Il calcolatore approssima \\mathbb{R}, non lo contiene.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Insiemi e insiemi numerici</span>"
+    ]
+  },
+  {
+    "objectID": "02-insiemi.html#infiniti-diversi",
+    "href": "02-insiemi.html#infiniti-diversi",
+    "title": "2  Insiemi e insiemi numerici",
+    "section": "2.7 Infiniti diversi",
+    "text": "2.7 Infiniti diversi\nDue insiemi hanno la stessa cardinalità se i loro elementi si possono accoppiare uno a uno. Per gli insiemi infiniti il risultato sorprende: i numeri pari sono “tanti quanti” i naturali, con l’accoppiamento n\\leftrightarrow 2n.\nUn insieme infinito i cui elementi si possono mettere in fila (primo, secondo, terzo…) si dice numerabile. \\mathbb{N}, \\mathbb{Z} e \\mathbb{Q} lo sono, \\mathbb{R} no: ogni elenco di numeri reali ne lascia fuori qualcuno.\nC’è una conseguenza per l’informatica. I programmi sono testi finiti, quindi sono un’infinità numerabile. Le funzioni da \\mathbb{N} a \\{0,1\\} invece non sono numerabili. Esistono dunque funzioni che nessun programma può calcolare.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Insiemi e insiemi numerici</span>"
+    ]
+  },
+  {
+    "objectID": "02-insiemi.html#punti-chiave",
+    "href": "02-insiemi.html#punti-chiave",
+    "title": "2  Insiemi e insiemi numerici",
+    "section": "2.8 Punti chiave",
+    "text": "2.8 Punti chiave\n\nUn insieme non ha ordine né ripetizioni; una coppia ordinata sì.\n\\in riguarda gli elementi, \\subseteq gli insiemi.\nUn insieme di n elementi ha 2^n sottoinsiemi.\n|A\\cup B|=|A|+|B|-|A\\cap B|.\nDe Morgan: il complemento scambia unione e intersezione.\n\\mathbb{N}\\subset\\mathbb{Z}\\subset\\mathbb{Q}\\subset\\mathbb{R}; \\mathbb{R} non è numerabile.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Insiemi e insiemi numerici</span>"
+    ]
+  },
+  {
+    "objectID": "02-insiemi.html#da-collegare",
+    "href": "02-insiemi.html#da-collegare",
+    "title": "2  Insiemi e insiemi numerici",
+    "section": "2.9 Da collegare",
+    "text": "2.9 Da collegare\n\nRelazioni e funzioni come insiemi di coppie: Capitolo 3.\nLe stesse leggi per i connettivi: Capitolo 4.\nContare insiemi più complicati: Capitolo 7.\nFonti: Levin (2024) e Lehman et al. (2015), che come questo libro considerano lo zero un naturale.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Insiemi e insiemi numerici</span>"
+    ]
+  },
+  {
+    "objectID": "02-insiemi.html#esercizi",
+    "href": "02-insiemi.html#esercizi",
+    "title": "2  Insiemi e insiemi numerici",
+    "section": "2.10 Esercizi",
+    "text": "2.10 Esercizi\nEsercizio 2.1. Con A=\\{1,2,3,4\\} e B=\\{3,4,5\\} calcolate A\\cup B, A\\cap B, A\\setminus B, B\\setminus A e |A\\times B|.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nA\\cup B=\\{1,2,3,4,5\\}, A\\cap B=\\{3,4\\}, A\\setminus B=\\{1,2\\}, B\\setminus A=\\{5\\}, |A\\times B|=4\\cdot3=12.\n\n\n\nEsercizio 2.2. Vero o falso, con A=\\{1,\\{2\\}\\}: (a) 2\\in A; (b) \\{2\\}\\in A; (c) \\{1\\}\\subseteq A; (d) \\emptyset\\in A; (e) \\emptyset\\subseteq A.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\nFalso: gli elementi di A sono 1 e \\{2\\}. (b) Vero. (c) Vero. (d) Falso: \\emptyset non è elencato tra gli elementi. (e) Vero, per ogni insieme.\n\n\n\n\nEsercizio 2.3. Dimostrate che A\\setminus B=A\\cap\\overline{B} e usatelo per semplificare A\\setminus(A\\setminus B).\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nx\\in A\\setminus B significa x\\in A e x\\notin B, cioè x\\in A e x\\in\\overline{B}. Allora \nA\\setminus(A\\setminus B)=A\\cap\\overline{A\\cap\\overline B}\n=A\\cap(\\overline A\\cup B)=(A\\cap\\overline A)\\cup(A\\cap B)=A\\cap B,\n usando prima De Morgan, poi la distributiva e A\\cap\\overline A=\\emptyset.\n\n\n\nEsercizio 2.4. In una classe di 30 studenti 18 conoscono Python, 15 Java e 5 nessuno dei due. Quanti conoscono entrambi?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nAlmeno un linguaggio lo conoscono in 30-5=25. Da 25=18+15-x si ricava x=8.\n\n\n\n\n\n\n\nLehman, Eric, F. Thomson Leighton, e Albert R. Meyer. 2015. Mathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction. 4ª ed. https://discrete.openmathbooks.org/dmoi4.html.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Insiemi e insiemi numerici</span>"
+    ]
+  },
+  {
+    "objectID": "03-relazioni-funzioni.html",
+    "href": "03-relazioni-funzioni.html",
+    "title": "3  Relazioni e funzioni",
+    "section": "",
+    "text": "3.1 Relazioni\nPer esempio, con gli studenti Ada e Ugo e i corsi di reti e di basi di dati, la relazione “segue” può essere formata da tre coppie: (Ada, reti), (Ugo, reti), (Ugo, basi di dati). Una tabella di una base di dati relazionale è proprio questo: un insieme di righe, cioè di elementi di un prodotto cartesiano.\nUna relazione su A può avere queste proprietà:\n“Antisimmetrica” non vuol dire “non simmetrica”: l’uguaglianza è simmetrica e antisimmetrica.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Relazioni e funzioni</span>"
+    ]
+  },
+  {
+    "objectID": "03-relazioni-funzioni.html#relazioni",
+    "href": "03-relazioni-funzioni.html#relazioni",
+    "title": "3  Relazioni e funzioni",
+    "section": "",
+    "text": "Definizione. Una relazione tra A e B è un sottoinsieme R\\subseteq A\\times B. Si scrive a\\,R\\,b al posto di (a,b)\\in R. Se A=B si parla di relazione su A.\n\n\n\n\n\n\n\n\n\n\n\n\nProprietà\nCondizione, per tutti gli a,b,c\\in A\nEsempio\nNon vale per\n\n\n\n\nriflessiva\na\\,R\\,a\n\\leq\n&lt;\n\n\nsimmetrica\nse a\\,R\\,b allora b\\,R\\,a\n“è collega di”\n\\leq\n\n\nantisimmetrica\nse a\\,R\\,b e b\\,R\\,a allora a=b\n\\leq\n“ha la stessa età di”\n\n\ntransitiva\nse a\\,R\\,b e b\\,R\\,c allora a\\,R\\,c\n&lt;\n“è amico di”",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Relazioni e funzioni</span>"
+    ]
+  },
+  {
+    "objectID": "03-relazioni-funzioni.html#equivalenze-raggruppare",
+    "href": "03-relazioni-funzioni.html#equivalenze-raggruppare",
+    "title": "3  Relazioni e funzioni",
+    "section": "3.2 Equivalenze: raggruppare",
+    "text": "3.2 Equivalenze: raggruppare\n\nDefinizione. Una relazione riflessiva, simmetrica e transitiva è una relazione di equivalenza. La classe di equivalenza di a è l’insieme [a]=\\{x\\in A\\mid x\\,R\\,a\\}.\n\nDue classi o coincidono o sono disgiunte, quindi le classi formano una partizione: ogni elemento sta in una e una sola. Vale anche il viceversa: ogni divisione in gruppi definisce un’equivalenza, “stare nello stesso gruppo”.\n\nEsempio svolto. Su \\{0,1,\\dots,8\\} diciamo che a\\,R\\,b se a e b danno lo stesso resto divisi per 3. È un’equivalenza, perché “avere lo stesso resto” è riflessiva, simmetrica e transitiva. Le classi sono tre: \n[0]=\\{0,3,6\\},\\qquad [1]=\\{1,4,7\\},\\qquad [2]=\\{2,5,8\\}.\n È il principio con cui una tabella hash distribuisce le chiavi negli scomparti, e la base dell’aritmetica modulare (Capitolo 8).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Relazioni e funzioni</span>"
+    ]
+  },
+  {
+    "objectID": "03-relazioni-funzioni.html#ordini-mettere-in-fila",
+    "href": "03-relazioni-funzioni.html#ordini-mettere-in-fila",
+    "title": "3  Relazioni e funzioni",
+    "section": "3.3 Ordini: mettere in fila",
+    "text": "3.3 Ordini: mettere in fila\n\nDefinizione. Una relazione riflessiva, antisimmetrica e transitiva è un ordine parziale. Se inoltre due elementi qualsiasi sono sempre confrontabili (a\\,R\\,b oppure b\\,R\\,a) è un ordine totale.\n\n\\leq sui numeri è un ordine totale. L’inclusione \\subseteq è solo parziale: \\{1\\} e \\{2\\} non sono contenuti l’uno nell’altro. Anche “divide” è un ordine parziale sugli interi positivi: 4 e 6 non sono confrontabili.\nUn ordine parziale finito si disegna con il diagramma di Hasse: gli elementi più grandi in alto e una linea solo tra elementi consecutivi. I legami che seguono per transitività si lasciano sottintesi.\n\n\n\n\n\n\n\n\nFigura 3.1: Diagramma di Hasse dei divisori di 12 ordinati per divisibilità. Si sale da un numero a un suo multiplo; 4 e 6 non sono confrontabili.\n\n\n\n\n\nLe dipendenze tra attività sono un ordine parziale: alcune devono venire prima di altre, altre sono libere. Trovare una sequenza che le rispetti tutte si chiama ordinamento topologico (Capitolo 9).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Relazioni e funzioni</span>"
+    ]
+  },
+  {
+    "objectID": "03-relazioni-funzioni.html#funzioni",
+    "href": "03-relazioni-funzioni.html#funzioni",
+    "title": "3  Relazioni e funzioni",
+    "section": "3.4 Funzioni",
+    "text": "3.4 Funzioni\n\nDefinizione. Una funzione f:A\\to B associa a ogni elemento di A (il dominio) un solo elemento di B (il codominio). L’immagine di f è l’insieme dei valori raggiunti: \\{f(a)\\mid a\\in A\\}\\subseteq B.\n\n\nDefinizione. Una funzione f:A\\to B è\n\niniettiva se elementi diversi hanno immagini diverse: da f(x)=f(y) segue x=y;\nsuriettiva se raggiunge tutto il codominio: per ogni b\\in B c’è almeno un a con f(a)=b;\nbiiettiva se è sia iniettiva sia suriettiva.\n\n\n\n\n\n\n\n\n\n\nFigura 3.2: Iniettiva: nessun arrivo ripetuto. Suriettiva: nessun arrivo scoperto. Biiettiva: un accoppiamento perfetto.\n\n\n\n\n\nDominio e codominio fanno parte della funzione. f(x)=x^2 da \\mathbb{R} a \\mathbb{R} non è iniettiva (f(-2)=f(2)) né suriettiva (-1 non è raggiunto). La stessa formula sui reali \\geq 0, con arrivo nei reali \\geq0, è biiettiva.\nTra insiemi finiti le proprietà danno informazioni sul numero di elementi: se f:A\\to B è iniettiva allora |A|\\leq|B|, se è suriettiva |A|\\geq|B|, se è biiettiva |A|=|B|. Una funzione hash manda moltissimi testi in un numero limitato di valori: non può essere iniettiva, quindi le collisioni sono inevitabili.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Relazioni e funzioni</span>"
+    ]
+  },
+  {
+    "objectID": "03-relazioni-funzioni.html#composizione-e-inversa",
+    "href": "03-relazioni-funzioni.html#composizione-e-inversa",
+    "title": "3  Relazioni e funzioni",
+    "section": "3.5 Composizione e inversa",
+    "text": "3.5 Composizione e inversa\nLa composizione applica una funzione dopo l’altra: (g\\circ f)(x)=g(f(x)). Si legge da destra a sinistra, e l’ordine conta: con f(x)=x+1 e g(x)=2x si ha (g\\circ f)(3)=8 ma (f\\circ g)(3)=7.\nSe f:A\\to B è biiettiva esiste l’inversa f^{-1}:B\\to A, che torna indietro: f^{-1}(b)=a quando f(a)=b. Senza iniettività non si saprebbe da dove si è partiti; senza suriettività alcuni elementi di B non avrebbero un’origine. Una codifica o una cifratura che si vuole poter decodificare deve essere almeno iniettiva.\n\n\n\n\n\n\nNotaFunzioni matematiche e funzioni dei programmi\n\n\n\nIn matematica lo stesso ingresso dà sempre la stessa uscita. Una funzione di un programma può invece leggere l’orario, modificare un file o non terminare. Quando si comporta come una funzione matematica si dice pura, ed è più facile da verificare e da riutilizzare.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Relazioni e funzioni</span>"
+    ]
+  },
+  {
+    "objectID": "03-relazioni-funzioni.html#punti-chiave",
+    "href": "03-relazioni-funzioni.html#punti-chiave",
+    "title": "3  Relazioni e funzioni",
+    "section": "3.6 Punti chiave",
+    "text": "3.6 Punti chiave\n\nUna relazione è un insieme di coppie; una tabella è una relazione.\nEquivalenza = riflessiva + simmetrica + transitiva: divide in classi disgiunte.\nOrdine parziale = riflessiva + antisimmetrica + transitiva: possono esserci elementi non confrontabili.\nFunzione: per ogni ingresso, esattamente un’uscita.\nIniettiva: niente collisioni. Suriettiva: tutto raggiunto. Biiettiva: invertibile.\nIn g\\circ f si applica prima f.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Relazioni e funzioni</span>"
+    ]
+  },
+  {
+    "objectID": "03-relazioni-funzioni.html#da-collegare",
+    "href": "03-relazioni-funzioni.html#da-collegare",
+    "title": "3  Relazioni e funzioni",
+    "section": "3.7 Da collegare",
+    "text": "3.7 Da collegare\n\nProdotto cartesiano: Capitolo 2.\nLa congruenza, l’equivalenza più usata: Capitolo 8.\nUna relazione su un insieme si disegna come grafo orientato: Capitolo 9.\nFonti: Lehman et al. (2015) e Levin (2024).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Relazioni e funzioni</span>"
+    ]
+  },
+  {
+    "objectID": "03-relazioni-funzioni.html#esercizi",
+    "href": "03-relazioni-funzioni.html#esercizi",
+    "title": "3  Relazioni e funzioni",
+    "section": "3.8 Esercizi",
+    "text": "3.8 Esercizi\nEsercizio 3.1. Su \\{1,2,3\\} sia R=\\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3)\\}. Quali proprietà ha?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nÈ riflessiva: ci sono (1,1),(2,2),(3,3). Non è simmetrica: c’è (2,3) ma non (3,2). Non è antisimmetrica: ci sono (1,2) e (2,1) con 1\\neq 2. Non è transitiva: ci sono (1,2) e (2,3) ma non (1,3).\n\n\n\nEsercizio 3.2. Dite se sono iniettive e suriettive: (a) f:\\mathbb{Z}\\to\\mathbb{Z}, f(n)=n+5; (b) g:\\mathbb{N}\\to\\mathbb{N}, g(n)=2n; (c) h:\\mathbb{N}\\to\\mathbb{N}, h(n)=\\lfloor n/2\\rfloor.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\nBiiettiva, con inversa f^{-1}(n)=n-5. (b) Iniettiva; non suriettiva, perché i dispari non sono raggiunti. (c) Non iniettiva, perché h(0)=h(1)=0; suriettiva, perché h(2m)=m per ogni m.\n\n\n\n\nEsercizio 3.3. Quante sono le funzioni da un insieme di 3 elementi a uno di 2? E quelle suriettive?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nPer ognuno dei 3 ingressi si sceglie una di 2 uscite: 2^3=8. Le uniche non suriettive sono le due costanti, quindi le suriettive sono 6.\n\n\n\nEsercizio 3.4. Se f e g sono iniettive, lo è anche g\\circ f? Dimostratelo.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nSì. Se g(f(x))=g(f(y)), l’iniettività di g dà f(x)=f(y), e quella di f dà x=y.\n\n\n\n\n\n\n\nLehman, Eric, F. Thomson Leighton, e Albert R. Meyer. 2015. Mathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction. 4ª ed. https://discrete.openmathbooks.org/dmoi4.html.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Relazioni e funzioni</span>"
+    ]
+  },
+  {
+    "objectID": "04-logica-proposizionale.html",
+    "href": "04-logica-proposizionale.html",
+    "title": "4  Logica proposizionale",
+    "section": "",
+    "text": "4.1 Proposizioni e connettivi\n“7 è primo” è una proposizione (vera). “Il disco è pieno” lo è: in ogni momento è vera o falsa. “Chiudi la porta!” e “x&gt;3” non lo sono: la prima è un ordine, la seconda dipende da x (se ne occupa Capitolo 5).\nLa “o” della logica è inclusiva: p\\lor q è vera anche quando lo sono entrambe. Per quella esclusiva c’è \\oplus (XOR).\nLe parentesi si risparmiano con le precedenze: prima \\neg, poi \\land, poi \\lor, infine \\rightarrow e \\leftrightarrow. Quindi \\neg p\\lor q\\land r si legge (\\neg p)\\lor(q\\land r). Nel dubbio, meglio una parentesi in più.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Logica proposizionale</span>"
+    ]
+  },
+  {
+    "objectID": "04-logica-proposizionale.html#proposizioni-e-connettivi",
+    "href": "04-logica-proposizionale.html#proposizioni-e-connettivi",
+    "title": "4  Logica proposizionale",
+    "section": "",
+    "text": "Definizione. Date le proposizioni p e q, i connettivi sono definiti da questa tavola (V = vero, F = falso):\n\n\n\n\n\n\n\n\n\n\n\n\n\np\nq\n\\neg p\np\\land q\np\\lor q\np\\oplus q\np\\rightarrow q\np\\leftrightarrow q\n\n\n\n\nV\nV\nF\nV\nV\nF\nV\nV\n\n\nV\nF\nF\nF\nV\nV\nF\nF\n\n\nF\nV\nV\nF\nV\nV\nV\nF\n\n\nF\nF\nV\nF\nF\nF\nV\nV\n\n\n\nSi leggono: non p; p e q; p o q; o p o q ma non entrambe; se p allora q; p se e solo se q.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Logica proposizionale</span>"
+    ]
+  },
+  {
+    "objectID": "04-logica-proposizionale.html#limplicazione",
+    "href": "04-logica-proposizionale.html#limplicazione",
+    "title": "4  Logica proposizionale",
+    "section": "4.2 L’implicazione",
+    "text": "4.2 L’implicazione\np\\rightarrow q è una promessa: “se piove, porto l’ombrello”. È infranta in un solo caso, quando piove e l’ombrello non c’è. Se non piove, la promessa è mantenuta comunque. Per questo un’implicazione con la premessa falsa è vera.\nDa p\\rightarrow q si formano altre tre implicazioni:\n\n\n\nNome\nFormula\nEquivale all’originale?\n\n\n\n\ncontronominale\n\\neg q\\rightarrow\\neg p\nsì\n\n\ninversa\nq\\rightarrow p\nno\n\n\ncontraria\n\\neg p\\rightarrow\\neg q\nno\n\n\n\n\nEsempio svolto. “Se il server è spento, il sito non risponde.” Il sito non risponde: il server è spento?\nNon è detto. Con p = “server spento” e q = “il sito non risponde” si conosce p\\rightarrow q e si osserva q. Dedurre p significherebbe usare l’inversa: il guasto può essere nella rete. Se invece il sito risponde (\\neg q), la contronominale permette di concludere \\neg p: il server è acceso.\n\nIn p\\rightarrow q, p è condizione sufficiente per q (basta), e q è condizione necessaria per p (senza, p non può valere). “p se e solo se q” dice che ciascuna è necessaria e sufficiente per l’altra.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Logica proposizionale</span>"
+    ]
+  },
+  {
+    "objectID": "04-logica-proposizionale.html#tavole-di-verità",
+    "href": "04-logica-proposizionale.html#tavole-di-verità",
+    "title": "4  Logica proposizionale",
+    "section": "4.3 Tavole di verità",
+    "text": "4.3 Tavole di verità\nCon n variabili le righe sono 2^n. Si calcolano le sottoformule una colonna alla volta. Per (p\\rightarrow q)\\land p\\rightarrow q:\n\n\n\n\n\n\n\n\n\n\np\nq\np\\rightarrow q\n(p\\rightarrow q)\\land p\n(p\\rightarrow q)\\land p\\rightarrow q\n\n\n\n\nV\nV\nV\nV\nV\n\n\nV\nF\nF\nF\nV\n\n\nF\nV\nV\nF\nV\n\n\nF\nF\nV\nF\nV\n\n\n\n\nDefinizione. Una formula è\n\nuna tautologia se è vera in tutte le righe;\nuna contraddizione se è falsa in tutte;\nsoddisfacibile se è vera in almeno una.\n\nDue formule sono equivalenti, \\varphi\\equiv\\psi, se hanno la stessa tavola di verità.\n\nLa tavola qui sopra è tutta vera: è una tautologia, e corrisponde alla regola di ragionamento più semplice, il modus ponens (“se p allora q; p; dunque q”).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Logica proposizionale</span>"
+    ]
+  },
+  {
+    "objectID": "04-logica-proposizionale.html#equivalenze-utili",
+    "href": "04-logica-proposizionale.html#equivalenze-utili",
+    "title": "4  Logica proposizionale",
+    "section": "4.4 Equivalenze utili",
+    "text": "4.4 Equivalenze utili\n\n\n\n\n\n\n\nNome\nEquivalenza\n\n\n\n\ndoppia negazione\n\\neg\\neg p\\equiv p\n\n\nDe Morgan\n\\neg(p\\land q)\\equiv\\neg p\\lor\\neg q e \\neg(p\\lor q)\\equiv\\neg p\\land\\neg q\n\n\ndistributiva\np\\land(q\\lor r)\\equiv(p\\land q)\\lor(p\\land r) e p\\lor(q\\land r)\\equiv(p\\lor q)\\land(p\\lor r)\n\n\nassorbimento\np\\land(p\\lor q)\\equiv p e p\\lor(p\\land q)\\equiv p\n\n\nimplicazione\np\\rightarrow q\\equiv\\neg p\\lor q\n\n\nnegazione dell’implicazione\n\\neg(p\\rightarrow q)\\equiv p\\land\\neg q\n\n\ncontronominale\np\\rightarrow q\\equiv\\neg q\\rightarrow\\neg p\n\n\n\nCommutatività e associatività valgono per \\land e \\lor come per somma e prodotto. Sono le stesse leggi degli insiemi: \\cap corrisponde a \\land, \\cup a \\lor, il complemento a \\neg.\n\nEsempio svolto: semplificare una condizione.\nif not (utente is None or not utente.attivo):\nSiano n = “utente è None” e a = “utente attivo”. La condizione è \\neg(n\\lor\\neg a). Per De Morgan e doppia negazione diventa \\neg n\\land a:\nif utente is not None and utente.attivo:\n\n\n\n\n\n\n\nNotaNei linguaggi di programmazione\n\n\n\nIn Python, Java, C e molti altri and e or sono valutati in corto circuito: se il primo operando decide già il risultato, il secondo non viene calcolato. Nell’esempio si evita così di leggere utente.attivo quando l’utente è None. In logica p\\land q e q\\land p sono equivalenti; in un programma scambiare i due controlli può causare un errore.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Logica proposizionale</span>"
+    ]
+  },
+  {
+    "objectID": "04-logica-proposizionale.html#forme-normali-e-circuiti",
+    "href": "04-logica-proposizionale.html#forme-normali-e-circuiti",
+    "title": "4  Logica proposizionale",
+    "section": "4.5 Forme normali e circuiti",
+    "text": "4.5 Forme normali e circuiti\nUn letterale è una variabile o la sua negazione. Una formula è in forma normale congiuntiva (CNF) se è una congiunzione di disgiunzioni di letterali, come (p\\lor\\neg q)\\land(q\\lor r). È in forma normale disgiuntiva (DNF) se è una disgiunzione di congiunzioni, come (p\\land q)\\lor(\\neg p\\land r). Ogni formula ha una forma equivalente di entrambi i tipi.\nLa DNF si legge dalla tavola di verità: si scrive una congiunzione per ogni riga vera e si uniscono con \\lor. Per lo XOR le righe vere sono due: \np\\oplus q\\equiv(p\\land\\neg q)\\lor(\\neg p\\land q).\n\nNe segue che \\neg,\\land,\\lor bastano per qualsiasi funzione di bit: è il motivo per cui un processore si può costruire con poche porte logiche. Basterebbe anche la sola porta NAND, \\neg(p\\land q): per esempio \\neg p\\equiv\\neg(p\\land p).\n\nEsempio svolto: sommare due bit. Sommando i bit a e b si ottengono una cifra s e un riporto r. Il riporto è 1 solo se sono entrambi 1, la cifra solo se sono diversi: \nr=a\\land b,\\qquad s=a\\oplus b .\n Con a=b=1: r=1, s=0, cioè 10 in binario, che vale due. Questo circuito si chiama semisommatore; collegandone più d’uno si sommano numeri interi.\n\nDecidere se una formula è soddisfacibile è il problema SAT. Con la tavola di verità servono 2^n righe, e non si conosce un metodo che sia veloce su tutte le formule. Gli algoritmi usati in pratica sono spiegati nel libro di logica computazionale.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Logica proposizionale</span>"
+    ]
+  },
+  {
+    "objectID": "04-logica-proposizionale.html#punti-chiave",
+    "href": "04-logica-proposizionale.html#punti-chiave",
+    "title": "4  Logica proposizionale",
+    "section": "4.6 Punti chiave",
+    "text": "4.6 Punti chiave\n\np\\lor q è inclusiva; p\\rightarrow q è falsa solo con p vera e q falsa.\nImplicazione e contronominale sono equivalenti; l’inversa no.\np\\rightarrow q\\equiv\\neg p\\lor q e la sua negazione è p\\land\\neg q.\nDe Morgan: negando, e e o si scambiano.\nn variabili, 2^n righe.\nCon \\neg,\\land,\\lor si scrive qualunque funzione di bit.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Logica proposizionale</span>"
+    ]
+  },
+  {
+    "objectID": "04-logica-proposizionale.html#da-collegare",
+    "href": "04-logica-proposizionale.html#da-collegare",
+    "title": "4  Logica proposizionale",
+    "section": "4.7 Da collegare",
+    "text": "4.7 Da collegare\n\nLe stesse leggi per gli insiemi: Capitolo 2.\nFrasi con variabili e quantificatori: Capitolo 5.\nContronominale e assurdo come tecniche di dimostrazione: Capitolo 6.\nConseguenza logica e inferenza automatica: libro di logica computazionale.\nFonte: Magnus et al. (2025).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Logica proposizionale</span>"
+    ]
+  },
+  {
+    "objectID": "04-logica-proposizionale.html#esercizi",
+    "href": "04-logica-proposizionale.html#esercizi",
+    "title": "4  Logica proposizionale",
+    "section": "4.8 Esercizi",
+    "text": "4.8 Esercizi\nEsercizio 4.1. Negate, senza usare “non è vero che”: (a) “Il file esiste ed è leggibile”; (b) “Se il test passa, il codice viene pubblicato”.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\nPer De Morgan: “Il file non esiste o non è leggibile”. (b) La negazione di p\\rightarrow q è p\\land\\neg q: “Il test passa e il codice non viene pubblicato”.\n\n\n\n\nEsercizio 4.2. Tautologia, contraddizione o né l’una né l’altra? (a) p\\lor\\neg p; (b) (p\\rightarrow q)\\land(p\\land\\neg q); (c) (p\\rightarrow q)\\rightarrow(q\\rightarrow p).\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\nTautologia. (b) Contraddizione: p\\land\\neg q è la negazione di p\\rightarrow q. (c) Né l’una né l’altra: è falsa con p falsa e q vera, vera negli altri casi.\n\n\n\n\nEsercizio 4.3. Semplificate (p\\land q)\\lor(p\\land\\neg q).\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nRaccogliendo p: p\\land(q\\lor\\neg q)\\equiv p, perché q\\lor\\neg q è sempre vera. Se in un programma due rami fanno la stessa cosa per q e per \\neg q, il controllo su q si può togliere.\n\n\n\nEsercizio 4.4. Scrivete in DNF la funzione “maggioranza” di tre bit, vera quando almeno due sono veri, e semplificatela.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nLe righe vere sono quattro: \n(p\\land q\\land r)\\lor(p\\land q\\land\\neg r)\\lor(p\\land\\neg q\\land r)\\lor(\\neg p\\land q\\land r).\n Unendo la prima con ciascuna delle altre (si può ripetere, perché x\\lor x\\equiv x) si ottiene (p\\land q)\\lor(p\\land r)\\lor(q\\land r).\n\n\n\n\n\n\n\nMagnus, P. D., Tim Button, Robert Trueman, e Richard Zach. 2025. forall x: Calgary. An Introduction to Formal Logic. https://forallx.openlogicproject.org/.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Logica proposizionale</span>"
+    ]
+  },
+  {
+    "objectID": "05-logica-predicati.html",
+    "href": "05-logica-predicati.html",
+    "title": "5  Logica dei predicati",
+    "section": "",
+    "text": "5.1 Predicati e quantificatori\n“x&gt;3” non è vera né falsa finché non si sa quanto vale x. È un predicato: una funzione che, dato un valore, restituisce vero o falso. Per ottenere una proposizione si sostituisce un valore, oppure si quantifica.\nIl dominio va sempre dichiarato, perché può cambiare la risposta: \\exists x\\,(2x=1) è vera in \\mathbb{Q} e falsa in \\mathbb{Z}. Si scrive anche \\forall x\\in\\mathbb{Z}\\;P(x).\nSu un dominio finito i quantificatori sono solo grandi “e” e grandi “o”: \n\\forall x\\,P(x)\\equiv P(a_1)\\land\\dots\\land P(a_n),\\qquad\n\\exists x\\,P(x)\\equiv P(a_1)\\lor\\dots\\lor P(a_n).\n In Python sono all(P(x) for x in D) e any(P(x) for x in D). Per smentire un \\forall basta un controesempio; per dimostrare un \\exists basta un esempio.\nUna variabile quantificata è legata e si può rinominare, come il parametro di una funzione: \\forall x\\,P(x) e \\forall y\\,P(y) dicono la stessa cosa. Una variabile non quantificata è libera, e la formula resta un predicato.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Logica dei predicati</span>"
+    ]
+  },
+  {
+    "objectID": "05-logica-predicati.html#predicati-e-quantificatori",
+    "href": "05-logica-predicati.html#predicati-e-quantificatori",
+    "title": "5  Logica dei predicati",
+    "section": "",
+    "text": "Definizione. Sia P(x) un predicato su un dominio D non vuoto.\n\n\\forall x\\,P(x) è vera se P(x) è vera per ogni x\\in D.\n\\exists x\\,P(x) è vera se P(x) è vera per almeno un x\\in D.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Logica dei predicati</span>"
+    ]
+  },
+  {
+    "objectID": "05-logica-predicati.html#tradurre-le-frasi",
+    "href": "05-logica-predicati.html#tradurre-le-frasi",
+    "title": "5  Logica dei predicati",
+    "section": "5.2 Tradurre le frasi",
+    "text": "5.2 Tradurre le frasi\nDue schemi coprono la maggior parte dei casi:\n\n\n\n\n\n\n\n\nFrase\nFormula\nConnettivo\n\n\n\n\nogni A è B\n\\forall x\\,(A(x)\\rightarrow B(x))\n\\forall va con \\rightarrow\n\n\nqualche A è B\n\\exists x\\,(A(x)\\land B(x))\n\\exists va con \\land\n\n\nnessun A è B\n\\forall x\\,(A(x)\\rightarrow\\neg B(x))\n\n\n\nsolo gli A sono B\n\\forall x\\,(B(x)\\rightarrow A(x))\nattenzione al verso\n\n\n\n\n\n\n\n\n\nAvvisoL’errore più comune\n\n\n\n\\forall x\\,(A(x)\\land B(x)) non dice “ogni A è B”: dice che tutto nel dominio è sia A sia B. E \\exists x\\,(A(x)\\rightarrow B(x)) è vera appena esiste qualcosa che non è A: quasi mai ciò che si intende.\n\n\nUna conseguenza da ricordare: se non esistono A, la frase “ogni A è B” è vera (vera a vuoto), perché non c’è un controesempio. Per la stessa ragione in Python all([]) vale True.\n\nEsempio svolto. Il dominio è formato da utenti e file; U(x): x è un utente, F(x): x è un file, L(x,y): x può leggere y.\n\n“Ogni utente può leggere almeno un file”: \\forall x\\,(U(x)\\rightarrow\\exists y\\,(F(y)\\land L(x,y))).\n“C’è un file che tutti gli utenti possono leggere”: \\exists y\\,(F(y)\\land\\forall x\\,(U(x)\\rightarrow L(x,y))).\n“Nessun utente può leggere tutti i file”: \\neg\\exists x\\,(U(x)\\land\\forall y\\,(F(y)\\rightarrow L(x,y))).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Logica dei predicati</span>"
+    ]
+  },
+  {
+    "objectID": "05-logica-predicati.html#lordine-dei-quantificatori",
+    "href": "05-logica-predicati.html#lordine-dei-quantificatori",
+    "title": "5  Logica dei predicati",
+    "section": "5.3 L’ordine dei quantificatori",
+    "text": "5.3 L’ordine dei quantificatori\nLe prime due frasi dell’esempio differiscono per l’ordine dei quantificatori, e non sono equivalenti. In \\forall x\\,\\exists y la y può dipendere da x; in \\exists y\\,\\forall x la stessa y deve andare bene per tutti.\n\nEsempio svolto. Sugli interi:\n\n\\forall x\\,\\exists y\\;(y&gt;x) è vera: dato x, si prende y=x+1.\n\\exists y\\,\\forall x\\;(y&gt;x) è falsa: direbbe che esiste un intero più grande di tutti, compreso se stesso.\n\n\nLa forma \\exists\\forall implica la forma \\forall\\exists, non viceversa. Scambiare due quantificatori dello stesso tipo, invece, è sempre lecito.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Logica dei predicati</span>"
+    ]
+  },
+  {
+    "objectID": "05-logica-predicati.html#negare",
+    "href": "05-logica-predicati.html#negare",
+    "title": "5  Logica dei predicati",
+    "section": "5.4 Negare",
+    "text": "5.4 Negare\nNegando, il quantificatore cambia e la negazione passa all’interno: \n\\neg\\forall x\\,P(x)\\equiv\\exists x\\,\\neg P(x),\\qquad\n\\neg\\exists x\\,P(x)\\equiv\\forall x\\,\\neg P(x).\n “Non tutti i test passano” significa “esiste un test che non passa”, non “nessun test passa”. Sono le leggi di De Morgan estese a tutto il dominio.\n\nEsempio svolto. Neghiamo “ogni richiesta riceve una risposta entro un secondo”, \\forall x\\,(R(x)\\rightarrow\\exists y\\,(S(y,x)\\land T(y))), dove S(y,x) dice che y è una risposta a x e T(y) che arriva in tempo: \n\\begin{aligned}\n\\neg\\forall x\\,(R(x)\\rightarrow\\exists y\\,(S(y,x)\\land T(y)))\n&\\equiv\\exists x\\,\\neg(R(x)\\rightarrow\\exists y\\,(S(y,x)\\land T(y)))\\\\\n&\\equiv\\exists x\\,(R(x)\\land\\neg\\exists y\\,(S(y,x)\\land T(y)))\\\\\n&\\equiv\\exists x\\,(R(x)\\land\\forall y\\,(S(y,x)\\rightarrow\\neg T(y))).\n\\end{aligned}\n A parole: c’è una richiesta le cui eventuali risposte arrivano tutte in ritardo. L’ultimo passo usa \\neg(a\\land b)\\equiv a\\rightarrow\\neg b.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Logica dei predicati</span>"
+    ]
+  },
+  {
+    "objectID": "05-logica-predicati.html#a-che-cosa-serve",
+    "href": "05-logica-predicati.html#a-che-cosa-serve",
+    "title": "5  Logica dei predicati",
+    "section": "5.5 A che cosa serve",
+    "text": "5.5 A che cosa serve\nSpecifiche. “La lista a di lunghezza n è ordinata” si scrive \\forall i\\,(0\\leq i&lt;n-1\\rightarrow a[i]\\leq a[i+1]). Una frase così si può controllare, trasformare in test o dimostrare.\nBasi di dati. EXISTS in SQL è il quantificatore \\exists. SQL non ha un operatore generale “per ogni riga di una sottointerrogazione vale questa condizione”, quindi di solito si usa l’equivalenza \\forall x\\,P\\equiv\\neg\\exists x\\,\\neg P, cioè un NOT EXISTS con la condizione negata.\nUnicità. “Esiste un solo x con P(x)”, abbreviato \\exists!x\\,P(x), si esprime con \\exists x\\,(P(x)\\land\\forall y\\,(P(y)\\rightarrow y=x)). È il significato di una chiave primaria: per ogni valore c’è al più una riga.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Logica dei predicati</span>"
+    ]
+  },
+  {
+    "objectID": "05-logica-predicati.html#punti-chiave",
+    "href": "05-logica-predicati.html#punti-chiave",
+    "title": "5  Logica dei predicati",
+    "section": "5.6 Punti chiave",
+    "text": "5.6 Punti chiave\n\nUn predicato diventa vero o falso quando si fissano o quantificano le variabili.\n\\forall va con \\rightarrow, \\exists va con \\land.\n\\forall x\\,\\exists y e \\exists y\\,\\forall x sono diverse: nella prima y dipende da x.\nNegando, \\forall diventa \\exists e viceversa.\n“Tutti gli elementi di un insieme vuoto…” è sempre vera.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Logica dei predicati</span>"
+    ]
+  },
+  {
+    "objectID": "05-logica-predicati.html#da-collegare",
+    "href": "05-logica-predicati.html#da-collegare",
+    "title": "5  Logica dei predicati",
+    "section": "5.7 Da collegare",
+    "text": "5.7 Da collegare\n\nI connettivi: Capitolo 4.\nCome si dimostrano \\forall ed \\exists: Capitolo 6.\nInterpretazioni, modelli e programmazione logica: libro di logica computazionale.\nFonti: Magnus et al. (2025) e Lehman et al. (2015).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Logica dei predicati</span>"
+    ]
+  },
+  {
+    "objectID": "05-logica-predicati.html#esercizi",
+    "href": "05-logica-predicati.html#esercizi",
+    "title": "5  Logica dei predicati",
+    "section": "5.8 Esercizi",
+    "text": "5.8 Esercizi\nEsercizio 5.1. Vero o falso? (a) \\forall x\\in\\mathbb{R}\\;(x^2\\geq x); (b) \\forall x\\in\\mathbb{Z}\\;(x^2\\geq x); (c) \\exists x\\in\\mathbb{N}\\;\\forall y\\in\\mathbb{N}\\;(x\\leq y).\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\nFalso: con x=\\frac12 si ha \\frac14&lt;\\frac12. (b) Vero: per x\\leq 0 si ha x^2\\geq0\\geq x; per x\\geq1 si moltiplica x\\geq1 per x. (c) Vero: x=0.\n\n\n\n\nEsercizio 5.2. Con S(x) “x è uno studente”, E(y) “y è un esame”, P(x,y) “x ha superato y”, scrivete: (a) “qualche studente ha superato tutti gli esami”; (b) “ogni esame è stato superato da qualche studente”.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\n\\exists x\\,(S(x)\\land\\forall y\\,(E(y)\\rightarrow P(x,y))).\n\\forall y\\,(E(y)\\rightarrow\\exists x\\,(S(x)\\land P(x,y))). La prima implica la seconda; il viceversa non vale, perché esami diversi possono essere stati superati da studenti diversi.\n\n\n\n\nEsercizio 5.3. Negate \\forall\\varepsilon&gt;0\\;\\exists n\\in\\mathbb{N}\\;\n(\\tfrac1n&lt;\\varepsilon \\land n&gt;0) e dite quale delle due è vera, con \\varepsilon reale.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nNegazione: \\exists\\varepsilon&gt;0\\;\\forall n\\in\\mathbb{N}\\;\n(n&gt;0\\rightarrow\\tfrac1n\\geq\\varepsilon). È vera l’originale: dato \\varepsilon, basta un naturale n&gt;\\frac1\\varepsilon.\n\n\n\nEsercizio 5.4. Che cosa calcola questa espressione, in termini di quantificatori? Quanto vale se righe è vuota?\nall(any(x &gt; 0 for x in riga) for riga in righe)\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\forall r\\in\\text{righe}\\;\\exists x\\in r\\;(x&gt;0): ogni riga contiene almeno un numero positivo. Con righe vuota vale True, a vuoto. Se invece c’è una riga vuota vale False, perché lì un elemento positivo non esiste.\n\n\n\n\n\n\n\nLehman, Eric, F. Thomson Leighton, e Albert R. Meyer. 2015. Mathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nMagnus, P. D., Tim Button, Robert Trueman, e Richard Zach. 2025. forall x: Calgary. An Introduction to Formal Logic. https://forallx.openlogicproject.org/.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Logica dei predicati</span>"
+    ]
+  },
+  {
+    "objectID": "06-dimostrazioni.html",
+    "href": "06-dimostrazioni.html",
+    "title": "6  Dimostrazioni, induzione e ricorsione",
+    "section": "",
+    "text": "6.1 Quattro modi di dimostrare\nQuasi tutti gli enunciati hanno la forma “per ogni x, se P(x) allora Q(x)”. Si comincia con “sia x qualsiasi” e poi si sceglie una strada:\nPer dimostrare che un’affermazione universale è falsa basta un controesempio. “n^2+n+41 è primo per ogni naturale n” regge per n=0,1,\\dots,39, ma con n=40 si ottiene 1681=41^2. Quaranta conferme non sono una dimostrazione.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Dimostrazioni, induzione e ricorsione</span>"
+    ]
+  },
+  {
+    "objectID": "06-dimostrazioni.html#quattro-modi-di-dimostrare",
+    "href": "06-dimostrazioni.html#quattro-modi-di-dimostrare",
+    "title": "6  Dimostrazioni, induzione e ricorsione",
+    "section": "",
+    "text": "Tecnica\nSi suppone\nSi arriva a\nConviene quando\n\n\n\n\ndiretta\nP\nQ\nl’ipotesi dà qualcosa su cui calcolare\n\n\ncontronominale\n\\neg Q\n\\neg P\n\\neg Q è più concreta di P\n\n\nper assurdo\nP e \\neg Q\nuna contraddizione\nsi deve provare che qualcosa non esiste\n\n\nper casi\nP, un caso alla volta\nQ in ogni caso\ni casi sono pochi e coprono tutto\n\n\n\n\nDiretta: la somma di due numeri dispari è pari. Siano m=2a+1 e n=2b+1, con a,b interi. Allora m+n=2a+2b+2=2(a+b+1), che è pari. \\blacksquare\n\n\nContronominale: se n^2 è pari, allora n è pari. Dimostriamo che, se n è dispari, n^2 è dispari. Con n=2k+1 si ha n^2=4k^2+4k+1=2(2k^2+2k)+1, che è dispari. \\blacksquare\n\n\nPer assurdo: \\sqrt2 è irrazionale. Supponiamo \\sqrt2=\\frac pq, con la frazione ridotta ai minimi termini. Elevando al quadrato, p^2=2q^2: quindi p^2 è pari e, per l’esempio precedente, p è pari, p=2k. Sostituendo, 4k^2=2q^2, cioè q^2=2k^2: anche q è pari. Ma allora la frazione si poteva semplificare per 2, contro l’ipotesi. \\blacksquare\n\n\n\n\n\n\n\n\nAvvisoRagionamenti che non funzionano\n\n\n\n\nPartire dalla tesi e arrivare a qualcosa di vero: anche da 1=-1, elevando al quadrato, si ottiene 1=1.\nVerificare alcuni esempi e generalizzare.\nDimostrare l’implicazione inversa al posto di quella richiesta.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Dimostrazioni, induzione e ricorsione</span>"
+    ]
+  },
+  {
+    "objectID": "06-dimostrazioni.html#induzione",
+    "href": "06-dimostrazioni.html#induzione",
+    "title": "6  Dimostrazioni, induzione e ricorsione",
+    "section": "6.2 Induzione",
+    "text": "6.2 Induzione\n\nPrincipio di induzione. Sia P(n) un’affermazione sui naturali. Se\n\ncaso base: P(n_0) è vera;\npasso induttivo: per ogni n\\geq n_0, se P(n) è vera allora è vera P(n+1);\n\nallora P(n) è vera per ogni n\\geq n_0.\n\nÈ una fila di tessere del domino: la prima cade, e ciascuna fa cadere la successiva. Nel passo non si suppone ciò che si vuole dimostrare: si suppone P(n) per un n generico (ipotesi induttiva) e se ne ricava P(n+1).\n\nLa somma dei primi n interi: \\displaystyle\\sum_{i=1}^n i=\\frac{n(n+1)}2 per n\\geq1.\nBase. Con n=1 i due membri valgono 1.\nPasso. Supponiamo la formula vera per n. Allora \n\\sum_{i=1}^{n+1}i=\\frac{n(n+1)}2+(n+1)=\\frac{n(n+1)+2(n+1)}{2}=\\frac{(n+1)(n+2)}2,\n che è la formula con n+1 al posto di n. \\blacksquare\n\n\nLa somma geometrica: \\displaystyle\\sum_{i=0}^{n-1}r^i=\\frac{r^n-1}{r-1} per r\\neq1 e n\\geq1.\nBase. Con n=1 entrambi i membri valgono 1.\nPasso. Aggiungendo il termine r^n: \n\\frac{r^n-1}{r-1}+r^n=\\frac{r^n-1+r^{n+1}-r^n}{r-1}=\\frac{r^{n+1}-1}{r-1}. \\qquad\\blacksquare\n Con r=2 si ottiene 1+2+4+\\dots+2^{n-1}=2^n-1.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Dimostrazioni, induzione e ricorsione</span>"
+    ]
+  },
+  {
+    "objectID": "06-dimostrazioni.html#induzione-forte",
+    "href": "06-dimostrazioni.html#induzione-forte",
+    "title": "6  Dimostrazioni, induzione e ricorsione",
+    "section": "6.3 Induzione forte",
+    "text": "6.3 Induzione forte\nA volte il caso precedente non basta. Nell’induzione forte il passo può usare P(k) per tutti i k da n_0 a n.\n\nOgni intero n\\geq2 è un prodotto di primi (anche di uno solo).\nBase. 2 è primo.\nPasso. Supponiamo la tesi vera per tutti gli interi da 2 a n e consideriamo n+1. Se è primo, abbiamo finito. Altrimenti n+1=ab con a e b compresi tra 2 e n: per ipotesi entrambi sono prodotti di primi, quindi lo è anche ab. \\blacksquare",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Dimostrazioni, induzione e ricorsione</span>"
+    ]
+  },
+  {
+    "objectID": "06-dimostrazioni.html#ricorsione",
+    "href": "06-dimostrazioni.html#ricorsione",
+    "title": "6  Dimostrazioni, induzione e ricorsione",
+    "section": "6.4 Ricorsione",
+    "text": "6.4 Ricorsione\nUna definizione ricorsiva ha la stessa forma dell’induzione: un caso base e una regola che riporta a casi più piccoli. \n0!=1,\\quad n!=n\\cdot(n-1)!\\qquad\\qquad F_0=0,\\ F_1=1,\\ F_n=F_{n-1}+F_{n-2}.\n\nPer questo le funzioni ricorsive si dimostrano corrette per induzione:\ndef potenza(a, n):          # n intero, n &gt;= 0\n    if n == 0:\n        return 1\n    m = potenza(a, n // 2)\n    return m * m if n % 2 == 0 else a * m * m\nTesi: potenza(a, n) restituisce a^n. Base: per n=0 restituisce 1. Passo: per n\\geq 1 il valore \\lfloor n/2\\rfloor è minore di n, quindi per induzione forte m=a^{\\lfloor n/2\\rfloor}. Se n è pari, m^2=a^n; se è dispari, a\\cdot m^2=a^{1+(n-1)}=a^n. L’esponente cala a ogni chiamata, quindi la funzione termina.\n\n6.4.1 Dalla ricorrenza al costo\nQuante mosse servono per la torre di Hanoi con n dischi? Si spostano n-1 dischi sul piolo di appoggio, poi il più grande, poi di nuovo gli n-1: \nT(0)=0,\\qquad T(n)=2\\,T(n-1)+1 .\n I primi valori sono 0,1,3,7,15: si intuisce T(n)=2^n-1. L’induzione lo conferma: 2(2^{n}-1)+1=2^{n+1}-1. Con 64 dischi, a una mossa al secondo, servirebbero circa 585 miliardi di anni.\nLa funzione potenza invece dimezza n ogni volta: T(n)=T(\\lfloor n/2\\rfloor)+1 con T(0)=0. Il numero di chiamate con n\\geq1 è \\lfloor\\log_2 n\\rfloor+1. Togliere uno e dimezzare portano a costi del tutto diversi.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Dimostrazioni, induzione e ricorsione</span>"
+    ]
+  },
+  {
+    "objectID": "06-dimostrazioni.html#invarianti-di-ciclo",
+    "href": "06-dimostrazioni.html#invarianti-di-ciclo",
+    "title": "6  Dimostrazioni, induzione e ricorsione",
+    "section": "6.5 Invarianti di ciclo",
+    "text": "6.5 Invarianti di ciclo\nPer i programmi iterativi l’induzione prende la forma di un invariante: un’affermazione vera prima del ciclo e conservata da ogni giro.\ndef massimo(a):             # a non vuota\n    m = a[0]\n    for i in range(1, len(a)):\n        # invariante: m è il massimo di a[0], ..., a[i-1]\n        if a[i] &gt; m:\n            m = a[i]\n    return m\nAll’inizio m=a[0] è il massimo del solo primo elemento. Se l’invariante vale prima di un giro, dopo il confronto m è il massimo anche includendo a[i]. Alla fine sono stati considerati tutti gli elementi, quindi m è il massimo della lista.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Dimostrazioni, induzione e ricorsione</span>"
+    ]
+  },
+  {
+    "objectID": "06-dimostrazioni.html#punti-chiave",
+    "href": "06-dimostrazioni.html#punti-chiave",
+    "title": "6  Dimostrazioni, induzione e ricorsione",
+    "section": "6.6 Punti chiave",
+    "text": "6.6 Punti chiave\n\nPer un “per ogni” serve un ragionamento generale; per smentirlo basta un controesempio.\nContronominale: si parte da \\neg Q e si arriva a \\neg P.\nAssurdo: si nega la tesi e si cerca una contraddizione.\nInduzione: caso base e passo; senza uno dei due la dimostrazione non vale.\nRicorsione e induzione sono la stessa idea: una costruisce, l’altra dimostra.\nL’invariante di ciclo è un’induzione sul numero di giri.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Dimostrazioni, induzione e ricorsione</span>"
+    ]
+  },
+  {
+    "objectID": "06-dimostrazioni.html#da-collegare",
+    "href": "06-dimostrazioni.html#da-collegare",
+    "title": "6  Dimostrazioni, induzione e ricorsione",
+    "section": "6.7 Da collegare",
+    "text": "6.7 Da collegare\n\nLa contronominale: Capitolo 4; i quantificatori: Capitolo 5.\nL’unicità della scomposizione in primi: Capitolo 8.\nProprietà degli alberi dimostrate per induzione: Capitolo 9.\nFonti: Lehman et al. (2015) e Levin (2024).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Dimostrazioni, induzione e ricorsione</span>"
+    ]
+  },
+  {
+    "objectID": "06-dimostrazioni.html#esercizi",
+    "href": "06-dimostrazioni.html#esercizi",
+    "title": "6  Dimostrazioni, induzione e ricorsione",
+    "section": "6.8 Esercizi",
+    "text": "6.8 Esercizi\nEsercizio 6.1. Dimostrate che il prodotto di due numeri dispari è dispari.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n(2a+1)(2b+1)=4ab+2a+2b+1=2(2ab+a+b)+1, che è dispari.\n\n\n\nEsercizio 6.2. Dimostrate per induzione che \\displaystyle\\sum_{i=1}^n(2i-1)=n^2 per n\\geq1.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nBase: n=1 dà 1=1. Passo: il termine successivo è 2(n+1)-1=2n+1, e n^2+2n+1=(n+1)^2.\n\n\n\nEsercizio 6.3. Dimostrate che 2^n&gt;n per ogni naturale n.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nBase: 2^0=1&gt;0. Passo: da 2^n&gt;n, trattandosi di interi, segue 2^n\\geq n+1. Inoltre 2^n\\geq1. Quindi 2^{n+1}=2^n+2^n\\geq(n+1)+1&gt;n+1.\n\n\n\nEsercizio 6.4. Dov’è l’errore? “Tutti i computer di un gruppo hanno la stessa marca. Per n=1 è ovvio. Dati n+1 computer, i primi n hanno la stessa marca per ipotesi, e così gli ultimi n; i due gruppi si sovrappongono, quindi la marca è unica.”\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nIl passo da n=1 a n+1=2 fallisce: il gruppo dei primi 1 e quello degli ultimi 1 non si sovrappongono. Il passo induttivo deve valere per ogni n\\geq n_0, a partire dal primo.\n\n\n\nEsercizio 6.5. Una procedura su n elementi costa T(1)=1 e T(n)=2T(n/2)+n, con n potenza di 2. Calcolate T(2),T(4),T(8) e verificate che T(n)=n\\log_2 n+n.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nT(2)=2+2=4, T(4)=8+4=12, T(8)=24+8=32. La formula dà 2\\cdot1+2=4, 4\\cdot2+4=12, 8\\cdot3+8=32. In generale, supponendola vera per n/2: \n2\\left(\\tfrac n2\\log_2\\tfrac n2+\\tfrac n2\\right)+n=n(\\log_2 n-1)+n+n=n\\log_2n+n .\n È la ricorrenza tipica degli algoritmi che dividono i dati a metà e poi li fondono, come il merge sort.\n\n\n\n\n\n\n\nLehman, Eric, F. Thomson Leighton, e Albert R. Meyer. 2015. Mathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction. 4ª ed. https://discrete.openmathbooks.org/dmoi4.html.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Dimostrazioni, induzione e ricorsione</span>"
+    ]
+  },
+  {
+    "objectID": "07-combinatoria.html",
+    "href": "07-combinatoria.html",
+    "title": "7  Calcolo combinatorio",
+    "section": "",
+    "text": "7.1 Somma e prodotto\nA volte conviene contare ciò che non si vuole e sottrarlo dal totale.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Calcolo combinatorio</span>"
+    ]
+  },
+  {
+    "objectID": "07-combinatoria.html#somma-e-prodotto",
+    "href": "07-combinatoria.html#somma-e-prodotto",
+    "title": "7  Calcolo combinatorio",
+    "section": "",
+    "text": "Principi fondamentali.\n\nProdotto: se una scelta si fa in m modi e, qualunque sia l’esito, la successiva in n modi, le due insieme si fanno in m\\cdot n modi.\nSomma: se si sceglie tra m possibilità di un tipo oppure n di un altro, senza elementi in comune, le possibilità sono m+n.\n\n\n\n\nEsempio svolto. Quante password di 8 caratteri si formano con lettere minuscole (26) e cifre (10)? E quante contengono almeno una cifra?\nOgni posizione ha 36 possibilità: 36^8=2\\,821\\,109\\,907\\,456. Quelle senza cifre sono 26^8=208\\,827\\,064\\,576. Con almeno una cifra: 36^8-26^8=2\\,612\\,282\\,842\\,880.\nCon 12 caratteri si arriva a 36^{12}, cioè 36^4\\approx1{,}7 milioni di volte tanto: allungare una password conta più che complicarla.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Calcolo combinatorio</span>"
+    ]
+  },
+  {
+    "objectID": "07-combinatoria.html#le-quattro-formule",
+    "href": "07-combinatoria.html#le-quattro-formule",
+    "title": "7  Calcolo combinatorio",
+    "section": "7.2 Le quattro formule",
+    "text": "7.2 Le quattro formule\nSi scelgono k elementi da n:\n\n\n\n\n\n\n\n\n\nL’ordine conta\nL’ordine non conta\n\n\n\n\ncon ripetizione\nn^k\n\\dbinom{n+k-1}{k}\n\n\nsenza ripetizione\n\\dfrac{n!}{(n-k)!}\n\\dbinom nk=\\dfrac{n!}{k!\\,(n-k)!}\n\n\n\n\nn^k: k scelte indipendenti. Le stringhe di k bit sono 2^k.\nDisposizioni \\frac{n!}{(n-k)!}=n(n-1)\\cdots(n-k+1): a ogni scelta c’è un’opzione in meno. Il podio di una gara con 10 atleti: 10\\cdot9\\cdot8=720.\nPermutazioni: con k=n si ordinano tutti gli elementi, in n! modi.\nCombinazioni \\binom nk (“n su k”): si contano le disposizioni e si divide per i k! ordini dello stesso gruppo. Scegliere 3 persone su 10: \\frac{720}{6}=120.\nCombinazioni con ripetizione: gruppi in cui un elemento può comparire più volte. Equivale a disporre in fila k palline e n-1 separatori.\n\n\nEsempio svolto. In quanti modi si distribuiscono 5 processi identici su 3 server?\nContano solo le quantità per server. Una distribuzione si disegna con 5 palline e 2 separatori: ●●|●|●● significa 2, 1, 2. Si scelgono le posizioni dei 2 separatori tra 7: \\binom72=21.\n\nSe in una parola ci sono lettere ripetute, si divide per i loro scambi. Gli anagrammi di ANNA sono \\frac{4!}{2!\\,2!}=6.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Calcolo combinatorio</span>"
+    ]
+  },
+  {
+    "objectID": "07-combinatoria.html#coefficienti-binomiali",
+    "href": "07-combinatoria.html#coefficienti-binomiali",
+    "title": "7  Calcolo combinatorio",
+    "section": "7.3 Coefficienti binomiali",
+    "text": "7.3 Coefficienti binomiali\n\\binom nk conta i sottoinsiemi di k elementi di un insieme di n. Da questo significato si leggono le proprietà, senza calcoli:\n\nsimmetria: \\binom nk=\\binom n{n-k}, perché scegliere chi entra è scegliere chi resta fuori;\nregola di Pascal: \\binom nk=\\binom{n-1}{k-1}+\\binom{n-1}k, distinguendo i gruppi che contengono un certo elemento da quelli che non lo contengono;\nsomma: \\sum_{k=0}^n\\binom nk=2^n, il numero di tutti i sottoinsiemi.\n\nLa regola di Pascal costruisce il triangolo in cui ogni numero è la somma dei due che ha sopra:\n\n\\begin{array}{ccccccccc}\n&&&&1&&&&\\\\ &&&1&&1&&&\\\\ &&1&&2&&1&&\\\\ &1&&3&&3&&1&\\\\ 1&&4&&6&&4&&1\n\\end{array}\n\nGli stessi numeri sono i coefficienti della potenza di un binomio: \n(a+b)^n=\\sum_{k=0}^n\\binom nk a^{n-k}b^k,\\qquad\\text{per esempio } (a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4 .",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Calcolo combinatorio</span>"
+    ]
+  },
+  {
+    "objectID": "07-combinatoria.html#quanto-crescono",
+    "href": "07-combinatoria.html#quanto-crescono",
+    "title": "7  Calcolo combinatorio",
+    "section": "7.4 Quanto crescono",
+    "text": "7.4 Quanto crescono\nLe formule del conteggio spiegano perché alcuni problemi restano difficili. Provare tutti i sottoinsiemi costa 2^n, tutti gli ordini n!.\n\n\n\n\n\n\n\n\nFigura 7.1: Numero di casi da esaminare, in scala logaritmica: ogni tacca verticale moltiplica per mille. A un miliardo di casi al secondo, la linea tratteggiata corrisponde a un anno di calcolo.\n\n\n\n\n\nCon 20 tappe da ordinare i casi sono 20!\\approx2{,}4\\cdot10^{18}: a un miliardo al secondo servono circa 77 anni.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Calcolo combinatorio</span>"
+    ]
+  },
+  {
+    "objectID": "07-combinatoria.html#il-principio-dei-cassetti",
+    "href": "07-combinatoria.html#il-principio-dei-cassetti",
+    "title": "7  Calcolo combinatorio",
+    "section": "7.5 Il principio dei cassetti",
+    "text": "7.5 Il principio dei cassetti\n\nPrincipio dei cassetti. Se si mettono più di n oggetti in n cassetti, almeno un cassetto ne contiene due o più. In generale, con m oggetti c’è un cassetto con almeno \\lceil m/n\\rceil oggetti.\n\nSembra banale, ma dà risultati forti:\n\ntra 367 persone almeno due compiono gli anni lo stesso giorno;\nnon esiste un compressore senza perdita che accorci ogni file: le stringhe di n bit sono 2^n, quelle più corte solo 2^n-1 (compresa quella vuota). Due file diversi finirebbero nella stessa versione compressa.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Calcolo combinatorio</span>"
+    ]
+  },
+  {
+    "objectID": "07-combinatoria.html#inclusione-esclusione",
+    "href": "07-combinatoria.html#inclusione-esclusione",
+    "title": "7  Calcolo combinatorio",
+    "section": "7.6 Inclusione-esclusione",
+    "text": "7.6 Inclusione-esclusione\nPer tre insiemi si sommano i singoli, si tolgono le coppie e si rimette la terna: \n|A\\cup B\\cup C|=|A|+|B|+|C|-|A\\cap B|-|A\\cap C|-|B\\cap C|+|A\\cap B\\cap C| .\n\n\nEsempio svolto. Quanti interi da 1 a 100 sono divisibili per 2, 3 o 5?\nI multipli di d fino a 100 sono \\lfloor100/d\\rfloor. Singoli: 50+33+20=103. Coppie (multipli di 6, 10, 15): 16+10+6=32. Terna (multipli di 30): 3. Totale: 103-32+3=74.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Calcolo combinatorio</span>"
+    ]
+  },
+  {
+    "objectID": "07-combinatoria.html#punti-chiave",
+    "href": "07-combinatoria.html#punti-chiave",
+    "title": "7  Calcolo combinatorio",
+    "section": "7.7 Punti chiave",
+    "text": "7.7 Punti chiave\n\nScelte in successione: si moltiplica. Alternative separate: si somma.\nChiedersi sempre: l’ordine conta? Si può ripetere?\n\\binom nk=\\frac{n!}{k!(n-k)!} conta i sottoinsiemi di k elementi.\n“Almeno uno” = totale meno “nessuno”.\n2^n e n! diventano ingestibili già con poche decine di elementi.\nPiù oggetti che cassetti: due oggetti finiscono insieme.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Calcolo combinatorio</span>"
+    ]
+  },
+  {
+    "objectID": "07-combinatoria.html#da-collegare",
+    "href": "07-combinatoria.html#da-collegare",
+    "title": "7  Calcolo combinatorio",
+    "section": "7.8 Da collegare",
+    "text": "7.8 Da collegare\n\nSottoinsiemi e unione di insiemi: Capitolo 2.\nFunzioni iniettive e collisioni: Capitolo 3.\nIl numero di archi di un grafo completo, \\binom n2: Capitolo 9.\nFonti: Levin (2024) e Lehman et al. (2015).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Calcolo combinatorio</span>"
+    ]
+  },
+  {
+    "objectID": "07-combinatoria.html#esercizi",
+    "href": "07-combinatoria.html#esercizi",
+    "title": "7  Calcolo combinatorio",
+    "section": "7.9 Esercizi",
+    "text": "7.9 Esercizi\nEsercizio 7.1. Quanti indirizzi IPv4 (32 bit) esistono? E quante targhe nel formato due lettere, tre cifre, due lettere, con 22 lettere ammesse?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n2^{32}=4\\,294\\,967\\,296 indirizzi. Targhe: 22^4\\cdot10^3=234\\,256\\,000.\n\n\n\nEsercizio 7.2. Da 8 sviluppatori si forma un gruppo di 3. (a) Quanti gruppi? (b) Quanti se uno dei 3 fa il responsabile? (c) Quanti gruppi contengono Ada?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\n\\binom83=56. (b) Per ogni gruppo 3 responsabili possibili: 168. (c) Restano 2 posti da assegnare tra 7 persone: \\binom72=21.\n\n\n\n\nEsercizio 7.3. Quante stringhe di 8 bit hanno esattamente tre 1? E almeno due?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nEsattamente tre: si scelgono le posizioni, \\binom83=56. Almeno due: dal totale si tolgono quelle con zero o un 1, 256-1-8=247.\n\n\n\nEsercizio 7.4. Un sistema ha 10 opzioni sì/no. Quante configurazioni servirebbero per provarle tutte? E quante sono le coppie di opzioni?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n2^{10}=1024 configurazioni. Le coppie sono \\binom{10}2=45. Per questo spesso ci si accontenta di provare tutte le combinazioni a coppie: con poche configurazioni ben scelte si coprono molte coppie insieme.\n\n\n\nEsercizio 7.5. Una tabella hash ha 100 scomparti e 1001 chiavi. Che cosa si può garantire?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nAlmeno uno scomparto contiene \\lceil1001/100\\rceil=11 chiavi o più, qualunque sia la funzione hash.\n\n\n\n\n\n\n\nLehman, Eric, F. Thomson Leighton, e Albert R. Meyer. 2015. Mathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction. 4ª ed. https://discrete.openmathbooks.org/dmoi4.html.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Calcolo combinatorio</span>"
+    ]
+  },
+  {
+    "objectID": "08-numeri.html",
+    "href": "08-numeri.html",
+    "title": "8  Teoria dei numeri elementare",
+    "section": "",
+    "text": "8.1 Divisibilità e resto\nPer esempio 17=5\\cdot3+2, quindi 17\\bmod5=2. Con i negativi serve attenzione: -17=5\\cdot(-4)+3, quindi -17\\bmod5=3. Python segue questa definizione (-17 % 5 vale 3); in C e in Java lo stesso calcolo dà -2.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Teoria dei numeri elementare</span>"
+    ]
+  },
+  {
+    "objectID": "08-numeri.html#divisibilità-e-resto",
+    "href": "08-numeri.html#divisibilità-e-resto",
+    "title": "8  Teoria dei numeri elementare",
+    "section": "",
+    "text": "Definizione. Dati gli interi a e b, a divide b, a\\mid b, se esiste un intero k con b=ak.\nDivisione con resto. Dati a\\in\\mathbb{Z} e n&gt;0 esistono, unici, un quoziente q e un resto r tali che \na=nq+r,\\qquad 0\\leq r&lt;n .\n Il resto si indica con a \\bmod n.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Teoria dei numeri elementare</span>"
+    ]
+  },
+  {
+    "objectID": "08-numeri.html#numeri-primi",
+    "href": "08-numeri.html#numeri-primi",
+    "title": "8  Teoria dei numeri elementare",
+    "section": "8.2 Numeri primi",
+    "text": "8.2 Numeri primi\n\nDefinizione. Un intero p&gt;1 è primo se i suoi soli divisori positivi sono 1 e p.\nTeorema fondamentale dell’aritmetica. Ogni intero n&gt;1 si scrive come prodotto di primi, in un solo modo a parte l’ordine dei fattori.\n\nPer esempio 360=2^3\\cdot3^2\\cdot5. L’unicità è il motivo per cui 1 non è considerato primo: altrimenti si potrebbero aggiungere fattori 1 a piacere.\nI primi sono infiniti. Dato un elenco finito p_1,\\dots,p_k, il numero N=p_1p_2\\cdots p_k+1 dà resto 1 diviso per ciascuno di essi. Un fattore primo di N quindi non è nell’elenco, che perciò non era completo.\nRiconoscerli. Se n=ab, uno dei due fattori è al più \\sqrt n. Per sapere se n è primo basta quindi provare i primi fino a \\sqrt n: per 97 bastano 2,3,5,7. Per trovare tutti i primi fino a N si usa il crivello di Eratostene: si scorrono i numeri e di ogni primo si cancellano i multipli.\n\n\n\n\n\n\n\n\nFigura 8.1: Crivello di Eratostene fino a 100. Bastano i multipli di 2, 3, 5 e 7: i 25 numeri evidenziati sono i primi.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Teoria dei numeri elementare</span>"
+    ]
+  },
+  {
+    "objectID": "08-numeri.html#massimo-comune-divisore",
+    "href": "08-numeri.html#massimo-comune-divisore",
+    "title": "8  Teoria dei numeri elementare",
+    "section": "8.3 Massimo comune divisore",
+    "text": "8.3 Massimo comune divisore\n\\gcd(a,b) è il più grande intero che divide sia a sia b (in italiano MCD). Se vale 1, i due numeri si dicono coprimi. Il minimo comune multiplo si ricava con \\operatorname{lcm}(a,b)=\\dfrac{ab}{\\gcd(a,b)}, per a,b&gt;0.\nL’algoritmo di Euclide si basa su un’osservazione: chi divide a e b divide anche a\\bmod b, e viceversa. Quindi \n\\gcd(a,b)=\\gcd(b,\\,a\\bmod b),\\qquad\\gcd(a,0)=a .\n\ndef mcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nEsempio svolto: \\gcd(252,198). \n\\begin{aligned}\n252&=1\\cdot198+54\\\\ 198&=3\\cdot54+36\\\\ 54&=1\\cdot36+18\\\\ 36&=2\\cdot18+0\n\\end{aligned}\n L’ultimo resto non nullo è 18. Non è servito scomporre i numeri: su interi di centinaia di cifre Euclide è rapidissimo, mentre non si conosce un algoritmo classico che li scomponga in fattori in modo efficiente.\n\nIdentità di Bézout. Esistono sempre due interi x,y con ax+by=\\gcd(a,b). Si trovano ripercorrendo i passaggi all’indietro (algoritmo di Euclide esteso): \n18=54-36=54-(198-3\\cdot54)=4\\cdot54-198=4(252-198)-198=4\\cdot252-5\\cdot198 .",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Teoria dei numeri elementare</span>"
+    ]
+  },
+  {
+    "objectID": "08-numeri.html#aritmetica-modulare",
+    "href": "08-numeri.html#aritmetica-modulare",
+    "title": "8  Teoria dei numeri elementare",
+    "section": "8.4 Aritmetica modulare",
+    "text": "8.4 Aritmetica modulare\n\nDefinizione. a e b sono congruenti modulo n, a\\equiv b\\pmod n, se n\\mid(a-b), cioè se hanno lo stesso resto nella divisione per n.\n\nÈ l’aritmetica dell’orologio: 5 ore dopo le 22 sono le 3, perché 27\\equiv3\\pmod{24}. La congruenza è un’equivalenza (Capitolo 3) compatibile con somma, differenza e prodotto: se a\\equiv a' e b\\equiv b', allora a+b\\equiv a'+b' e ab\\equiv a'b'\\pmod n. Si può quindi ridurre a ogni passaggio e tenere i numeri piccoli.\n\nEsempio svolto: 7^{13}\\bmod11. Si calcolano i quadrati ripetuti, riducendo sempre: \n7^2=49\\equiv5,\\qquad 7^4\\equiv5^2=25\\equiv3,\\qquad 7^8\\equiv3^2=9 \\pmod{11}.\n Poiché 13=8+4+1, 7^{13}\\equiv9\\cdot3\\cdot7=189\\equiv2\\pmod{11}. In Python: pow(7, 13, 11).\n\n\n8.4.1 Dividere: l’inverso modulare\nCon le congruenze non si può semplificare liberamente: 2\\cdot3\\equiv2\\cdot0\\pmod6, ma 3\\not\\equiv0. Per “dividere per a” serve un inverso, cioè un x con ax\\equiv1\\pmod n.\n\nTeorema. a ha un inverso modulo n se e solo se \\gcd(a,n)=1. In tal caso l’inverso è il coefficiente di a nell’identità di Bézout.\n\nQuando \\gcd(a,n)=1, moltiplicare per a mescola i resti senza sovrapporli; altrimenti più resti finiscono nello stesso punto e non si può tornare indietro.\n\n\n\n\n                        \n                                            \n\n\nFigura 8.2: Moltiplicare per a sull’orologio di 12 ore: ogni segmento unisce k al resto di a·k. I punti pieni sono i resti raggiunti. Muovete il cursore: si raggiungono tutti solo quando a e 12 non hanno divisori comuni (1, 5, 7, 11).\n\n\n\n\n\nEsempio svolto: l’inverso di 3 modulo 40. Da 40=13\\cdot3+1 si ha 1=40-13\\cdot3, quindi 3\\cdot(-13)\\equiv1\\pmod{40}. Poiché -13\\equiv27, l’inverso è 27. Verifica: 3\\cdot27=81=2\\cdot40+1.\n\n\n\n8.4.2 Fermat ed Eulero\n\nPiccolo teorema di Fermat. Se p è primo e non divide a, allora a^{p-1}\\equiv1\\pmod p.\nTeorema di Eulero. Se \\gcd(a,n)=1, allora a^{\\varphi(n)}\\equiv1\\pmod n, dove \\varphi(n) è il numero di interi tra 1 e n coprimi con n.\n\nPer p primo \\varphi(p)=p-1, e per due primi distinti \\varphi(pq)=(p-1)(q-1). Questi teoremi permettono di ridurre anche gli esponenti: poiché 7^{10}\\equiv1\\pmod{11}, si ha 7^{13}\\equiv7^3=343\\equiv2, come sopra.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Teoria dei numeri elementare</span>"
+    ]
+  },
+  {
+    "objectID": "08-numeri.html#scrivere-i-numeri-le-basi",
+    "href": "08-numeri.html#scrivere-i-numeri-le-basi",
+    "title": "8  Teoria dei numeri elementare",
+    "section": "8.5 Scrivere i numeri: le basi",
+    "text": "8.5 Scrivere i numeri: le basi\nIn base b ogni cifra moltiplica una potenza di b: \n(1101)_2=1\\cdot2^3+1\\cdot2^2+0\\cdot2^1+1\\cdot2^0=13 .\n Per passare da decimale a base b si divide ripetutamente per b e si leggono i resti dall’ultimo al primo. Per 13: 13=2\\cdot6+1, 6=2\\cdot3+0, 3=2\\cdot1+1, 1=2\\cdot0+1, cioè 1101.\nCon k cifre in base b si scrivono i numeri da 0 a b^k-1; per scrivere n\\geq1 in binario servono \\lfloor\\log_2 n\\rfloor+1 bit. L’esadecimale (base 16, cifre 0–9 e A–F) è comodo perché ogni cifra vale esattamente 4 bit: (1010\\,1111)_2=(\\text{AF})_{16}=175.\nI negativi si rappresentano in complemento a due, cioè lavorando modulo 2^k. Con 8 bit -1 è rappresentato come 2^8-1=255, 11111111. Così lo stesso circuito somma numeri positivi e negativi.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Teoria dei numeri elementare</span>"
+    ]
+  },
+  {
+    "objectID": "08-numeri.html#applicazione-rsa",
+    "href": "08-numeri.html#applicazione-rsa",
+    "title": "8  Teoria dei numeri elementare",
+    "section": "8.6 Applicazione: RSA",
+    "text": "8.6 Applicazione: RSA\nRSA permette di ricevere messaggi cifrati da chiunque pubblicando una chiave e tenendone segreta un’altra.\n\nSi scelgono due primi distinti p,q e si pone n=pq, \\varphi(n)=(p-1)(q-1).\nSi sceglie e coprimo con \\varphi(n). La chiave pubblica è (n,e).\nSi calcola d, inverso di e modulo \\varphi(n). È la chiave privata.\nPer cifrare m&lt;n: c=m^e\\bmod n. Per decifrare: m=c^d\\bmod n.\n\n\nEsempio svolto, con numeri minuscoli. p=5, q=11: n=55, \\varphi(n)=40. Con e=3 l’inverso modulo 40 è d=27, calcolato sopra. Il messaggio m=9 diventa c=9^3=729\\equiv14\\pmod{55}. Chi conosce d calcola 14^{27}\\bmod55=9 e ritrova il messaggio.\n\nPerché funziona. ed=1+k\\,\\varphi(n) per qualche k, quindi, per m coprimo con n, c^d\\equiv m^{ed}=m\\cdot(m^{\\varphi(n)})^k\\equiv m per il teorema di Eulero. Si può dimostrare che vale anche per gli altri m.\nPerché è sicuro. Per ricavare d servirebbe \\varphi(n), e quindi in pratica i fattori di n. Moltiplicare due primi è facile, ritrovarli dal prodotto no, se sono enormi. Le raccomandazioni del NIST associano a un modulo di 2048 bit una sicurezza di 112 bit e a uno di 3072 bit una sicurezza di 128 bit (Barker 2020). Un grande calcolatore quantistico cambierebbe la situazione, perché saprebbe fattorizzare in modo efficiente.\n\n\n\n\n\n\nAvvisoSolo per capire\n\n\n\nQuesto è lo schema di principio. I sistemi reali aggiungono un riempimento casuale del messaggio e molte altre protezioni: per proteggere dati veri si usano librerie verificate, mai codice scritto a mano.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Teoria dei numeri elementare</span>"
+    ]
+  },
+  {
+    "objectID": "08-numeri.html#punti-chiave",
+    "href": "08-numeri.html#punti-chiave",
+    "title": "8  Teoria dei numeri elementare",
+    "section": "8.7 Punti chiave",
+    "text": "8.7 Punti chiave\n\na=nq+r con 0\\leq r&lt;n: il resto non è mai negativo.\nOgni intero &gt;1 ha una sola scomposizione in primi; per la primalità bastano i divisori fino a \\sqrt n.\nEuclide: \\gcd(a,b)=\\gcd(b,a\\bmod b).\nCon le congruenze si può ridurre a ogni passo di somme e prodotti.\na è invertibile modulo n se e solo se \\gcd(a,n)=1.\nRSA: cifrare è elevare a potenza modulo n; la sicurezza sta nella difficoltà di fattorizzare.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Teoria dei numeri elementare</span>"
+    ]
+  },
+  {
+    "objectID": "08-numeri.html#da-collegare",
+    "href": "08-numeri.html#da-collegare",
+    "title": "8  Teoria dei numeri elementare",
+    "section": "8.8 Da collegare",
+    "text": "8.8 Da collegare\n\nClassi di equivalenza: Capitolo 3.\nL’elevamento a potenza veloce e la dimostrazione dell’esistenza della scomposizione: Capitolo 6.\nLogaritmi e numero di cifre: Capitolo 1.\nFonti: Lehman et al. (2015) e Barker (2020).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Teoria dei numeri elementare</span>"
+    ]
+  },
+  {
+    "objectID": "08-numeri.html#esercizi",
+    "href": "08-numeri.html#esercizi",
+    "title": "8  Teoria dei numeri elementare",
+    "section": "8.9 Esercizi",
+    "text": "8.9 Esercizi\nEsercizio 8.1. Calcolate \\gcd(1071,462) con l’algoritmo di Euclide.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n1071=2\\cdot462+147; 462=3\\cdot147+21; 147=7\\cdot21+0. Il risultato è 21.\n\n\n\nEsercizio 8.2. Scrivete 200 in binario e in esadecimale.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n200=128+64+8, quindi (1100\\,1000)_2. A gruppi di 4 bit: 1100=\\text C, 1000=8, cioè (\\text{C8})_{16}. Verifica: 12\\cdot16+8=200.\n\n\n\nEsercizio 8.3. Che giorno della settimana sarà tra 1000 giorni, se oggi è lunedì?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n1000=7\\cdot142+6, quindi 1000\\equiv6\\pmod7: sei giorni dopo lunedì è domenica.\n\n\n\nEsercizio 8.4. Risolvete 5x\\equiv3\\pmod{12}. Che cosa cambia con 4x\\equiv3\\pmod{12}?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\gcd(5,12)=1 e 5\\cdot5=25\\equiv1: l’inverso di 5 è 5. Quindi x\\equiv15\\equiv3\\pmod{12}. Verifica: 5\\cdot3=15\\equiv3. Nel secondo caso \\gcd(4,12)=4: 4x è sempre multiplo di 4 e, modulo 12, vale 0, 4 o 8. Non ci sono soluzioni.\n\n\n\nEsercizio 8.5. Con RSA, p=3, q=11, e=7: trovate d e cifrate m=2. Poi decifrate.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nn=33, \\varphi(n)=20. Serve 7d\\equiv1\\pmod{20}: 7\\cdot3=21, quindi d=3. Cifratura: 2^7=128=3\\cdot33+29, cioè c=29. Decifratura: 29\\equiv-4, e (-4)^3=-64\\equiv2\\pmod{33}.\n\n\n\n\n\n\n\nBarker, Elaine. 2020. Recommendation for Key Management: Part 1 – General. SP 800-57 Part 1 Rev. 5. National Institute of Standards; Technology. https://doi.org/10.6028/NIST.SP.800-57pt1r5.\n\n\nLehman, Eric, F. Thomson Leighton, e Albert R. Meyer. 2015. Mathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Teoria dei numeri elementare</span>"
+    ]
+  },
+  {
+    "objectID": "09-grafi.html",
+    "href": "09-grafi.html",
+    "title": "9  Teoria dei grafi elementare",
+    "section": "",
+    "text": "9.1 Che cos’è un grafo\nAltre varianti:\nFigura 9.1: Lo stesso insieme di nodi con archi semplici, orientati e pesati.\nIl motivo è che ogni arco ha due estremi e contribuisce due volte. Ne segue che i nodi di grado dispari sono sempre in numero pari. Nel primo grafo della figura i gradi sono 2,2,3,1: la somma è 8 e gli archi sono 4.\nIl grafo completo K_n ha tutti gli archi possibili, \\binom n2=\\frac{n(n-1)}2. Collegare a due a due 100 computer richiederebbe 4950 cavi: per questo le reti usano nodi intermedi.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Teoria dei grafi elementare</span>"
+    ]
+  },
+  {
+    "objectID": "09-grafi.html#che-cosè-un-grafo",
+    "href": "09-grafi.html#che-cosè-un-grafo",
+    "title": "9  Teoria dei grafi elementare",
+    "section": "",
+    "text": "Definizione. Un grafo G=(V,E) è formato da un insieme finito V di nodi (o vertici) e da un insieme E di archi, cioè di coppie non ordinate \\{u,v\\} di nodi distinti. Due nodi uniti da un arco sono adiacenti. Il grado \\deg(v) è il numero di archi che toccano v.\n\n\n\ngrafo orientato: gli archi sono coppie ordinate (u,v), con un verso, e si distinguono grado in entrata e in uscita;\ngrafo pesato: ogni arco ha un numero, per esempio una distanza;\nmultigrafo: tra due nodi possono esserci più archi.\n\n\n\nLemma delle strette di mano. In ogni grafo la somma dei gradi è il doppio del numero di archi: \n\\sum_{v\\in V}\\deg(v)=2|E| .",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Teoria dei grafi elementare</span>"
+    ]
+  },
+  {
+    "objectID": "09-grafi.html#rappresentare-un-grafo",
+    "href": "09-grafi.html#rappresentare-un-grafo",
+    "title": "9  Teoria dei grafi elementare",
+    "section": "9.2 Rappresentare un grafo",
+    "text": "9.2 Rappresentare un grafo\n\n\n\n\n\n\n\n\n\nLista di adiacenza\nMatrice di adiacenza\n\n\n\n\nidea\nper ogni nodo, i suoi vicini\ntabella con 1 se l’arco c’è, 0 altrimenti\n\n\nspazio\nproporzionale a \\lvert V\\rvert+\\lvert E\\rvert\n\\lvert V\\rvert^2\n\n\n“c’è l’arco uv?”\nsi scorrono i vicini di u\nrisposta immediata\n\n\nadatta a\ngrafi con pochi archi\ngrafi piccoli o densi\n\n\n\nPer il grafo non orientato della Figura 9.1, con i nodi in ordine A,B,C,D:\nvicini = {\"A\": [\"B\", \"C\"], \"B\": [\"A\", \"C\"], \"C\": [\"A\", \"B\", \"D\"], \"D\": [\"C\"]}\n\nM=\\begin{pmatrix}0&1&1&0\\\\1&0&1&0\\\\1&1&0&1\\\\0&0&1&0\\end{pmatrix}\n\nLa matrice di un grafo non orientato è simmetrica, e la somma di una riga è il grado del nodo.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Teoria dei grafi elementare</span>"
+    ]
+  },
+  {
+    "objectID": "09-grafi.html#cammini-e-connessione",
+    "href": "09-grafi.html#cammini-e-connessione",
+    "title": "9  Teoria dei grafi elementare",
+    "section": "9.3 Cammini e connessione",
+    "text": "9.3 Cammini e connessione\n\nDefinizione. Un cammino è una sequenza di nodi distinti in cui ciascuno è adiacente al successivo; la sua lunghezza è il numero di archi. Un ciclo torna al nodo di partenza senza ripetere altri nodi né archi. La distanza tra due nodi è la lunghezza del cammino più corto. Un grafo è connesso se tra due nodi qualsiasi c’è un cammino.\n\nEssere collegati da un cammino è una relazione di equivalenza: le sue classi sono le componenti connesse, i pezzi separati del grafo.\n\n9.3.1 Visita in ampiezza\nLa visita in ampiezza (BFS) esplora il grafo a strati: prima il nodo di partenza, poi i suoi vicini, poi i vicini dei vicini. Trova così le distanze, in numero di archi, da un nodo a tutti gli altri.\nfrom collections import deque\n\ndef distanze(vicini, partenza):\n    dist = {partenza: 0}\n    coda = deque([partenza])\n    while coda:\n        u = coda.popleft()\n        for v in vicini[u]:\n            if v not in dist:        # primo arrivo = percorso più corto\n                dist[v] = dist[u] + 1\n                coda.append(v)\n    return dist\n\n\n\n\n\n\n\n\nFigura 9.2: Visita in ampiezza da S. Dentro ogni nodo, sotto il nome, c’è la distanza da S; il colore si scurisce strato dopo strato. Gli archi evidenziati formano un cammino minimo da S a G.\n\n\n\n\n\nLa visita in profondità (DFS) invece segue una strada finché può, poi torna indietro. È utile per trovare cicli e componenti connesse. Entrambe guardano ogni nodo e ogni arco un numero costante di volte.\n\n\n9.3.2 Cammini con pesi: Dijkstra\nSe gli archi hanno pesi non negativi, il percorso più corto può avere più archi. L’algoritmo di Dijkstra sceglie ogni volta il nodo non ancora definitivo con la distanza provvisoria minore, lo rende definitivo e prova a migliorare i suoi vicini.\n\n\n\n\n\n\n\n\nFigura 9.3: Grafo pesato dell’esempio. In evidenza il cammino minimo da A a E, di lunghezza 11.\n\n\n\n\n\n\nEsempio svolto. Distanze da A; in grassetto quella che diventa definitiva:\n\n\n\nPasso\nA\nB\nC\nD\nE\n\n\n\n\ninizio\n0\n∞\n∞\n∞\n∞\n\n\ndopo A\n\n4\n1\n∞\n∞\n\n\ndopo C\n\n3\n\n9\n∞\n\n\ndopo B\n\n\n\n8\n∞\n\n\ndopo D\n\n\n\n\n11\n\n\n\nL’arco diretto AB costa 4, ma passando da C si spende 1+2=3. Con pesi negativi l’algoritmo può sbagliare, perché una distanza dichiarata definitiva potrebbe ancora migliorare.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Teoria dei grafi elementare</span>"
+    ]
+  },
+  {
+    "objectID": "09-grafi.html#alberi",
+    "href": "09-grafi.html#alberi",
+    "title": "9  Teoria dei grafi elementare",
+    "section": "9.4 Alberi",
+    "text": "9.4 Alberi\n\nDefinizione. Un albero è un grafo connesso e senza cicli.\nTeorema. Per un grafo G con n\\geq1 nodi sono equivalenti: (1) G è un albero; (2) G è connesso e ha n-1 archi; (3) tra due nodi qualsiasi c’è esattamente un cammino.\n\nUn albero è il modo più economico di tenere tutto collegato: togliendo un arco si divide, aggiungendone uno si crea un ciclo. Che un albero abbia n-1 archi si vede per induzione: con un nodo gli archi sono 0; con più nodi c’è sempre una foglia (nodo di grado 1), e togliendola si tolgono un nodo e un arco.\nSpesso si sceglie una radice: ogni altro nodo ha un genitore e può avere figli. Sono così le cartelle di un disco, il DOM di una pagina web, l’albero sintattico di un programma. In un albero binario ogni nodo ha al più due figli. Se l’altezza h è il numero massimo di archi tra la radice e una foglia, i nodi sono al massimo 1+2+\\dots+2^h=2^{h+1}-1. Un albero binario ben bilanciato con un milione di nodi ha quindi altezza intorno a 20, e una ricerca richiede circa 20 passi.\nUn albero ricoprente di un grafo connesso ne collega tutti i nodi usando solo alcuni archi. Quello di peso minimo si trova con l’algoritmo di Kruskal: si considerano gli archi dal più leggero e si prende ciascuno, se non chiude un ciclo. Nel grafo della Figura 9.3 si scelgono AC (1), BC (2), DE (3), si scarta AB (4) che chiuderebbe un ciclo, e si prende BD (5): peso totale 11.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Teoria dei grafi elementare</span>"
+    ]
+  },
+  {
+    "objectID": "09-grafi.html#grafi-orientati-e-dipendenze",
+    "href": "09-grafi.html#grafi-orientati-e-dipendenze",
+    "title": "9  Teoria dei grafi elementare",
+    "section": "9.5 Grafi orientati e dipendenze",
+    "text": "9.5 Grafi orientati e dipendenze\nUn grafo orientato senza cicli (DAG) descrive dipendenze: un arco u\\to v dice che u va fatto prima di v. Un ordinamento topologico mette i nodi in fila rispettando tutti gli archi. Esiste se e solo se non ci sono cicli.\nPer trovarlo si toglie ripetutamente un nodo senza archi in entrata. Se a un certo punto non ce ne sono più ma restano dei nodi, c’è un ciclo.\n\n\n\n\n\n\n\n\nFigura 9.4: Dipendenze per pubblicare un’applicazione. Un ordine valido: codice, librerie, compilazione, test, documenti, rilascio.\n\n\n\n\n\nÈ ciò che fanno make, i gestori di pacchetti e i fogli di calcolo quando ricalcolano le celle. L’errore “dipendenza circolare” significa che è stato trovato un ciclo.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Teoria dei grafi elementare</span>"
+    ]
+  },
+  {
+    "objectID": "09-grafi.html#percorsi-euleriani-e-hamiltoniani",
+    "href": "09-grafi.html#percorsi-euleriani-e-hamiltoniani",
+    "title": "9  Teoria dei grafi elementare",
+    "section": "9.6 Percorsi euleriani e hamiltoniani",
+    "text": "9.6 Percorsi euleriani e hamiltoniani\nKönigsberg aveva quattro zone unite da sette ponti. Si può fare una passeggiata che attraversi ogni ponte una volta sola? Nel 1736 Eulero rispose di no, con un’idea che si considera l’inizio della teoria dei grafi: ogni volta che si passa da una zona si usa un ponte per entrare e uno per uscire.\n\nTeorema (Eulero). Un grafo connesso, o un multigrafo, ha un percorso chiuso che usa ogni arco esattamente una volta se e solo se tutti i nodi hanno grado pari. Ha un percorso di questo tipo aperto se e solo se i nodi di grado dispari sono esattamente due: sono l’inizio e la fine.\n\n\n\n\n\n\n\n\n\nFigura 9.5: I sette ponti di Königsberg come multigrafo. Accanto a ogni zona c’è il suo grado: sono tutti dispari, quindi la passeggiata è impossibile.\n\n\n\n\n\nLa domanda sembra simile per i nodi: esiste un ciclo che visiti ogni nodo esattamente una volta (ciclo hamiltoniano)? Eppure per questo problema non si conosce un algoritmo efficiente in generale: è un problema NP-completo. Due problemi quasi uguali a parole possono essere lontanissimi per difficoltà.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Teoria dei grafi elementare</span>"
+    ]
+  },
+  {
+    "objectID": "09-grafi.html#colorazioni-e-grafi-bipartiti",
+    "href": "09-grafi.html#colorazioni-e-grafi-bipartiti",
+    "title": "9  Teoria dei grafi elementare",
+    "section": "9.7 Colorazioni e grafi bipartiti",
+    "text": "9.7 Colorazioni e grafi bipartiti\nUna colorazione assegna un colore a ogni nodo in modo che nodi adiacenti abbiano colori diversi. Serve quando ci sono conflitti: esami che non possono essere nello stesso giorno, variabili che non possono stare nello stesso registro del processore. I nodi sono gli esami, gli archi i conflitti, i colori i giorni.\nUn grafo è bipartito se bastano due colori, cioè se i nodi si dividono in due gruppi e gli archi vanno solo da un gruppo all’altro, come tra studenti e corsi. Un grafo è bipartito se e solo se non contiene cicli di lunghezza dispari, e si controlla con una visita in ampiezza, alternando i colori strato per strato.\nUn grafo che si disegna nel piano senza incroci si dice planare. Se è connesso e il disegno ha F regioni, compresa quella esterna, vale la formula di Eulero |V|-|E|+F=2. Per i grafi planari bastano sempre quattro colori.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Teoria dei grafi elementare</span>"
+    ]
+  },
+  {
+    "objectID": "09-grafi.html#punti-chiave",
+    "href": "09-grafi.html#punti-chiave",
+    "title": "9  Teoria dei grafi elementare",
+    "section": "9.8 Punti chiave",
+    "text": "9.8 Punti chiave\n\nLa somma dei gradi è 2|E|; un grafo completo ha \\frac{n(n-1)}2 archi.\nBFS dà le distanze in numero di archi; Dijkstra con pesi non negativi.\nAlbero = connesso senza cicli; ha n-1 archi.\nUn ordinamento topologico esiste solo se non ci sono cicli.\nPercorso euleriano chiuso: tutti i gradi pari (grafo connesso).\nBipartito = 2-colorabile = senza cicli dispari.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Teoria dei grafi elementare</span>"
+    ]
+  },
+  {
+    "objectID": "09-grafi.html#da-collegare",
+    "href": "09-grafi.html#da-collegare",
+    "title": "9  Teoria dei grafi elementare",
+    "section": "9.9 Da collegare",
+    "text": "9.9 Da collegare\n\nRelazioni, ordini parziali e classi di equivalenza: Capitolo 3.\nInduzione sugli alberi e somma delle potenze di 2: Capitolo 6.\nFonti: Lehman et al. (2015) e Levin (2024).",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Teoria dei grafi elementare</span>"
+    ]
+  },
+  {
+    "objectID": "09-grafi.html#esercizi",
+    "href": "09-grafi.html#esercizi",
+    "title": "9  Teoria dei grafi elementare",
+    "section": "9.10 Esercizi",
+    "text": "9.10 Esercizi\nEsercizio 9.1. Può esistere un grafo con 5 nodi di gradi 3,3,2,2,1? E uno con gradi 4,1,1,1,1?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nIl primo no: la somma è 11, dispari. Il secondo sì: un nodo centrale collegato agli altri quattro. La somma è 8=2\\cdot4.\n\n\n\nEsercizio 9.2. Un grafo connesso ha 10 nodi e 12 archi. Quanti archi bisogna togliere per ottenere un albero ricoprente?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nUn albero con 10 nodi ha 9 archi, quindi se ne tolgono 12-9=3, scegliendo ogni volta un arco che sta su un ciclo.\n\n\n\nEsercizio 9.3. Per quali n\\geq3 il grafo completo K_n ha un percorso euleriano chiuso?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nOgni nodo ha grado n-1, che è pari quando n è dispari.\n\n\n\nEsercizio 9.4. Trovate un ordinamento topologico per a\\to c, b\\to c, c\\to d, b\\to e, e\\to d. Che cosa succede aggiungendo d\\to b?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nPer esempio a,b,c,e,d; anche b,e,a,c,d va bene. Con d\\to b si forma il ciclo b\\to c\\to d\\to b e l’ordinamento non esiste più.\n\n\n\nEsercizio 9.5. Cinque esami hanno questi conflitti: 1–2, 1–3, 2–3, 3–4, 4–5. Quanti giorni servono almeno?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nGli esami 1, 2 e 3 sono in conflitto a due a due (un ciclo di lunghezza 3), quindi servono almeno 3 giorni. Tre bastano: giorno A = {1, 4}, giorno B = {2, 5}, giorno C = {3}.\n\n\n\n\n\n\n\nLehman, Eric, F. Thomson Leighton, e Albert R. Meyer. 2015. Mathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction. 4ª ed. https://discrete.openmathbooks.org/dmoi4.html.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Teoria dei grafi elementare</span>"
+    ]
+  },
+  {
+    "objectID": "10-ripasso-discreta.html",
+    "href": "10-ripasso-discreta.html",
+    "title": "10  Ripasso: logica e matematica discreta",
+    "section": "",
+    "text": "Algebra\nUna pagina da scorrere quando serve ritrovare una formula o controllare una definizione. Le spiegazioni sono nei capitoli indicati.\n→ Capitolo 1\na^m a^n=a^{m+n}\\qquad (a^m)^n=a^{mn}\\qquad a^{-n}=\\frac1{a^n}\\qquad a^{m/n}=\\sqrt[n]{a^m}\n \n\\log(xy)=\\log x+\\log y\\qquad \\log x^k=k\\log x\\qquad \\log_b x=\\frac{\\log_c x}{\\log_c b}\n \n(a\\pm b)^2=a^2\\pm2ab+b^2\\qquad a^2-b^2=(a-b)(a+b)\\qquad x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}\n \n\\sum_{i=1}^n i=\\frac{n(n+1)}2\\qquad \\sum_{i=0}^{n-1}2^i=2^n-1\\qquad \\sum_{i=0}^{n-1}r^i=\\frac{r^n-1}{r-1}\\ (r\\neq1)",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Ripasso: logica e matematica discreta</span>"
+    ]
+  },
+  {
+    "objectID": "10-ripasso-discreta.html#insiemi-relazioni-funzioni",
+    "href": "10-ripasso-discreta.html#insiemi-relazioni-funzioni",
+    "title": "10  Ripasso: logica e matematica discreta",
+    "section": "Insiemi, relazioni, funzioni",
+    "text": "Insiemi, relazioni, funzioni\n→ Capitolo 2, Capitolo 3\n\n\n\n\n\n\n\nConcetto\nDa ricordare\n\n\n\n\nsottoinsiemi\n\\lvert\\mathcal P(A)\\rvert=2^{\\lvert A\\rvert}\n\n\nunione\n\\lvert A\\cup B\\rvert=\\lvert A\\rvert+\\lvert B\\rvert-\\lvert A\\cap B\\rvert\n\n\nDe Morgan\n\\overline{A\\cup B}=\\overline A\\cap\\overline B, \\ \\overline{A\\cap B}=\\overline A\\cup\\overline B\n\n\nequivalenza\nriflessiva, simmetrica, transitiva → partizione in classi\n\n\nordine parziale\nriflessiva, antisimmetrica, transitiva\n\n\niniettiva\nf(x)=f(y)\\Rightarrow x=y\n\n\nsuriettiva\nogni elemento del codominio è raggiunto\n\n\nbiiettiva\niniettiva e suriettiva → invertibile",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Ripasso: logica e matematica discreta</span>"
+    ]
+  },
+  {
+    "objectID": "10-ripasso-discreta.html#logica",
+    "href": "10-ripasso-discreta.html#logica",
+    "title": "10  Ripasso: logica e matematica discreta",
+    "section": "Logica",
+    "text": "Logica\n→ Capitolo 4, Capitolo 5\n\n\n\n\n\n\n\nConcetto\nDa ricordare\n\n\n\n\nimplicazione\np\\rightarrow q\\equiv\\neg p\\lor q\\equiv\\neg q\\rightarrow\\neg p\n\n\nsua negazione\n\\neg(p\\rightarrow q)\\equiv p\\land\\neg q\n\n\nDe Morgan\n\\neg(p\\land q)\\equiv\\neg p\\lor\\neg q, \\ \\neg(p\\lor q)\\equiv\\neg p\\land\\neg q\n\n\nquantificatori negati\n\\neg\\forall x\\,P\\equiv\\exists x\\,\\neg P, \\ \\neg\\exists x\\,P\\equiv\\forall x\\,\\neg P\n\n\n“ogni A è B”\n\\forall x\\,(A(x)\\rightarrow B(x))\n\n\n“qualche A è B”\n\\exists x\\,(A(x)\\land B(x))",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Ripasso: logica e matematica discreta</span>"
+    ]
+  },
+  {
+    "objectID": "10-ripasso-discreta.html#dimostrazioni",
+    "href": "10-ripasso-discreta.html#dimostrazioni",
+    "title": "10  Ripasso: logica e matematica discreta",
+    "section": "Dimostrazioni",
+    "text": "Dimostrazioni\n→ Capitolo 6\n\nDiretta: da P a Q. Contronominale: da \\neg Q a \\neg P. Assurdo: da P\\land\\neg Q a una contraddizione.\nInduzione: caso base P(n_0), poi P(n)\\Rightarrow P(n+1) per ogni n\\geq n_0.\nInvariante: vero prima del ciclo, conservato da ogni giro, utile alla fine.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Ripasso: logica e matematica discreta</span>"
+    ]
+  },
+  {
+    "objectID": "10-ripasso-discreta.html#combinatoria",
+    "href": "10-ripasso-discreta.html#combinatoria",
+    "title": "10  Ripasso: logica e matematica discreta",
+    "section": "Combinatoria",
+    "text": "Combinatoria\n→ Capitolo 7\n\n\n\n\n\n\n\n\nScegliere k da n\nL’ordine conta\nL’ordine non conta\n\n\n\n\ncon ripetizione\nn^k\n\\binom{n+k-1}k\n\n\nsenza ripetizione\n\\frac{n!}{(n-k)!}\n\\binom nk=\\frac{n!}{k!(n-k)!}\n\n\n\n\n\\binom nk=\\binom n{n-k}\\qquad \\binom nk=\\binom{n-1}{k-1}+\\binom{n-1}k\\qquad \\sum_{k=0}^n\\binom nk=2^n",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Ripasso: logica e matematica discreta</span>"
+    ]
+  },
+  {
+    "objectID": "10-ripasso-discreta.html#numeri-interi",
+    "href": "10-ripasso-discreta.html#numeri-interi",
+    "title": "10  Ripasso: logica e matematica discreta",
+    "section": "Numeri interi",
+    "text": "Numeri interi\n→ Capitolo 8\n\n\n\nConcetto\nDa ricordare\n\n\n\n\nresto\na=nq+r, 0\\leq r&lt;n\n\n\nEuclide\n\\gcd(a,b)=\\gcd(b,a\\bmod b), \\ \\gcd(a,0)=a\n\n\nBézout\nax+by=\\gcd(a,b) ha sempre soluzioni intere\n\n\ninverso modulo n\nesiste se e solo se \\gcd(a,n)=1\n\n\nFermat\na^{p-1}\\equiv1\\pmod p, con p primo e p\\nmid a\n\n\nEulero\na^{\\varphi(n)}\\equiv1\\pmod n, con \\gcd(a,n)=1\n\n\nbit per scrivere n\\geq1\n\\lfloor\\log_2n\\rfloor+1",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Ripasso: logica e matematica discreta</span>"
+    ]
+  },
+  {
+    "objectID": "10-ripasso-discreta.html#grafi",
+    "href": "10-ripasso-discreta.html#grafi",
+    "title": "10  Ripasso: logica e matematica discreta",
+    "section": "Grafi",
+    "text": "Grafi\n→ Capitolo 9\n\n\n\nConcetto\nDa ricordare\n\n\n\n\nsomma dei gradi\n2\\lvert E\\rvert\n\n\narchi di K_n\n\\frac{n(n-1)}2\n\n\nalbero\nconnesso, senza cicli, n-1 archi\n\n\ncammini minimi\nBFS senza pesi, Dijkstra con pesi \\geq0\n\n\npercorso euleriano chiuso\nconnesso e gradi tutti pari\n\n\nbipartito\nnessun ciclo dispari\n\n\nordinamento topologico\nesiste se e solo se non ci sono cicli\n\n\nplanare connesso\n\\lvert V\\rvert-\\lvert E\\rvert+F=2",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Ripasso: logica e matematica discreta</span>"
+    ]
+  },
+  {
+    "objectID": "10-ripasso-discreta.html#mettetevi-alla-prova",
+    "href": "10-ripasso-discreta.html#mettetevi-alla-prova",
+    "title": "10  Ripasso: logica e matematica discreta",
+    "section": "Mettetevi alla prova",
+    "text": "Mettetevi alla prova\n\nPerché p\\rightarrow q è vera quando p è falsa?\nQual è la negazione di “tutti i server rispondono”?\nPerché una funzione hash ha per forza delle collisioni?\nQuanti confronti fa al massimo la ricerca binaria su 1000 elementi?\nQuando a ha un inverso modulo n?\nChe cosa significa “dipendenza circolare”, in termini di grafi?\n\n\n\n\n\n\n\nConsiglioRisposte\n\n\n\n\n\n\nPerché è falsa solo se la premessa è vera e la conclusione no: con p falsa la promessa non è infranta.\n“Almeno un server non risponde”, non “nessun server risponde”.\nPerché i possibili ingressi sono più delle uscite: per il principio dei cassetti due ingressi diversi hanno la stessa immagine.\n\\lfloor\\log_2 1000\\rfloor+1=10.\nQuando \\gcd(a,n)=1.\nChe il grafo delle dipendenze contiene un ciclo, quindi non esiste un ordinamento topologico.",
+    "crumbs": [
+      "Parte I. Logica e matematica discreta",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Ripasso: logica e matematica discreta</span>"
+    ]
+  },
+  {
+    "objectID": "parte-2.html",
+    "href": "parte-2.html",
+    "title": "Parte II. Analisi",
+    "section": "",
+    "text": "NotaIn preparazione\n\n\n\nQuesta parte del libro non è ancora disponibile. Nel frattempo si può leggere la prima parte.",
+    "crumbs": [
+      "Parte II. Analisi"
+    ]
+  },
+  {
+    "objectID": "parte-3.html",
+    "href": "parte-3.html",
+    "title": "Parte III. Algebra lineare",
+    "section": "",
+    "text": "NotaIn preparazione\n\n\n\nQuesta parte del libro non è ancora disponibile. Nel frattempo si può leggere la prima parte.",
+    "crumbs": [
+      "Parte III. Algebra lineare"
+    ]
+  },
+  {
+    "objectID": "parte-4.html",
+    "href": "parte-4.html",
+    "title": "Parte IV. Probabilità e statistica",
+    "section": "",
+    "text": "NotaIn preparazione\n\n\n\nQuesta parte del libro non è ancora disponibile. Nel frattempo si può leggere la prima parte.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica"
+    ]
+  },
+  {
+    "objectID": "parte-5.html",
+    "href": "parte-5.html",
+    "title": "Parte V. Cenni di calcolo numerico",
+    "section": "",
+    "text": "NotaIn preparazione\n\n\n\nQuesta parte del libro non è ancora disponibile. Nel frattempo si può leggere la prima parte.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico"
+    ]
+  },
+  {
+    "objectID": "fonti.html",
+    "href": "fonti.html",
+    "title": "Fonti",
+    "section": "",
+    "text": "Testi usati per controllare definizioni, enunciati e convenzioni, e adatti per approfondire. Sono tutti consultabili gratuitamente in rete. Spiegazioni, esempi ed esercizi del libro sono rielaborati o scritti da zero.\n\n\nAbramson, Jay. 2021. College Algebra 2e. OpenStax. https://openstax.org/books/college-algebra-2e/pages/preface.\n\n\nBarker, Elaine. 2020. Recommendation for Key Management: Part 1 –\nGeneral. SP 800-57 Part 1 Rev. 5. National Institute of Standards;\nTechnology. https://doi.org/10.6028/NIST.SP.800-57pt1r5.\n\n\nLehman, Eric, F. Thomson Leighton, and Albert R. Meyer. 2015.\nMathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction.\n4th ed. https://discrete.openmathbooks.org/dmoi4.html.\n\n\nMagnus, P. D., Tim Button, Robert Trueman, and Richard Zach. 2025.\nForall x: Calgary. An Introduction to Formal Logic. https://forallx.openlogicproject.org/.",
+    "crumbs": [
+      "Fonti"
+    ]
+  }
+]

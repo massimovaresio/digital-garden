@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Teoria dei numeri elementare – Fondamenti di matematica per l'informatica</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./09-grafi.html" rel="next">
+<link href="./07-combinatoria.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a9bb03c083310fa6e234ab4619ac64f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5d364821a3744f7c75e9efcd6bbdf0d8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a9bb03c083310fa6e234ab4619ac64f0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Fondamenti di matematica per l’informatica</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../../index.html"> 
+<span class="menu-text">← Digital garden</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./../../public/pkb/informatica-ia/index.html"> 
+<span class="menu-text">Informatica e IA</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Attiva/disattiva la modalità oscura" aria-label="Attiva/disattiva la modalità oscura"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra degli strumenti">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Attiva/disattiva la barra laterale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-1.html">Parte I. Logica e matematica discreta</a></li><li class="breadcrumb-item"><a href="./08-numeri.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Teoria dei numeri elementare</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Benvenuti</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./parte-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Parte I. Logica e matematica discreta</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Attiva/disattiva sezione: Parte I. Logica e matematica discreta">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-algebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Algebra elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-insiemi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Insiemi e insiemi numerici</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-relazioni-funzioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Relazioni e funzioni</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-logica-proposizionale.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Logica proposizionale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-logica-predicati.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Logica dei predicati</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-dimostrazioni.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Dimostrazioni, induzione e ricorsione</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-combinatoria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Calcolo combinatorio</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-numeri.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Teoria dei numeri elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-grafi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Teoria dei grafi elementare</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-ripasso-discreta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ripasso: logica e matematica discreta</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte II. Analisi</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte III. Algebra lineare</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte IV. Probabilità e statistica</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./parte-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parte V. Cenni di calcolo numerico</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fonti.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fonti</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questo capitolo</h2>
+   
+  <ul>
+  <li><a href="#divisibilità-e-resto" id="toc-divisibilità-e-resto" class="nav-link active" data-scroll-target="#divisibilità-e-resto"><span class="header-section-number">8.1</span> Divisibilità e resto</a></li>
+  <li><a href="#numeri-primi" id="toc-numeri-primi" class="nav-link" data-scroll-target="#numeri-primi"><span class="header-section-number">8.2</span> Numeri primi</a></li>
+  <li><a href="#massimo-comune-divisore" id="toc-massimo-comune-divisore" class="nav-link" data-scroll-target="#massimo-comune-divisore"><span class="header-section-number">8.3</span> Massimo comune divisore</a></li>
+  <li><a href="#aritmetica-modulare" id="toc-aritmetica-modulare" class="nav-link" data-scroll-target="#aritmetica-modulare"><span class="header-section-number">8.4</span> Aritmetica modulare</a>
+  <ul class="collapse">
+  <li><a href="#dividere-linverso-modulare" id="toc-dividere-linverso-modulare" class="nav-link" data-scroll-target="#dividere-linverso-modulare"><span class="header-section-number">8.4.1</span> Dividere: l’inverso modulare</a></li>
+  <li><a href="#fermat-ed-eulero" id="toc-fermat-ed-eulero" class="nav-link" data-scroll-target="#fermat-ed-eulero"><span class="header-section-number">8.4.2</span> Fermat ed Eulero</a></li>
+  </ul></li>
+  <li><a href="#scrivere-i-numeri-le-basi" id="toc-scrivere-i-numeri-le-basi" class="nav-link" data-scroll-target="#scrivere-i-numeri-le-basi"><span class="header-section-number">8.5</span> Scrivere i numeri: le basi</a></li>
+  <li><a href="#applicazione-rsa" id="toc-applicazione-rsa" class="nav-link" data-scroll-target="#applicazione-rsa"><span class="header-section-number">8.6</span> Applicazione: RSA</a></li>
+  <li><a href="#punti-chiave" id="toc-punti-chiave" class="nav-link" data-scroll-target="#punti-chiave"><span class="header-section-number">8.7</span> Punti chiave</a></li>
+  <li><a href="#da-collegare" id="toc-da-collegare" class="nav-link" data-scroll-target="#da-collegare"><span class="header-section-number">8.8</span> Da collegare</a></li>
+  <li><a href="#esercizi" id="toc-esercizi" class="nav-link" data-scroll-target="#esercizi"><span class="header-section-number">8.9</span> Esercizi</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Percorso"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./parte-1.html">Parte I. Logica e matematica discreta</a></li><li class="breadcrumb-item"><a href="./08-numeri.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Teoria dei numeri elementare</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-numeri" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Teoria dei numeri elementare</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="in-breve">
+<p><strong>In breve.</strong> Si studiano gli interi e la divisione con resto. I numeri primi sono i mattoni con cui si costruiscono tutti gli altri; l’<strong>algoritmo di Euclide</strong> trova il massimo comune divisore in pochi passi; l’<strong>aritmetica modulare</strong> è quella dell’orologio, in cui contano solo i resti. Da qui nascono le basi numeriche, le funzioni hash, i codici di controllo e la crittografia RSA.</p>
+</div>
+<section id="divisibilità-e-resto" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="divisibilità-e-resto"><span class="header-section-number">8.1</span> Divisibilità e resto</h2>
+<div class="definizione">
+<p><strong>Definizione.</strong> Dati gli interi <span class="math inline">a</span> e <span class="math inline">b</span>, <span class="math inline">a</span> <strong>divide</strong> <span class="math inline">b</span>, <span class="math inline">a\mid b</span>, se esiste un intero <span class="math inline">k</span> con <span class="math inline">b=ak</span>.</p>
+<p><strong>Divisione con resto.</strong> Dati <span class="math inline">a\in\mathbb{Z}</span> e <span class="math inline">n&gt;0</span> esistono, unici, un quoziente <span class="math inline">q</span> e un resto <span class="math inline">r</span> tali che <span class="math display">
+a=nq+r,\qquad 0\leq r&lt;n .
+</span> Il resto si indica con <span class="math inline">a \bmod n</span>.</p>
+</div>
+<p>Per esempio <span class="math inline">17=5\cdot3+2</span>, quindi <span class="math inline">17\bmod5=2</span>. Con i negativi serve attenzione: <span class="math inline">-17=5\cdot(-4)+3</span>, quindi <span class="math inline">-17\bmod5=3</span>. Python segue questa definizione (<code>-17 % 5</code> vale <code>3</code>); in C e in Java lo stesso calcolo dà <code>-2</code>.</p>
+</section>
+<section id="numeri-primi" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="numeri-primi"><span class="header-section-number">8.2</span> Numeri primi</h2>
+<div class="definizione">
+<p><strong>Definizione.</strong> Un intero <span class="math inline">p&gt;1</span> è <strong>primo</strong> se i suoi soli divisori positivi sono <span class="math inline">1</span> e <span class="math inline">p</span>.</p>
+<p><strong>Teorema fondamentale dell’aritmetica.</strong> Ogni intero <span class="math inline">n&gt;1</span> si scrive come prodotto di primi, in un solo modo a parte l’ordine dei fattori.</p>
+</div>
+<p>Per esempio <span class="math inline">360=2^3\cdot3^2\cdot5</span>. L’unicità è il motivo per cui <span class="math inline">1</span> non è considerato primo: altrimenti si potrebbero aggiungere fattori <span class="math inline">1</span> a piacere.</p>
+<p><strong>I primi sono infiniti.</strong> Dato un elenco finito <span class="math inline">p_1,\dots,p_k</span>, il numero <span class="math inline">N=p_1p_2\cdots p_k+1</span> dà resto <span class="math inline">1</span> diviso per ciascuno di essi. Un fattore primo di <span class="math inline">N</span> quindi non è nell’elenco, che perciò non era completo.</p>
+<p><strong>Riconoscerli.</strong> Se <span class="math inline">n=ab</span>, uno dei due fattori è al più <span class="math inline">\sqrt n</span>. Per sapere se <span class="math inline">n</span> è primo basta quindi provare i primi fino a <span class="math inline">\sqrt n</span>: per <span class="math inline">97</span> bastano <span class="math inline">2,3,5,7</span>. Per trovare <strong>tutti</strong> i primi fino a <span class="math inline">N</span> si usa il <strong>crivello di Eratostene</strong>: si scorrono i numeri e di ogni primo si cancellano i multipli.</p>
+<div id="cell-fig-crivello" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-crivello" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Griglia dei numeri da 1 a 100 con i 25 numeri primi evidenziati in blu.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-crivello-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="08-numeri_files/figure-html/fig-crivello-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;8.1: Crivello di Eratostene fino a 100. Bastano i multipli di 2, 3, 5 e 7: i 25 numeri evidenziati sono i primi."><img src="08-numeri_files/figure-html/fig-crivello-output-1.png" alt="Griglia dei numeri da 1 a 100 con i 25 numeri primi evidenziati in blu." width="566" height="566" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-crivello-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.1: Crivello di Eratostene fino a 100. Bastano i multipli di 2, 3, 5 e 7: i 25 numeri evidenziati sono i primi.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="massimo-comune-divisore" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="massimo-comune-divisore"><span class="header-section-number">8.3</span> Massimo comune divisore</h2>
+<p><span class="math inline">\gcd(a,b)</span> è il più grande intero che divide sia <span class="math inline">a</span> sia <span class="math inline">b</span> (in italiano MCD). Se vale <span class="math inline">1</span>, i due numeri si dicono <strong>coprimi</strong>. Il minimo comune multiplo si ricava con <span class="math inline">\operatorname{lcm}(a,b)=\dfrac{ab}{\gcd(a,b)}</span>, per <span class="math inline">a,b&gt;0</span>.</p>
+<p>L’<strong>algoritmo di Euclide</strong> si basa su un’osservazione: chi divide <span class="math inline">a</span> e <span class="math inline">b</span> divide anche <span class="math inline">a\bmod b</span>, e viceversa. Quindi <span class="math display">
+\gcd(a,b)=\gcd(b,\,a\bmod b),\qquad\gcd(a,0)=a .
+</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mcd(a, b):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> b <span class="op">!=</span> <span class="dv">0</span>:</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        a, b <span class="op">=</span> b, a <span class="op">%</span> b</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: <span class="math inline">\gcd(252,198)</span>.</strong> <span class="math display">
+\begin{aligned}
+252&amp;=1\cdot198+54\\ 198&amp;=3\cdot54+36\\ 54&amp;=1\cdot36+18\\ 36&amp;=2\cdot18+0
+\end{aligned}
+</span> L’ultimo resto non nullo è <span class="math inline">18</span>. Non è servito scomporre i numeri: su interi di centinaia di cifre Euclide è rapidissimo, mentre non si conosce un algoritmo classico che li scomponga in fattori in modo efficiente.</p>
+</div>
+<p><strong>Identità di Bézout.</strong> Esistono sempre due interi <span class="math inline">x,y</span> con <span class="math inline">ax+by=\gcd(a,b)</span>. Si trovano ripercorrendo i passaggi all’indietro (<em>algoritmo di Euclide esteso</em>): <span class="math display">
+18=54-36=54-(198-3\cdot54)=4\cdot54-198=4(252-198)-198=4\cdot252-5\cdot198 .
+</span></p>
+</section>
+<section id="aritmetica-modulare" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="aritmetica-modulare"><span class="header-section-number">8.4</span> Aritmetica modulare</h2>
+<div class="definizione">
+<p><strong>Definizione.</strong> <span class="math inline">a</span> e <span class="math inline">b</span> sono <strong>congruenti modulo</strong> <span class="math inline">n</span>, <span class="math inline">a\equiv b\pmod n</span>, se <span class="math inline">n\mid(a-b)</span>, cioè se hanno lo stesso resto nella divisione per <span class="math inline">n</span>.</p>
+</div>
+<p>È l’aritmetica dell’orologio: 5 ore dopo le 22 sono le 3, perché <span class="math inline">27\equiv3\pmod{24}</span>. La congruenza è un’equivalenza (<a href="03-relazioni-funzioni.html" class="quarto-xref"><span>Capitolo 3</span></a>) compatibile con somma, differenza e prodotto: se <span class="math inline">a\equiv a'</span> e <span class="math inline">b\equiv b'</span>, allora <span class="math inline">a+b\equiv a'+b'</span> e <span class="math inline">ab\equiv a'b'\pmod n</span>. <strong>Si può quindi ridurre a ogni passaggio</strong> e tenere i numeri piccoli.</p>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: <span class="math inline">7^{13}\bmod11</span>.</strong> Si calcolano i quadrati ripetuti, riducendo sempre: <span class="math display">
+7^2=49\equiv5,\qquad 7^4\equiv5^2=25\equiv3,\qquad 7^8\equiv3^2=9 \pmod{11}.
+</span> Poiché <span class="math inline">13=8+4+1</span>, <span class="math inline">7^{13}\equiv9\cdot3\cdot7=189\equiv2\pmod{11}</span>. In Python: <code>pow(7, 13, 11)</code>.</p>
+</div>
+<section id="dividere-linverso-modulare" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="dividere-linverso-modulare"><span class="header-section-number">8.4.1</span> Dividere: l’inverso modulare</h3>
+<p>Con le congruenze non si può semplificare liberamente: <span class="math inline">2\cdot3\equiv2\cdot0\pmod6</span>, ma <span class="math inline">3\not\equiv0</span>. Per “dividere per <span class="math inline">a</span>” serve un <strong>inverso</strong>, cioè un <span class="math inline">x</span> con <span class="math inline">ax\equiv1\pmod n</span>.</p>
+<div class="definizione">
+<p><strong>Teorema.</strong> <span class="math inline">a</span> ha un inverso modulo <span class="math inline">n</span> se e solo se <span class="math inline">\gcd(a,n)=1</span>. In tal caso l’inverso è il coefficiente di <span class="math inline">a</span> nell’identità di Bézout.</p>
+</div>
+<p>Quando <span class="math inline">\gcd(a,n)=1</span>, moltiplicare per <span class="math inline">a</span> mescola i resti senza sovrapporli; altrimenti più resti finiscono nello stesso punto e non si può tornare indietro.</p>
+<div id="cell-fig-orologio" class="cell" data-execution_count="3">
+<div id="fig-orologio" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-orologio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="grafico-interattivo"><div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="8a04b61a-3597-4126-adea-97517b3d9148" class="plotly-graph-div" style="height:520px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("8a04b61a-3597-4126-adea-97517b3d9148")) {                    Plotly.newPlot(                        "8a04b61a-3597-4126-adea-97517b3d9148",                        [{"hoverinfo":"skip","line":{"color":"#e3e3e3","width":1},"mode":"lines","x":[0.0,0.05233595624294383,0.10452846326765346,0.15643446504023087,0.20791169081775931,0.25881904510252074,0.3090169943749474,0.35836794954530027,0.40673664307580015,0.45399049973954675,0.49999999999999994,0.544639035015027,0.5877852522924731,0.6293203910498375,0.6691306063588582,0.7071067811865475,0.7431448254773941,0.7771459614569709,0.8090169943749475,0.8386705679454239,0.8660254037844386,0.8910065241883678,0.9135454576426009,0.9335804264972017,0.9510565162951535,0.9659258262890683,0.9781476007338057,0.9876883405951378,0.9945218953682733,0.9986295347545738,1.0,0.9986295347545738,0.9945218953682734,0.9876883405951378,0.9781476007338057,0.9659258262890683,0.9510565162951536,0.9335804264972017,0.913545457642601,0.8910065241883679,0.8660254037844387,0.8386705679454243,0.8090169943749475,0.777145961456971,0.7431448254773945,0.7071067811865476,0.6691306063588583,0.6293203910498374,0.5877852522924732,0.5446390350150273,0.49999999999999994,0.45399049973954686,0.40673664307580004,0.3583679495453002,0.3090169943749475,0.2588190451025206,0.20791169081775931,0.15643446504023098,0.10452846326765329,0.05233595624294381,5.66553889764798e-16,-0.052335956242943564,-0.10452846326765305,-0.15643446504023073,-0.20791169081775907,-0.25881904510252035,-0.3090169943749473,-0.3583679495453,-0.4067366430758002,-0.4539904997395467,-0.4999999999999997,-0.5446390350150271,-0.587785252292473,-0.6293203910498372,-0.6691306063588582,-0.7071067811865475,-0.743144825477394,-0.7771459614569706,-0.8090169943749473,-0.838670567945424,-0.8660254037844384,-0.8910065241883678,-0.9135454576426005,-0.9335804264972019,-0.9510565162951535,-0.9659258262890683,-0.9781476007338056,-0.9876883405951377,-0.9945218953682733,-0.9986295347545739,-1.0,-0.9986295347545738,-0.9945218953682734,-0.9876883405951378,-0.9781476007338056,-0.9659258262890682,-0.9510565162951536,-0.9335804264972021,-0.9135454576426011,-0.891006524188368,-0.8660254037844386,-0.8386705679454243,-0.8090169943749476,-0.7771459614569713,-0.743144825477394,-0.7071067811865477,-0.6691306063588581,-0.6293203910498378,-0.5877852522924734,-0.5446390350150278,-0.49999999999999967,-0.45399049973954697,-0.40673664307580015,-0.35836794954530077,-0.3090169943749476,-0.2588190451025207,-0.20791169081775898,-0.15643446504023112,-0.10452846326765342,-0.05233595624294437,-1.133107779529596e-15],"y":[1.0,0.9986295347545738,0.9945218953682733,0.9876883405951378,0.9781476007338057,0.9659258262890683,0.9510565162951535,0.9335804264972017,0.9135454576426009,0.8910065241883679,0.8660254037844387,0.838670567945424,0.8090169943749475,0.7771459614569709,0.7431448254773942,0.7071067811865476,0.6691306063588582,0.6293203910498375,0.5877852522924731,0.5446390350150272,0.5000000000000001,0.4539904997395468,0.4067366430758004,0.3583679495453004,0.30901699437494745,0.25881904510252074,0.20791169081775923,0.15643446504023092,0.10452846326765346,0.052335956242943744,2.83276944882399e-16,-0.05233595624294362,-0.10452846326765333,-0.1564344650402308,-0.20791169081775934,-0.25881904510252063,-0.30901699437494734,-0.35836794954530027,-0.40673664307580004,-0.4539904997395467,-0.4999999999999998,-0.5446390350150268,-0.587785252292473,-0.6293203910498373,-0.6691306063588579,-0.7071067811865475,-0.743144825477394,-0.7771459614569709,-0.8090169943749473,-0.8386705679454239,-0.8660254037844387,-0.8910065241883678,-0.913545457642601,-0.9335804264972017,-0.9510565162951535,-0.9659258262890683,-0.9781476007338057,-0.9876883405951377,-0.9945218953682734,-0.9986295347545738,-1.0,-0.9986295347545738,-0.9945218953682734,-0.9876883405951378,-0.9781476007338057,-0.9659258262890684,-0.9510565162951536,-0.9335804264972019,-0.9135454576426009,-0.8910065241883679,-0.8660254037844388,-0.838670567945424,-0.8090169943749476,-0.777145961456971,-0.7431448254773942,-0.7071067811865477,-0.6691306063588585,-0.6293203910498378,-0.5877852522924732,-0.544639035015027,-0.5000000000000004,-0.4539904997395469,-0.4067366430758009,-0.3583679495452999,-0.30901699437494756,-0.25881904510252063,-0.2079116908177598,-0.15643446504023104,-0.10452846326765423,-0.052335956242943425,-1.8369701987210297e-16,0.052335956242943946,0.10452846326765299,0.15643446504023067,0.20791169081775943,0.25881904510252113,0.30901699437494723,0.35836794954529955,0.40673664307579976,0.45399049973954664,0.5000000000000001,0.5446390350150266,0.5877852522924729,0.6293203910498368,0.6691306063588585,0.7071067811865474,0.7431448254773942,0.7771459614569706,0.8090169943749473,0.8386705679454236,0.8660254037844388,0.8910065241883678,0.913545457642601,0.9335804264972015,0.9510565162951535,0.9659258262890683,0.9781476007338057,0.9876883405951377,0.9945218953682733,0.9986295347545738,1.0],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#84b9f3","width":2},"mode":"lines","visible":false,"x":[],"y":[],"type":"scatter"},{"hoverinfo":"text","hovertext":["1 \u00b7 0 = 0, resto 0","1 \u00b7 1 = 1, resto 1","1 \u00b7 2 = 2, resto 2","1 \u00b7 3 = 3, resto 3","1 \u00b7 4 = 4, resto 4","1 \u00b7 5 = 5, resto 5","1 \u00b7 6 = 6, resto 6","1 \u00b7 7 = 7, resto 7","1 \u00b7 8 = 8, resto 8","1 \u00b7 9 = 9, resto 9","1 \u00b7 10 = 10, resto 10","1 \u00b7 11 = 11, resto 11"],"marker":{"color":["#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230"],"line":{"color":"#f47230","width":2},"size":17},"mode":"markers","visible":false,"x":[0.0,0.49999999999999994,0.8660254037844386,1.0,0.8660254037844387,0.49999999999999994,1.2246467991473532e-16,-0.4999999999999997,-0.8660254037844384,-1.0,-0.8660254037844386,-0.5000000000000004],"y":[1.0,0.8660254037844387,0.5000000000000001,6.123233995736766e-17,-0.4999999999999998,-0.8660254037844387,-1.0,-0.8660254037844388,-0.5000000000000004,-1.8369701987210297e-16,0.5000000000000001,0.8660254037844384],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#84b9f3","width":2},"mode":"lines","visible":false,"x":[0.49999999999999994,0.8660254037844386,null,0.8660254037844386,0.8660254037844387,null,1.0,1.2246467991473532e-16,null,0.8660254037844387,-0.8660254037844384,null,0.49999999999999994,-0.8660254037844386,null,1.2246467991473532e-16,0.0,null,-0.4999999999999997,0.8660254037844386,null,-0.8660254037844384,0.8660254037844387,null,-1.0,1.2246467991473532e-16,null,-0.8660254037844386,-0.8660254037844384,null,-0.5000000000000004,-0.8660254037844386,null],"y":[0.8660254037844387,0.5000000000000001,null,0.5000000000000001,-0.4999999999999998,null,6.123233995736766e-17,-1.0,null,-0.4999999999999998,-0.5000000000000004,null,-0.8660254037844387,0.5000000000000001,null,-1.0,1.0,null,-0.8660254037844388,0.5000000000000001,null,-0.5000000000000004,-0.4999999999999998,null,-1.8369701987210297e-16,-1.0,null,0.5000000000000001,-0.5000000000000004,null,0.8660254037844384,0.5000000000000001,null],"type":"scatter"},{"hoverinfo":"text","hovertext":["2 \u00b7 0 = 0, resto 0","2 \u00b7 1 = 2, resto 2","2 \u00b7 2 = 4, resto 4","2 \u00b7 3 = 6, resto 6","2 \u00b7 4 = 8, resto 8","2 \u00b7 5 = 10, resto 10","2 \u00b7 6 = 12, resto 0","2 \u00b7 7 = 14, resto 2","2 \u00b7 8 = 16, resto 4","2 \u00b7 9 = 18, resto 6","2 \u00b7 10 = 20, resto 8","2 \u00b7 11 = 22, resto 10"],"marker":{"color":["#f47230","white","#f47230","white","#f47230","white","#f47230","white","#f47230","white","#f47230","white"],"line":{"color":"#f47230","width":2},"size":17},"mode":"markers","visible":false,"x":[0.0,0.49999999999999994,0.8660254037844386,1.0,0.8660254037844387,0.49999999999999994,1.2246467991473532e-16,-0.4999999999999997,-0.8660254037844384,-1.0,-0.8660254037844386,-0.5000000000000004],"y":[1.0,0.8660254037844387,0.5000000000000001,6.123233995736766e-17,-0.4999999999999998,-0.8660254037844387,-1.0,-0.8660254037844388,-0.5000000000000004,-1.8369701987210297e-16,0.5000000000000001,0.8660254037844384],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#84b9f3","width":2},"mode":"lines","visible":false,"x":[0.49999999999999994,1.0,null,0.8660254037844386,1.2246467991473532e-16,null,1.0,-1.0,null,0.8660254037844387,0.0,null,0.49999999999999994,1.0,null,-0.4999999999999997,-1.0,null,-0.8660254037844384,0.0,null,-1.0,1.0,null,-0.8660254037844386,1.2246467991473532e-16,null,-0.5000000000000004,-1.0,null],"y":[0.8660254037844387,6.123233995736766e-17,null,0.5000000000000001,-1.0,null,6.123233995736766e-17,-1.8369701987210297e-16,null,-0.4999999999999998,1.0,null,-0.8660254037844387,6.123233995736766e-17,null,-0.8660254037844388,-1.8369701987210297e-16,null,-0.5000000000000004,1.0,null,-1.8369701987210297e-16,6.123233995736766e-17,null,0.5000000000000001,-1.0,null,0.8660254037844384,-1.8369701987210297e-16,null],"type":"scatter"},{"hoverinfo":"text","hovertext":["3 \u00b7 0 = 0, resto 0","3 \u00b7 1 = 3, resto 3","3 \u00b7 2 = 6, resto 6","3 \u00b7 3 = 9, resto 9","3 \u00b7 4 = 12, resto 0","3 \u00b7 5 = 15, resto 3","3 \u00b7 6 = 18, resto 6","3 \u00b7 7 = 21, resto 9","3 \u00b7 8 = 24, resto 0","3 \u00b7 9 = 27, resto 3","3 \u00b7 10 = 30, resto 6","3 \u00b7 11 = 33, resto 9"],"marker":{"color":["#f47230","white","white","#f47230","white","white","#f47230","white","white","#f47230","white","white"],"line":{"color":"#f47230","width":2},"size":17},"mode":"markers","visible":false,"x":[0.0,0.49999999999999994,0.8660254037844386,1.0,0.8660254037844387,0.49999999999999994,1.2246467991473532e-16,-0.4999999999999997,-0.8660254037844384,-1.0,-0.8660254037844386,-0.5000000000000004],"y":[1.0,0.8660254037844387,0.5000000000000001,6.123233995736766e-17,-0.4999999999999998,-0.8660254037844387,-1.0,-0.8660254037844388,-0.5000000000000004,-1.8369701987210297e-16,0.5000000000000001,0.8660254037844384],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#84b9f3","width":2},"mode":"lines","visible":true,"x":[0.49999999999999994,0.8660254037844387,null,0.8660254037844386,-0.8660254037844384,null,1.0,0.0,null,0.49999999999999994,-0.8660254037844384,null,1.2246467991473532e-16,0.0,null,-0.4999999999999997,0.8660254037844387,null,-1.0,0.0,null,-0.8660254037844386,0.8660254037844387,null,-0.5000000000000004,-0.8660254037844384,null],"y":[0.8660254037844387,-0.4999999999999998,null,0.5000000000000001,-0.5000000000000004,null,6.123233995736766e-17,1.0,null,-0.8660254037844387,-0.5000000000000004,null,-1.0,1.0,null,-0.8660254037844388,-0.4999999999999998,null,-1.8369701987210297e-16,1.0,null,0.5000000000000001,-0.4999999999999998,null,0.8660254037844384,-0.5000000000000004,null],"type":"scatter"},{"hoverinfo":"text","hovertext":["4 \u00b7 0 = 0, resto 0","4 \u00b7 1 = 4, resto 4","4 \u00b7 2 = 8, resto 8","4 \u00b7 3 = 12, resto 0","4 \u00b7 4 = 16, resto 4","4 \u00b7 5 = 20, resto 8","4 \u00b7 6 = 24, resto 0","4 \u00b7 7 = 28, resto 4","4 \u00b7 8 = 32, resto 8","4 \u00b7 9 = 36, resto 0","4 \u00b7 10 = 40, resto 4","4 \u00b7 11 = 44, resto 8"],"marker":{"color":["#f47230","white","white","white","#f47230","white","white","white","#f47230","white","white","white"],"line":{"color":"#f47230","width":2},"size":17},"mode":"markers","visible":true,"x":[0.0,0.49999999999999994,0.8660254037844386,1.0,0.8660254037844387,0.49999999999999994,1.2246467991473532e-16,-0.4999999999999997,-0.8660254037844384,-1.0,-0.8660254037844386,-0.5000000000000004],"y":[1.0,0.8660254037844387,0.5000000000000001,6.123233995736766e-17,-0.4999999999999998,-0.8660254037844387,-1.0,-0.8660254037844388,-0.5000000000000004,-1.8369701987210297e-16,0.5000000000000001,0.8660254037844384],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#84b9f3","width":2},"mode":"lines","visible":false,"x":[0.49999999999999994,0.49999999999999994,null,0.8660254037844386,-0.8660254037844386,null,0.8660254037844387,-0.8660254037844384,null,0.49999999999999994,0.49999999999999994,null,-0.4999999999999997,-0.5000000000000004,null,-0.8660254037844384,0.8660254037844387,null,-0.8660254037844386,0.8660254037844386,null,-0.5000000000000004,-0.4999999999999997,null],"y":[0.8660254037844387,-0.8660254037844387,null,0.5000000000000001,0.5000000000000001,null,-0.4999999999999998,-0.5000000000000004,null,-0.8660254037844387,0.8660254037844387,null,-0.8660254037844388,0.8660254037844384,null,-0.5000000000000004,-0.4999999999999998,null,0.5000000000000001,0.5000000000000001,null,0.8660254037844384,-0.8660254037844388,null],"type":"scatter"},{"hoverinfo":"text","hovertext":["5 \u00b7 0 = 0, resto 0","5 \u00b7 1 = 5, resto 5","5 \u00b7 2 = 10, resto 10","5 \u00b7 3 = 15, resto 3","5 \u00b7 4 = 20, resto 8","5 \u00b7 5 = 25, resto 1","5 \u00b7 6 = 30, resto 6","5 \u00b7 7 = 35, resto 11","5 \u00b7 8 = 40, resto 4","5 \u00b7 9 = 45, resto 9","5 \u00b7 10 = 50, resto 2","5 \u00b7 11 = 55, resto 7"],"marker":{"color":["#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230"],"line":{"color":"#f47230","width":2},"size":17},"mode":"markers","visible":false,"x":[0.0,0.49999999999999994,0.8660254037844386,1.0,0.8660254037844387,0.49999999999999994,1.2246467991473532e-16,-0.4999999999999997,-0.8660254037844384,-1.0,-0.8660254037844386,-0.5000000000000004],"y":[1.0,0.8660254037844387,0.5000000000000001,6.123233995736766e-17,-0.4999999999999998,-0.8660254037844387,-1.0,-0.8660254037844388,-0.5000000000000004,-1.8369701987210297e-16,0.5000000000000001,0.8660254037844384],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#84b9f3","width":2},"mode":"lines","visible":false,"x":[0.49999999999999994,1.2246467991473532e-16,null,0.8660254037844386,0.0,null,1.0,1.2246467991473532e-16,null,0.8660254037844387,0.0,null,0.49999999999999994,1.2246467991473532e-16,null,1.2246467991473532e-16,0.0,null,-0.4999999999999997,1.2246467991473532e-16,null,-0.8660254037844384,0.0,null,-1.0,1.2246467991473532e-16,null,-0.8660254037844386,0.0,null,-0.5000000000000004,1.2246467991473532e-16,null],"y":[0.8660254037844387,-1.0,null,0.5000000000000001,1.0,null,6.123233995736766e-17,-1.0,null,-0.4999999999999998,1.0,null,-0.8660254037844387,-1.0,null,-1.0,1.0,null,-0.8660254037844388,-1.0,null,-0.5000000000000004,1.0,null,-1.8369701987210297e-16,-1.0,null,0.5000000000000001,1.0,null,0.8660254037844384,-1.0,null],"type":"scatter"},{"hoverinfo":"text","hovertext":["6 \u00b7 0 = 0, resto 0","6 \u00b7 1 = 6, resto 6","6 \u00b7 2 = 12, resto 0","6 \u00b7 3 = 18, resto 6","6 \u00b7 4 = 24, resto 0","6 \u00b7 5 = 30, resto 6","6 \u00b7 6 = 36, resto 0","6 \u00b7 7 = 42, resto 6","6 \u00b7 8 = 48, resto 0","6 \u00b7 9 = 54, resto 6","6 \u00b7 10 = 60, resto 0","6 \u00b7 11 = 66, resto 6"],"marker":{"color":["#f47230","white","white","white","white","white","#f47230","white","white","white","white","white"],"line":{"color":"#f47230","width":2},"size":17},"mode":"markers","visible":false,"x":[0.0,0.49999999999999994,0.8660254037844386,1.0,0.8660254037844387,0.49999999999999994,1.2246467991473532e-16,-0.4999999999999997,-0.8660254037844384,-1.0,-0.8660254037844386,-0.5000000000000004],"y":[1.0,0.8660254037844387,0.5000000000000001,6.123233995736766e-17,-0.4999999999999998,-0.8660254037844387,-1.0,-0.8660254037844388,-0.5000000000000004,-1.8369701987210297e-16,0.5000000000000001,0.8660254037844384],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#84b9f3","width":2},"mode":"lines","visible":false,"x":[0.49999999999999994,-0.4999999999999997,null,1.0,-1.0,null,0.49999999999999994,-0.5000000000000004,null,-0.4999999999999997,0.49999999999999994,null,-1.0,1.0,null,-0.5000000000000004,0.49999999999999994,null],"y":[0.8660254037844387,-0.8660254037844388,null,6.123233995736766e-17,-1.8369701987210297e-16,null,-0.8660254037844387,0.8660254037844384,null,-0.8660254037844388,0.8660254037844387,null,-1.8369701987210297e-16,6.123233995736766e-17,null,0.8660254037844384,-0.8660254037844387,null],"type":"scatter"},{"hoverinfo":"text","hovertext":["7 \u00b7 0 = 0, resto 0","7 \u00b7 1 = 7, resto 7","7 \u00b7 2 = 14, resto 2","7 \u00b7 3 = 21, resto 9","7 \u00b7 4 = 28, resto 4","7 \u00b7 5 = 35, resto 11","7 \u00b7 6 = 42, resto 6","7 \u00b7 7 = 49, resto 1","7 \u00b7 8 = 56, resto 8","7 \u00b7 9 = 63, resto 3","7 \u00b7 10 = 70, resto 10","7 \u00b7 11 = 77, resto 5"],"marker":{"color":["#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230"],"line":{"color":"#f47230","width":2},"size":17},"mode":"markers","visible":false,"x":[0.0,0.49999999999999994,0.8660254037844386,1.0,0.8660254037844387,0.49999999999999994,1.2246467991473532e-16,-0.4999999999999997,-0.8660254037844384,-1.0,-0.8660254037844386,-0.5000000000000004],"y":[1.0,0.8660254037844387,0.5000000000000001,6.123233995736766e-17,-0.4999999999999998,-0.8660254037844387,-1.0,-0.8660254037844388,-0.5000000000000004,-1.8369701987210297e-16,0.5000000000000001,0.8660254037844384],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#84b9f3","width":2},"mode":"lines","visible":false,"x":[0.49999999999999994,-0.8660254037844384,null,0.8660254037844386,0.8660254037844387,null,1.0,0.0,null,0.8660254037844387,-0.8660254037844384,null,0.49999999999999994,0.8660254037844387,null,1.2246467991473532e-16,0.0,null,-0.4999999999999997,-0.8660254037844384,null,-0.8660254037844384,0.8660254037844387,null,-1.0,0.0,null,-0.8660254037844386,-0.8660254037844384,null,-0.5000000000000004,0.8660254037844387,null],"y":[0.8660254037844387,-0.5000000000000004,null,0.5000000000000001,-0.4999999999999998,null,6.123233995736766e-17,1.0,null,-0.4999999999999998,-0.5000000000000004,null,-0.8660254037844387,-0.4999999999999998,null,-1.0,1.0,null,-0.8660254037844388,-0.5000000000000004,null,-0.5000000000000004,-0.4999999999999998,null,-1.8369701987210297e-16,1.0,null,0.5000000000000001,-0.5000000000000004,null,0.8660254037844384,-0.4999999999999998,null],"type":"scatter"},{"hoverinfo":"text","hovertext":["8 \u00b7 0 = 0, resto 0","8 \u00b7 1 = 8, resto 8","8 \u00b7 2 = 16, resto 4","8 \u00b7 3 = 24, resto 0","8 \u00b7 4 = 32, resto 8","8 \u00b7 5 = 40, resto 4","8 \u00b7 6 = 48, resto 0","8 \u00b7 7 = 56, resto 8","8 \u00b7 8 = 64, resto 4","8 \u00b7 9 = 72, resto 0","8 \u00b7 10 = 80, resto 8","8 \u00b7 11 = 88, resto 4"],"marker":{"color":["#f47230","white","white","white","#f47230","white","white","white","#f47230","white","white","white"],"line":{"color":"#f47230","width":2},"size":17},"mode":"markers","visible":false,"x":[0.0,0.49999999999999994,0.8660254037844386,1.0,0.8660254037844387,0.49999999999999994,1.2246467991473532e-16,-0.4999999999999997,-0.8660254037844384,-1.0,-0.8660254037844386,-0.5000000000000004],"y":[1.0,0.8660254037844387,0.5000000000000001,6.123233995736766e-17,-0.4999999999999998,-0.8660254037844387,-1.0,-0.8660254037844388,-0.5000000000000004,-1.8369701987210297e-16,0.5000000000000001,0.8660254037844384],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#84b9f3","width":2},"mode":"lines","visible":false,"x":[0.49999999999999994,-1.0,null,0.8660254037844386,1.2246467991473532e-16,null,0.8660254037844387,0.0,null,0.49999999999999994,-1.0,null,-0.4999999999999997,1.0,null,-0.8660254037844384,0.0,null,-0.8660254037844386,1.2246467991473532e-16,null,-0.5000000000000004,1.0,null],"y":[0.8660254037844387,-1.8369701987210297e-16,null,0.5000000000000001,-1.0,null,-0.4999999999999998,1.0,null,-0.8660254037844387,-1.8369701987210297e-16,null,-0.8660254037844388,6.123233995736766e-17,null,-0.5000000000000004,1.0,null,0.5000000000000001,-1.0,null,0.8660254037844384,6.123233995736766e-17,null],"type":"scatter"},{"hoverinfo":"text","hovertext":["9 \u00b7 0 = 0, resto 0","9 \u00b7 1 = 9, resto 9","9 \u00b7 2 = 18, resto 6","9 \u00b7 3 = 27, resto 3","9 \u00b7 4 = 36, resto 0","9 \u00b7 5 = 45, resto 9","9 \u00b7 6 = 54, resto 6","9 \u00b7 7 = 63, resto 3","9 \u00b7 8 = 72, resto 0","9 \u00b7 9 = 81, resto 9","9 \u00b7 10 = 90, resto 6","9 \u00b7 11 = 99, resto 3"],"marker":{"color":["#f47230","white","white","#f47230","white","white","#f47230","white","white","#f47230","white","white"],"line":{"color":"#f47230","width":2},"size":17},"mode":"markers","visible":false,"x":[0.0,0.49999999999999994,0.8660254037844386,1.0,0.8660254037844387,0.49999999999999994,1.2246467991473532e-16,-0.4999999999999997,-0.8660254037844384,-1.0,-0.8660254037844386,-0.5000000000000004],"y":[1.0,0.8660254037844387,0.5000000000000001,6.123233995736766e-17,-0.4999999999999998,-0.8660254037844387,-1.0,-0.8660254037844388,-0.5000000000000004,-1.8369701987210297e-16,0.5000000000000001,0.8660254037844384],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#84b9f3","width":2},"mode":"lines","visible":false,"x":[0.49999999999999994,-0.8660254037844386,null,0.8660254037844386,-0.8660254037844384,null,1.0,1.2246467991473532e-16,null,0.49999999999999994,0.8660254037844386,null,1.2246467991473532e-16,0.0,null,-0.4999999999999997,-0.8660254037844386,null,-1.0,1.2246467991473532e-16,null,-0.8660254037844386,0.8660254037844387,null,-0.5000000000000004,0.8660254037844386,null],"y":[0.8660254037844387,0.5000000000000001,null,0.5000000000000001,-0.5000000000000004,null,6.123233995736766e-17,-1.0,null,-0.8660254037844387,0.5000000000000001,null,-1.0,1.0,null,-0.8660254037844388,0.5000000000000001,null,-1.8369701987210297e-16,-1.0,null,0.5000000000000001,-0.4999999999999998,null,0.8660254037844384,0.5000000000000001,null],"type":"scatter"},{"hoverinfo":"text","hovertext":["10 \u00b7 0 = 0, resto 0","10 \u00b7 1 = 10, resto 10","10 \u00b7 2 = 20, resto 8","10 \u00b7 3 = 30, resto 6","10 \u00b7 4 = 40, resto 4","10 \u00b7 5 = 50, resto 2","10 \u00b7 6 = 60, resto 0","10 \u00b7 7 = 70, resto 10","10 \u00b7 8 = 80, resto 8","10 \u00b7 9 = 90, resto 6","10 \u00b7 10 = 100, resto 4","10 \u00b7 11 = 110, resto 2"],"marker":{"color":["#f47230","white","#f47230","white","#f47230","white","#f47230","white","#f47230","white","#f47230","white"],"line":{"color":"#f47230","width":2},"size":17},"mode":"markers","visible":false,"x":[0.0,0.49999999999999994,0.8660254037844386,1.0,0.8660254037844387,0.49999999999999994,1.2246467991473532e-16,-0.4999999999999997,-0.8660254037844384,-1.0,-0.8660254037844386,-0.5000000000000004],"y":[1.0,0.8660254037844387,0.5000000000000001,6.123233995736766e-17,-0.4999999999999998,-0.8660254037844387,-1.0,-0.8660254037844388,-0.5000000000000004,-1.8369701987210297e-16,0.5000000000000001,0.8660254037844384],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"#84b9f3","width":2},"mode":"lines","visible":false,"x":[0.49999999999999994,-0.5000000000000004,null,0.8660254037844386,-0.8660254037844386,null,1.0,-1.0,null,0.8660254037844387,-0.8660254037844384,null,0.49999999999999994,-0.4999999999999997,null,-0.4999999999999997,0.49999999999999994,null,-0.8660254037844384,0.8660254037844387,null,-1.0,1.0,null,-0.8660254037844386,0.8660254037844386,null,-0.5000000000000004,0.49999999999999994,null],"y":[0.8660254037844387,0.8660254037844384,null,0.5000000000000001,0.5000000000000001,null,6.123233995736766e-17,-1.8369701987210297e-16,null,-0.4999999999999998,-0.5000000000000004,null,-0.8660254037844387,-0.8660254037844388,null,-0.8660254037844388,-0.8660254037844387,null,-0.5000000000000004,-0.4999999999999998,null,-1.8369701987210297e-16,6.123233995736766e-17,null,0.5000000000000001,0.5000000000000001,null,0.8660254037844384,0.8660254037844387,null],"type":"scatter"},{"hoverinfo":"text","hovertext":["11 \u00b7 0 = 0, resto 0","11 \u00b7 1 = 11, resto 11","11 \u00b7 2 = 22, resto 10","11 \u00b7 3 = 33, resto 9","11 \u00b7 4 = 44, resto 8","11 \u00b7 5 = 55, resto 7","11 \u00b7 6 = 66, resto 6","11 \u00b7 7 = 77, resto 5","11 \u00b7 8 = 88, resto 4","11 \u00b7 9 = 99, resto 3","11 \u00b7 10 = 110, resto 2","11 \u00b7 11 = 121, resto 1"],"marker":{"color":["#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230","#f47230"],"line":{"color":"#f47230","width":2},"size":17},"mode":"markers","visible":false,"x":[0.0,0.49999999999999994,0.8660254037844386,1.0,0.8660254037844387,0.49999999999999994,1.2246467991473532e-16,-0.4999999999999997,-0.8660254037844384,-1.0,-0.8660254037844386,-0.5000000000000004],"y":[1.0,0.8660254037844387,0.5000000000000001,6.123233995736766e-17,-0.4999999999999998,-0.8660254037844387,-1.0,-0.8660254037844388,-0.5000000000000004,-1.8369701987210297e-16,0.5000000000000001,0.8660254037844384],"type":"scatter"},{"hoverinfo":"skip","mode":"text","text":["0","1","2","3","4","5","6","7","8","9","10","11"],"x":[0.0,0.5849999999999999,1.013249722427793,1.17,1.0132497224277932,0.5849999999999999,1.4328367550024033e-16,-0.5849999999999996,-1.0132497224277928,-1.17,-1.013249722427793,-0.5850000000000005],"y":[1.17,1.0132497224277932,0.5850000000000001,7.164183775012016e-17,-0.5849999999999997,-1.0132497224277932,-1.17,-1.0132497224277934,-0.5850000000000005,-2.1492551325036047e-16,0.5850000000000001,1.0132497224277928],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":15},"text":"MCD(4, 12) = 4: 3 resti su 12"},"sliders":[{"active":3,"currentvalue":{"prefix":"a = "},"pad":{"t":10},"steps":[{"args":[{"visible":[true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true]},{"title.text":"MCD(1, 12) = 1: 12 resti su 12"}],"label":"1","method":"update"},{"args":[{"visible":[true,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true]},{"title.text":"MCD(2, 12) = 2: 6 resti su 12"}],"label":"2","method":"update"},{"args":[{"visible":[true,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true]},{"title.text":"MCD(3, 12) = 3: 4 resti su 12"}],"label":"3","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true]},{"title.text":"MCD(4, 12) = 4: 3 resti su 12"}],"label":"4","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,false,false,true]},{"title.text":"MCD(5, 12) = 1: 12 resti su 12"}],"label":"5","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false,true]},{"title.text":"MCD(6, 12) = 6: 2 resti su 12"}],"label":"6","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,true]},{"title.text":"MCD(7, 12) = 1: 12 resti su 12"}],"label":"7","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,false,false,true]},{"title.text":"MCD(8, 12) = 4: 3 resti su 12"}],"label":"8","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,false,false,true]},{"title.text":"MCD(9, 12) = 3: 4 resti su 12"}],"label":"9","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,false,false,true]},{"title.text":"MCD(10, 12) = 2: 6 resti su 12"}],"label":"10","method":"update"},{"args":[{"visible":[true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true]},{"title.text":"MCD(11, 12) = 1: 12 resti su 12"}],"label":"11","method":"update"}]}],"xaxis":{"visible":false,"range":[-1.35,1.35],"fixedrange":true},"yaxis":{"visible":false,"range":[-1.35,1.35],"scaleanchor":"x","fixedrange":true},"font":{"size":13,"color":"#191919"},"margin":{"l":50,"r":20,"t":60,"b":40},"height":520,"showlegend":false,"paper_bgcolor":"white","plot_bgcolor":"white","dragmode":false},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-orologio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.2: Moltiplicare per a sull’orologio di 12 ore: ogni segmento unisce k al resto di a·k. I punti pieni sono i resti raggiunti. Muovete il cursore: si raggiungono tutti solo quando a e 12 non hanno divisori comuni (1, 5, 7, 11).
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto: l’inverso di 3 modulo 40.</strong> Da <span class="math inline">40=13\cdot3+1</span> si ha <span class="math inline">1=40-13\cdot3</span>, quindi <span class="math inline">3\cdot(-13)\equiv1\pmod{40}</span>. Poiché <span class="math inline">-13\equiv27</span>, l’inverso è <span class="math inline">27</span>. Verifica: <span class="math inline">3\cdot27=81=2\cdot40+1</span>.</p>
+</div>
+</section>
+<section id="fermat-ed-eulero" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="fermat-ed-eulero"><span class="header-section-number">8.4.2</span> Fermat ed Eulero</h3>
+<div class="definizione">
+<p><strong>Piccolo teorema di Fermat.</strong> Se <span class="math inline">p</span> è primo e non divide <span class="math inline">a</span>, allora <span class="math inline">a^{p-1}\equiv1\pmod p</span>.</p>
+<p><strong>Teorema di Eulero.</strong> Se <span class="math inline">\gcd(a,n)=1</span>, allora <span class="math inline">a^{\varphi(n)}\equiv1\pmod n</span>, dove <span class="math inline">\varphi(n)</span> è il numero di interi tra <span class="math inline">1</span> e <span class="math inline">n</span> coprimi con <span class="math inline">n</span>.</p>
+</div>
+<p>Per <span class="math inline">p</span> primo <span class="math inline">\varphi(p)=p-1</span>, e per due primi distinti <span class="math inline">\varphi(pq)=(p-1)(q-1)</span>. Questi teoremi permettono di ridurre anche gli <strong>esponenti</strong>: poiché <span class="math inline">7^{10}\equiv1\pmod{11}</span>, si ha <span class="math inline">7^{13}\equiv7^3=343\equiv2</span>, come sopra.</p>
+</section>
+</section>
+<section id="scrivere-i-numeri-le-basi" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="scrivere-i-numeri-le-basi"><span class="header-section-number">8.5</span> Scrivere i numeri: le basi</h2>
+<p>In base <span class="math inline">b</span> ogni cifra moltiplica una potenza di <span class="math inline">b</span>: <span class="math display">
+(1101)_2=1\cdot2^3+1\cdot2^2+0\cdot2^1+1\cdot2^0=13 .
+</span> Per passare <strong>da decimale a base <span class="math inline">b</span></strong> si divide ripetutamente per <span class="math inline">b</span> e si leggono i resti dall’ultimo al primo. Per <span class="math inline">13</span>: <span class="math inline">13=2\cdot6+1</span>, <span class="math inline">6=2\cdot3+0</span>, <span class="math inline">3=2\cdot1+1</span>, <span class="math inline">1=2\cdot0+1</span>, cioè <code>1101</code>.</p>
+<p>Con <span class="math inline">k</span> cifre in base <span class="math inline">b</span> si scrivono i numeri da <span class="math inline">0</span> a <span class="math inline">b^k-1</span>; per scrivere <span class="math inline">n\geq1</span> in binario servono <span class="math inline">\lfloor\log_2 n\rfloor+1</span> bit. L’<strong>esadecimale</strong> (base 16, cifre <code>0</code>–<code>9</code> e <code>A</code>–<code>F</code>) è comodo perché ogni cifra vale esattamente 4 bit: <span class="math inline">(1010\,1111)_2=(\text{AF})_{16}=175</span>.</p>
+<p>I negativi si rappresentano in <strong>complemento a due</strong>, cioè lavorando modulo <span class="math inline">2^k</span>. Con 8 bit <span class="math inline">-1</span> è rappresentato come <span class="math inline">2^8-1=255</span>, <code>11111111</code>. Così lo stesso circuito somma numeri positivi e negativi.</p>
+</section>
+<section id="applicazione-rsa" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="applicazione-rsa"><span class="header-section-number">8.6</span> Applicazione: RSA</h2>
+<p>RSA permette di ricevere messaggi cifrati da chiunque pubblicando una chiave e tenendone segreta un’altra.</p>
+<ol type="1">
+<li>Si scelgono due primi distinti <span class="math inline">p,q</span> e si pone <span class="math inline">n=pq</span>, <span class="math inline">\varphi(n)=(p-1)(q-1)</span>.</li>
+<li>Si sceglie <span class="math inline">e</span> coprimo con <span class="math inline">\varphi(n)</span>. La chiave <strong>pubblica</strong> è <span class="math inline">(n,e)</span>.</li>
+<li>Si calcola <span class="math inline">d</span>, inverso di <span class="math inline">e</span> modulo <span class="math inline">\varphi(n)</span>. È la chiave <strong>privata</strong>.</li>
+<li>Per cifrare <span class="math inline">m&lt;n</span>: <span class="math inline">c=m^e\bmod n</span>. Per decifrare: <span class="math inline">m=c^d\bmod n</span>.</li>
+</ol>
+<div class="esempio-svolto">
+<p><strong>Esempio svolto, con numeri minuscoli.</strong> <span class="math inline">p=5</span>, <span class="math inline">q=11</span>: <span class="math inline">n=55</span>, <span class="math inline">\varphi(n)=40</span>. Con <span class="math inline">e=3</span> l’inverso modulo 40 è <span class="math inline">d=27</span>, calcolato sopra. Il messaggio <span class="math inline">m=9</span> diventa <span class="math inline">c=9^3=729\equiv14\pmod{55}</span>. Chi conosce <span class="math inline">d</span> calcola <span class="math inline">14^{27}\bmod55=9</span> e ritrova il messaggio.</p>
+</div>
+<p><strong>Perché funziona.</strong> <span class="math inline">ed=1+k\,\varphi(n)</span> per qualche <span class="math inline">k</span>, quindi, per <span class="math inline">m</span> coprimo con <span class="math inline">n</span>, <span class="math inline">c^d\equiv m^{ed}=m\cdot(m^{\varphi(n)})^k\equiv m</span> per il teorema di Eulero. Si può dimostrare che vale anche per gli altri <span class="math inline">m</span>.</p>
+<p><strong>Perché è sicuro.</strong> Per ricavare <span class="math inline">d</span> servirebbe <span class="math inline">\varphi(n)</span>, e quindi in pratica i fattori di <span class="math inline">n</span>. Moltiplicare due primi è facile, ritrovarli dal prodotto no, se sono enormi. Le raccomandazioni del NIST associano a un modulo di 2048 bit una sicurezza di 112 bit e a uno di 3072 bit una sicurezza di 128 bit <span class="citation" data-cites="nist">(<a href="fonti.html#ref-nist" role="doc-biblioref">Barker 2020</a>)</span>. Un grande calcolatore quantistico cambierebbe la situazione, perché saprebbe fattorizzare in modo efficiente.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avviso</span>Solo per capire
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Questo è lo schema di principio. I sistemi reali aggiungono un riempimento casuale del messaggio e molte altre protezioni: per proteggere dati veri si usano librerie verificate, mai codice scritto a mano.</p>
+</div>
+</div>
+</section>
+<section id="punti-chiave" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="punti-chiave"><span class="header-section-number">8.7</span> Punti chiave</h2>
+<ul>
+<li><span class="math inline">a=nq+r</span> con <span class="math inline">0\leq r&lt;n</span>: il resto non è mai negativo.</li>
+<li>Ogni intero <span class="math inline">&gt;1</span> ha una sola scomposizione in primi; per la primalità bastano i divisori fino a <span class="math inline">\sqrt n</span>.</li>
+<li>Euclide: <span class="math inline">\gcd(a,b)=\gcd(b,a\bmod b)</span>.</li>
+<li>Con le congruenze si può ridurre a ogni passo di somme e prodotti.</li>
+<li><span class="math inline">a</span> è invertibile modulo <span class="math inline">n</span> se e solo se <span class="math inline">\gcd(a,n)=1</span>.</li>
+<li>RSA: cifrare è elevare a potenza modulo <span class="math inline">n</span>; la sicurezza sta nella difficoltà di fattorizzare.</li>
+</ul>
+</section>
+<section id="da-collegare" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="da-collegare"><span class="header-section-number">8.8</span> Da collegare</h2>
+<ul>
+<li>Classi di equivalenza: <a href="03-relazioni-funzioni.html" class="quarto-xref"><span>Capitolo 3</span></a>.</li>
+<li>L’elevamento a potenza veloce e la dimostrazione dell’esistenza della scomposizione: <a href="06-dimostrazioni.html" class="quarto-xref"><span>Capitolo 6</span></a>.</li>
+<li>Logaritmi e numero di cifre: <a href="01-algebra.html" class="quarto-xref"><span>Capitolo 1</span></a>.</li>
+<li>Fonti: <span class="citation" data-cites="mcs">Lehman et al. (<a href="fonti.html#ref-mcs" role="doc-biblioref">2015</a>)</span> e <span class="citation" data-cites="nist">Barker (<a href="fonti.html#ref-nist" role="doc-biblioref">2020</a>)</span>.</li>
+</ul>
+</section>
+<section id="esercizi" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="esercizi"><span class="header-section-number">8.9</span> Esercizi</h2>
+<p><strong>Esercizio 8.1.</strong> Calcolate <span class="math inline">\gcd(1071,462)</span> con l’algoritmo di Euclide.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">1071=2\cdot462+147</span>; <span class="math inline">462=3\cdot147+21</span>; <span class="math inline">147=7\cdot21+0</span>. Il risultato è <span class="math inline">21</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 8.2.</strong> Scrivete <span class="math inline">200</span> in binario e in esadecimale.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">200=128+64+8</span>, quindi <span class="math inline">(1100\,1000)_2</span>. A gruppi di 4 bit: <span class="math inline">1100=\text C</span>, <span class="math inline">1000=8</span>, cioè <span class="math inline">(\text{C8})_{16}</span>. Verifica: <span class="math inline">12\cdot16+8=200</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 8.3.</strong> Che giorno della settimana sarà tra 1000 giorni, se oggi è lunedì?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">1000=7\cdot142+6</span>, quindi <span class="math inline">1000\equiv6\pmod7</span>: sei giorni dopo lunedì è domenica.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 8.4.</strong> Risolvete <span class="math inline">5x\equiv3\pmod{12}</span>. Che cosa cambia con <span class="math inline">4x\equiv3\pmod{12}</span>?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\gcd(5,12)=1</span> e <span class="math inline">5\cdot5=25\equiv1</span>: l’inverso di 5 è 5. Quindi <span class="math inline">x\equiv15\equiv3\pmod{12}</span>. Verifica: <span class="math inline">5\cdot3=15\equiv3</span>. Nel secondo caso <span class="math inline">\gcd(4,12)=4</span>: <span class="math inline">4x</span> è sempre multiplo di 4 e, modulo 12, vale <span class="math inline">0</span>, <span class="math inline">4</span> o <span class="math inline">8</span>. Non ci sono soluzioni.</p>
+</div>
+</div>
+</div>
+<p><strong>Esercizio 8.5.</strong> Con RSA, <span class="math inline">p=3</span>, <span class="math inline">q=11</span>, <span class="math inline">e=7</span>: trovate <span class="math inline">d</span> e cifrate <span class="math inline">m=2</span>. Poi decifrate.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Consiglio</span>Soluzione
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">n=33</span>, <span class="math inline">\varphi(n)=20</span>. Serve <span class="math inline">7d\equiv1\pmod{20}</span>: <span class="math inline">7\cdot3=21</span>, quindi <span class="math inline">d=3</span>. Cifratura: <span class="math inline">2^7=128=3\cdot33+29</span>, cioè <span class="math inline">c=29</span>. Decifratura: <span class="math inline">29\equiv-4</span>, e <span class="math inline">(-4)^3=-64\equiv2\pmod{33}</span>.</p>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-nist" class="csl-entry" role="listitem">
+Barker, Elaine. 2020. <em>Recommendation for Key Management: Part 1 – General</em>. SP 800-57 Part 1 Rev. 5. National Institute of Standards; Technology. <a href="https://doi.org/10.6028/NIST.SP.800-57pt1r5">https://doi.org/10.6028/NIST.SP.800-57pt1r5</a>.
+</div>
+<div id="ref-mcs" class="csl-entry" role="listitem">
+Lehman, Eric, F. Thomson Leighton, e Albert R. Meyer. 2015. <em>Mathematics for Computer Science</em>. <a href="https://courses.csail.mit.edu/6.042/spring15/mcs.pdf">https://courses.csail.mit.edu/6.042/spring15/mcs.pdf</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Attiva/disattiva la modalità oscura");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+<nav class="page-navigation" aria-label="Pagina">
+  <div class="nav-page nav-page-previous">
+      <a href="./07-combinatoria.html" class="pagination-link" aria-label="Calcolo combinatorio">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Calcolo combinatorio</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./09-grafi.html" class="pagination-link" aria-label="Teoria dei grafi elementare">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Teoria dei grafi elementare</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Massimo Varesio</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer"> <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc-sa.svg" alt="CC BY-NC-SA 4.0" style="height:28px; vertical-align:middle;"> </a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Rilasciato sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a></p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
