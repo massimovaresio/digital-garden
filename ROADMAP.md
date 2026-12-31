@@ -22,16 +22,17 @@ Per ogni sezione valgono le regole di `CLAUDE.md`: prima l'analisi dei
 materiali e la proposta di struttura, poi la scrittura a blocchi di capitoli
 dopo l'ok.
 
-**Materiali:** repo privata `massimovaresio/materiali-matematica`, da clonare
-in `_sources/matematica/` (ignorata da git). Una cartella per sezione, con
-dentro `teoria/`, `esercizi/` e `appunti/`. Si caricano solo i materiali della
-sezione su cui si lavora.
+**Materiali:** repo privata
+`massimovaresio/materiali-matematica-per-informatica`, da clonare in
+`_sources/matematica/` (ignorata da git). I file li carica e li organizza
+Massimo: non vanno spostati né rinominati. Sono solo tracce, che Claude amplia
+con la propria conoscenza.
 
 **Da dove ripartire** (il lavoro prosegue nel Codespace):
 
-1. Controllare che `_sources/matematica/01-logica-discreta/` contenga i
-   materiali. *(proposta)* Si comincia da logica e matematica discreta, che dà
-   il linguaggio usato nelle altre sezioni.
+1. Leggere i materiali in `_sources/matematica/`, così come sono organizzati.
+   *(proposta)* Si comincia da logica e matematica discreta, che dà il
+   linguaggio usato nelle altre sezioni.
 2. Chiedere a Massimo a cosa gli serve il libro (esame, ripasso o basi per
    l'IA) e da che livello parte.
 3. Fase di analisi: scrivere `INVENTARIO.md` e `REPORT.md` nella repo dei
