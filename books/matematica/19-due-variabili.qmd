@@ -1,0 +1,164 @@
+# Funzioni di due variabili e derivate parziali {#sec-due-variabili}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Una funzione di due variabili associa un numero a ogni punto del piano, come una mappa che dà l'altitudine di ogni luogo. Le **derivate parziali** misurano la pendenza muovendosi in una sola direzione alla volta. Messe insieme formano il
+**gradiente**, che indica la direzione di massima salita. Con molte variabili al posto di due, le stesse idee fanno funzionare l'apprendimento automatico.
+:::
+
+## Grafico e curve di livello
+
+::: {.definizione}
+**Definizione.** Una funzione $f:D\to\mathbb{R}$, con $D\subseteq\mathbb{R}^2$, associa a ogni coppia $(x,y)$ un numero $z=f(x,y)$. Il **grafico** è la superficie dei punti $(x,y,f(x,y))$. La **curva di livello** $k$ è l'insieme dei punti in cui $f(x,y)=k$.
+:::
+
+Le curve di livello sono quelle delle carte topografiche: dove sono fitte il terreno è ripido, dove sono rade è quasi piano. Permettono di studiare la superficie restando nel piano.
+
+```{python}
+#| label: fig-livelli
+#| fig-cap: "La funzione f(x, y) = x² + 3y² come superficie e come curve di livello. Le curve sono ellissi, più fitte lungo y, dove la salita è più ripida. Le frecce sono i gradienti: sempre perpendicolari alle curve."
+from matplotlib.colors import LinearSegmentedColormap
+mappa = LinearSegmentedColormap.from_list("blu", ["#e8f2fe", "#9dc8f7", "#338ced", "#0f4a96"])
+X, Y = np.meshgrid(np.linspace(-2.5, 2.5, 121), np.linspace(-2, 2, 101)); Z = X**2 + 3*Y**2
+fig = plt.figure(figsize=(8.6, 3.9))
+a1 = fig.add_subplot(1, 2, 1, projection="3d")
+a1.plot_surface(X, Y, Z, cmap=mappa, linewidth=0, rcount=50, ccount=50)
+a1.set(xlabel="x", ylabel="y"); a1.set_zlabel("z"); a1.view_init(28, -55); a1.tick_params(labelsize=7)
+a2 = fig.add_subplot(1, 2, 2)
+c = a2.contour(X, Y, Z, levels=[.5, 2, 4, 7, 11], cmap=mappa.resampled(256), linewidths=1.8, vmin=-4)
+a2.clabel(c, fontsize=8, fmt=lambda v: f"{v:g}".replace(".", ","))
+for p in ((1, 0), (0, 1), (1.2, .8), (-1.3, .6), (-1, -.9), (1, -.8)):
+    g = np.array([2*p[0], 6*p[1]])*.13
+    a2.annotate("", (p[0] + g[0], p[1] + g[1]), p, arrowprops=dict(arrowstyle="-|>", color=ARANCIO, lw=1.8))
+a2.set(aspect="equal", xlabel="x", ylabel="y", xlim=(-2.5, 2.5), ylim=(-2, 2))
+fig.tight_layout()
+plt.show()
+```
+
+Il **dominio** si trova con le stesse regole di una variabile, ma è una regione del piano. $\ln(1-x^2-y^2)$ richiede $x^2+y^2<1$: l'interno del cerchio unitario.
+
+**Limiti e continuità** si definiscono come in @sec-limiti, usando la distanza tra punti. C'è però una difficoltà in più: ci si può avvicinare a un punto da infinite direzioni, e il limite esiste solo se il risultato è lo stesso lungo **ogni** percorso. Per
+esempio $\frac{xy}{x^2+y^2}$ non ha limite in $(0,0)$: vale $0$ lungo gli assi e $\frac12$ lungo la retta $y=x$.
+
+## Derivate parziali
+
+::: {.definizione}
+**Definizione.** Le **derivate parziali** di $f$ in $(x,y)$ sono
+$$
+\frac{\partial f}{\partial x}=\lim_{h\to0}\frac{f(x+h,y)-f(x,y)}h,\qquad
+\frac{\partial f}{\partial y}=\lim_{h\to0}\frac{f(x,y+h)-f(x,y)}h .
+$$
+Si scrivono anche $f_x$ e $f_y$.
+:::
+
+Si calcolano con le regole note: **si deriva rispetto a una variabile trattando l'altra come una costante**. Sulla montagna, $f_x$ è la pendenza camminando verso est, $f_y$ verso nord.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $f(x,y)=x^2y+3xy^2-5y$:
+$$
+f_x=2xy+3y^2,\qquad f_y=x^2+6xy-5 .
+$$
+In $(1,2)$: $f_x=4+12=16$ e $f_y=1+12-5=8$. Aumentando $x$ di $0{,}01$, il valore cresce di circa $0{,}16$.
+:::
+
+## Il gradiente
+
+::: {.definizione}
+**Definizione.** Il **gradiente** di $f$ è la coppia delle derivate parziali: $\nabla f=(f_x,f_y)$.
+:::
+
+Se $f$ è abbastanza regolare (per esempio se $f_x$ e $f_y$ sono continue), il gradiente contiene tutta l'informazione sulla pendenza:
+
+- la pendenza nella direzione di un vettore $(u,v)$ di lunghezza 1 è $f_x\,u+f_y\,v$;
+- $\nabla f$ indica la direzione di **massima salita**, e la sua lunghezza $\sqrt{f_x^2+f_y^2}$ è la pendenza in quella direzione;
+- $-\nabla f$ indica la **massima discesa**;
+- $\nabla f$ è perpendicolare alla curva di livello che passa per il punto: lungo la curva il valore non cambia.
+
+Il **piano tangente** sostituisce la retta tangente, e dà l'approssimazione
+$$
+f(a+h,b+k)\approx f(a,b)+f_x(a,b)\,h+f_y(a,b)\,k .
+$$
+
+::: {.esempio-svolto}
+**Esempio svolto.** Per $f(x,y)=x^2+3y^2$, $\nabla f=(2x,6y)$. In $(1,1)$ il gradiente è $(2,6)$, lungo $\sqrt{40}\approx6{,}3$: la salita più ripida è soprattutto verso $y$. Inoltre
+$f(1{,}1;\,0{,}9)\approx4+2\cdot0{,}1+6\cdot(-0{,}1)=3{,}6$; il valore esatto è $3{,}64$.
+:::
+
+## La regola della catena
+
+Se $x$ e $y$ dipendono da $t$, i contributi si **sommano**:
+$$
+\frac{df}{dt}=\frac{\partial f}{\partial x}\frac{dx}{dt}+\frac{\partial f}{\partial y}\frac{dy}{dt} .
+$$
+Una variabile che influenza il risultato per più strade contribuisce attraverso ciascuna. In una rete neurale con molti collegamenti la retropropagazione applica esattamente questa somma.
+
+## Un errore con due parametri
+
+Si vuole descrivere dei dati $(x_i,y_i)$ con una retta $y=mx+q$. L'errore quadratico medio dipende dai **due parametri** $m$ e $q$:
+$$
+E(m,q)=\frac1n\sum_{i=1}^n(mx_i+q-y_i)^2 .
+$$
+I dati sono fissati; le variabili sono $m$ e $q$. Le derivate parziali si calcolano con la regola della catena:
+$$
+\frac{\partial E}{\partial m}=\frac2n\sum_{i=1}^n(mx_i+q-y_i)\,x_i,\qquad
+\frac{\partial E}{\partial q}=\frac2n\sum_{i=1}^n(mx_i+q-y_i) .
+$$
+
+::: {.esempio-svolto}
+**Esempio svolto.** Dati $(0,1)$, $(1,3)$, $(2,5)$ e parametri iniziali $m=1$, $q=1$. Gli scarti $mx_i+q-y_i$ sono $0,-1,-2$, quindi $E=\frac53$ e
+$$
+\frac{\partial E}{\partial m}=\frac23(0-1-4)=-\frac{10}3,\qquad\frac{\partial E}{\partial q}=\frac23(0-1-2)=-2 .
+$$
+Entrambe sono negative: conviene aumentare $m$ e $q$. Il gradiente si annulla per $m=2$, $q=1$, la retta che passa esattamente per i tre punti.
+:::
+
+Come arrivare al minimo un passo alla volta, e come riconoscerlo, è l'argomento di @sec-hessiana.
+
+## Punti chiave
+
+- Una curva di livello unisce i punti con lo stesso valore; curve fitte = pendenza forte.
+- Derivata parziale: si deriva rispetto a una variabile, le altre sono costanti.
+- $\nabla f=(f_x,f_y)$ punta verso la massima salita ed è perpendicolare alle curve di livello.
+- Vicino a un punto, $f$ è approssimata dal piano tangente.
+- Con più strade, i contributi della regola della catena si sommano.
+
+## Da collegare
+
+- Derivate in una variabile: @sec-derivate; circonferenze ed ellissi: @sec-geometria.
+- Massimi, minimi, selle e discesa del gradiente: @sec-hessiana.
+- Fonti: @calcolo3 e, per il gradiente nell'apprendimento automatico, @mml.
+
+## Esercizi
+
+**Esercizio 19.1.** Calcolate le derivate parziali di (a) $x^3+2xy-y^2$; (b) $e^{xy}$; (c) $\ln(x^2+y^2)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) $f_x=3x^2+2y$, $f_y=2x-2y$. (b) $f_x=ye^{xy}$, $f_y=xe^{xy}$. (c) $f_x=\frac{2x}{x^2+y^2}$, $f_y=\frac{2y}{x^2+y^2}$.
+:::
+
+**Esercizio 19.2.** Descrivete dominio e curve di livello di $f(x,y)=\sqrt{9-x^2-y^2}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Il dominio è il cerchio $x^2+y^2\leq9$, bordo compreso. $f=k$, con $0\leq k\leq3$, dà $x^2+y^2=9-k^2$: circonferenze centrate nell'origine (per $k=3$ il solo centro). Il grafico è una semisfera.
+:::
+
+**Esercizio 19.3.** Per $f(x,y)=xy^2$ in $(3,1)$: in che direzione si sale più rapidamente e con che pendenza? Qual è la pendenza verso est?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\nabla f=(y^2,2xy)=(1,6)$: questa è la direzione, con pendenza $\sqrt{37}\approx6{,}08$. Verso est, direzione $(1,0)$, la pendenza è $1$.
+:::
+
+**Esercizio 19.4.** La memoria usata è $M(n,k)=8nk$ byte. Con $n=1000$ e $k=50$, conviene ridurre $n$ di 10 o $k$ di 1?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$M_n=8k=400$ e $M_k=8n=8000$. Ridurre $n$ di 10 fa risparmiare $4000$ byte, ridurre $k$ di 1 ne fa risparmiare $8000$: conviene $k$. Essendo $M$ lineare in ciascuna variabile, qui i valori sono esatti.
+:::

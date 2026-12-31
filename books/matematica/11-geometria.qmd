@@ -1,0 +1,190 @@
+# Geometria analitica del piano {#sec-geometria}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Assegnando a ogni punto due coordinate, le figure diventano equazioni e i problemi di geometria diventano calcoli. Bastano
+la distanza tra due punti, l'equazione della retta, quella della circonferenza e quella della parabola. È il modo in cui un calcolatore "vede" le forme:
+sullo schermo, in un videogioco, in una mappa, in un insieme di dati.
+:::
+
+## Punti e distanze
+
+Un punto del piano è una coppia ordinata $(x,y)\in\mathbb{R}\times\mathbb{R}$: ascissa e ordinata.
+
+::: {.definizione}
+**Distanza e punto medio.** Per $P=(x_1,y_1)$ e $Q=(x_2,y_2)$:
+$$
+d(P,Q)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2},\qquad
+M=\left(\frac{x_1+x_2}2,\ \frac{y_1+y_2}2\right).
+$$
+:::
+
+La distanza è il teorema di Pitagora: le differenze delle coordinate sono i cateti. Per sapere **quale** di due punti è più vicino si possono
+confrontare i quadrati delle distanze, risparmiando la radice: l'ordine non cambia.
+
+::: {.callout-note}
+## Attenzione agli schermi
+In quasi tutti i sistemi grafici l'origine è in alto a sinistra e l'asse $y$ punta verso il **basso**. Le formule sono le stesse, ma le figure
+appaiono capovolte.
+:::
+
+## La retta
+
+::: {.definizione}
+**Equazioni della retta.**
+
+- Forma **esplicita**: $y=mx+q$. $m$ è il **coefficiente angolare** (pendenza), $q$ l'ordinata del punto in cui la retta taglia l'asse $y$.
+- Forma **implicita**: $ax+by+c=0$, con $a,b$ non entrambi nulli. Comprende anche le rette verticali $x=k$.
+
+Per due punti con $x_1\neq x_2$ la pendenza è $m=\dfrac{y_2-y_1}{x_2-x_1}$, e la retta è $y-y_1=m(x-x_1)$.
+:::
+
+La pendenza dice **di quanto cambia $y$ quando $x$ aumenta di 1**. È l'idea da cui nascerà la derivata (@sec-derivate).
+
+- Rette (non verticali) **parallele**: $m_1=m_2$.
+- Rette **perpendicolari**: $m_1m_2=-1$, se nessuna delle due è verticale.
+- Il punto comune a due rette si trova risolvendo il sistema delle loro equazioni (@sec-algebra).
+
+::: {.esempio-svolto}
+**Esempio svolto.** Retta per $A=(1,2)$ e $B=(3,6)$, e perpendicolare per $A$.
+
+$m=\frac{6-2}{3-1}=2$, quindi $y-2=2(x-1)$, cioè $y=2x$. La perpendicolare ha pendenza $-\frac12$:
+$y-2=-\frac12(x-1)$, cioè $y=-\frac12x+\frac52$.
+:::
+
+### Da che parte sta un punto?
+
+L'espressione $ax+by+c$ vale zero sulla retta, è positiva da un lato e negativa dall'altro. Il suo **segno** divide quindi il piano in due. È
+l'idea dei classificatori lineari: una retta separa due gruppi di punti, e per classificarne uno nuovo si guarda il segno.
+
+```{python}
+#| label: fig-semipiani
+#| fig-cap: "La retta x + 2y − 4 = 0 divide il piano. Nella zona azzurra l'espressione è positiva, in quella bianca è negativa."
+fig, ax = plt.subplots(figsize=(5.6, 4))
+assi_centrati(ax, (-2, 6), (-2, 4), uguali=True)
+x = np.array([-2, 6]); r = (4 - x)/2
+ax.fill_between(x, r, 4, color=CHIARO, alpha=.6, zorder=0)
+ax.plot(x, r, color=BLU)
+for (a, b), dy in (((3, 2), 7), ((1, 0), -18)):
+    v = a + 2*b - 4
+    ax.plot(a, b, "o", ms=9, color=ARANCIO, mec="white", mew=1.5)
+    ax.annotate(f"({a}, {b}): valore {v}".replace("-", "−"), (a, b), xytext=(8, dy), textcoords="offset points")
+plt.show()
+```
+
+::: {.definizione}
+**Distanza di un punto da una retta.** La distanza di $P=(x_0,y_0)$ da $ax+by+c=0$ è
+$$
+d=\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}} .
+$$
+:::
+
+Per il punto $(3,2)$ e la retta della figura: $d=\frac{|3+4-4|}{\sqrt5}=\frac3{\sqrt5}\approx1{,}34$.
+
+## La circonferenza
+
+Una circonferenza è l'insieme dei punti a distanza $r$ dal centro $C=(x_c,y_c)$. Elevando al quadrato la formula della distanza:
+$$
+(x-x_c)^2+(y-y_c)^2=r^2 .
+$$
+Con $<$ al posto di $=$ si ottiene l'interno del cerchio.
+
+::: {.esempio-svolto}
+**Esempio svolto: collisione tra cerchi.** In un gioco due oggetti sono cerchi di centri $(1,2)$ e $(4,6)$ e raggi $2$ e $2{,}5$. Si toccano?
+
+Due cerchi pieni si toccano o si sovrappongono quando la distanza dei centri non supera la somma dei raggi. Qui $d=\sqrt{3^2+4^2}=5$ e $2+2{,}5=4{,}5$: **non** si
+toccano. Nel codice si confrontano i quadrati: $25>20{,}25$.
+:::
+
+Se l'equazione è sviluppata, il centro si ritrova **completando i quadrati**. Per esempio
+$x^2+y^2-4x+2y-4=0$ diventa $(x-2)^2+(y+1)^2=9$: centro $(2,-1)$ e raggio $3$.
+
+## La parabola
+
+Il grafico di $y=ax^2+bx+c$, con $a\neq0$, è una parabola con asse verticale. È rivolta verso l'alto se $a>0$, verso il basso se $a<0$. Il **vertice** è
+$$
+V=\left(-\frac b{2a},\ -\frac{\Delta}{4a}\right),\qquad \Delta=b^2-4ac .
+$$
+
+Il vertice è il punto più basso (o più alto) della curva: trovare il vertice è il più semplice problema di ottimizzazione. Per $y=x^2-4x+7$ il minimo è in
+$x=2$ e vale $3$. Infatti $x^2-4x+7=(x-2)^2+3$, e un quadrato vale almeno zero.
+
+```{python}
+#| label: fig-coniche
+#| fig-cap: "Circonferenza di centro (2, −1) e raggio 3, e parabola y = x² − 4x + 7 con il suo vertice."
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 3.6))
+assi_centrati(a1, (-2, 6), (-5, 3), uguali=True)
+t = np.linspace(0, 2*np.pi, 300)
+a1.plot(2 + 3*np.cos(t), -1 + 3*np.sin(t), color=BLU)
+a1.plot([2, 5], [-1, -1], color=ARANCIO)
+a1.plot(2, -1, "o", color=ARANCIO, ms=8)
+a1.text(3.3, -.75, "r = 3"); a1.text(1.9, -1.8, "C", ha="center")
+assi_centrati(a2, (-2, 6), (-1, 13))
+x = np.linspace(-.7, 4.7, 200)
+a2.plot(x, x**2 - 4*x + 7, color=BLU)
+a2.plot(2, 3, "o", color=ARANCIO, ms=8)
+a2.text(2, 1.6, "V = (2, 3)", ha="center")
+fig.tight_layout()
+plt.show()
+```
+
+Circonferenza e parabola appartengono alla famiglia delle **coniche**, insieme all'ellisse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ e all'iperbole
+$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$. L'ellisse è una circonferenza stirata lungo gli assi; il caso $xy=k$ con $k\neq0$, un'iperbole ruotata, descrive la
+proporzionalità inversa.
+
+## Altre distanze
+
+In una città a isolati non si va in linea retta. La **distanza di Manhattan** somma gli spostamenti: $|x_2-x_1|+|y_2-y_1|$. Tra $(1,2)$ e $(4,6)$ vale
+$7$, contro i $5$ della distanza ordinaria. La scelta della distanza cambia i risultati dei metodi che cercano "i punti più vicini".
+
+## Punti chiave
+
+- Distanza = teorema di Pitagora; per confrontare bastano i quadrati.
+- $m=\frac{\Delta y}{\Delta x}$: variazione di $y$ per unità di $x$.
+- Parallele: stessa pendenza. Perpendicolari: prodotto $-1$.
+- Il segno di $ax+by+c$ dice da che parte della retta si trova un punto.
+- $(x-x_c)^2+(y-y_c)^2=r^2$: centro e raggio si leggono subito.
+- Il vertice della parabola ha ascissa $-\frac b{2a}$.
+
+## Da collegare
+
+- Equazioni di secondo grado e sistemi: @sec-algebra.
+- Punti sulla circonferenza e angoli: @sec-trigonometria.
+- La pendenza di una curva: @sec-derivate.
+- Fonte: @openstax.
+
+## Esercizi
+
+**Esercizio 11.1.** Calcolate distanza e punto medio di $P=(-1,3)$ e $Q=(5,-5)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$d=\sqrt{6^2+8^2}=10$; $M=(2,-1)$.
+:::
+
+**Esercizio 11.2.** Trovate il punto comune a $y=3x-1$ e $y=-x+7$. Le rette sono perpendicolari?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$3x-1=-x+7$ dà $x=2$, $y=5$. Il prodotto delle pendenze è $-3\neq-1$: non sono perpendicolari.
+:::
+
+**Esercizio 11.3.** Trovate centro e raggio di $x^2+y^2+6x-8y=0$. L'origine è interna, esterna o sulla circonferenza?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$(x+3)^2+(y-4)^2=25$: centro $(-3,4)$, raggio $5$. L'origine soddisfa l'equazione, quindi sta **sulla** circonferenza.
+:::
+
+**Esercizio 11.4.** Con 40 metri di recinzione si vuole il rettangolo di area massima. Quali sono i lati?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Se un lato è $x$, l'altro è $20-x$ e l'area è $A(x)=x(20-x)=-x^2+20x$. È una parabola rivolta verso il basso con vertice in $x=-\frac{20}{-2}=10$. Il rettangolo
+migliore è il quadrato di lato 10, con area 100 m².
+:::

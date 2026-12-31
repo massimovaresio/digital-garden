@@ -1,0 +1,191 @@
+# Limiti e continuità {#sec-limiti}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Il limite descrive a che valore si avvicina una funzione quando $x$ si avvicina a un punto, anche se in quel punto la funzione non è definita. Serve a studiare il comportamento lontano (asintoti), a
+definire derivate e integrali e a dire che cos'è una funzione **continua**, cioè senza salti. La continuità ha una conseguenza pratica: se una funzione cambia segno, da qualche parte si annulla, e un
+programma può trovare quel punto.
+:::
+
+## L'idea di limite
+
+$f(x)=\dfrac{x^2-1}{x-1}$ non è definita in $x=1$. Però vicino a 1:
+
+| $x$ | 0,9 | 0,99 | 0,999 | 1 | 1,001 | 1,01 | 1,1 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $f(x)$ | 1,9 | 1,99 | 1,999 | — | 2,001 | 2,01 | 2,1 |
+
+I valori si avvicinano a $2$ quanto si vuole: si scrive $\lim_{x\to1}f(x)=2$. Il motivo è che per $x\neq1$ si può semplificare: $f(x)=x+1$.
+
+::: {.definizione}
+**Definizione.** $\displaystyle\lim_{x\to a}f(x)=L$ se per ogni $\varepsilon>0$ esiste $\delta>0$ tale che
+$$
+0<|x-a|<\delta\ \Rightarrow\ |f(x)-L|<\varepsilon\qquad(\text{per ogni } x \text{ nel dominio}).
+$$
+:::
+
+$\varepsilon$ è la precisione richiesta sul risultato, $\delta$ quella necessaria sull'ingresso. La condizione $0<|x-a|$ dice che il valore **in** $a$ non ha importanza.
+
+- **Limite destro** $x\to a^+$ e **sinistro** $x\to a^-$: ci si avvicina da un solo lato. Se la funzione è definita da entrambi i lati, il limite esiste quando i due esistono e coincidono.
+- **Limite infinito**: i valori superano qualunque soglia, come $\lim_{x\to0^+}\frac1x=+\infty$.
+- **Limite all'infinito**: $x$ cresce senza fermarsi, come $\lim_{x\to+\infty}\frac1x=0$.
+
+## Calcolare i limiti
+
+Il limite di una somma, di un prodotto, di un quoziente è la somma, il prodotto, il quoziente dei limiti, se questi sono finiti e il denominatore non tende a zero. Quasi sempre, quindi, basta
+**sostituire**. Restano le **forme indeterminate**, in cui bisogna trasformare l'espressione:
+$$
+\frac00,\quad\frac\infty\infty,\quad\infty-\infty,\quad0\cdot\infty,\quad1^\infty,\quad0^0,\quad\infty^0 .
+$$
+
+| Situazione | Che cosa fare |
+|---|---|
+| $\frac00$ con polinomi | scomporre e semplificare |
+| $\frac\infty\infty$ con polinomi | dividere per la potenza di grado massimo |
+| radici | moltiplicare e dividere per l'espressione coniugata |
+| altri casi $\frac00$ o $\frac\infty\infty$ | regola di De L'Hôpital (@sec-derivate) |
+
+::: {.callout-warning}
+## $\frac k0$ non è indeterminata
+Con $k\neq0$ il valore assoluto tende a infinito; resta da stabilire il segno, a destra e a sinistra.
+:::
+
+**Limiti notevoli**, con $x$ in radianti:
+$$
+\lim_{x\to0}\frac{\sin x}x=1,\qquad\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12,\qquad\lim_{x\to0}\frac{e^x-1}x=1,\qquad\lim_{x\to0}\frac{\ln(1+x)}x=1 .
+$$
+Dicono che, vicino a zero, $\sin x$, $e^x-1$ e $\ln(1+x)$ si comportano come $x$.
+
+**Gerarchia degli infiniti**, per $x\to+\infty$ e con $k>0$, $a>1$: i logaritmi perdono contro le potenze, e le potenze contro gli esponenziali:
+$$
+\lim_{x\to+\infty}\frac{\ln x}{x^k}=0,\qquad\lim_{x\to+\infty}\frac{x^k}{a^x}=0 .
+$$
+
+::: {.esempio-svolto}
+**Esempi svolti.**
+
+- $\displaystyle\lim_{x\to3}\frac{x^2-9}{x^2-3x}=\lim_{x\to3}\frac{(x-3)(x+3)}{x(x-3)}=\frac63=2$.
+- $\displaystyle\lim_{x\to+\infty}\frac{2x^2-x}{5x^2+3}=\lim_{x\to+\infty}\frac{2-\frac1x}{5+\frac3{x^2}}=\frac25$.
+- $\displaystyle\lim_{x\to0}\frac{\sin3x}x=\lim_{x\to0}3\cdot\frac{\sin3x}{3x}=3$.
+:::
+
+## Asintoti
+
+Un **asintoto** è una retta a cui il grafico si avvicina indefinitamente.
+
+- **Verticale** $x=a$: almeno uno dei limiti destro e sinistro in $a$ è infinito.
+- **Orizzontale** $y=L$: $\lim_{x\to\pm\infty}f(x)=L$ finito.
+- **Obliquo** $y=mx+q$: $m=\lim_{x\to\pm\infty}\frac{f(x)}x$ e $q=\lim_{x\to\pm\infty}(f(x)-mx)$, entrambi finiti e $m\neq0$.
+
+Per $x\to+\infty$ e $x\to-\infty$ i risultati possono essere diversi: la sigmoide ha per asintoti $y=1$ da una parte e $y=0$ dall'altra.
+
+## Continuità
+
+::: {.definizione}
+**Definizione.** $f$ è **continua** in $a$ se $\displaystyle\lim_{x\to a}f(x)=f(a)$: il limite esiste, la funzione è definita in $a$, e i due valori coincidono.
+:::
+
+Tutte le funzioni elementari di @sec-funzioni sono continue nel loro dominio (tranne la parte intera), e lo restano sommandole, moltiplicandole, dividendole (dove il denominatore non è zero) e componendole. La continuità può
+mancare in tre modi:
+
+```{python}
+#| label: fig-discontinuita
+#| fig-cap: "Tre discontinuità in x = 1. Nella prima basterebbe riempire il buco; nella seconda i limiti destro e sinistro sono diversi; nella terza il limite è infinito."
+fig, assi = plt.subplots(1, 3, figsize=(8, 2.9))
+for ax in assi:
+    assi_centrati(ax, (-1, 3), (-1, 4)); ax.tick_params(labelsize=8)
+x = np.linspace(-1, 3, 300)
+assi[0].plot(x, x + 1, color=BLU); assi[0].plot(1, 2, "o", mfc="white", mec=BLU, mew=2, ms=8)
+assi[1].plot([-1, 1], [.5, 1.5], color=BLU); assi[1].plot([1, 3], [2.5, 3], color=BLU)
+assi[1].plot(1, 1.5, "o", mfc="white", mec=BLU, mew=2, ms=8); assi[1].plot(1, 2.5, "o", color=BLU, ms=8)
+for u in (np.linspace(-1, .99, 200), np.linspace(1.01, 3, 200)):
+    assi[2].plot(u, .3/(u - 1)**2, color=BLU)
+assi[2].axvline(1, color=ARANCIO, ls="--", lw=1.4)
+for ax, t in zip(assi, ("eliminabile", "di salto", "infinita")):
+    ax.set_title(t, fontsize=10)
+fig.tight_layout()
+plt.show()
+```
+
+I salti sono comuni nei programmi: un arrotondamento, una soglia, un `if` sono funzioni discontinue. Una piccola variazione dell'ingresso può cambiare di colpo l'uscita.
+
+## Due teoremi utili
+
+::: {.definizione}
+**Teorema degli zeri.** Se $f$ è continua su $[a,b]$ e $f(a)$ e $f(b)$ hanno segni opposti, esiste almeno un punto $c\in(a,b)$ con $f(c)=0$.
+
+**Teorema di Weierstrass.** Una funzione continua su un intervallo chiuso e limitato $[a,b]$ ha un massimo e un minimo.
+:::
+
+Il primo diventa un algoritmo, la **bisezione**: si guarda il segno nel punto medio e si tiene la metà in cui il segno cambia. È la ricerca binaria applicata ai numeri reali.
+
+```python
+def bisezione(f, a, b, tol=1e-6):
+    # serve: f continua, f(a) e f(b) di segno opposto
+    while b - a > tol:
+        m = (a + b) / 2
+        if f(a) * f(m) <= 0:
+            b = m
+        else:
+            a = m
+    return (a + b) / 2
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** $f(x)=x^3-x-2$ ha uno zero tra 1 e 2, perché $f(1)=-2$ e $f(2)=4$. Quanti passi servono per un intervallo di ampiezza al più $10^{-6}$?
+
+Dopo $k$ passi l'ampiezza è $\frac1{2^k}$. Serve $2^k\geq10^6$, quindi $k=20$. Lo zero è $x\approx1{,}52138$.
+:::
+
+Le ipotesi contano: $\frac1x$ cambia segno tra $-1$ e $1$ ma non si annulla, perché in $0$ non è definita.
+
+## Punti chiave
+
+- Il limite in $a$ non dipende dal valore in $a$.
+- Se il limite destro e il sinistro sono diversi, il limite non esiste.
+- Nelle forme indeterminate si trasforma prima di sostituire.
+- Logaritmi, poi potenze, poi esponenziali: è l'ordine di velocità.
+- Continua: limite e valore coincidono.
+- Continua e con segni opposti agli estremi: c'è uno zero, e la bisezione lo trova.
+
+## Da collegare
+
+- Limiti di successioni e ordini di crescita: @sec-successioni.
+- La derivata è un limite: @sec-derivate.
+- Asintoti nello studio di funzione: @sec-studio.
+- Fonte: @calcolo1.
+
+## Esercizi
+
+**Esercizio 15.1.** Calcolate: (a) $\displaystyle\lim_{x\to2}\frac{x^2-5x+6}{x-2}$; (b) $\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}-1}x$; (c) $\displaystyle\lim_{x\to+\infty}\frac{x^{10}}{e^x}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) $\frac{(x-2)(x-3)}{x-2}\to-1$. (b) Con il coniugato: $\frac{x}{x(\sqrt{1+x}+1)}\to\frac12$. (c) $0$: l'esponenziale vince su qualunque potenza.
+:::
+
+**Esercizio 15.2.** Per quale $k$ è continua la funzione che vale $x^2+k$ per $x<1$ e $3x$ per $x\geq1$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Il limite sinistro in 1 è $1+k$, il valore è $3$: serve $k=2$.
+:::
+
+**Esercizio 15.3.** Trovate gli asintoti di $f(x)=\dfrac{x^2+1}{x-1}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Verticale: $x=1$. Obliquo: $m=\lim\frac{x^2+1}{x^2-x}=1$ e $q=\lim\left(\frac{x^2+1}{x-1}-x\right)=\lim\frac{x+1}{x-1}=1$, quindi $y=x+1$, da entrambe le parti.
+:::
+
+**Esercizio 15.4.** Dimostrate che l'equazione $\cos x=x$ ha una soluzione tra 0 e 1.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$g(x)=\cos x-x$ è continua, $g(0)=1>0$ e $g(1)=\cos1-1<0$. Per il teorema degli zeri si annulla in $(0,1)$; la soluzione è circa $0{,}739$.
+:::

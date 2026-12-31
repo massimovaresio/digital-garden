@@ -1,8 +1,8 @@
 ---
 title: "Fondamenti di matematica per l'informatica"
-description: "La matematica che serve per capire l'informatica, spiegata in modo semplice e pronta da ripassare. Disponibile la prima parte: logica e matematica discreta."
+description: "La matematica che serve per capire l'informatica, spiegata in modo semplice e pronta da ripassare. Disponibili le prime due parti: logica e matematica discreta, analisi."
 date: 2026-12-31
-categories: [libri, matematica, logica, matematica discreta]
+categories: [libri, matematica, logica, matematica discreta, analisi]
 image: /public/assets/images/matematica-copertina.png
 ---
 
@@ -14,7 +14,7 @@ Ogni capitolo ha un riassunto iniziale, definizioni ed esempi svolti, grafici (a
 
 :::{.callout-note}
 ## Un libro in crescita
-Le parti vengono pubblicate una alla volta. Per ora è disponibile la prima.
+Le parti vengono pubblicate una alla volta. Per ora sono disponibili le prime due.
 :::
 
 ::: {.text-center}
@@ -26,7 +26,7 @@ Le parti vengono pubblicate una alla volta. Per ora è disponibile la prima.
 | Parte | Argomenti |
 |---|---|
 | I. Logica e matematica discreta | algebra elementare, insiemi e insiemi numerici, relazioni e funzioni, logica proposizionale e dei predicati, dimostrazioni, combinatoria, teoria dei numeri, grafi |
-| II. Analisi | in preparazione |
+| II. Analisi | geometria analitica, trigonometria, funzioni, successioni e ordini di crescita, limiti, derivate, studio di funzione, integrali, funzioni di due variabili, matrice hessiana |
 | III. Algebra lineare | in preparazione |
 | IV. Probabilità e statistica | in preparazione |
 | V. Cenni di calcolo numerico | in preparazione |

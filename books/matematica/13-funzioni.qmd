@@ -1,0 +1,236 @@
+# Funzioni elementari e studio qualitativo {#sec-funzioni}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Quasi tutti i modelli si costruiscono con poche funzioni di base: potenze, esponenziali, logaritmi, seno e coseno, valore assoluto. Conoscerne la forma
+permette di abbozzare un grafico senza calcoli complicati: dove esiste la funzione, dove è positiva, se cresce, che cosa succede lontano. Spostando, stirando e componendo
+queste forme se ne ottengono altre, come la sigmoide delle reti neurali.
+:::
+
+## Leggere una funzione reale
+
+Una funzione $f:D\to\mathbb{R}$, con $D\subseteq\mathbb{R}$, si rappresenta con il **grafico**, l'insieme dei punti $(x,f(x))$. Una curva è il grafico di una funzione se ogni
+retta **verticale** la incontra al più una volta: a ogni $x$ corrisponde un solo valore. Una circonferenza, per esempio, non lo è.
+
+Se il dominio non è indicato, si intende il più grande possibile. Tre controlli bastano quasi sempre:
+
+| Se compare | Si richiede |
+|---|---|
+| un denominatore | $\neq0$ |
+| una radice quadrata (o di indice pari) | argomento $\geq0$ |
+| un logaritmo | argomento $>0$ |
+
+::: {.definizione}
+**Definizioni.** Sia $f$ definita su $D$.
+
+- $f$ è **crescente** se $x_1<x_2$ implica $f(x_1)<f(x_2)$; **decrescente** se implica $f(x_1)>f(x_2)$.
+- $f$ è **pari** se $f(-x)=f(x)$ (grafico simmetrico rispetto all'asse $y$); **dispari** se $f(-x)=-f(x)$ (simmetrico rispetto all'origine).
+- $f$ è **periodica** di periodo $T>0$ se $f(x+T)=f(x)$.
+- $f$ è **limitata** se esiste $M$ con $|f(x)|\leq M$ per ogni $x\in D$.
+:::
+
+## Il catalogo di base
+
+```{python}
+#| label: fig-catalogo
+#| fig-cap: "Le forme da riconoscere a colpo d'occhio."
+x = np.linspace(-4, 4, 801)
+pos = np.linspace(.01, 4, 500)
+casi = [("$x^2$ (pari)", x, x**2), ("$x^3$ (dispari)", x, x**3), ("$1/x$ (dispari)", np.where(abs(x) < .02, np.nan, x), None),
+        ("$\\sqrt{x}$", np.linspace(0, 4, 400), None), ("$|x|$ (pari)", x, abs(x)), ("$2^x$ e $(1/2)^x$", x, 2.0**x),
+        ("$\\ln x$", pos, np.log(pos)), ("$\\sin x$ (periodica)", x, np.sin(x)), ("$\\lfloor x \\rfloor$", x, None)]
+fig, assi = plt.subplots(3, 3, figsize=(8, 7))
+for ax, (nome, u, y) in zip(assi.flat, casi):
+    assi_centrati(ax, (-4, 4), (-4, 4), uguali=True)
+    ax.set_xticks(range(-4, 5, 2)); ax.set_yticks(range(-4, 5, 2)); ax.tick_params(labelsize=7)
+    if nome.startswith("$1/x"): y = 1/u
+    if nome.startswith("$\\sqrt"): y = np.sqrt(u)
+    if "floor" in nome:
+        for k in range(-4, 4):
+            ax.plot([k, k + 1], [k, k], color=BLU)
+            ax.plot(k, k, "o", color=BLU, ms=4); ax.plot(k + 1, k, "o", mfc="white", mec=BLU, ms=4)
+    else:
+        ax.plot(u, y, color=BLU)
+    if nome.startswith("$2^x"): ax.plot(x, .5**x, color=ARANCIO)
+    ax.set_title(nome, fontsize=10)
+fig.tight_layout()
+plt.show()
+```
+
+| Funzione | Dominio | Immagine | Da ricordare |
+|---|---|---|---|
+| $x^n$, $n$ pari positivo | $\mathbb{R}$ | $[0,+\infty)$ | decresce, poi cresce |
+| $x^n$, $n$ dispari positivo | $\mathbb{R}$ | $\mathbb{R}$ | crescente |
+| $\frac1x$ | $x\neq0$ | $y\neq0$ | proporzionalità inversa |
+| $\sqrt x$ | $x\geq0$ | $[0,+\infty)$ | cresce sempre più piano |
+| $a^x$, $a>0$, $a\neq1$ | $\mathbb{R}$ | $(0,+\infty)$ | passa per $(0,1)$; cresce se $a>1$ |
+| $\log_a x$ | $x>0$ | $\mathbb{R}$ | passa per $(1,0)$; inversa di $a^x$ |
+| $\sin x$, $\cos x$ | $\mathbb{R}$ | $[-1,1]$ | periodo $2\pi$ |
+
+Il numero $e\approx2{,}718$ è la base esponenziale preferita dell'analisi: $e^x$ è l'unica esponenziale che in ogni punto ha pendenza uguale al proprio valore (@sec-derivate).
+
+**Lineare o esponenziale?** Una funzione lineare **aggiunge** la stessa quantità a ogni passo, un'esponenziale **moltiplica** per lo stesso fattore. Un consumo che
+raddoppia ogni anno è esponenziale: dopo 10 anni è $2^{10}=1024$ volte quello iniziale.
+
+## Iniettiva, suriettiva, invertibile: sul grafico
+
+Le definizioni sono in @sec-relazioni. Per le funzioni reali si leggono con le rette **orizzontali**:
+
+- **iniettiva**: ogni retta orizzontale incontra il grafico **al più** una volta;
+- **suriettiva** (su un certo codominio): ogni retta orizzontale ad altezza nel codominio lo incontra **almeno** una volta;
+- **biiettiva**: **esattamente** una volta.
+
+Una funzione crescente (o decrescente) è sempre iniettiva: valori diversi di $x$ danno valori diversi. Restringendo il codominio all'immagine, ogni funzione diventa
+suriettiva; restringendo il dominio a un tratto in cui cresce o decresce, diventa iniettiva. Così $x^2$ su $[0,+\infty)$ ha per inversa $\sqrt x$.
+
+Per trovare l'inversa si risolve $y=f(x)$ rispetto a $x$. Il suo grafico è il simmetrico rispetto alla retta $y=x$, perché $(a,b)$ diventa $(b,a)$.
+
+```{python}
+#| label: fig-inverse
+#| fig-cap: "A sinistra una retta orizzontale taglia y = x² in due punti: non è iniettiva su tutto ℝ. A destra l'esponenziale e il logaritmo naturale, inverse l'una dell'altra e simmetriche rispetto alla retta tratteggiata."
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 3.8))
+assi_centrati(a1, (-3, 3), (-1, 5), uguali=True)
+u = np.linspace(-3, 3, 300)
+a1.plot(u, u**2, color=BLU); a1.axhline(2.25, color=ARANCIO, lw=1.6)
+a1.plot([-1.5, 1.5], [2.25]*2, "o", color=ARANCIO, ms=8)
+assi_centrati(a2, (-3, 4), (-3, 4), uguali=True)
+a2.plot([-3, 4], [-3, 4], color=TENUE, lw=1, ls="--")
+v = np.linspace(-3, 1.4, 200); w = np.linspace(.04, 4, 300)
+a2.plot(v, np.exp(v), color=BLU); a2.plot(w, np.log(w), color=ARANCIO)
+a2.text(-1.9, .55, "$e^x$", fontsize=12); a2.text(2.6, .45, "$\\ln x$", fontsize=12)
+fig.tight_layout()
+plt.show()
+```
+
+::: {.esempio-svolto}
+**Esempio svolto.** $f(x)=\dfrac{2x+1}{x-3}$ è invertibile? Con $x\neq3$:
+$$
+y(x-3)=2x+1\ \Rightarrow\ x(y-2)=3y+1\ \Rightarrow\ x=\frac{3y+1}{y-2}.
+$$
+Per ogni $y\neq2$ c'è una sola $x$. Quindi $f$ è biiettiva da $\mathbb{R}\setminus\{3\}$ a $\mathbb{R}\setminus\{2\}$, con $f^{-1}(y)=\frac{3y+1}{y-2}$.
+:::
+
+## Trasformare un grafico
+
+Partendo dal grafico di $f$, con $k>0$:
+
+| Formula | Effetto |
+|---|---|
+| $f(x)+k$ | sale di $k$ |
+| $f(x-k)$ | si sposta a **destra** di $k$ |
+| $k\,f(x)$ | si stira in verticale di un fattore $k$ |
+| $f(kx)$ | si **comprime** in orizzontale di un fattore $k$ |
+| $-f(x)$, $f(-x)$ | si ribalta rispetto all'asse $x$, all'asse $y$ |
+
+Le modifiche *dentro* la parentesi agiscono al contrario di come sembra: $f(x-2)$ raggiunge in $x=2$ il valore che $f$ aveva in $0$, quindi il grafico va a destra.
+
+::: {.esempio-svolto}
+**Esempio svolto: la sigmoide.** $\sigma(x)=\dfrac1{1+e^{-x}}$ trasforma qualunque numero in un valore tra 0 e 1, che si può leggere come una probabilità.
+
+- Dominio: $\mathbb{R}$, perché il denominatore è maggiore di 1.
+- $e^{-x}$ decresce, quindi il denominatore decresce e $\sigma$ **cresce**: è iniettiva.
+- Per $x$ molto grande $e^{-x}\approx0$ e $\sigma\approx1$; per $x$ molto negativo il denominatore è enorme e $\sigma\approx0$.
+- $\sigma(0)=\frac12$ e $\sigma(-x)=1-\sigma(x)$.
+
+L'inversa, da $(0,1)$ a $\mathbb{R}$, è $\ln\dfrac y{1-y}$ (*logit*).
+:::
+
+```{python}
+#| label: fig-sigmoide
+#| fig-cap: "La sigmoide σ(wx) per tre valori di w. Aumentando w il passaggio da 0 a 1 diventa più brusco."
+x = np.linspace(-6, 6, 400)
+fig, ax = plt.subplots(figsize=(7, 3.2))
+for w, c in ((.5, VERDE), (1, BLU), (4, ARANCIO)):
+    ax.plot(x, 1/(1 + np.exp(-w*x)), color=c, label=f"w = {w}".replace(".", ","))
+ax.axvline(0, color=TENUE, lw=.8)
+ax.set(xlim=(-6, 6), ylim=(-.03, 1.05), yticks=[0, .5, 1], xlabel="x")
+ax.grid(axis="y"); ax.legend(frameon=False, loc="lower right")
+plt.show()
+```
+
+## Studio qualitativo in cinque domande
+
+Prima di usare le derivate si può già capire molto:
+
+1. **Dove esiste?** Dominio.
+2. **Ha simmetrie?** Pari, dispari, periodica: metà lavoro risparmiato.
+3. **Dove taglia gli assi?** $f(0)$ e le soluzioni di $f(x)=0$.
+4. **Che segno ha?** Si risolve $f(x)>0$.
+5. **Che cosa succede ai bordi?** Per $x$ molto grande, molto negativo, o vicino ai punti esclusi.
+
+::: {.esempio-svolto}
+**Esempio svolto: $f(x)=\dfrac{x^2-4}{x^2+1}$.**
+
+1. Il denominatore non si annulla: dominio $\mathbb{R}$.
+2. $f(-x)=f(x)$: è pari.
+3. $f(0)=-4$; si annulla in $x=\pm2$.
+4. Il segno è quello di $x^2-4$: negativa tra $-2$ e $2$, positiva fuori.
+5. Per $x$ molto grande in valore assoluto contano solo i termini $x^2$, quindi $f\approx1$.
+
+Inoltre $f(x)=1-\dfrac5{x^2+1}$: il termine sottratto è massimo in $x=0$, dunque $-4$ è il valore minimo, e $f$ resta sempre sotto $1$.
+:::
+
+```{python}
+#| label: fig-qualitativo
+#| fig-cap: "Il grafico conferma l'analisi: simmetria, zeri in ±2, minimo in (0, −4), avvicinamento alla retta y = 1."
+x = np.linspace(-8, 8, 500)
+fig, ax = plt.subplots(figsize=(7, 3.4))
+assi_centrati(ax, (-8, 8), (-4.6, 2))
+ax.axhline(1, color=TENUE, ls="--", lw=1.2)
+ax.plot(x, (x**2 - 4)/(x**2 + 1), color=BLU)
+ax.plot([-2, 2, 0], [0, 0, -4], "o", color=ARANCIO, ms=8)
+ax.text(5.6, 1.2, "y = 1")
+plt.show()
+```
+
+## Punti chiave
+
+- Dominio: denominatori $\neq0$, radici pari $\geq0$, logaritmi $>0$.
+- Retta verticale: è una funzione? Retta orizzontale: è iniettiva?
+- Crescente o decrescente implica iniettiva, quindi invertibile sulla propria immagine.
+- Il grafico dell'inversa è simmetrico rispetto a $y=x$.
+- $f(x-k)$ va a destra; $f(kx)$ con $k>1$ si comprime.
+- Lineare = si aggiunge; esponenziale = si moltiplica.
+
+## Da collegare
+
+- Definizioni di funzione, iniettiva, suriettiva: @sec-relazioni.
+- Proprietà di potenze e logaritmi: @sec-algebra.
+- Il comportamento ai bordi, reso preciso: @sec-limiti.
+- Lo studio completo con le derivate: @sec-studio.
+- Fonti: @openstax e @calcolo1.
+
+## Esercizi
+
+**Esercizio 13.1.** Trovate il dominio di: (a) $\sqrt{5-x}$; (b) $\ln(x^2-9)$; (c) $\dfrac{\sqrt x}{x-4}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) $x\leq5$. (b) $x^2>9$, cioè $x<-3$ o $x>3$. (c) $x\geq0$ e $x\neq4$.
+:::
+
+**Esercizio 13.2.** Pari, dispari o nessuna delle due? (a) $x^4-3x^2$; (b) $x^3+x$; (c) $x^2+x$; (d) $x\sin x$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+(a) Pari. (b) Dispari. (c) Nessuna: $f(1)=2$, $f(-1)=0$. (d) Pari: $(-x)\sin(-x)=x\sin x$.
+:::
+
+**Esercizio 13.3.** $f:\mathbb{R}\to\mathbb{R}$, $f(x)=e^{2x}-1$. È iniettiva? È suriettiva? Trovate l'inversa sull'immagine.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+È crescente, quindi iniettiva. Assume solo valori $>-1$, quindi non è suriettiva su $\mathbb{R}$; lo è su $(-1,+\infty)$. Da $y+1=e^{2x}$ si ha $f^{-1}(y)=\frac12\ln(y+1)$.
+:::
+
+**Esercizio 13.4.** Un servizio ha 1000 utenti e cresce del 50% ogni mese. Scrivete $u(t)$ e dite dopo quanti mesi supera i 100 000 utenti.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$u(t)=1000\cdot1{,}5^t$. Serve $1{,}5^t>100$, cioè $t>\frac{\ln100}{\ln1{,}5}\approx11{,}36$: dopo 12 mesi.
+:::

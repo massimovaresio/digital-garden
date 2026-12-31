@@ -1,0 +1,206 @@
+# Studio di funzione e derivata seconda {#sec-studio}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+from math import factorial
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** Il segno della derivata prima dice dove la funzione sale e dove scende; quello della derivata seconda dice da che parte curva. Con queste due informazioni, più dominio e limiti, si disegna un grafico affidabile e si trovano massimi e
+minimi. Usando anche le derivate successive si può sostituire una funzione complicata con un polinomio: è lo sviluppo di **Taylor**.
+:::
+
+## La derivata prima: salire e scendere
+
+::: {.definizione}
+**Teorema (monotonia).** Se su un intervallo $f'(x)>0$, lì $f$ è crescente; se $f'(x)<0$, è decrescente; se $f'(x)=0$ ovunque, è costante.
+:::
+
+Un punto $x_0$ è di **minimo locale** se $f(x_0)\leq f(x)$ per tutti gli $x$ del dominio vicini a $x_0$, di **minimo globale** se vale per tutti gli $x$ del dominio. Per il massimo la disuguaglianza è opposta.
+
+::: {.definizione}
+**Teorema (Fermat).** Se $x_0$ è interno al dominio, è un punto di massimo o minimo locale e $f$ è derivabile in $x_0$, allora $f'(x_0)=0$.
+:::
+
+I punti con $f'(x_0)=0$ si dicono **stazionari**. La condizione è necessaria ma non sufficiente: $x^3$ ha derivata nulla in $0$, eppure cresce sempre. Bisogna quindi guardare il **segno di $f'$ intorno** al punto:
+
+| Prima di $x_0$ | Dopo $x_0$ | $x_0$ è |
+|:-:|:-:|---|
+| $f'>0$ | $f'<0$ | massimo locale |
+| $f'<0$ | $f'>0$ | minimo locale |
+| stesso segno | stesso segno | né l'uno né l'altro |
+
+Un massimo o un minimo può trovarsi anche agli **estremi** dell'intervallo o dove la derivata **non esiste**, come in $|x|$. Per ottimizzare su $[a,b]$ si confrontano i valori in tutti questi punti.
+
+## La derivata seconda: curvare
+
+::: {.definizione}
+**Concavità.** Se $f''>0$ su un intervallo, $f$ è **convessa**: il grafico curva verso l'alto, come una ciotola, e sta sopra le sue tangenti. Se $f''<0$ è **concava**: curva verso il basso e sta sotto le tangenti. Un **punto di flesso** è un punto in cui $f$ è continua e la
+concavità cambia.
+
+**Test della derivata seconda.** Se $f'(x_0)=0$ e
+
+- $f''(x_0)>0$, allora $x_0$ è un minimo locale;
+- $f''(x_0)<0$, allora $x_0$ è un massimo locale;
+- $f''(x_0)=0$, il test non decide.
+:::
+
+$x^4$, $-x^4$ e $x^3$ hanno tutte $f'(0)=f''(0)=0$, ma in $0$ la prima ha un minimo, la seconda un massimo, la terza un flesso. In questi casi si torna al segno di $f'$.
+
+La convessità è preziosa nell'ottimizzazione: **in una funzione convessa ogni minimo locale è globale**. Un algoritmo che scende non può restare intrappolato in un minimo sbagliato.
+
+## Lo schema completo
+
+1. Dominio, simmetrie, intersezioni con gli assi, segno (@sec-funzioni).
+2. Limiti ai bordi del dominio e asintoti (@sec-limiti).
+3. $f'$: segno, crescita, massimi e minimi.
+4. $f''$: segno, concavità, flessi.
+5. Grafico, controllando che tutte le informazioni siano coerenti.
+
+::: {.esempio-svolto}
+**Esempio svolto: $f(x)=xe^{-x}$.**
+
+1. Dominio $\mathbb{R}$. $f(0)=0$, ed è l'unico zero; il segno è quello di $x$.
+2. $\lim_{x\to-\infty}f=-\infty$; $\lim_{x\to+\infty}\frac x{e^x}=0$: asintoto orizzontale $y=0$ a destra.
+3. $f'(x)=(1-x)e^{-x}$: cresce per $x<1$, decresce per $x>1$. Massimo in $\left(1,\frac1e\right)$, con $\frac1e\approx0{,}37$.
+4. $f''(x)=(x-2)e^{-x}$: concava per $x<2$, convessa per $x>2$. Flesso in $\left(2,\frac2{e^2}\right)$, con $\frac2{e^2}\approx0{,}27$.
+
+È la forma tipica di una risposta che sale in fretta e si spegne lentamente.
+:::
+
+::: {.esempio-svolto}
+**Esempio svolto: $g(x)=\dfrac{x^2}{x-1}$.**
+
+1. Dominio $x\neq1$. Si annulla solo in $0$; è positiva per $x>1$, negativa o nulla per $x<1$.
+2. $x\to1^-$: $-\infty$; $x\to1^+$: $+\infty$. Asintoto verticale $x=1$. Dividendo, $g(x)=x+1+\frac1{x-1}$: asintoto obliquo $y=x+1$.
+3. $g'(x)=\dfrac{x(x-2)}{(x-1)^2}$: cresce per $x<0$ e per $x>2$. Massimo **locale** in $(0,0)$, minimo **locale** in $(2,4)$.
+4. $g''(x)=\dfrac2{(x-1)^3}$: concava prima di 1, convessa dopo. In $1$ non c'è un flesso, perché la funzione non è definita.
+
+Il massimo locale vale meno del minimo locale: "locale" riguarda solo i punti vicini.
+:::
+
+```{python}
+#| label: fig-studio
+#| fig-cap: "I due grafici studiati. In arancione i massimi e i minimi locali, in verde il flesso, tratteggiati gli asintoti."
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.4, 4))
+assi_centrati(a1, (-1, 7), (-1, .6))
+x = np.linspace(-1, 7, 400); f = lambda x: x*np.exp(-x)
+a1.plot(x, f(x), color=BLU)
+a1.plot(1, f(1), "o", color=ARANCIO, ms=8); a1.plot(2, f(2), "s", color=VERDE, ms=8)
+a1.text(1, .43, "massimo", ha="center"); a1.text(2.25, .3, "flesso")
+a1.set_title("$f(x)=x\\,e^{-x}$", fontsize=11)
+assi_centrati(a2, (-5, 7), (-6, 10))
+for u in (np.linspace(-5, .93, 300), np.linspace(1.07, 7, 300)):
+    a2.plot(u, u**2/(u - 1), color=BLU)
+a2.axvline(1, color=TENUE, ls="--", lw=1.3); a2.plot([-5, 7], [-4, 8], color=TENUE, ls="--", lw=1.3)
+a2.plot([0, 2], [0, 4], "o", color=ARANCIO, ms=8)
+a2.text(-.3, 1.6, "massimo locale", ha="right"); a2.text(2.3, 2.6, "minimo locale")
+a2.set_title("$g(x)=x^2/(x-1)$", fontsize=11)
+fig.tight_layout()
+plt.show()
+```
+
+## Ottimizzare un caso concreto
+
+::: {.esempio-svolto}
+**Esempio svolto: la dimensione dei blocchi.** Un trasferimento di dati è diviso in blocchi di dimensione $x$. Il costo, in millisecondi, è $C(x)=\dfrac{4000}x+10x$: molti blocchi piccoli hanno troppe intestazioni, pochi blocchi grandi costano di più se vanno
+rispediti. Qual è la dimensione migliore, con $x>0$?
+
+$C'(x)=-\dfrac{4000}{x^2}+10=0$ dà $x^2=400$, quindi $x=20$. $C''(x)=\dfrac{8000}{x^3}>0$ per ogni $x>0$: la funzione è convessa e il minimo è globale. Il costo minimo è $C(20)=200+200=400$ ms.
+
+I due costi si equilibrano nel punto migliore: succede sempre con funzioni della forma $\frac Ax+Bx$, $A,B>0$, con minimo in $x=\sqrt{A/B}$.
+:::
+
+## Polinomi di Taylor
+
+La tangente imita la funzione con una retta. Aggiungendo curvatura e termini successivi si ottiene un'imitazione migliore.
+
+::: {.definizione}
+**Definizione.** Il **polinomio di Taylor** di grado $n$ di $f$ in $a$ è
+$$
+T_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k=f(a)+f'(a)(x-a)+\frac{f''(a)}2(x-a)^2+\dots
+$$
+dove $f^{(k)}$ è la derivata $k$-esima. In $a$ ha lo stesso valore di $f$ e le stesse derivate fino all'ordine $n$.
+:::
+
+Gli sviluppi più usati, in $a=0$:
+$$
+e^x=1+x+\frac{x^2}2+\frac{x^3}{3!}+\dots\qquad
+\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots\qquad
+\cos x=1-\frac{x^2}2+\frac{x^4}{4!}-\dots
+$$
+$$
+\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots\ (-1<x\leq1)\qquad
+\frac1{1-x}=1+x+x^2+\dots\ (|x|<1)
+$$
+
+```{python}
+#| label: fig-taylor
+#| fig-cap: "Il seno (in blu) e il suo polinomio di Taylor in 0 (in arancione). Muovete il cursore: aumentando il grado, il polinomio segue il seno per un tratto sempre più lungo."
+x = np.linspace(-9, 9, 361)
+fig = go.Figure()
+fig.add_scatter(x=x, y=np.sin(x), mode="lines", line=dict(color=BLU, width=3), hoverinfo="skip")
+gradi = [1, 3, 5, 7, 9, 11, 13]
+for g in gradi:
+    y = sum((-1)**(k//2)*x**k/factorial(k) for k in range(1, g + 1, 2))
+    y = np.where(abs(y) > 4, np.nan, y)
+    fig.add_scatter(x=x, y=y, mode="lines", line=dict(color=ARANCIO, width=2.5), hovertemplate="x = %{x:.2f}<br>T = %{y:.3f}<extra></extra>")
+cursore(fig, [1]*len(gradi), [str(g) for g in gradi], [f"Polinomio di Taylor di grado {g}" for g in gradi], attivo=1, prefisso="grado ", fissi=1)
+fig.update_xaxes(range=[-9, 9], fixedrange=True, zerolinecolor=TENUE)
+fig.update_yaxes(range=[-3, 3], fixedrange=True, zerolinecolor=TENUE)
+interattivo(fig, 420)
+```
+
+L'errore è piccolo **vicino** ad $a$ e in genere cresce allontanandosi. Un processore sa solo sommare e moltiplicare: funzioni come `exp` e `sin` si calcolano riportando l'argomento vicino a zero e usando poi polinomi, di questo tipo o ottimizzati.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $e^{0{,}1}\approx1+0{,}1+\frac{0{,}01}2=1{,}105$. Il valore esatto è $1{,}10517\dots$: con tre termini l'errore è meno di due decimillesimi.
+:::
+
+## Punti chiave
+
+- $f'>0$ cresce, $f'<0$ decresce; $f'=0$ è solo un **candidato** massimo o minimo.
+- $f''>0$ curva verso l'alto (convessa), $f''<0$ verso il basso (concava).
+- Test: $f'=0$ e $f''>0$ minimo locale; $f'=0$ e $f''<0$ massimo locale; $f''=0$ non decide.
+- Su $[a,b]$ si controllano anche gli estremi e i punti senza derivata.
+- Funzione convessa: ogni minimo locale è globale.
+- Taylor: un polinomio con le stesse derivate della funzione in un punto.
+
+## Da collegare
+
+- Lo studio senza derivate: @sec-funzioni; gli asintoti: @sec-limiti.
+- La derivata seconda in due variabili diventa la matrice hessiana: @sec-hessiana.
+- Fonti: @calcolo1; per le serie di Taylor, @calcolo2.
+
+## Esercizi
+
+**Esercizio 17.1.** Trovate massimi, minimi e flessi di $f(x)=x^3-3x$. Qual è il massimo su $[-2,3]$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$f'=3(x-1)(x+1)$, $f''=6x$. Massimo locale in $(-1,2)$, minimo locale in $(1,-2)$, flesso in $(0,0)$. Agli estremi $f(-2)=-2$ e $f(3)=18$: su $[-2,3]$ il massimo globale è $18$, in $x=3$.
+:::
+
+**Esercizio 17.2.** Studiate $f(x)=\dfrac{x}{x^2+1}$: simmetria, limiti, massimi e minimi.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Dispari, definita ovunque, limite $0$ per $x\to\pm\infty$. $f'(x)=\frac{1-x^2}{(x^2+1)^2}$: cresce tra $-1$ e $1$. Minimo in $\left(-1,-\frac12\right)$ e massimo in $\left(1,\frac12\right)$, che sono globali.
+:::
+
+**Esercizio 17.3.** Trovate il numero $m$ che rende minima la somma dei quadrati degli scarti $S(m)=\sum_{i=1}^n(x_i-m)^2$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$S'(m)=-2\sum(x_i-m)=0$ dà $\sum x_i=nm$, cioè $m=\frac1n\sum x_i$: la **media**. $S''(m)=2n>0$, quindi è un minimo globale. È il più semplice esempio di metodo dei minimi quadrati.
+:::
+
+**Esercizio 17.4.** Approssimate $\cos0{,}2$ con il polinomio di Taylor di grado 4.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$1-\frac{0{,}04}2+\frac{0{,}0016}{24}=0{,}980066\overline6$. Il valore esatto è $0{,}98006657\dots$: sei decimali corretti.
+:::

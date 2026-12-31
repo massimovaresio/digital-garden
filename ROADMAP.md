@@ -18,7 +18,7 @@ il suo branch e la sua pull request:
 - [x] Esame dei materiali e impostazione del lavoro
 - [x] 1. Logica e matematica discreta (con l'impianto del libro: progetto
       Quarto in `books/matematica/`, notazione comune, scheda nel sito)
-- [ ] 2. Analisi
+- [x] 2. Analisi
 - [ ] 3. Algebra lineare
 - [ ] 4. Probabilità e statistica
 - [ ] 5. Cenni di calcolo numerico

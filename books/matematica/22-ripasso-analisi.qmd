@@ -1,0 +1,130 @@
+# Ripasso: analisi {#sec-ripasso-analisi}
+
+Formule e concetti della seconda parte in una sola pagina. Le spiegazioni sono nei capitoli indicati.
+
+## Geometria e trigonometria {.unnumbered}
+
+→ @sec-geometria, @sec-trigonometria
+
+$$
+d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\qquad m=\frac{y_2-y_1}{x_2-x_1}\qquad y-y_1=m(x-x_1)
+$$
+$$
+(x-x_c)^2+(y-y_c)^2=r^2\qquad V_x=-\frac b{2a}\qquad d(P,\text{retta})=\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}
+$$
+$$
+\sin^2\alpha+\cos^2\alpha=1\qquad\tan\alpha=\frac{\sin\alpha}{\cos\alpha}\qquad\pi\text{ rad}=180^\circ
+$$
+$$
+x'=x\cos\theta-y\sin\theta\qquad y'=x\sin\theta+y\cos\theta\qquad c^2=a^2+b^2-2ab\cos\gamma
+$$
+
+## Funzioni {.unnumbered}
+
+→ @sec-funzioni
+
+| Concetto | Da ricordare |
+|---|---|
+| dominio | denominatori $\neq0$, radici pari $\geq0$, logaritmi $>0$ |
+| iniettiva | ogni retta orizzontale taglia il grafico al più una volta |
+| inversa | grafico simmetrico rispetto a $y=x$ |
+| pari, dispari | $f(-x)=f(x)$, $\ f(-x)=-f(x)$ |
+| sigmoide | $\sigma(x)=\frac1{1+e^{-x}}$, $\ \sigma'=\sigma(1-\sigma)$ |
+
+## Successioni, serie, ordini di crescita {.unnumbered}
+
+→ @sec-successioni
+
+$$
+\lim_{n\to\infty}\left(1+\frac1n\right)^n=e\qquad\sum_{i=0}^\infty r^i=\frac1{1-r}\ (|r|<1)\qquad\sum_{i=1}^ni^2=\frac{n(n+1)(2n+1)}6
+$$
+$$
+1\prec\log n\prec\sqrt n\prec n\prec n\log n\prec n^2\prec2^n\prec n!
+$$
+
+$O$: cresce al più come; $\Omega$: almeno come; $\Theta$: allo stesso modo.
+
+## Limiti {.unnumbered}
+
+→ @sec-limiti
+
+$$
+\lim_{x\to0}\frac{\sin x}x=1\qquad\lim_{x\to0}\frac{e^x-1}x=1\qquad\lim_{x\to0}\frac{\ln(1+x)}x=1\qquad\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12
+$$
+
+- Continua in $a$: $\lim_{x\to a}f(x)=f(a)$.
+- Continua con segni opposti agli estremi: c'è uno zero (bisezione).
+
+## Derivate {.unnumbered}
+
+→ @sec-derivate, @sec-studio
+
+$$
+(x^\alpha)'=\alpha x^{\alpha-1}\qquad(e^x)'=e^x\qquad(\ln x)'=\frac1x\qquad(\sin x)'=\cos x\qquad(\cos x)'=-\sin x
+$$
+$$
+(fg)'=f'g+fg'\qquad\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\qquad(g\circ f)'(x)=g'(f(x))\,f'(x)
+$$
+$$
+f(x)\approx f(a)+f'(a)(x-a)+\frac{f''(a)}2(x-a)^2
+$$
+
+| Segno | Significato |
+|---|---|
+| $f'>0$, $f'<0$ | cresce, decresce |
+| $f''>0$, $f''<0$ | convessa, concava |
+| $f'=0$ e $f''>0$ | minimo locale |
+| $f'=0$ e $f''<0$ | massimo locale |
+
+## Integrali {.unnumbered}
+
+→ @sec-integrali, @sec-impropri-doppi
+
+$$
+\int_a^bf(x)\,dx=F(b)-F(a)\ (F'=f)\qquad\int x^\alpha dx=\frac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\neq-1)\qquad\int\frac1x\,dx=\ln|x|+C
+$$
+$$
+\int f(g(x))g'(x)\,dx=\int f(u)\,du\qquad\int fg'\,dx=fg-\int f'g\,dx
+$$
+$$
+\int_1^{+\infty}\frac{dx}{x^p}\text{ converge}\iff p>1\qquad\int_{-\infty}^{+\infty}e^{-x^2}dx=\sqrt\pi\qquad dA=r\,dr\,d\theta
+$$
+
+## Due variabili {.unnumbered}
+
+→ @sec-due-variabili, @sec-hessiana
+
+$$
+\nabla f=(f_x,f_y)\qquad H_f=\begin{pmatrix}f_{xx}&f_{xy}\\f_{xy}&f_{yy}\end{pmatrix}\qquad\det H_f=f_{xx}f_{yy}-f_{xy}^2
+$$
+
+| In un punto con $\nabla f=(0,0)$ | |
+|---|---|
+| $\det H>0$, $f_{xx}>0$ | minimo locale |
+| $\det H>0$, $f_{xx}<0$ | massimo locale |
+| $\det H<0$ | sella |
+| $\det H=0$ | il test non decide |
+
+- Il gradiente punta verso la massima salita ed è perpendicolare alle curve di livello.
+- Discesa del gradiente: $p_{n+1}=p_n-\eta\,\nabla f(p_n)$.
+- Vincolo $g=0$: $\nabla f=\lambda\nabla g$.
+
+## Mettetevi alla prova {.unnumbered}
+
+1. Perché $f'(x_0)=0$ non basta per dire che $x_0$ è un massimo o un minimo?
+2. Un algoritmo $\Theta(n\log n)$ è sempre più veloce di uno $\Theta(n^2)$?
+3. Che differenza c'è tra integrale definito e indefinito?
+4. Che cosa succede alla discesa del gradiente se il passo è troppo grande?
+5. Una funzione continua è sempre derivabile?
+6. Perché $\int_1^{+\infty}\frac1x\,dx$ è infinito anche se $\frac1x\to0$?
+
+::: {.callout-tip collapse="true"}
+## Risposte
+
+1. Potrebbe esserci un flesso, come per $x^3$ in $0$: serve anche che $f'$ cambi segno.
+2. No: lo è per $n$ abbastanza grande. Su dati piccoli possono prevalere le costanti.
+3. Il definito è un numero, l'area con segno; l'indefinito è l'insieme delle primitive.
+4. I punti rimbalzano da una parte all'altra e possono allontanarsi dal minimo.
+5. No: $|x|$ è continua in $0$ ma lì non è derivabile. È vero il viceversa.
+6. Perché scende troppo lentamente: l'area fino a $b$ è $\ln b$, che cresce senza limite.
+:::
