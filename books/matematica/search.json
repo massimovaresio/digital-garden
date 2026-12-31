@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Fondamenti di matematica per l’informatica",
     "section": "",
-    "text": "Benvenuti\nQuesto libro raccoglie la matematica che serve per capire l’informatica: quella che compare quando si analizza un algoritmo, si progetta una base di dati, si cifra un messaggio o si addestra un modello. Non è un trattato: la teoria si ferma dove smette di essere utile.\nÈ un libro unico in cinque parti, pubblicate una alla volta. Si può usare in due modi:",
+    "text": "Benvenuti\nQuesto libro raccoglie la matematica che serve per capire l’informatica: quella che compare quando si analizza un algoritmo, si progetta una base di dati, si cifra un messaggio o si addestra un modello. Non è un trattato: la teoria si ferma dove smette di essere utile.\nÈ un libro unico in cinque parti. Si può usare in due modi:",
     "crumbs": [
       "Benvenuti"
     ]
@@ -14,7 +14,7 @@
     "href": "index.html#mappa-del-libro",
     "title": "Fondamenti di matematica per l’informatica",
     "section": "Mappa del libro",
-    "text": "Mappa del libro\n\n\n\n\n\n\n\n\nParte\nArgomenti\nStato\n\n\n\n\nI. Logica e matematica discreta\nalgebra elementare, insiemi, relazioni e funzioni, logica, dimostrazioni, combinatoria, numeri interi, grafi\ndisponibile\n\n\nII. Analisi\ngeometria analitica, trigonometria, funzioni, successioni, limiti, derivate, integrali, funzioni di due variabili\ndisponibile\n\n\nIII. Algebra lineare\nvettori, matrici, trasformazioni, sistemi, determinante, basi e rango, autovalori, minimi quadrati\ndisponibile\n\n\nIV. Probabilità e statistica\nprobabilità, Bayes, variabili aleatorie, distribuzioni, statistica descrittiva, verosimiglianza, test, ANOVA, Monte Carlo, bootstrap, catene di Markov\ndisponibile\n\n\nV. Cenni di calcolo numerico\n\nin preparazione",
+    "text": "Mappa del libro\n\n\n\n\n\n\n\n\nParte\nArgomenti\nStato\n\n\n\n\nI. Logica e matematica discreta\nalgebra elementare, insiemi, relazioni e funzioni, logica, dimostrazioni, combinatoria, numeri interi, grafi\ndisponibile\n\n\nII. Analisi\ngeometria analitica, trigonometria, funzioni, successioni, limiti, derivate, integrali, funzioni di due variabili\ndisponibile\n\n\nIII. Algebra lineare\nvettori, matrici, trasformazioni, sistemi, determinante, basi e rango, autovalori, minimi quadrati\ndisponibile\n\n\nIV. Probabilità e statistica\nprobabilità, Bayes, variabili aleatorie, distribuzioni, statistica descrittiva, verosimiglianza, test, ANOVA, Monte Carlo, bootstrap, catene di Markov\ndisponibile\n\n\nV. Cenni di calcolo numerico\nnumeri al calcolatore, ricerca di zeri, fattorizzazioni e sistemi lineari, interpolazione e integrazione, equazioni differenziali\ndisponibile",
     "crumbs": [
       "Benvenuti"
     ]
@@ -34,7 +34,7 @@
     "href": "index.html#notazione",
     "title": "Fondamenti di matematica per l’informatica",
     "section": "Notazione",
-    "text": "Notazione\n\n\n\n\n\n\n\nSimbolo\nSi legge\n\n\n\n\n\\mathbb{N}, \\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\nnumeri naturali (zero compreso), interi, razionali, reali\n\n\nx \\in A, A \\subseteq B\nx appartiene ad A; A è contenuto in B (o uguale)\n\n\n\\lvert A \\rvert\nnumero di elementi di A (per un numero, il valore assoluto)\n\n\n\\neg,\\ \\land,\\ \\lor,\\ \\rightarrow,\\ \\leftrightarrow\nnon, e, o, se… allora, se e solo se\n\n\n\\forall,\\ \\exists\nper ogni, esiste\n\n\n\\Rightarrow,\\ \\Leftrightarrow\n“implica” e “equivale a”, nei ragionamenti\n\n\n\\sum,\\ \\prod\nsomma, prodotto\n\n\n\\lfloor x \\rfloor,\\ \\lceil x \\rceil\nparte intera inferiore e superiore\n\n\n\\lim, f'(x), \\int\nlimite, derivata, integrale\n\n\n\\partial f/\\partial x, \\nabla f, H_f\nderivata parziale, gradiente, matrice hessiana\n\n\n\\mathbf{v}, \\lVert\\mathbf{v}\\rVert, \\mathbf{u}\\cdot\\mathbf{v}\nvettore, sua lunghezza, prodotto scalare\n\n\nA^T, A^{-1}, \\det A\ntrasposta, inversa, determinante di una matrice\n\n\nP(A), P(A\\mid B)\nprobabilità di A; probabilità di A sapendo B\n\n\nE[X], \\operatorname{Var}(X), X\\sim\\dots\nvalore atteso, varianza, “X ha distribuzione…”\n\n\n\\log_2 x, \\ln x\nlogaritmo in base 2, logaritmo naturale (base e)\n\n\na \\mid b, a \\equiv b \\pmod n\na divide b; a e b sono congruenti modulo n\n\n\n\nI decimali si scrivono con la virgola nel testo e con il punto nel codice.",
+    "text": "Notazione\n\n\n\n\n\n\n\nSimbolo\nSi legge\n\n\n\n\n\\mathbb{N}, \\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\nnumeri naturali (zero compreso), interi, razionali, reali\n\n\nx \\in A, A \\subseteq B\nx appartiene ad A; A è contenuto in B (o uguale)\n\n\n\\lvert A \\rvert\nnumero di elementi di A (per un numero, il valore assoluto)\n\n\n\\neg,\\ \\land,\\ \\lor,\\ \\rightarrow,\\ \\leftrightarrow\nnon, e, o, se… allora, se e solo se\n\n\n\\forall,\\ \\exists\nper ogni, esiste\n\n\n\\Rightarrow,\\ \\Leftrightarrow\n“implica” e “equivale a”, nei ragionamenti\n\n\n\\sum,\\ \\prod\nsomma, prodotto\n\n\n\\lfloor x \\rfloor,\\ \\lceil x \\rceil\nparte intera inferiore e superiore\n\n\n\\lim, f'(x), \\int\nlimite, derivata, integrale\n\n\n\\partial f/\\partial x, \\nabla f, H_f\nderivata parziale, gradiente, matrice hessiana\n\n\n\\mathbf{v}, \\lVert\\mathbf{v}\\rVert, \\mathbf{u}\\cdot\\mathbf{v}\nvettore, sua lunghezza, prodotto scalare\n\n\nA^T, A^{-1}, \\det A\ntrasposta, inversa, determinante di una matrice\n\n\nP(A), P(A\\mid B)\nprobabilità di A; probabilità di A sapendo B\n\n\nE[X], \\operatorname{Var}(X), X\\sim\\dots\nvalore atteso, varianza, “X ha distribuzione…”\n\n\nx\\approx y, \\varepsilon\ncirca uguale; precisione di macchina (in altri capitoli, una tolleranza)\n\n\n\\log_2 x, \\ln x\nlogaritmo in base 2, logaritmo naturale (base e)\n\n\na \\mid b, a \\equiv b \\pmod n\na divide b; a e b sono congruenti modulo n\n\n\n\nI decimali si scrivono con la virgola nel testo e con il punto nel codice.",
     "crumbs": [
       "Benvenuti"
     ]
@@ -4253,9 +4253,537 @@
     "href": "parte-5.html",
     "title": "Parte V. Cenni di calcolo numerico",
     "section": "",
-    "text": "NotaIn preparazione\n\n\n\nQuesta parte del libro non è ancora disponibile. Nel frattempo si può leggere la prima parte.",
+    "text": "Le parti precedenti hanno usato numeri reali esatti. Un calcolatore non li ha: ha un numero finito di cifre e un tempo finito. Il calcolo numerico studia come ottenere risposte abbastanza buone nonostante questi limiti, e come sapere quanto sono buone.\nIl filo conduttore è una domanda sola: da dove viene l’errore, e quanto cresce?\n\n\n\n\n\n\n\nCapitolo\nA che cosa serve in informatica\n\n\n\n\n45  Numeri al calcolatore ed errori\ncapire perché 0.1 + 0.2 non fa 0.3, evitare risultati sbagliati\n\n\n46  Ricerca di zeri\nrisolvere equazioni senza formula, ottimizzare\n\n\n47  Fattorizzazioni e sistemi lineari\nrisolvere sistemi lineari grandi, in modo stabile\n\n\n48  Interpolazione e integrazione numerica\nricostruire valori mancanti, calcolare aree\n\n\n49  Equazioni differenziali: un cenno\nsimulare fenomeni che evolvono nel tempo\n\n\n50  Ripasso: calcolo numerico\nformule e concetti in una sola pagina\n\n\n\nSono cenni: l’obiettivo è scegliere il metodo giusto e riconoscere un risultato sospetto. Nei programmi veri si usano librerie collaudate come NumPy e SciPy, non versioni scritte a mano.",
     "crumbs": [
       "Parte V. Cenni di calcolo numerico"
+    ]
+  },
+  {
+    "objectID": "45-virgola-mobile.html",
+    "href": "45-virgola-mobile.html",
+    "title": "45  Numeri al calcolatore ed errori",
+    "section": "",
+    "text": "45.1 La virgola mobile\nÈ la notazione scientifica in base 2. La precisione è relativa: lo stesso numero di cifre significative per numeri grandi e piccoli. I numeri rappresentabili sono quindi fitti vicino allo zero e sempre più radi allontanandosi.\nI formati piccoli occupano meno memoria e sono più veloci: le reti neurali si addestrano spesso a 16 bit, perché tollerano bene l’imprecisione.\nFigura 45.1: Tutti i numeri positivi normalizzati di un formato giocattolo con 3 cifre binarie ed esponente da −1 a 2. La distanza tra due numeri vicini raddoppia a ogni potenza di 2.\nIn arancione le potenze di 2.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>45</span>  <span class='chapter-title'>Numeri al calcolatore ed errori</span>"
+    ]
+  },
+  {
+    "objectID": "45-virgola-mobile.html#la-virgola-mobile",
+    "href": "45-virgola-mobile.html#la-virgola-mobile",
+    "title": "45  Numeri al calcolatore ed errori",
+    "section": "",
+    "text": "Definizione. Un numero in virgola mobile (floating point) normalizzato ha la forma \n\\pm\\,(1{,}b_1b_2\\dots b_{p-1})_2\\cdot2^e ,\n con p cifre binarie significative (mantissa) e un esponente intero e in un intervallo limitato.\n\n\n\n\n\n\n\n\n\n\n\n\nFormato\nBit totali\nCifre binarie p\nCifre decimali\nMassimo (circa)\n\n\n\n\nfloat16\n16\n11\ncirca 3\n65 504\n\n\nfloat32\n32\n24\ncirca 7\n3{,}4\\cdot10^{38}\n\n\nfloat64 (il float di Python)\n64\n53\ncirca 16\n1{,}8\\cdot10^{308}\n\n\n\n\n\n\n\n45.1.1 Perché 0.1 + 0.2 non fa 0.3\n\\frac1{10} in base 2 è periodico, come \\frac13 in base 10: va troncato.\n&gt;&gt;&gt; 0.1 + 0.2\n0.30000000000000004\n&gt;&gt;&gt; 0.1 + 0.2 == 0.3\nFalse\n&gt;&gt;&gt; 0.5 + 0.25 == 0.75      # frazioni con denominatore potenza di 2: esatte\nTrue\nTre regole pratiche:\n\nnon si confrontano i float con ==, ma con una tolleranza: math.isclose(a, b);\nper il denaro si usano interi (i centesimi) o il tipo Decimal;\ngli interi sono esatti in float64 solo fino a 2^{53}\\approx9\\cdot10^{15}. Oltre, alcuni mancano: un identificativo molto lungo letto come float può cambiare.\n\n\nDefinizione. La precisione di macchina \\varepsilon è la distanza tra 1 e il numero rappresentabile successivo. In float64 \\varepsilon=2^{-52}\\approx2{,}2\\cdot10^{-16}. Arrotondando al più vicino, l’errore relativo è al massimo \\frac\\varepsilon2 (se non si esce dall’intervallo dei numeri normalizzati).\n\nLo standard IEEE 754 garantisce che ogni operazione elementare dia il risultato esatto arrotondato. Il problema nasce concatenandole. L’ordine conta: (1e16 + 1) - 1e16 dà 0.0, perché l’1 si perde nell’arrotondamento. Per sommare molti numeri con cura c’è math.fsum.\nEsistono anche valori speciali: inf per un risultato troppo grande e nan (“non è un numero”) per operazioni come \\infty-\\infty. nan è diverso anche da se stesso: si riconosce con math.isnan.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>45</span>  <span class='chapter-title'>Numeri al calcolatore ed errori</span>"
+    ]
+  },
+  {
+    "objectID": "45-virgola-mobile.html#misurare-lerrore",
+    "href": "45-virgola-mobile.html#misurare-lerrore",
+    "title": "45  Numeri al calcolatore ed errori",
+    "section": "45.2 Misurare l’errore",
+    "text": "45.2 Misurare l’errore\n\nDefinizione. Se \\tilde x approssima x: l’errore assoluto è |\\tilde x-x|, l’errore relativo è \\dfrac{|\\tilde x-x|}{|x|}, per x\\neq0.\n\nSbagliare di 1 metro è grave per una stanza, irrilevante per la distanza dalla Luna: di solito conta l’errore relativo. Un errore relativo di 10^{-k} corrisponde a circa k cifre decimali corrette.\nGli errori hanno origini diverse: dati misurati male, modello semplificato, arrotondamento (cifre finite) e troncamento (un procedimento infinito fermato prima, come una serie). Gli ultimi due spesso si contrastano.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>45</span>  <span class='chapter-title'>Numeri al calcolatore ed errori</span>"
+    ]
+  },
+  {
+    "objectID": "45-virgola-mobile.html#la-cancellazione",
+    "href": "45-virgola-mobile.html#la-cancellazione",
+    "title": "45  Numeri al calcolatore ed errori",
+    "section": "45.3 La cancellazione",
+    "text": "45.3 La cancellazione\nSottraendo due numeri quasi uguali le cifre in comune spariscono, e restano quelle già sporcate dall’arrotondamento.\n\nEsempio svolto. \\sqrt{x+1}-\\sqrt x per x=10^{12}. Il valore corretto è 4{,}99999999999875\\cdot10^{-7}. Il calcolo diretto dà 5{,}00003807\\dots\\cdot10^{-7}: solo cinque cifre buone su sedici.\nMoltiplicando e dividendo per la somma si evita la sottrazione: \n\\sqrt{x+1}-\\sqrt x=\\frac1{\\sqrt{x+1}+\\sqrt x} .\n Le due formule sono uguali sulla carta, ma non al calcolatore: la seconda è corretta quasi fino all’ultima cifra.\n\nLo stesso accade nella formula delle equazioni di secondo grado, se b^2 è molto maggiore di 4ac. Si calcola prima la radice senza cancellazione, poi l’altra dal prodotto x_1x_2=\\frac ca.\nLe librerie offrono versioni sicure dei casi più frequenti: math.expm1(x) per e^x-1, math.log1p(x) per \\ln(1+x).\n\n45.3.1 Il passo migliore non è il più piccolo\nLa derivata numerica \\frac{f(x+h)-f(x)}h (Capitolo 16) mostra il conflitto tra troncamento e arrotondamento.\n\n\n\n\n\n\n\n\nFigura 45.2: Errore nella derivata di sin x in x = 1 al variare del passo h, in scala logaritmica. Riducendo h l’errore prima cala, per il troncamento, poi risale, per la cancellazione.\n\n\n\n\n\nCon float64 la formula in avanti è migliore per h\\approx10^{-8}, circa \\sqrt\\varepsilon; quella centrata per h\\approx10^{-5}, e arriva a errori molto più piccoli. Per questo, nell’apprendimento automatico, le derivate si calcolano con la regola della catena (differenziazione automatica) e non con le differenze.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>45</span>  <span class='chapter-title'>Numeri al calcolatore ed errori</span>"
+    ]
+  },
+  {
+    "objectID": "45-virgola-mobile.html#condizionamento-e-stabilità",
+    "href": "45-virgola-mobile.html#condizionamento-e-stabilità",
+    "title": "45  Numeri al calcolatore ed errori",
+    "section": "45.4 Condizionamento e stabilità",
+    "text": "45.4 Condizionamento e stabilità\n\nCondizionamento: quanto la soluzione esatta di un problema cambia se cambiano di poco i dati. Dipende dal problema, non dal metodo.\nStabilità: un algoritmo è stabile se gli arrotondamenti hanno sul risultato un effetto paragonabile a quello di una piccola modifica dei dati.\n\n\n\n\n\n\n\n\n\n\nMetodo stabile\nMetodo instabile\n\n\n\n\nproblema ben condizionato\nrisultato affidabile\nrisultato rovinato: cambiare metodo\n\n\nproblema mal condizionato\nrisultato incerto: servono dati migliori\nnessuna speranza\n\n\n\n\\sqrt{x+1}-\\sqrt x è un problema ben condizionato risolto male; il sistema fragile di Capitolo 27 è mal condizionato. Per una funzione f, il numero di condizionamento relativo è \\left|\\frac{x\\,f'(x)}{f(x)}\\right|: indica di quanto si amplifica l’errore relativo. Se vale 10^k, si perdono circa k cifre.\nPer un sistema A\\mathbf x=\\mathbf b il ruolo è svolto da \\kappa(A)=\\frac{\\sigma_{\\max}}{\\sigma_{\\min}}, il rapporto tra il massimo e il minimo valore singolare (Capitolo 30). Con \\kappa=10^{10} e 16 cifre, ne restano affidabili circa 6.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>45</span>  <span class='chapter-title'>Numeri al calcolatore ed errori</span>"
+    ]
+  },
+  {
+    "objectID": "45-virgola-mobile.html#punti-chiave",
+    "href": "45-virgola-mobile.html#punti-chiave",
+    "title": "45  Numeri al calcolatore ed errori",
+    "section": "45.5 Punti chiave",
+    "text": "45.5 Punti chiave\n\nI float hanno precisione relativa: circa 16 cifre in float64, 7 in float32.\nMai confrontare float con ==.\nCancellazione: sottrarre numeri quasi uguali distrugge cifre; si riscrive la formula.\nUn passo troppo piccolo peggiora la derivata numerica.\nCondizionamento: colpa del problema. Stabilità: colpa del metodo.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>45</span>  <span class='chapter-title'>Numeri al calcolatore ed errori</span>"
+    ]
+  },
+  {
+    "objectID": "45-virgola-mobile.html#da-collegare",
+    "href": "45-virgola-mobile.html#da-collegare",
+    "title": "45  Numeri al calcolatore ed errori",
+    "section": "45.6 Da collegare",
+    "text": "45.6 Da collegare\n\nNumeri in base 2: Capitolo 8; derivate: Capitolo 16; polinomi di Taylor: Capitolo 17.\nSistemi mal condizionati: Capitolo 27 e Capitolo 47.\nFonti: Goldberg (1991) e Driscoll e Braun (s.d.).",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>45</span>  <span class='chapter-title'>Numeri al calcolatore ed errori</span>"
+    ]
+  },
+  {
+    "objectID": "45-virgola-mobile.html#esercizi",
+    "href": "45-virgola-mobile.html#esercizi",
+    "title": "45  Numeri al calcolatore ed errori",
+    "section": "45.7 Esercizi",
+    "text": "45.7 Esercizi\nEsercizio 45.1. Quali sono rappresentabili esattamente in float64? 0{,}5; 0{,}2; 0{,}375; 2^{53}+1.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n0{,}5=2^{-1} e 0{,}375=\\frac38 sì. 0{,}2=\\frac15 no: il denominatore non è una potenza di 2. 2^{53}+1 no: richiederebbe 54 cifre binarie.\n\n\n\nEsercizio 45.2. Riscrivete senza cancellazione, per x vicino a 0: 1-\\cos x.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n1-\\cos x=2\\sin^2\\frac x2. Con x=10^{-8} la formula diretta dà 0, questa 5\\cdot10^{-17}, corretto.\n\n\n\nEsercizio 45.3. Perché un ciclo x = 0; while x != 1: x += 0.1 non termina? Come si corregge?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nDopo 10 somme x vale 0.9999999999999999, non 1, e poi lo supera. Si conta con un intero: for i in range(11): x = i / 10.\n\n\n\n\n\n\n\nDriscoll, Tobin A., e Richard J. Braun. s.d. Fundamentals of Numerical Computation. https://fncbook.com/.\n\n\nGoldberg, David. 1991. «What Every Computer Scientist Should Know About Floating-Point Arithmetic». ACM Computing Surveys 23 (1): 5–48. https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>45</span>  <span class='chapter-title'>Numeri al calcolatore ed errori</span>"
+    ]
+  },
+  {
+    "objectID": "46-zeri.html",
+    "href": "46-zeri.html",
+    "title": "46  Ricerca di zeri",
+    "section": "",
+    "text": "46.1 Bisezione: lenta e sicura\nCercare una soluzione di un’equazione significa cercare uno zero: un punto con f(x)=0. \\cos x=x, per esempio, diventa \\cos x-x=0.\nL’algoritmo è in Capitolo 15: se f è continua e cambia segno su [a,b], si dimezza l’intervallo tenendo la metà in cui il segno cambia. Dopo k passi l’intervallo è lungo \\frac{b-a}{2^k}: si guadagna una cifra decimale ogni 3,3 passi circa, sempre, qualunque sia f. Non serve la derivata, ma serve un intervallo con cambio di segno.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>46</span>  <span class='chapter-title'>Ricerca di zeri</span>"
+    ]
+  },
+  {
+    "objectID": "46-zeri.html#il-metodo-di-newton",
+    "href": "46-zeri.html#il-metodo-di-newton",
+    "title": "46  Ricerca di zeri",
+    "section": "46.2 Il metodo di Newton",
+    "text": "46.2 Il metodo di Newton\nL’idea: vicino alla soluzione si sostituisce la curva con la sua tangente, di cui è facile trovare lo zero.\n\nMetodo di Newton. Da un punto iniziale x_0 si ripete \nx_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)} .\n\n\nLa formula è lo zero della tangente y=f(x_n)+f'(x_n)(x-x_n).\n\n\n\n\n                        \n                                            \n\n\nFigura 46.1: Il metodo di Newton per x³ − x − 2 = 0, partendo da 2,6. Muovete il cursore: a ogni passo si sale dal punto alla curva e si scende lungo la tangente (in arancione).\n\n\n\n\n\nEsempio svolto. f(x)=x^3-x-2, f'(x)=3x^2-1, da x_0=1{,}5:\n\nx_1=1{,}5-\\frac{-0{,}125}{5{,}75}\\approx1{,}5217391;\nx_2\\approx1{,}5213798;\nx_3\\approx1{,}5213797, con tutte le cifre scritte corrette.\n\nLa bisezione impiegava 20 passi per sei decimali.\n\nPer f(x)=x^2-c il metodo diventa x_{n+1}=\\frac12\\left(x_n+\\frac c{x_n}\\right): la successione che calcolava \\sqrt2 in Capitolo 14.\n\nVelocità di convergenza. Se f è regolare (due volte derivabile con continuità), lo zero r è semplice, cioè f'(r)\\neq0, e si parte abbastanza vicino, la convergenza è quadratica: |x_{n+1}-r|\\approx C\\,|x_n-r|^2.\n\nIn pratica le cifre corrette raddoppiano a ogni passo: 2, 4, 8, 16. Se lo zero è multiplo, come per x^2 in 0, il vantaggio si perde: l’errore si dimezza soltanto.\n\n46.2.1 Quando fallisce\n\nTangente orizzontale: se f'(x_n) è zero o quasi, il passo successivo finisce lontanissimo.\nCicli: per x^3-2x+2 partendo da 0 si ottiene 0,1,0,1,\\dots all’infinito.\nSoluzione sbagliata: con più zeri, quello trovato dipende dalla partenza.\n\nPer questo si mette sempre un numero massimo di passi e si controlla il risultato.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>46</span>  <span class='chapter-title'>Ricerca di zeri</span>"
+    ]
+  },
+  {
+    "objectID": "46-zeri.html#altri-metodi",
+    "href": "46-zeri.html#altri-metodi",
+    "title": "46  Ricerca di zeri",
+    "section": "46.3 Altri metodi",
+    "text": "46.3 Altri metodi\nSecanti. Se la derivata non è disponibile la si approssima con gli ultimi due punti: \nx_{n+1}=x_n-f(x_n)\\,\\frac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})} .\n È un po’ più lento di Newton (ordine circa 1{,}62, il rapporto aureo), ma ogni passo richiede un solo nuovo valore di f.\nPunto fisso. Si riscrive l’equazione come x=g(x) e si ripete x_{n+1}=g(x_n). Converge, partendo vicino, se |g'(r)|&lt;1. Premendo più volte il tasto “cos” di una calcolatrice in radianti si arriva a 0{,}739: la soluzione di \\cos x=x.\nBrent. Combina bisezione e metodi veloci: sicuro come la prima, quasi rapido come i secondi. È la scelta consigliata in una variabile.\nfrom scipy.optimize import brentq\nbrentq(lambda x: x**3 - x - 2, 1, 2)     # 1.5213797068...\n\n\n\nMetodo\nServe\nConvergenza\nGarantito?\n\n\n\n\nbisezione\ncambio di segno\nuna cifra ogni 3,3 passi\nsì\n\n\nNewton\nderivata, buona partenza\nle cifre raddoppiano\nno\n\n\nsecanti\ndue punti iniziali\nintermedia\nno\n\n\nBrent\ncambio di segno\ndi solito veloce\nsì\n\n\n\n\n\n\n\n\n\n\n\nFigura 46.2: Errore a ogni passo per x³ − x − 2 = 0, in scala logaritmica. La bisezione scende in media lungo una retta; secanti e Newton accelerano fino alla precisione di macchina.\n\n\n\n\n\n\n46.3.1 Quando fermarsi\nSi controlla che l’ultimo spostamento |x_{n+1}-x_n| sia piccolo rispetto a |x_{n+1}| e che |f(x_{n+1})| sia piccolo. Il secondo controllo da solo inganna: se la curva è quasi piatta, f(x) è minuscola anche lontano dallo zero.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>46</span>  <span class='chapter-title'>Ricerca di zeri</span>"
+    ]
+  },
+  {
+    "objectID": "46-zeri.html#newton-per-ottimizzare",
+    "href": "46-zeri.html#newton-per-ottimizzare",
+    "title": "46  Ricerca di zeri",
+    "section": "46.4 Newton per ottimizzare",
+    "text": "46.4 Newton per ottimizzare\nUn minimo si cerca tra gli zeri di f'. Applicando Newton a f': \nx_{n+1}=x_n-\\frac{f'(x_n)}{f''(x_n)} .\n In più variabili f' diventa il gradiente e f'' la matrice hessiana: a ogni passo si risolve il sistema \nH_f(\\mathbf x_n)\\,\\mathbf d=-\\nabla f(\\mathbf x_n),\\qquad\\mathbf x_{n+1}=\\mathbf x_n+\\mathbf d .\n\nRispetto alla discesa del gradiente (Capitolo 20) servono molti meno passi, ma ciascuno costa di più: con n parametri l’hessiana ha n^2 elementi. Con milioni di parametri è impossibile, e per questo le reti neurali usano il gradiente. I metodi quasi-Newton, come BFGS, approssimano l’hessiana e stanno nel mezzo. Attenzione: Newton cerca un punto stazionario, che può essere anche un massimo o una sella.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>46</span>  <span class='chapter-title'>Ricerca di zeri</span>"
+    ]
+  },
+  {
+    "objectID": "46-zeri.html#punti-chiave",
+    "href": "46-zeri.html#punti-chiave",
+    "title": "46  Ricerca di zeri",
+    "section": "46.5 Punti chiave",
+    "text": "46.5 Punti chiave\n\nBisezione: serve un cambio di segno, funziona sempre.\nNewton: x-\\frac{f(x)}{f'(x)}, convergenza quadratica vicino a uno zero semplice.\nNewton può ciclare, divergere o trovare un altro zero.\nIn pratica: brentq se c’è un intervallo con cambio di segno.\nPer ottimizzare: Newton su f'; in più variabili si risolve un sistema con l’hessiana.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>46</span>  <span class='chapter-title'>Ricerca di zeri</span>"
+    ]
+  },
+  {
+    "objectID": "46-zeri.html#da-collegare",
+    "href": "46-zeri.html#da-collegare",
+    "title": "46  Ricerca di zeri",
+    "section": "46.6 Da collegare",
+    "text": "46.6 Da collegare\n\nTeorema degli zeri: Capitolo 15; tangente: Capitolo 16; hessiana: Capitolo 20.\nIl sistema da risolvere a ogni passo: Capitolo 47.\nFonte: Driscoll e Braun (s.d.).",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>46</span>  <span class='chapter-title'>Ricerca di zeri</span>"
+    ]
+  },
+  {
+    "objectID": "46-zeri.html#esercizi",
+    "href": "46-zeri.html#esercizi",
+    "title": "46  Ricerca di zeri",
+    "section": "46.7 Esercizi",
+    "text": "46.7 Esercizi\nEsercizio 46.1. Fate due passi di Newton per \\sqrt5, partendo da x_0=2.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nx_1=\\frac12\\left(2+\\frac52\\right)=2{,}25; x_2=\\frac12\\left(2{,}25+\\frac5{2{,}25}\\right)\\approx2{,}23611. Il valore è 2{,}23607.\n\n\n\nEsercizio 46.2. Quanti passi di bisezione servono per ridurre un intervallo lungo 10 a meno di 10^{-3}?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\frac{10}{2^k}&lt;10^{-3} equivale a 2^k&gt;10^4: k=14, perché 2^{13}=8192 e 2^{14}=16\\,384.\n\n\n\nEsercizio 46.3. Minimizzate f(x)=x^2-6x+10 con Newton, partendo da un x_0 qualsiasi. Quanti passi servono?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nx_1=x_0-\\frac{2x_0-6}2=3: un solo passo. L’approssimazione usata da Newton è una parabola, e qui la funzione è una parabola.\n\n\n\n\n\n\n\nDriscoll, Tobin A., e Richard J. Braun. s.d. Fundamentals of Numerical Computation. https://fncbook.com/.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>46</span>  <span class='chapter-title'>Ricerca di zeri</span>"
+    ]
+  },
+  {
+    "objectID": "47-fattorizzazioni.html",
+    "href": "47-fattorizzazioni.html",
+    "title": "47  Fattorizzazioni e sistemi lineari",
+    "section": "",
+    "text": "47.1 I sistemi facili\nSe la matrice è triangolare il sistema si risolve per sostituzione, un’incognita alla volta, con circa n^2 operazioni. Se è ortogonale basta la trasposta: Q\\mathbf x=\\mathbf b dà \\mathbf x=Q^T\\mathbf b. Tutta la strategia consiste nel ridursi a questi casi.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>Fattorizzazioni e sistemi lineari</span>"
+    ]
+  },
+  {
+    "objectID": "47-fattorizzazioni.html#la-fattorizzazione-lu",
+    "href": "47-fattorizzazioni.html#la-fattorizzazione-lu",
+    "title": "47  Fattorizzazioni e sistemi lineari",
+    "section": "47.2 La fattorizzazione LU",
+    "text": "47.2 La fattorizzazione LU\n\nDefinizione. A=LU, con L triangolare inferiore con 1 sulla diagonale (lower) e U triangolare superiore (upper).\n\nU è la matrice a scala dell’eliminazione di Gauss (Capitolo 26). L contiene i moltiplicatori: nel posto (i,j) c’è il numero per cui si è moltiplicata la riga j prima di sottrarla dalla riga i.\n\nEsempio svolto. A=\\begin{pmatrix}2&1&1\\\\4&3&3\\\\8&7&9\\end{pmatrix}.\n\nR_2-\\mathbf2R_1 e R_3-\\mathbf4R_1: restano (0,1,1) e (0,3,5).\nR_3-\\mathbf3R_2: resta (0,0,2). \nA=\\begin{pmatrix}1&0&0\\\\2&1&0\\\\4&3&1\\end{pmatrix}\\begin{pmatrix}2&1&1\\\\0&1&1\\\\0&0&2\\end{pmatrix}.\n\n\nPer risolvere A\\mathbf x=(4,10,24) si procede in due tempi:\n\nL\\mathbf y=\\mathbf b, in avanti: y_1=4, y_2=10-8=2, y_3=24-16-6=2;\nU\\mathbf x=\\mathbf y, all’indietro: x_3=1, x_2=2-1=1, x_1=\\frac{4-1-1}2=1.\n\nLa soluzione è (1,1,1).\n\nPerché conviene. Trovare L e U costa circa \\frac23n^3 operazioni, ogni soluzione successiva solo 2n^2. Con n=1000 e 100 termini noti diversi: 6{,}7\\cdot10^8+2\\cdot10^8\\approx9\\cdot10^8 operazioni, contro 6{,}7\\cdot10^{10} ripartendo ogni volta da capo.\nInoltre \\det A è il prodotto della diagonale di U (qui 4), a meno del segno se si sono scambiate righe.\n\n47.2.1 Il pivoting\nLa LU senza scambi si blocca se trova un pivot nullo, e perde precisione se il pivot è molto piccolo.\n\nEsempio svolto: un pivot minuscolo. \\begin{pmatrix}10^{-20}&1\\\\1&1\\end{pmatrix}\\mathbf x=\\begin{pmatrix}1\\\\2\\end{pmatrix} ha soluzione quasi esattamente (1,1), ed è ben condizionato.\nSenza scambi il moltiplicatore è 10^{20}, e la seconda riga diventa (0,\\ 1-10^{20}\\mid2-10^{20}). In float64 l’1 e il 2 si perdono: si ottiene x_2=1 e poi x_1=\\frac{1-1}{10^{-20}}=0. Sbagliato.\nScambiando prima le righe il moltiplicatore è 10^{-20}, e il risultato è (1,1).\n\nSi porta quindi ogni volta in alto il pivot di valore assoluto maggiore. In formula PA=LU, dove P è una permutazione: l’identità con le righe riordinate. Per una matrice invertibile esiste sempre, e in pratica è affidabile. È ciò che fa np.linalg.solve.\nfrom scipy.linalg import lu_factor, lu_solve\nfatt = lu_factor(A)          # una volta sola\nx1 = lu_solve(fatt, b1)      # poi, per ogni termine noto\nx2 = lu_solve(fatt, b2)",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>Fattorizzazioni e sistemi lineari</span>"
+    ]
+  },
+  {
+    "objectID": "47-fattorizzazioni.html#cholesky",
+    "href": "47-fattorizzazioni.html#cholesky",
+    "title": "47  Fattorizzazioni e sistemi lineari",
+    "section": "47.3 Cholesky",
+    "text": "47.3 Cholesky\n\nDefinizione. Se A è simmetrica e definita positiva (autovalori tutti positivi), si scrive in un solo modo A=LL^T, con L triangolare inferiore e diagonale positiva.\n\nCosta la metà della LU, circa \\frac13n^3, ed è stabile senza scambi di righe. Matrici così sono frequenti: covarianze, hessiane in un minimo, A^TA con colonne indipendenti. Se il calcolo fallisce, la matrice non è definita positiva: è anche il modo più rapido per verificarlo.\n\nEsempio svolto. \\begin{pmatrix}4&2\\\\2&5\\end{pmatrix}=\\begin{pmatrix}2&0\\\\1&2\\end{pmatrix}\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}. Si trova così: l_{11}=\\sqrt4=2, l_{21}=\\frac22=1, l_{22}=\\sqrt{5-1^2}=2.\n\nCholesky serve anche a simulare dati correlati: se \\mathbf z ha componenti normali standard indipendenti, L\\mathbf z ha matrice di covarianza LL^T.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>Fattorizzazioni e sistemi lineari</span>"
+    ]
+  },
+  {
+    "objectID": "47-fattorizzazioni.html#la-fattorizzazione-qr",
+    "href": "47-fattorizzazioni.html#la-fattorizzazione-qr",
+    "title": "47  Fattorizzazioni e sistemi lineari",
+    "section": "47.4 La fattorizzazione QR",
+    "text": "47.4 La fattorizzazione QR\n\nDefinizione. Una matrice A, m\\times n con m\\geq n e colonne indipendenti, si scrive A=QR, con Q (m\\times n) a colonne ortonormali e R (n\\times n) triangolare superiore invertibile.\n\nLe colonne di Q sono una base ortonormale dello spazio delle colonne di A: è il procedimento di Gram–Schmidt (Capitolo 30), con i conti registrati in R.\n\nEsempio svolto. A=\\begin{pmatrix}3&1\\\\4&2\\end{pmatrix}.\n\nLa prima colonna ha norma r_{11}=5, quindi \\mathbf q_1=(0{,}6;\\ 0{,}8).\nr_{12}=\\mathbf q_1\\cdot(1,2)=0{,}6+1{,}6=2{,}2.\nSi toglie la proiezione: (1,2)-2{,}2\\,\\mathbf q_1=(-0{,}32;\\ 0{,}24), di norma r_{22}=0{,}4. Quindi \\mathbf q_2=(-0{,}8;\\ 0{,}6). \nA=\\begin{pmatrix}0{,}6&-0{,}8\\\\0{,}8&0{,}6\\end{pmatrix}\\begin{pmatrix}5&2{,}2\\\\0&0{,}4\\end{pmatrix}.\n\n\n\nRisolvere. A\\mathbf x=\\mathbf b diventa R\\,\\mathbf x=Q^T\\mathbf b: un prodotto e una sostituzione all’indietro. La stessa formula dà anche la soluzione ai minimi quadrati quando le equazioni sono più delle incognite.\nPerché non bastano le equazioni normali? Risolvere A^TA\\hat{\\mathbf x}=A^T\\mathbf b costa circa la metà quando m è molto maggiore di n, ma il condizionamento viene elevato al quadrato: \\kappa(A^TA)=\\kappa(A)^2. Se \\kappa(A)=10^8, con 16 cifre non resta quasi nulla. QR lavora direttamente su A, e le matrici ortogonali non ingrandiscono gli errori.\n\n\n\n\n\n\nNotaGram–Schmidt sulla carta, Householder al calcolatore\n\n\n\nIn virgola mobile il procedimento classico di Gram–Schmidt può produrre vettori non più ortogonali. Le librerie ottengono Q con una sequenza di riflessioni (Householder), molto più stabile.\n\n\nQR ha un secondo uso importante. Ripetendo “fattorizza A_k=Q_kR_k, poi poni A_{k+1}=R_kQ_k” gli autovalori non cambiano, e in molti casi compaiono sulla diagonale. È la base dell’algoritmo QR, con cui le librerie calcolano gli autovalori (Capitolo 29).",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>Fattorizzazioni e sistemi lineari</span>"
+    ]
+  },
+  {
+    "objectID": "47-fattorizzazioni.html#metodi-iterativi",
+    "href": "47-fattorizzazioni.html#metodi-iterativi",
+    "title": "47  Fattorizzazioni e sistemi lineari",
+    "section": "47.5 Metodi iterativi",
+    "text": "47.5 Metodi iterativi\nUna matrice con un milione di righe ha 10^{12} elementi: in float64 sono 8 terabyte. Spesso però è sparsa, con pochi elementi non nulli per riga: reti, grafi, simulazioni fisiche. LU riempirebbe parte degli zeri. I metodi iterativi usano solo prodotti A\\mathbf x, che costano poco, e migliorano un’approssimazione un passo alla volta.\nJacobi. Da ogni equazione si ricava la “sua” incognita, usando per le altre i valori del passo precedente. Gauss–Seidel usa subito i valori appena aggiornati.\n\nEsempio svolto. 4x+y=6, x+3y=7, con soluzione (1,2). Si scrive x=\\frac{6-y}4, y=\\frac{7-x}3 e si parte da (0,0).\n\n\n\nPasso\nJacobi\nGauss–Seidel\n\n\n\n\n1\n(1,5; 2,3333)\n(1,5; 1,8333)\n\n\n2\n(0,9167; 1,8333)\n(1,0417; 1,9861)\n\n\n3\n(1,0417; 2,0278)\n(1,0035; 1,9988)\n\n\n\n\nNon convergono sempre. Una condizione sufficiente è che la matrice sia a diagonale dominante: in ogni riga l’elemento diagonale supera, in valore assoluto, la somma degli altri. Gauss–Seidel converge anche per tutte le matrici simmetriche definite positive.\nGradiente coniugato. Per A simmetrica definita positiva, risolvere A\\mathbf x=\\mathbf b equivale a trovare il minimo di \\frac12\\mathbf x^TA\\mathbf x-\\mathbf b^T\\mathbf x, il cui gradiente è A\\mathbf x-\\mathbf b. Invece di scendere sempre lungo il gradiente (Capitolo 20), si scelgono direzioni che non rovinano i progressi già fatti. In aritmetica esatta arriva alla soluzione in al massimo n passi; in pratica ne bastano spesso molti meno.\n\n\n\n\n\n\n\n\nFigura 47.1: Errore relativo su un sistema sparso di 400 equazioni (una griglia 20 × 20, come nella diffusione del calore), in scala logaritmica. Il gradiente coniugato è enormemente più rapido.\n\n\n\n\n\nCon matrici non simmetriche si usano metodi analoghi, come GMRES. La velocità dipende dal condizionamento; un precondizionatore, cioè una trasformazione che rende il problema più “rotondo”, spesso fa la differenza tra pochi passi e migliaia.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>Fattorizzazioni e sistemi lineari</span>"
+    ]
+  },
+  {
+    "objectID": "47-fattorizzazioni.html#quale-metodo",
+    "href": "47-fattorizzazioni.html#quale-metodo",
+    "title": "47  Fattorizzazioni e sistemi lineari",
+    "section": "47.6 Quale metodo?",
+    "text": "47.6 Quale metodo?\n\n\n\n\n\n\n\n\nSituazione\nMetodo\nNel codice\n\n\n\n\nquadrata, generica\nLU con pivoting\nnp.linalg.solve\n\n\nstessa matrice, molti termini noti\nLU, riutilizzata\nscipy.linalg.lu_factor\n\n\nsimmetrica definita positiva\nCholesky\nscipy.linalg.cho_factor\n\n\npiù equazioni che incognite\nQR\nnp.linalg.qr\n\n\ncolonne quasi dipendenti\nSVD\nnp.linalg.lstsq\n\n\ngrande, sparsa, simmetrica definita positiva\ngradiente coniugato\nscipy.sparse.linalg.cg\n\n\ngrande e sparsa, generica\nLU sparsa o GMRES\nscipy.sparse.linalg.spsolve, gmres\n\n\n\nCome controllare il risultato. Si calcola il residuo \\mathbf r=\\mathbf b-A\\tilde{\\mathbf x}. Un residuo piccolo dice che le equazioni sono quasi soddisfatte, non che la soluzione è precisa. L’errore relativo può essere più grande del residuo relativo fino a un fattore \\kappa(A). Vanno guardati entrambi.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>Fattorizzazioni e sistemi lineari</span>"
+    ]
+  },
+  {
+    "objectID": "47-fattorizzazioni.html#punti-chiave",
+    "href": "47-fattorizzazioni.html#punti-chiave",
+    "title": "47  Fattorizzazioni e sistemi lineari",
+    "section": "47.7 Punti chiave",
+    "text": "47.7 Punti chiave\n\nMai calcolare l’inversa per risolvere un sistema.\nLU: Gauss memorizzata; una fattorizzazione, molte soluzioni.\nIl pivoting evita divisioni per numeri piccoli.\nCholesky: simmetrica definita positiva, metà del costo.\nQR: stabile, ideale per i minimi quadrati; le equazioni normali elevano al quadrato il condizionamento.\nMatrici grandi e sparse: metodi iterativi.\nResiduo piccolo non vuol dire errore piccolo.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>Fattorizzazioni e sistemi lineari</span>"
+    ]
+  },
+  {
+    "objectID": "47-fattorizzazioni.html#da-collegare",
+    "href": "47-fattorizzazioni.html#da-collegare",
+    "title": "47  Fattorizzazioni e sistemi lineari",
+    "section": "47.8 Da collegare",
+    "text": "47.8 Da collegare\n\nEliminazione di Gauss: Capitolo 26; condizionamento: Capitolo 27 e Capitolo 45.\nMinimi quadrati e SVD: Capitolo 30.\nFonte: Driscoll e Braun (s.d.).",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>Fattorizzazioni e sistemi lineari</span>"
+    ]
+  },
+  {
+    "objectID": "47-fattorizzazioni.html#esercizi",
+    "href": "47-fattorizzazioni.html#esercizi",
+    "title": "47  Fattorizzazioni e sistemi lineari",
+    "section": "47.9 Esercizi",
+    "text": "47.9 Esercizi\nEsercizio 47.1. Fattorizzate A=\\begin{pmatrix}3&1\\\\6&5\\end{pmatrix} in LU e risolvete A\\mathbf x=(5,16).\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nMoltiplicatore 2: L=\\begin{pmatrix}1&0\\\\2&1\\end{pmatrix}, U=\\begin{pmatrix}3&1\\\\0&3\\end{pmatrix}. In avanti \\mathbf y=(5,6); all’indietro x_2=2, x_1=\\frac{5-2}3=1.\n\n\n\nEsercizio 47.2. Con la QR dell’esempio risolvete A\\mathbf x=(5,8).\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nQ^T\\mathbf b=(3+6{,}4;\\ -4+4{,}8)=(9{,}4;\\ 0{,}8). Da 0{,}4x_2=0{,}8: x_2=2; da 5x_1+4{,}4=9{,}4: x_1=1.\n\n\n\nEsercizio 47.3. \\begin{pmatrix}1&2\\\\2&1\\end{pmatrix} ammette la fattorizzazione di Cholesky?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nNo: l_{11}=1, l_{21}=2 e poi servirebbe \\sqrt{1-4}. Gli autovalori sono 3 e -1: non è definita positiva.\n\n\n\nEsercizio 47.4. Un sistema ha \\kappa(A)=10^6 e i dati sono noti con errore relativo 10^{-4}. Che cosa ci si può aspettare dalla soluzione?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nNel caso peggiore l’errore relativo può arrivare all’ordine di 10^6\\cdot10^{-4}=100: nessuna cifra affidabile. Nessun algoritmo può rimediare: servono dati più precisi o un problema formulato meglio.\n\n\n\n\n\n\n\nDriscoll, Tobin A., e Richard J. Braun. s.d. Fundamentals of Numerical Computation. https://fncbook.com/.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>47</span>  <span class='chapter-title'>Fattorizzazioni e sistemi lineari</span>"
+    ]
+  },
+  {
+    "objectID": "48-interpolazione-integrazione.html",
+    "href": "48-interpolazione-integrazione.html",
+    "title": "48  Interpolazione e integrazione numerica",
+    "section": "",
+    "text": "48.1 Interpolare\nInterpolare significa passare esattamente per i punti dati. È diverso dalla regressione (Capitolo 41), che cerca la tendenza e accetta degli scarti: con dati rumorosi si usa la regressione, con dati affidabili l’interpolazione.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>Interpolazione e integrazione numerica</span>"
+    ]
+  },
+  {
+    "objectID": "48-interpolazione-integrazione.html#interpolare",
+    "href": "48-interpolazione-integrazione.html#interpolare",
+    "title": "48  Interpolazione e integrazione numerica",
+    "section": "",
+    "text": "48.1.1 Lineare a tratti\nSi uniscono i punti con segmenti. Tra (x_0,y_0) e (x_1,y_1): \ny=y_0+\\frac{y_1-y_0}{x_1-x_0}\\,(x-x_0) .\n È semplice e robusta: è ciò che fa np.interp, e in due direzioni (bilineare) serve a ingrandire le immagini. Nell’animazione si usa la forma (1-t)\\,A+t\\,B con t tra 0 e 1, detta lerp.\n\n\n48.1.2 Polinomiale\n\nTeorema. Per n+1 punti con ascisse distinte passa uno e un solo polinomio di grado al massimo n.\n\n\nEsempio svolto. Punti (0,1), (1,3), (2,2). Si costruisce aggiungendo un termine alla volta, che non disturba i precedenti: \np(x)=1+2x+c\\,x(x-1).\n I primi due punti sono già a posto. Da p(2)=1+4+2c=2 si ha c=-\\frac32. Sviluppando, p(x)=1+\\frac72x-\\frac32x^2.\n\nSembra naturale che più punti diano un risultato migliore. Con punti equidistanti può accadere il contrario.\n\n\n\n\n                        \n                                            \n\n\nFigura 48.1: La funzione 1/(1 + 25x²) (in blu) e il polinomio che passa per n punti equidistanti (in arancione). Muovete il cursore: al centro l’accordo migliora, ai bordi le oscillazioni esplodono. È il fenomeno di Runge.\n\n\n\n\nDue rimedi:\n\nscegliere punti più fitti ai bordi (nodi di Chebyshev), quando si possono scegliere;\nusare polinomi di grado basso su tratti brevi.\n\n\n\n48.1.3 Spline\n\nDefinizione. Una spline cubica è formata da un polinomio di grado al massimo 3 in ogni intervallo tra due punti, raccordati in modo che la funzione, la derivata prima e la derivata seconda siano continue.\n\nLa curva è liscia e non oscilla come un polinomio di grado alto. I coefficienti si trovano risolvendo un sistema lineare con pochissimi elementi non nulli (Capitolo 47). Curve di questa famiglia disegnano caratteri tipografici, traiettorie e forme nella grafica.\n\n\n\n\n\n\n\n\nFigura 48.2: Gli stessi 11 punti interpolati con segmenti e con una spline cubica. La spline è quasi indistinguibile dalla funzione vera (tratteggiata).\n\n\n\n\n\n\n\n\n\n\n\nAvvisoEstrapolare è un’altra cosa\n\n\n\nFuori dall’intervallo dei dati nessuna di queste curve è affidabile: un polinomio va rapidamente all’infinito.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>Interpolazione e integrazione numerica</span>"
+    ]
+  },
+  {
+    "objectID": "48-interpolazione-integrazione.html#integrare",
+    "href": "48-interpolazione-integrazione.html#integrare",
+    "title": "48  Interpolazione e integrazione numerica",
+    "section": "48.2 Integrare",
+    "text": "48.2 Integrare\nMolte funzioni non hanno una primitiva elementare (Capitolo 18), oppure se ne conoscono solo dei valori misurati. Si integra allora una funzione semplice che le somiglia.\n\nFormule composite. Si divide [a,b] in n parti uguali, h=\\frac{b-a}n, x_i=a+ih, f_i=f(x_i).\nTrapezi (interpolazione lineare a tratti): \n\\int_a^bf\\,dx\\approx h\\left(\\frac{f_0}2+f_1+f_2+\\dots+f_{n-1}+\\frac{f_n}2\\right).\n\nSimpson (parabole, con n pari): \n\\int_a^bf\\,dx\\approx\\frac h3\\left(f_0+4f_1+2f_2+4f_3+\\dots+4f_{n-1}+f_n\\right).\n\n\nPer funzioni regolari l’errore dei trapezi è proporzionale a h^2, quello di Simpson a h^4. Raddoppiando n il primo si divide per 4, il secondo per 16. Simpson è esatto per i polinomi fino al grado 3.\n\nEsempio svolto. \\int_0^1e^{-x^2}dx, con n=4 e h=0{,}25. I valori sono 1, 0{,}93941, 0{,}77880, 0{,}56978 e 0{,}36788.\n\nTrapezi: 0{,}25\\,(0{,}5+0{,}93941+0{,}77880+0{,}56978+0{,}18394)\\approx0{,}74298.\nSimpson: \\frac{0{,}25}3(1+3{,}75765+1{,}55760+2{,}27913+0{,}36788)\\approx0{,}74686.\n\nIl valore è 0{,}746824. Con gli stessi cinque valori Simpson sbaglia circa 120 volte meno.\n\n\n\n\n\n\n\n\n\nFigura 48.3: Errore su ∫₀¹ e^(−x²) dx al crescere degli intervalli, in scala logaritmica. La pendenza delle rette è l’ordine del metodo. Per confronto, l’errore tipico di Monte Carlo con n punti.\n\n\n\n\n\nIn una variabile queste formule battono nettamente Monte Carlo. In molte variabili la situazione si rovescia: una griglia con 10 punti per lato in 20 dimensioni ne richiede 10^{20}, mentre l’errore di Monte Carlo resta \\frac1{\\sqrt n} (Capitolo 42).\nIn pratica si usa scipy.integrate.quad, che infittisce i punti dove la funzione varia di più e fornisce anche una stima dell’errore. Se si hanno solo dati misurati, np.trapezoid (nelle versioni precedenti a NumPy 2, np.trapz) o scipy.integrate.simpson.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>Interpolazione e integrazione numerica</span>"
+    ]
+  },
+  {
+    "objectID": "48-interpolazione-integrazione.html#punti-chiave",
+    "href": "48-interpolazione-integrazione.html#punti-chiave",
+    "title": "48  Interpolazione e integrazione numerica",
+    "section": "48.3 Punti chiave",
+    "text": "48.3 Punti chiave\n\nInterpolazione: passa per i punti. Regressione: segue la tendenza.\nn+1 punti determinano un solo polinomio di grado \\leq n.\nGrado alto e punti equidistanti: oscillazioni ai bordi.\nSpline cubica: liscia e affidabile.\nTrapezi: errore \\propto h^2; Simpson: \\propto h^4.\nIn molte dimensioni si torna a Monte Carlo.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>Interpolazione e integrazione numerica</span>"
+    ]
+  },
+  {
+    "objectID": "48-interpolazione-integrazione.html#da-collegare",
+    "href": "48-interpolazione-integrazione.html#da-collegare",
+    "title": "48  Interpolazione e integrazione numerica",
+    "section": "48.4 Da collegare",
+    "text": "48.4 Da collegare\n\nSomme e aree: Capitolo 18; polinomi di Taylor: Capitolo 17.\nFonte: Driscoll e Braun (s.d.).",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>Interpolazione e integrazione numerica</span>"
+    ]
+  },
+  {
+    "objectID": "48-interpolazione-integrazione.html#esercizi",
+    "href": "48-interpolazione-integrazione.html#esercizi",
+    "title": "48  Interpolazione e integrazione numerica",
+    "section": "48.5 Esercizi",
+    "text": "48.5 Esercizi\nEsercizio 48.1. Un sensore segna 18 °C alle 10 e 24 °C alle 13. Stimate la temperatura alle 11 con l’interpolazione lineare.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n18+\\frac{24-18}3\\cdot1=20 °C.\n\n\n\nEsercizio 48.2. Applicate Simpson con n=2 a \\int_0^2x^3dx. Quanto vale l’errore?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\frac13(0+4\\cdot1+8)=4, uguale al valore esatto \\frac{16}4=4: per un polinomio di grado 3 l’errore è zero.\n\n\n\nEsercizio 48.3. Con n=100 i trapezi hanno un errore di 8\\cdot10^{-6}. Quanti intervalli servono per scendere circa a 5\\cdot10^{-7}?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nServe un fattore 16, e l’errore va come \\frac1{n^2}: n va moltiplicato per 4, quindi 400.\n\n\n\n\n\n\n\nDriscoll, Tobin A., e Richard J. Braun. s.d. Fundamentals of Numerical Computation. https://fncbook.com/.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>48</span>  <span class='chapter-title'>Interpolazione e integrazione numerica</span>"
+    ]
+  },
+  {
+    "objectID": "49-equazioni-differenziali.html",
+    "href": "49-equazioni-differenziali.html",
+    "title": "49  Equazioni differenziali: un cenno",
+    "section": "",
+    "text": "49.1 Che cosa sono\nSe f è abbastanza regolare la soluzione esiste ed è unica, almeno per un certo tempo.\nLa prima si controlla derivando: (y_0e^{kt})'=k\\,y_0e^{kt}. È il motivo per cui l’esponenziale compare ovunque. La logistica descrive bene la diffusione di una novità: rapida all’inizio, poi satura. Con M=1 ha la forma della sigmoide (Capitolo 13).\nPer la maggior parte delle equazioni una formula non c’è, e si procede numericamente.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>49</span>  <span class='chapter-title'>Equazioni differenziali: un cenno</span>"
+    ]
+  },
+  {
+    "objectID": "49-equazioni-differenziali.html#che-cosa-sono",
+    "href": "49-equazioni-differenziali.html#che-cosa-sono",
+    "title": "49  Equazioni differenziali: un cenno",
+    "section": "",
+    "text": "Definizione. Un’equazione differenziale (del primo ordine) lega una funzione incognita y(t) alla sua derivata: \ny'(t)=f(t,y(t)),\\qquad y(0)=y_0 .\n La condizione iniziale y_0 seleziona una soluzione tra le infinite possibili.\n\n\n\n\n\n\n\n\n\n\nEquazione\nSignificato\nSoluzione\n\n\n\n\ny'=ky\ncrescita proporzionale a quanto c’è\ny_0e^{kt}\n\n\ny'=-ky\ndecadimento, smaltimento\ny_0e^{-kt}\n\n\ny'=-k(y-T)\navvicinamento a un livello T\nT+(y_0-T)e^{-kt}\n\n\ny'=ky\\left(1-\\frac yM\\right)\ncrescita con un limite M (logistica)\ncurva a S\n\n\n\n\n\nEsempio svolto. Un componente a 80 °C si raffredda in una stanza a 20 °C, con k=0{,}1 al minuto. y(t)=20+60e^{-0{,}1t}. Quando arriva a 35 °C? 60e^{-0{,}1t}=15, quindi t=\\frac{\\ln4}{0{,}1}\\approx13{,}9 minuti.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>49</span>  <span class='chapter-title'>Equazioni differenziali: un cenno</span>"
+    ]
+  },
+  {
+    "objectID": "49-equazioni-differenziali.html#il-metodo-di-eulero",
+    "href": "49-equazioni-differenziali.html#il-metodo-di-eulero",
+    "title": "49  Equazioni differenziali: un cenno",
+    "section": "49.2 Il metodo di Eulero",
+    "text": "49.2 Il metodo di Eulero\nPer un tratto breve h la curva si confonde con la tangente (Capitolo 16).\n\nMetodo di Eulero. Con passo h&gt;0 e t_n=nh: \ny_{n+1}=y_n+h\\,f(t_n,y_n) .\n\n\ndef eulero(f, y, h, passi):\n    t, valori = 0.0, [y]\n    for n in range(passi):\n        y = y + h * f(n * h, y)\n        valori.append(y)\n    return valori\n\nEsempio svolto. y'=-y, y(0)=1: il valore esatto in t=1 è e^{-1}\\approx0{,}3679. Ogni passo moltiplica per 1-h.\n\nh=0{,}5: 1\\to0{,}5\\to0{,}25. Errore 0{,}118.\nh=0{,}1: 0{,}9^{10}\\approx0{,}3487. Errore 0{,}019.\nh=0{,}01: 0{,}99^{100}\\approx0{,}3660. Errore 0{,}0018.\n\n\nEulero è di ordine 1: su un intervallo fissato, dividendo il passo per 10 anche l’errore si divide circa per 10.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>49</span>  <span class='chapter-title'>Equazioni differenziali: un cenno</span>"
+    ]
+  },
+  {
+    "objectID": "49-equazioni-differenziali.html#stabilità",
+    "href": "49-equazioni-differenziali.html#stabilità",
+    "title": "49  Equazioni differenziali: un cenno",
+    "section": "49.3 Stabilità",
+    "text": "49.3 Stabilità\n\n\n\n\n                        \n                                            \n\n\nFigura 49.1: Eulero (in arancione) per y′ = −2y e la soluzione esatta (in blu). Muovete il cursore: con passi piccoli l’accordo è buono, oltre h = 0,5 si oscilla, oltre h = 1 l’errore cresce senza limite.\n\n\n\n\nPer y'=-\\lambda y con \\lambda&gt;0 ogni passo moltiplica per 1-h\\lambda. La soluzione numerica si spegne, come quella vera, solo se |1-h\\lambda|&lt;1, cioè \n0&lt;h&lt;\\frac2\\lambda .\n\nÈ la stessa condizione trovata per la discesa del gradiente in Capitolo 29, e non è un caso: la discesa del gradiente è il metodo di Eulero applicato a \\mathbf x'=-\\nabla f(\\mathbf x), con il passo \\eta al posto di h.\nQuando in un problema convivono fenomeni rapidissimi e lenti (equazioni rigide, stiff), questo limite costringe a passi minuscoli. Il rimedio è Eulero implicito, y_{n+1}=y_n+h\\,f(t_{n+1},y_{n+1}): a ogni passo va risolta un’equazione, per esempio con Newton (Capitolo 46), ma per y'=-\\lambda y il fattore diventa \\frac1{1+h\\lambda}, minore di 1 per ogni h&gt;0.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>49</span>  <span class='chapter-title'>Equazioni differenziali: un cenno</span>"
+    ]
+  },
+  {
+    "objectID": "49-equazioni-differenziali.html#metodi-migliori",
+    "href": "49-equazioni-differenziali.html#metodi-migliori",
+    "title": "49  Equazioni differenziali: un cenno",
+    "section": "49.4 Metodi migliori",
+    "text": "49.4 Metodi migliori\nEulero usa solo la pendenza all’inizio del passo. Il metodo di Runge–Kutta classico (RK4) ne combina quattro: \n\\begin{aligned}\nk_1&=f(t_n,\\,y_n), & k_2&=f\\left(t_n+\\tfrac h2,\\ y_n+\\tfrac h2k_1\\right),\\\\\nk_3&=f\\left(t_n+\\tfrac h2,\\ y_n+\\tfrac h2k_2\\right), & k_4&=f(t_n+h,\\ y_n+hk_3),\n\\end{aligned}\n \ny_{n+1}=y_n+\\frac h6(k_1+2k_2+2k_3+k_4).\n È di ordine 4: dimezzando il passo l’errore si divide circa per 16. Per y'=-y un solo passo con h=1 dà 0{,}375, già meglio di dieci passi di Eulero.\nIn pratica si usa scipy.integrate.solve_ivp, che adatta il passo da solo; per le equazioni rigide si sceglie method=\"BDF\" o \"Radau\".",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>49</span>  <span class='chapter-title'>Equazioni differenziali: un cenno</span>"
+    ]
+  },
+  {
+    "objectID": "49-equazioni-differenziali.html#sistemi-più-grandezze-insieme",
+    "href": "49-equazioni-differenziali.html#sistemi-più-grandezze-insieme",
+    "title": "49  Equazioni differenziali: un cenno",
+    "section": "49.5 Sistemi: più grandezze insieme",
+    "text": "49.5 Sistemi: più grandezze insieme\nLe formule valgono anche se \\mathbf y è un vettore. Le equazioni di ordine superiore si riducono a questo caso: per una forza si usano posizione e velocità, x'=v e v'=\\frac Fm. È così che un motore fisico muove gli oggetti di un videogioco, un fotogramma alla volta.\n\nEsempio: la diffusione di un virus (biologico o informatico). La popolazione è divisa in quote: suscettibili S, infetti I, guariti R, con S+I+R=1: \nS'=-\\beta SI,\\qquad I'=\\beta SI-\\gamma I,\\qquad R'=\\gamma I .\n \\beta misura il contagio, \\gamma la guarigione. All’inizio S\\approx1 e gli infetti crescono se \\beta&gt;\\gamma: il rapporto R_0=\\frac\\beta\\gamma è il numero medio di persone contagiate da ciascun infetto.\n\n\n\n\n\n\n\n\n\nFigura 49.2: Il modello SIR risolto con RK4, con β = 0,4 e γ = 0,1 al giorno (R₀ = 4), partendo da un infetto su mille.\n\n\n\n\n\nLa conclusione è la stessa di tutta questa parte: un modello è un’approssimazione, i suoi parametri sono stimati, il metodo aggiunge un suo errore. Un buon risultato dice anche quanto ci si può fidare.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>49</span>  <span class='chapter-title'>Equazioni differenziali: un cenno</span>"
+    ]
+  },
+  {
+    "objectID": "49-equazioni-differenziali.html#punti-chiave",
+    "href": "49-equazioni-differenziali.html#punti-chiave",
+    "title": "49  Equazioni differenziali: un cenno",
+    "section": "49.6 Punti chiave",
+    "text": "49.6 Punti chiave\n\nUn’equazione differenziale dà la velocità di cambiamento; la soluzione è una funzione.\ny'=ky ha soluzione y_0e^{kt}.\nEulero: nuovo valore = vecchio + passo × pendenza. Ordine 1.\nPasso troppo grande: instabilità, non solo imprecisione.\nDiscesa del gradiente = Eulero su -\\nabla f.\nRK4: ordine 4; in pratica solve_ivp.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>49</span>  <span class='chapter-title'>Equazioni differenziali: un cenno</span>"
+    ]
+  },
+  {
+    "objectID": "49-equazioni-differenziali.html#da-collegare",
+    "href": "49-equazioni-differenziali.html#da-collegare",
+    "title": "49  Equazioni differenziali: un cenno",
+    "section": "49.7 Da collegare",
+    "text": "49.7 Da collegare\n\nDerivata e tangente: Capitolo 16; esponenziale: Capitolo 13.\nDiscesa del gradiente: Capitolo 20; soglia sul passo: Capitolo 29.\nFonte: Driscoll e Braun (s.d.).",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>49</span>  <span class='chapter-title'>Equazioni differenziali: un cenno</span>"
+    ]
+  },
+  {
+    "objectID": "49-equazioni-differenziali.html#esercizi",
+    "href": "49-equazioni-differenziali.html#esercizi",
+    "title": "49  Equazioni differenziali: un cenno",
+    "section": "49.8 Esercizi",
+    "text": "49.8 Esercizi\nEsercizio 49.1. Fate due passi di Eulero con h=0{,}5 per y'=2t, y(0)=1, e confrontate con la soluzione esatta in t=1.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\ny_1=1+0{,}5\\cdot0=1; y_2=1+0{,}5\\cdot1=1{,}5. La soluzione è y=t^2+1, che in t=1 vale 2.\n\n\n\nEsercizio 49.2. Per y'=-50y, qual è il passo massimo con cui Eulero non esplode?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nh&lt;\\frac2{50}=0{,}04. Per evitare anche le oscillazioni serve h\\leq\\frac1{50}=0{,}02.\n\n\n\nEsercizio 49.3. Un archivio contiene 100 GB e cresce del 5% al mese in modo continuo, y'=0{,}05y. Dopo quanto raddoppia?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\ne^{0{,}05t}=2, quindi t=\\frac{\\ln2}{0{,}05}\\approx13{,}9 mesi.\n\n\n\n\n\n\n\nDriscoll, Tobin A., e Richard J. Braun. s.d. Fundamentals of Numerical Computation. https://fncbook.com/.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>49</span>  <span class='chapter-title'>Equazioni differenziali: un cenno</span>"
+    ]
+  },
+  {
+    "objectID": "50-ripasso-numerico.html",
+    "href": "50-ripasso-numerico.html",
+    "title": "50  Ripasso: calcolo numerico",
+    "section": "",
+    "text": "Numeri ed errori\nFormule e concetti della quinta parte in una sola pagina. Le spiegazioni sono nei capitoli indicati.\n→ Capitolo 45\n\\text{errore relativo}=\\frac{|\\tilde x-x|}{|x|}\\qquad\\varepsilon=2^{-52}\\approx2{,}2\\cdot10^{-16}\\qquad\\kappa(A)=\\frac{\\sigma_{\\max}}{\\sigma_{\\min}}",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>50</span>  <span class='chapter-title'>Ripasso: calcolo numerico</span>"
+    ]
+  },
+  {
+    "objectID": "50-ripasso-numerico.html#numeri-ed-errori",
+    "href": "50-ripasso-numerico.html#numeri-ed-errori",
+    "title": "50  Ripasso: calcolo numerico",
+    "section": "",
+    "text": "float64: circa 16 cifre; float32: circa 7.\nConfronti con tolleranza, mai con ==.\nCancellazione: evitare di sottrarre numeri quasi uguali.\nCondizionamento: del problema. Stabilità: del metodo.\n\\kappa=10^k: si perdono circa k cifre.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>50</span>  <span class='chapter-title'>Ripasso: calcolo numerico</span>"
+    ]
+  },
+  {
+    "objectID": "50-ripasso-numerico.html#zeri-di-funzioni",
+    "href": "50-ripasso-numerico.html#zeri-di-funzioni",
+    "title": "50  Ripasso: calcolo numerico",
+    "section": "Zeri di funzioni",
+    "text": "Zeri di funzioni\n→ Capitolo 46\n\n\\text{Newton: }x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}\\qquad\\text{per un minimo: }x_{n+1}=x_n-\\frac{f'(x_n)}{f''(x_n)}\n\nBisezione: sicura, una cifra ogni 3,3 passi. Newton: le cifre raddoppiano, se si parte vicino a uno zero semplice.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>50</span>  <span class='chapter-title'>Ripasso: calcolo numerico</span>"
+    ]
+  },
+  {
+    "objectID": "50-ripasso-numerico.html#sistemi-lineari",
+    "href": "50-ripasso-numerico.html#sistemi-lineari",
+    "title": "50  Ripasso: calcolo numerico",
+    "section": "Sistemi lineari",
+    "text": "Sistemi lineari\n→ Capitolo 47\n\n\n\n\n\n\n\n\n\nFattorizzazione\nQuando\nCome si risolve\nCosto\n\n\n\n\nPA=LU\nquadrata invertibile\nL\\mathbf y=P\\mathbf b, poi U\\mathbf x=\\mathbf y\n\\frac23n^3\n\n\nA=LL^T\nsimmetrica definita positiva\nL\\mathbf y=\\mathbf b, poi L^T\\mathbf x=\\mathbf y\n\\frac13n^3\n\n\nA=QR\nm\\geq n, minimi quadrati\nR\\mathbf x=Q^T\\mathbf b\ncirca 2mn^2-\\frac23n^3\n\n\n\n\nDopo la fattorizzazione ogni nuovo termine noto costa dell’ordine di n^2 (per QR, mn).\nEquazioni normali: \\kappa(A^TA)=\\kappa(A)^2.\nGrandi e sparse: Jacobi, Gauss–Seidel, gradiente coniugato, GMRES.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>50</span>  <span class='chapter-title'>Ripasso: calcolo numerico</span>"
+    ]
+  },
+  {
+    "objectID": "50-ripasso-numerico.html#interpolazione-e-integrazione",
+    "href": "50-ripasso-numerico.html#interpolazione-e-integrazione",
+    "title": "50  Ripasso: calcolo numerico",
+    "section": "Interpolazione e integrazione",
+    "text": "Interpolazione e integrazione\n→ Capitolo 48\n\n\\text{trapezi: }h\\left(\\tfrac{f_0}2+f_1+\\dots+f_{n-1}+\\tfrac{f_n}2\\right)\\qquad\\text{Simpson: }\\tfrac h3(f_0+4f_1+2f_2+\\dots+4f_{n-1}+f_n)\n\n\nErrori proporzionali a h^2 e h^4. Per Simpson n è pari.\nTanti punti equidistanti: meglio una spline di un polinomio.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>50</span>  <span class='chapter-title'>Ripasso: calcolo numerico</span>"
+    ]
+  },
+  {
+    "objectID": "50-ripasso-numerico.html#equazioni-differenziali",
+    "href": "50-ripasso-numerico.html#equazioni-differenziali",
+    "title": "50  Ripasso: calcolo numerico",
+    "section": "Equazioni differenziali",
+    "text": "Equazioni differenziali\n→ Capitolo 49\n\ny'=ky\\ \\Rightarrow\\ y=y_0e^{kt}\\qquad\\text{Eulero: }y_{n+1}=y_n+h\\,f(t_n,y_n)\\qquad\\text{stabile per }y'=-\\lambda y\\text{ se }h&lt;\\frac2\\lambda",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>50</span>  <span class='chapter-title'>Ripasso: calcolo numerico</span>"
+    ]
+  },
+  {
+    "objectID": "50-ripasso-numerico.html#quale-funzione-usare",
+    "href": "50-ripasso-numerico.html#quale-funzione-usare",
+    "title": "50  Ripasso: calcolo numerico",
+    "section": "Quale funzione usare",
+    "text": "Quale funzione usare\n\n\n\nServe\nSciPy o NumPy\n\n\n\n\nzero in un intervallo\nscipy.optimize.brentq\n\n\nminimo\nscipy.optimize.minimize\n\n\nsistema lineare\nnp.linalg.solve\n\n\nminimi quadrati\nnp.linalg.lstsq\n\n\nfattorizzazioni\nscipy.linalg.lu_factor, cho_factor, qr\n\n\ninterpolazione\nnp.interp, scipy.interpolate.CubicSpline\n\n\nintegrale\nscipy.integrate.quad\n\n\nequazione differenziale\nscipy.integrate.solve_ivp",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>50</span>  <span class='chapter-title'>Ripasso: calcolo numerico</span>"
+    ]
+  },
+  {
+    "objectID": "50-ripasso-numerico.html#mettetevi-alla-prova",
+    "href": "50-ripasso-numerico.html#mettetevi-alla-prova",
+    "title": "50  Ripasso: calcolo numerico",
+    "section": "Mettetevi alla prova",
+    "text": "Mettetevi alla prova\n\nPerché 0.1 + 0.2 == 0.3 è falso?\nUn residuo piccolo garantisce una soluzione precisa?\nQuando la bisezione è preferibile a Newton?\nPerché per i minimi quadrati si preferisce QR alle equazioni normali?\nPerché conviene conservare la fattorizzazione LU?\nRidurre sempre più il passo migliora sempre il risultato?\n\n\n\n\n\n\n\nConsiglioRisposte\n\n\n\n\n\n\nNessuno dei tre numeri è rappresentabile esattamente in base 2, e gli arrotondamenti non si compensano.\nNo, se la matrice è mal condizionata.\nQuando la derivata manca o la partenza è incerta, e si dispone di un intervallo con cambio di segno.\nPerché A^TA eleva al quadrato il numero di condizionamento.\nPer risolvere altri sistemi con la stessa matrice a un costo molto minore.\nNo: sotto una certa soglia prevale l’arrotondamento, come nella derivata numerica.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>50</span>  <span class='chapter-title'>Ripasso: calcolo numerico</span>"
+    ]
+  },
+  {
+    "objectID": "50-ripasso-numerico.html#fine-del-libro",
+    "href": "50-ripasso-numerico.html#fine-del-libro",
+    "title": "50  Ripasso: calcolo numerico",
+    "section": "Fine del libro",
+    "text": "Fine del libro\nCon questo capitolo il percorso è completo: dalla logica al calcolo numerico. Per un ripasso generale bastano le cinque pagine di sintesi: Capitolo 10, Capitolo 22, Capitolo 31, Capitolo 44 e questa.",
+    "crumbs": [
+      "Parte V. Cenni di calcolo numerico",
+      "<span class='chapter-number'>50</span>  <span class='chapter-title'>Ripasso: calcolo numerico</span>"
     ]
   },
   {
@@ -4263,7 +4791,7 @@
     "href": "fonti.html",
     "title": "Fonti",
     "section": "",
-    "text": "Testi usati per controllare definizioni, enunciati e convenzioni, e adatti per approfondire. Sono tutti consultabili gratuitamente in rete. Spiegazioni, esempi ed esercizi del libro sono rielaborati o scritti da zero.\n\n\nAbramson, Jay. 2021. College Algebra 2e. OpenStax. https://openstax.org/books/college-algebra-2e/pages/preface.\n\n\nBarker, Elaine. 2020. Recommendation for Key Management: Part 1 –\nGeneral. SP 800-57 Part 1 Rev. 5. National Institute of Standards;\nTechnology. https://doi.org/10.6028/NIST.SP.800-57pt1r5.\n\n\nDeisenroth, Marc Peter, A. Aldo Faisal, and Cheng Soon Ong. 2020.\nMathematics for Machine Learning. Cambridge University Press.\nhttps://mml-book.com.\n\n\nGrinstead, Charles M., and J. Laurie Snell. 2006. Introduction to\nProbability. American Mathematical Society. https://math.dartmouth.edu/~prob/prob/prob.pdf.\n\n\nIllowsky, Barbara, and Susan Dean. 2023. Introductory Statistics\n2e. OpenStax. https://openstax.org/books/introductory-statistics-2e/pages/preface.\n\n\nLehman, Eric, F. Thomson Leighton, and Albert R. Meyer. 2015.\nMathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction.\n4th ed. https://discrete.openmathbooks.org/dmoi4.html.\n\n\nMagnus, P. D., Tim Button, Robert Trueman, and Richard Zach. 2025.\nForall x: Calgary. An Introduction to Formal Logic. https://forallx.openlogicproject.org/.\n\n\nMargalit, Dan, and Joseph Rabinoff. 2019. Interactive Linear\nAlgebra. Georgia Institute of Technology. https://textbooks.math.gatech.edu/ila/.\n\n\nNIST/SEMATECH. n.d. E-Handbook of Statistical Methods. National\nInstitute of Standards; Technology. https://www.itl.nist.gov/div898/handbook/.\n\n\nStrang, Gilbert, and Edwin Herman. 2016a. Calculus Volume 1.\nOpenStax. https://openstax.org/books/calculus-volume-1/pages/preface.\n\n\nStrang, Gilbert, and Edwin Herman. 2016b. Calculus Volume 2.\nOpenStax. https://openstax.org/books/calculus-volume-2/pages/preface.\n\n\nStrang, Gilbert, and Edwin Herman. 2016c. Calculus Volume 3.\nOpenStax. https://openstax.org/books/calculus-volume-3/pages/preface.\n\n\nWikipedia. 2026a. Jackknife Resampling. https://en.wikipedia.org/wiki/Jackknife_resampling.\n\n\nWikipedia. 2026b. Metropolis–Hastings Algorithm. https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm.",
+    "text": "Testi usati per controllare definizioni, enunciati e convenzioni, e adatti per approfondire. Sono tutti consultabili gratuitamente in rete. Spiegazioni, esempi ed esercizi del libro sono rielaborati o scritti da zero.\n\n\nAbramson, Jay. 2021. College Algebra 2e. OpenStax. https://openstax.org/books/college-algebra-2e/pages/preface.\n\n\nBarker, Elaine. 2020. Recommendation for Key Management: Part 1 –\nGeneral. SP 800-57 Part 1 Rev. 5. National Institute of Standards;\nTechnology. https://doi.org/10.6028/NIST.SP.800-57pt1r5.\n\n\nDeisenroth, Marc Peter, A. Aldo Faisal, and Cheng Soon Ong. 2020.\nMathematics for Machine Learning. Cambridge University Press.\nhttps://mml-book.com.\n\n\nDriscoll, Tobin A., and Richard J. Braun. n.d. Fundamentals of\nNumerical Computation. https://fncbook.com/.\n\n\nGoldberg, David. 1991. “What Every Computer Scientist Should Know\nabout Floating-Point Arithmetic.” ACM Computing Surveys\n23 (1): 5–48. https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html.\n\n\nGrinstead, Charles M., and J. Laurie Snell. 2006. Introduction to\nProbability. American Mathematical Society. https://math.dartmouth.edu/~prob/prob/prob.pdf.\n\n\nIllowsky, Barbara, and Susan Dean. 2023. Introductory Statistics\n2e. OpenStax. https://openstax.org/books/introductory-statistics-2e/pages/preface.\n\n\nLehman, Eric, F. Thomson Leighton, and Albert R. Meyer. 2015.\nMathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction.\n4th ed. https://discrete.openmathbooks.org/dmoi4.html.\n\n\nMagnus, P. D., Tim Button, Robert Trueman, and Richard Zach. 2025.\nForall x: Calgary. An Introduction to Formal Logic. https://forallx.openlogicproject.org/.\n\n\nMargalit, Dan, and Joseph Rabinoff. 2019. Interactive Linear\nAlgebra. Georgia Institute of Technology. https://textbooks.math.gatech.edu/ila/.\n\n\nNIST/SEMATECH. n.d. E-Handbook of Statistical Methods. National\nInstitute of Standards; Technology. https://www.itl.nist.gov/div898/handbook/.\n\n\nStrang, Gilbert, and Edwin Herman. 2016a. Calculus Volume 1.\nOpenStax. https://openstax.org/books/calculus-volume-1/pages/preface.\n\n\nStrang, Gilbert, and Edwin Herman. 2016b. Calculus Volume 2.\nOpenStax. https://openstax.org/books/calculus-volume-2/pages/preface.\n\n\nStrang, Gilbert, and Edwin Herman. 2016c. Calculus Volume 3.\nOpenStax. https://openstax.org/books/calculus-volume-3/pages/preface.\n\n\nWikipedia. 2026a. Jackknife Resampling. https://en.wikipedia.org/wiki/Jackknife_resampling.\n\n\nWikipedia. 2026b. Metropolis–Hastings Algorithm. https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm.",
     "crumbs": [
       "Fonti"
     ]
