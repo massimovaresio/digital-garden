@@ -14,7 +14,7 @@
     "href": "index.html#mappa-del-libro",
     "title": "Fondamenti di matematica per l’informatica",
     "section": "Mappa del libro",
-    "text": "Mappa del libro\n\n\n\n\n\n\n\n\nParte\nArgomenti\nStato\n\n\n\n\nI. Logica e matematica discreta\nalgebra elementare, insiemi, relazioni e funzioni, logica, dimostrazioni, combinatoria, numeri interi, grafi\ndisponibile\n\n\nII. Analisi\ngeometria analitica, trigonometria, funzioni, successioni, limiti, derivate, integrali, funzioni di due variabili\ndisponibile\n\n\nIII. Algebra lineare\nvettori, matrici, trasformazioni, sistemi, determinante, basi e rango, autovalori, minimi quadrati\ndisponibile\n\n\nIV. Probabilità e statistica\n\nin preparazione\n\n\nV. Cenni di calcolo numerico\n\nin preparazione",
+    "text": "Mappa del libro\n\n\n\n\n\n\n\n\nParte\nArgomenti\nStato\n\n\n\n\nI. Logica e matematica discreta\nalgebra elementare, insiemi, relazioni e funzioni, logica, dimostrazioni, combinatoria, numeri interi, grafi\ndisponibile\n\n\nII. Analisi\ngeometria analitica, trigonometria, funzioni, successioni, limiti, derivate, integrali, funzioni di due variabili\ndisponibile\n\n\nIII. Algebra lineare\nvettori, matrici, trasformazioni, sistemi, determinante, basi e rango, autovalori, minimi quadrati\ndisponibile\n\n\nIV. Probabilità e statistica\nprobabilità, Bayes, variabili aleatorie, distribuzioni, statistica descrittiva, verosimiglianza, test, ANOVA, Monte Carlo, bootstrap, catene di Markov\ndisponibile\n\n\nV. Cenni di calcolo numerico\n\nin preparazione",
     "crumbs": [
       "Benvenuti"
     ]
@@ -34,7 +34,7 @@
     "href": "index.html#notazione",
     "title": "Fondamenti di matematica per l’informatica",
     "section": "Notazione",
-    "text": "Notazione\n\n\n\n\n\n\n\nSimbolo\nSi legge\n\n\n\n\n\\mathbb{N}, \\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\nnumeri naturali (zero compreso), interi, razionali, reali\n\n\nx \\in A, A \\subseteq B\nx appartiene ad A; A è contenuto in B (o uguale)\n\n\n\\lvert A \\rvert\nnumero di elementi di A (per un numero, il valore assoluto)\n\n\n\\neg,\\ \\land,\\ \\lor,\\ \\rightarrow,\\ \\leftrightarrow\nnon, e, o, se… allora, se e solo se\n\n\n\\forall,\\ \\exists\nper ogni, esiste\n\n\n\\Rightarrow,\\ \\Leftrightarrow\n“implica” e “equivale a”, nei ragionamenti\n\n\n\\sum,\\ \\prod\nsomma, prodotto\n\n\n\\lfloor x \\rfloor,\\ \\lceil x \\rceil\nparte intera inferiore e superiore\n\n\n\\lim, f'(x), \\int\nlimite, derivata, integrale\n\n\n\\partial f/\\partial x, \\nabla f, H_f\nderivata parziale, gradiente, matrice hessiana\n\n\n\\mathbf{v}, \\lVert\\mathbf{v}\\rVert, \\mathbf{u}\\cdot\\mathbf{v}\nvettore, sua lunghezza, prodotto scalare\n\n\nA^T, A^{-1}, \\det A\ntrasposta, inversa, determinante di una matrice\n\n\n\\log_2 x, \\ln x\nlogaritmo in base 2, logaritmo naturale (base e)\n\n\na \\mid b, a \\equiv b \\pmod n\na divide b; a e b sono congruenti modulo n\n\n\n\nI decimali si scrivono con la virgola nel testo e con il punto nel codice.",
+    "text": "Notazione\n\n\n\n\n\n\n\nSimbolo\nSi legge\n\n\n\n\n\\mathbb{N}, \\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\nnumeri naturali (zero compreso), interi, razionali, reali\n\n\nx \\in A, A \\subseteq B\nx appartiene ad A; A è contenuto in B (o uguale)\n\n\n\\lvert A \\rvert\nnumero di elementi di A (per un numero, il valore assoluto)\n\n\n\\neg,\\ \\land,\\ \\lor,\\ \\rightarrow,\\ \\leftrightarrow\nnon, e, o, se… allora, se e solo se\n\n\n\\forall,\\ \\exists\nper ogni, esiste\n\n\n\\Rightarrow,\\ \\Leftrightarrow\n“implica” e “equivale a”, nei ragionamenti\n\n\n\\sum,\\ \\prod\nsomma, prodotto\n\n\n\\lfloor x \\rfloor,\\ \\lceil x \\rceil\nparte intera inferiore e superiore\n\n\n\\lim, f'(x), \\int\nlimite, derivata, integrale\n\n\n\\partial f/\\partial x, \\nabla f, H_f\nderivata parziale, gradiente, matrice hessiana\n\n\n\\mathbf{v}, \\lVert\\mathbf{v}\\rVert, \\mathbf{u}\\cdot\\mathbf{v}\nvettore, sua lunghezza, prodotto scalare\n\n\nA^T, A^{-1}, \\det A\ntrasposta, inversa, determinante di una matrice\n\n\nP(A), P(A\\mid B)\nprobabilità di A; probabilità di A sapendo B\n\n\nE[X], \\operatorname{Var}(X), X\\sim\\dots\nvalore atteso, varianza, “X ha distribuzione…”\n\n\n\\log_2 x, \\ln x\nlogaritmo in base 2, logaritmo naturale (base e)\n\n\na \\mid b, a \\equiv b \\pmod n\na divide b; a e b sono congruenti modulo n\n\n\n\nI decimali si scrivono con la virgola nel testo e con il punto nel codice.",
     "crumbs": [
       "Benvenuti"
     ]
@@ -2176,7 +2176,7 @@
     "href": "21-integrali-impropri-doppi.html#da-collegare",
     "title": "21  Integrali impropri e doppi",
     "section": "21.4 Da collegare",
-    "text": "21.4 Da collegare\n\nIntegrali ordinari: Capitolo 18; serie: Capitolo 14.\nCoordinate polari: Capitolo 12.\nLe distribuzioni saranno riprese nella parte di probabilità e statistica.\nFonti: Strang e Herman (2016a) per gli impropri, Strang e Herman (2016b) per i doppi.",
+    "text": "21.4 Da collegare\n\nIntegrali ordinari: Capitolo 18; serie: Capitolo 14.\nCoordinate polari: Capitolo 12.\nLe densità più usate: Capitolo 35.\nFonti: Strang e Herman (2016a) per gli impropri, Strang e Herman (2016b) per i doppi.",
     "crumbs": [
       "Parte II. Analisi",
       "<span class='chapter-number'>21</span>  <span class='chapter-title'>Integrali impropri e doppi</span>"
@@ -2978,7 +2978,7 @@
     "href": "30-minimi-quadrati.html#da-collegare",
     "title": "30  Proiezioni, minimi quadrati e SVD",
     "section": "30.6 Da collegare",
-    "text": "30.6 Da collegare\n\nProiezione su un vettore: Capitolo 23; rango: Capitolo 28; autovettori: Capitolo 29.\nLa stessa retta cercata con il gradiente: Capitolo 19 e Capitolo 20.\nVarianza e regressione saranno riprese nella parte di probabilità e statistica.\nFonti: Margalit e Rabinoff (2019) per i minimi quadrati, Deisenroth et al. (2020) per PCA e SVD.",
+    "text": "30.6 Da collegare\n\nProiezione su un vettore: Capitolo 23; rango: Capitolo 28; autovettori: Capitolo 29.\nLa stessa retta cercata con il gradiente: Capitolo 19 e Capitolo 20.\nVarianza e correlazione: Capitolo 38; regressione come modello statistico: Capitolo 41.\nFonti: Margalit e Rabinoff (2019) per i minimi quadrati, Deisenroth et al. (2020) per PCA e SVD.",
     "crumbs": [
       "Parte III. Algebra lineare",
       "<span class='chapter-number'>30</span>  <span class='chapter-title'>Proiezioni, minimi quadrati e SVD</span>"
@@ -3099,9 +3099,1153 @@
     "href": "parte-4.html",
     "title": "Parte IV. Probabilità e statistica",
     "section": "",
-    "text": "NotaIn preparazione\n\n\n\nQuesta parte del libro non è ancora disponibile. Nel frattempo si può leggere la prima parte.",
+    "text": "Probabilità e statistica guardano lo stesso problema da due lati. La probabilità parte da un modello e chiede che dati produrrà: se una moneta è equilibrata, quante teste escono in 100 lanci? La statistica parte dai dati e chiede quale modello li ha prodotti: 60 teste su 100, la moneta è truccata?\nIn informatica servono entrambe: per analizzare algoritmi che usano il caso, stimare tempi e guasti, confrontare due versioni di un sito, addestrare e valutare un modello di intelligenza artificiale.\n\n\n\n\n\n\n\nCapitolo\nA che cosa serve in informatica\n\n\n\n\n32  Probabilità elementare\ncontare i casi, collisioni\n\n\n33  Probabilità condizionata e Bayes\nfiltri antispam, valutare un classificatore\n\n\n34  Variabili aleatorie, valore atteso e varianza\ncosto medio di un algoritmo\n\n\n35  Le distribuzioni più usate\nguasti, attese, traffico\n\n\n36  Due variabili aleatorie\nlegami tra due grandezze\n\n\n37  Legge dei grandi numeri e limite centrale\nperché le medie funzionano\n\n\n38  Statistica descrittiva\nriassumere dati senza farsi ingannare\n\n\n39  Stima e verosimiglianza\naddestrare un modello\n\n\n40  Intervalli di confidenza e test\nA/B test, incertezza di una misura\n\n\n41  ANOVA e regressione\nconfrontare più alternative, prevedere\n\n\n42  Monte Carlo, bootstrap e altri metodi al computer\nrisolvere con il computer ciò che non si risolve a mano\n\n\n43  Catene di Markov\ntesti, navigazione, sistemi che cambiano stato\n\n\n44  Ripasso: probabilità e statistica\nformule e concetti in una sola pagina\n\n\n\nI primi sei capitoli sono di probabilità, i quattro successivi di statistica, gli ultimi due uniscono le due cose usando la simulazione.",
     "crumbs": [
       "Parte IV. Probabilità e statistica"
+    ]
+  },
+  {
+    "objectID": "32-probabilita.html",
+    "href": "32-probabilita.html",
+    "title": "32  Probabilità elementare",
+    "section": "",
+    "text": "32.1 Eventi\nLanciando un dado, \\Omega=\\{1,2,3,4,5,6\\} e “esce un pari” è l’evento \\{2,4,6\\}. Gli eventi sono insiemi, quindi si combinano con le operazioni di Capitolo 2:",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>Probabilità elementare</span>"
+    ]
+  },
+  {
+    "objectID": "32-probabilita.html#eventi",
+    "href": "32-probabilita.html#eventi",
+    "title": "32  Probabilità elementare",
+    "section": "",
+    "text": "Definizioni. Un esperimento aleatorio ha un esito che non si può prevedere. Lo spazio campionario \\Omega è l’insieme di tutti gli esiti possibili. Un evento è un sottoinsieme di \\Omega.\n\n\n\n\n\n\n\n\n\nEvento\nSignificato\n\n\n\n\nA\\cup B\naccade almeno uno dei due\n\n\nA\\cap B\naccadono entrambi\n\n\nA^c\nA non accade\n\n\nA\\cap B=\\varnothing\nincompatibili: non possono accadere insieme",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>Probabilità elementare</span>"
+    ]
+  },
+  {
+    "objectID": "32-probabilita.html#le-regole",
+    "href": "32-probabilita.html#le-regole",
+    "title": "32  Probabilità elementare",
+    "section": "32.2 Le regole",
+    "text": "32.2 Le regole\n\nAssiomi. Una probabilità P soddisfa:\n\nP(A)\\geq0 per ogni evento;\nP(\\Omega)=1;\nse gli eventi A_1,A_2,\\dots sono a due a due incompatibili, la probabilità della loro unione è la somma delle probabilità.\n\n\nNe seguono: \nP(A^c)=1-P(A),\\qquad P(A\\cup B)=P(A)+P(B)-P(A\\cap B).\n Nella seconda si toglie l’intersezione perché altrimenti sarebbe contata due volte.\nChe cosa significa “probabilità 0,3”? Nella lettura frequentista, che ripetendo molte volte l’esperimento l’evento accade circa nel 30% dei casi. In quella bayesiana, è il grado di fiducia nell’evento. Le regole di calcolo sono le stesse.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>Probabilità elementare</span>"
+    ]
+  },
+  {
+    "objectID": "32-probabilita.html#casi-ugualmente-possibili",
+    "href": "32-probabilita.html#casi-ugualmente-possibili",
+    "title": "32  Probabilità elementare",
+    "section": "32.3 Casi ugualmente possibili",
+    "text": "32.3 Casi ugualmente possibili\nSe \\Omega è finito e tutti gli esiti hanno la stessa probabilità: \nP(A)=\\frac{|A|}{|\\Omega|}=\\frac{\\text{casi favorevoli}}{\\text{casi possibili}} .\n\nL’ipotesi va controllata: “domani piove o non piove” sono due casi, ma non per questo valgono 50% ciascuno.\n\n32.3.1 Richiami di calcolo combinatorio\nLe formule sono spiegate in Capitolo 7. Qui serve scegliere quella giusta: k elementi presi tra n.\n\n\n\n\n\n\n\n\n\nConta l’ordine\nNon conta l’ordine\n\n\n\n\nsenza ripetizioni\n\\dfrac{n!}{(n-k)!}\n\\dbinom nk=\\dfrac{n!}{k!\\,(n-k)!}\n\n\ncon ripetizioni\nn^k\n\\dbinom{n+k-1}k\n\n\n\n\n\n\n\n\n\nAvvisoAttenzione all’ultima casella\n\n\n\nLe combinazioni con ripetizione di solito non sono ugualmente probabili. Con due dadi, “un 1 e un 2” può uscire in due modi, “due 1” in uno solo. Per le probabilità conviene contare gli esiti ordinati: 6^2=36.\n\n\n\nEsempio svolto: due dadi. Probabilità che la somma sia 7: le coppie favorevoli sono (1,6),(2,5),\\dots,(6,1), cioè 6 su 36: \\frac16. La somma 2 ha invece un solo caso: \\frac1{36}.\n\n\nEsempio svolto: controllo a campione. Tra 20 server, 4 hanno un difetto. Se ne controllano 3 a caso. Probabilità che siano tutti sani: \n\\frac{\\binom{16}3}{\\binom{20}3}=\\frac{560}{1140}\\approx0{,}49 .\n Quasi una volta su due il controllo non trova nulla.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>Probabilità elementare</span>"
+    ]
+  },
+  {
+    "objectID": "32-probabilita.html#passare-al-contrario",
+    "href": "32-probabilita.html#passare-al-contrario",
+    "title": "32  Probabilità elementare",
+    "section": "32.4 Passare al contrario",
+    "text": "32.4 Passare al contrario\n“Almeno uno” è scomodo da contare. Il suo contrario, “nessuno”, è facile.\n\nEsempio svolto: il problema dei compleanni. Qual è la probabilità che tra k persone almeno due compiano gli anni lo stesso giorno (365 giorni ugualmente probabili)? Si calcola che siano tutti diversi: \nP(\\text{almeno una coincidenza})=1-\\frac{365\\cdot364\\cdots(365-k+1)}{365^k} .\n Bastano k=23 persone per superare il 50%.\n\n\n\n\n\n\n\n\n\nFigura 32.1: Probabilità di almeno una coincidenza al crescere del gruppo. Con 23 persone supera il 50%, con 50 il 97%.\n\n\n\n\n\nIn informatica i “giorni” sono i valori di una funzione hash. Con N valori possibili le collisioni diventano probabili dopo circa 1{,}2\\sqrt N elementi, molto prima di N. È il motivo per cui gli hash crittografici devono essere lunghi: con 256 bit servono circa 2^{128} tentativi.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>Probabilità elementare</span>"
+    ]
+  },
+  {
+    "objectID": "32-probabilita.html#punti-chiave",
+    "href": "32-probabilita.html#punti-chiave",
+    "title": "32  Probabilità elementare",
+    "section": "32.5 Punti chiave",
+    "text": "32.5 Punti chiave\n\nUn evento è un insieme di esiti; 0\\leq P(A)\\leq1.\nP(A\\cup B)=P(A)+P(B)-P(A\\cap B).\nCasi favorevoli su casi possibili solo se i casi sono ugualmente probabili.\n“Almeno uno” =1- “nessuno”.\nCollisioni: bastano circa 1{,}2\\sqrt N elementi.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>Probabilità elementare</span>"
+    ]
+  },
+  {
+    "objectID": "32-probabilita.html#da-collegare",
+    "href": "32-probabilita.html#da-collegare",
+    "title": "32  Probabilità elementare",
+    "section": "32.6 Da collegare",
+    "text": "32.6 Da collegare\n\nInsiemi: Capitolo 2; combinatoria: Capitolo 7.\nAggiornare una probabilità con nuove informazioni: Capitolo 33.\nFonte: Grinstead e Snell (2006).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>Probabilità elementare</span>"
+    ]
+  },
+  {
+    "objectID": "32-probabilita.html#esercizi",
+    "href": "32-probabilita.html#esercizi",
+    "title": "32  Probabilità elementare",
+    "section": "32.7 Esercizi",
+    "text": "32.7 Esercizi\nEsercizio 32.1. P(A)=0{,}6, P(B)=0{,}5, P(A\\cap B)=0{,}3. Calcolate P(A\\cup B) e la probabilità che non accada nessuno dei due.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n0{,}6+0{,}5-0{,}3=0{,}8; nessuno dei due: 1-0{,}8=0{,}2.\n\n\n\nEsercizio 32.2. Un PIN ha 4 cifre scelte a caso. Probabilità che siano tutte diverse?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\frac{10\\cdot9\\cdot8\\cdot7}{10^4}=\\frac{5040}{10\\,000}=0{,}504.\n\n\n\nEsercizio 32.3. Un dado si lancia 4 volte. Probabilità di ottenere almeno un 6?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n1-\\left(\\frac56\\right)^4\\approx0{,}518. Non è \\frac46: gli eventi “6 al primo lancio”, “6 al secondo”… non sono incompatibili.\n\n\n\n\n\n\n\nGrinstead, Charles M., e J. Laurie Snell. 2006. Introduction to Probability. American Mathematical Society. https://math.dartmouth.edu/~prob/prob/prob.pdf.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>Probabilità elementare</span>"
+    ]
+  },
+  {
+    "objectID": "33-condizionata-bayes.html",
+    "href": "33-condizionata-bayes.html",
+    "title": "33  Probabilità condizionata e Bayes",
+    "section": "",
+    "text": "33.1 Probabilità condizionata\nB diventa il nuovo spazio campionario. Con un dado: la probabilità di 2 è \\frac16; sapendo che è uscito un pari, è \\frac13.\nNe segue la regola del prodotto: P(A\\cap B)=P(B)\\,P(A\\mid B). Per più eventi si continua a catena: P(A\\cap B\\cap C)=P(A)\\,P(B\\mid A)\\,P(C\\mid A\\cap B). Un modello linguistico calcola proprio così la probabilità di una frase: una parola alla volta, ciascuna data quelle precedenti.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>Probabilità condizionata e Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "33-condizionata-bayes.html#probabilità-condizionata",
+    "href": "33-condizionata-bayes.html#probabilità-condizionata",
+    "title": "33  Probabilità condizionata e Bayes",
+    "section": "",
+    "text": "Definizione. Se P(B)&gt;0, la probabilità di A dato B è \nP(A\\mid B)=\\frac{P(A\\cap B)}{P(B)} .\n\n\n\n\n\n\n\n\n\n\nAvvisoP(A\\mid B) non è P(B\\mid A)\n\n\n\nQuasi tutti i cani hanno quattro zampe, ma pochi animali a quattro zampe sono cani.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>Probabilità condizionata e Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "33-condizionata-bayes.html#indipendenza",
+    "href": "33-condizionata-bayes.html#indipendenza",
+    "title": "33  Probabilità condizionata e Bayes",
+    "section": "33.2 Indipendenza",
+    "text": "33.2 Indipendenza\n\nDefinizione. A e B sono indipendenti se P(A\\cap B)=P(A)\\,P(B). Se P(B)&gt;0, equivale a P(A\\mid B)=P(A): sapere B non cambia nulla.\n\nIndipendenti non vuol dire incompatibili. Due eventi incompatibili con probabilità positiva sono anzi molto dipendenti: se accade uno, l’altro è escluso.\n\nEsempio svolto: ridondanza. Un disco si guasta in un anno con probabilità 0{,}03. Con due copie su dischi indipendenti si perde tutto con probabilità 0{,}03^2=0{,}0009. L’indipendenza va però meritata: due dischi dello stesso lotto, nella stessa stanza, possono guastarsi insieme.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>Probabilità condizionata e Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "33-condizionata-bayes.html#probabilità-totale",
+    "href": "33-condizionata-bayes.html#probabilità-totale",
+    "title": "33  Probabilità condizionata e Bayes",
+    "section": "33.3 Probabilità totale",
+    "text": "33.3 Probabilità totale\nSe B_1,\\dots,B_n dividono \\Omega in casi incompatibili che coprono tutto, con probabilità positive: \nP(A)=\\sum_{i=1}^nP(B_i)\\,P(A\\mid B_i) .\n È una media pesata: si calcola A in ogni caso, e si pesa ogni caso con la sua probabilità.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>Probabilità condizionata e Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "33-condizionata-bayes.html#il-teorema-di-bayes",
+    "href": "33-condizionata-bayes.html#il-teorema-di-bayes",
+    "title": "33  Probabilità condizionata e Bayes",
+    "section": "33.4 Il teorema di Bayes",
+    "text": "33.4 Il teorema di Bayes\n\nTeorema di Bayes. Se P(A),P(B)&gt;0: \nP(A\\mid B)=\\frac{P(B\\mid A)\\,P(A)}{P(B)},\\qquad P(B)=P(B\\mid A)P(A)+P(B\\mid A^c)P(A^c).\n\n\nI termini hanno un nome: P(A) è la probabilità a priori, prima di vedere il dato B; P(B\\mid A) è la verosimiglianza del dato; P(A\\mid B) è la probabilità a posteriori.\n\nEsempio svolto: il test positivo. Una malattia colpisce l’1% delle persone. Il test è positivo sul 95% dei malati, ma anche sul 10% dei sani. Se il test è positivo, qual è la probabilità di essere malati?\nSu 10 000 persone: 100 malati, di cui 95 positivi; 9900 sani, di cui 990 positivi. I positivi sono 1085, e solo 95 sono malati: \nP(\\text{malato}\\mid\\text{positivo})=\\frac{95}{1085}\\approx8{,}8\\% .\n I sani sono così tanti che i loro falsi positivi superano di molto i veri positivi. Trascurare la probabilità a priori è un errore frequentissimo.\n\n\n\n\n\n                        \n                                            \n\n\nFigura 33.1: Lo stesso test su 10 000 persone. Muovete il cursore per cambiare quanto è diffusa la malattia: la composizione dei positivi cambia completamente.\n\n\n\n\nCon un secondo test positivo, indipendente dal primo a parità di stato di salute, la nuova probabilità a priori è 8{,}8\\%, e quella a posteriori sale a circa 48\\%. Ogni dato aggiorna la convinzione precedente.\n\n33.4.1 Valutare un classificatore\nUn programma che riconosce frodi, spam o malattie si giudica con la stessa tabella:\n\n\n\n\nin realtà sì\nin realtà no\n\n\n\n\nil programma dice sì\nveri positivi (VP)\nfalsi positivi (FP)\n\n\nil programma dice no\nfalsi negativi (FN)\nveri negativi (VN)\n\n\n\n\nPrecisione =\\frac{VP}{VP+FP}: quanti allarmi sono giusti? È P(\\text{sì}\\mid\\text{allarme}).\nRichiamo (recall) =\\frac{VP}{VP+FN}: quanti casi veri vengono trovati? È P(\\text{allarme}\\mid\\text{sì}).\nAccuratezza =\\frac{VP+VN}{\\text{totale}}: inganna se una classe è rara. Con l’1% di malati, dire sempre “sano” è accurato al 99% e inutile.\n\n\n\n33.4.2 Un filtro antispam\n\nEsempio svolto: Bayes ingenuo. Il 40% dei messaggi è spam. La parola “gratis” compare nel 50% dello spam e nel 5% del resto; “riunione” nel 10% dello spam e nel 30% del resto.\nSolo “gratis”: \\frac{0{,}4\\cdot0{,}5}{0{,}4\\cdot0{,}5+0{,}6\\cdot0{,}05}=\\frac{0{,}20}{0{,}23}\\approx87\\%.\nEntrambe le parole, supponendole indipendenti dentro ciascuna classe: \n\\frac{0{,}4\\cdot0{,}5\\cdot0{,}1}{0{,}4\\cdot0{,}5\\cdot0{,}1+0{,}6\\cdot0{,}05\\cdot0{,}3}=\\frac{0{,}020}{0{,}029}\\approx69\\% .\n\n\nIl metodo si chiama “ingenuo” (naive Bayes) perché l’indipendenza tra parole è quasi sempre falsa; spesso classifica bene lo stesso. Con molte parole si sommano i logaritmi, per non moltiplicare numeri minuscoli.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>Probabilità condizionata e Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "33-condizionata-bayes.html#punti-chiave",
+    "href": "33-condizionata-bayes.html#punti-chiave",
+    "title": "33  Probabilità condizionata e Bayes",
+    "section": "33.5 Punti chiave",
+    "text": "33.5 Punti chiave\n\nP(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}: si guarda solo dentro B.\nIndipendenti: P(A\\cap B)=P(A)P(B). Non significa incompatibili.\nBayes inverte il condizionamento; la probabilità a priori conta.\nCon eventi rari, anche un buon test produce molti falsi allarmi.\nPrecisione e richiamo sono due probabilità condizionate opposte.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>Probabilità condizionata e Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "33-condizionata-bayes.html#da-collegare",
+    "href": "33-condizionata-bayes.html#da-collegare",
+    "title": "33  Probabilità condizionata e Bayes",
+    "section": "33.6 Da collegare",
+    "text": "33.6 Da collegare\n\nRegole di base: Capitolo 32.\nBayes per stimare un parametro: Capitolo 39.\nFonte: Grinstead e Snell (2006).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>Probabilità condizionata e Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "33-condizionata-bayes.html#esercizi",
+    "href": "33-condizionata-bayes.html#esercizi",
+    "title": "33  Probabilità condizionata e Bayes",
+    "section": "33.7 Esercizi",
+    "text": "33.7 Esercizi\nEsercizio 33.1. Da un mazzo di 40 carte con 4 assi se ne pescano due senza rimetterle. Probabilità di due assi?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\frac4{40}\\cdot\\frac3{39}=\\frac1{130}\\approx0{,}8\\%.\n\n\n\nEsercizio 33.2. Il server A gestisce il 70% delle richieste e sbaglia l’1% delle volte; B gestisce il resto e sbaglia il 4%. Qual è la percentuale totale di errori? Dato un errore, con che probabilità viene da B?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n0{,}7\\cdot0{,}01+0{,}3\\cdot0{,}04=0{,}019, cioè l’1,9%. \\frac{0{,}012}{0{,}019}\\approx63\\%.\n\n\n\nEsercizio 33.3. Dietro una di tre porte c’è un premio. Ne scegliete una; il conduttore, che sa dov’è il premio, ne apre sempre un’altra vuota e vi propone di cambiare. Conviene?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nSì. La prima scelta è giusta con probabilità \\frac13, e in quel caso cambiare fa perdere. Negli altri casi, con probabilità \\frac23, la porta rimasta contiene il premio. Il conduttore non apre a caso: la sua scelta porta informazione.\n\n\n\nEsercizio 33.4. Un rilevatore ha segnalato 50 frodi, di cui 40 vere. Le frodi totali erano 80. Calcolate precisione e richiamo.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nPrecisione \\frac{40}{50}=80\\%; richiamo \\frac{40}{80}=50\\%.\n\n\n\n\n\n\n\nGrinstead, Charles M., e J. Laurie Snell. 2006. Introduction to Probability. American Mathematical Society. https://math.dartmouth.edu/~prob/prob/prob.pdf.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>Probabilità condizionata e Bayes</span>"
+    ]
+  },
+  {
+    "objectID": "34-variabili-aleatorie.html",
+    "href": "34-variabili-aleatorie.html",
+    "title": "34  Variabili aleatorie, valore atteso e varianza",
+    "section": "",
+    "text": "34.1 Variabili aleatorie\nLe lettere maiuscole indicano la variabile, le minuscole i valori. Per una variabile continua ogni singolo valore ha probabilità zero: contano solo gli intervalli. La densità non è una probabilità, e può superare 1.\nLa funzione di ripartizione F(x)=P(X\\leq x) vale in entrambi i casi. Non decresce mai, va da 0 a 1, e P(a&lt;X\\leq b)=F(b)-F(a).\nFigura 34.1: A sinistra una variabile discreta, la somma di due dadi: le probabilità sono altezze. A destra una continua: la probabilità di un intervallo è un’area.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>Variabili aleatorie, valore atteso e varianza</span>"
+    ]
+  },
+  {
+    "objectID": "34-variabili-aleatorie.html#variabili-aleatorie",
+    "href": "34-variabili-aleatorie.html#variabili-aleatorie",
+    "title": "34  Variabili aleatorie, valore atteso e varianza",
+    "section": "",
+    "text": "Definizione. Una variabile aleatoria X associa un numero a ogni esito di \\Omega.\n\nÈ discreta se i suoi valori si possono elencare. La descrive la funzione di probabilità p(x)=P(X=x), con \\sum_xp(x)=1.\nÈ continua se la descrive una densità f\\geq0, con \\int_{-\\infty}^{+\\infty}f(x)\\,dx=1 e \nP(a\\leq X\\leq b)=\\int_a^bf(x)\\,dx .",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>Variabili aleatorie, valore atteso e varianza</span>"
+    ]
+  },
+  {
+    "objectID": "34-variabili-aleatorie.html#valore-atteso",
+    "href": "34-variabili-aleatorie.html#valore-atteso",
+    "title": "34  Variabili aleatorie, valore atteso e varianza",
+    "section": "34.2 Valore atteso",
+    "text": "34.2 Valore atteso\n\nDefinizione. Il valore atteso (o media) di X, quando la somma o l’integrale converge assolutamente, è \nE[X]=\\sum_xx\\,p(x)\\quad\\text{(discreta)},\\qquad E[X]=\\int_{-\\infty}^{+\\infty}x\\,f(x)\\,dx\\quad\\text{(continua)}.\n\n\nÈ la media dei valori pesata con le probabilità: il punto di equilibrio della distribuzione. Per un dado E[X]=\\frac{1+2+\\dots+6}6=3{,}5: non è un valore possibile, ma è la media di molti lanci.\nPer una funzione di X basta sostituire: E[g(X)]=\\sum_xg(x)\\,p(x). Attenzione: in generale E[g(X)]\\neq g(E[X]).\n\nLinearità. Per costanti a,b e variabili X,Y qualsiasi, anche dipendenti, che hanno valore atteso: \nE[aX+b]=aE[X]+b,\\qquad E[X+Y]=E[X]+E[Y].\n\n\n\n34.2.1 Il trucco degli indicatori\nL’indicatore di un evento vale 1 se accade e 0 altrimenti; il suo valore atteso è P(A). Per contare in media “quante volte succede” si sommano gli indicatori.\n\nEsempio svolto: caselle vuote. 100 chiavi finiscono a caso, in modo indipendente, in una tabella hash di 100 caselle. Quante restano vuote in media?\nUna data casella resta vuota se tutte le chiavi la evitano: \\left(\\frac{99}{100}\\right)^{100}\\approx0{,}366. Per linearità il numero medio è 100\\cdot0{,}366\\approx36{,}6. Le caselle non sono indipendenti, ma non importa.\n\nCon lo stesso metodo si dimostra che quicksort con pivot casuale fa in media O(n\\log n) confronti su qualunque ingresso.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>Variabili aleatorie, valore atteso e varianza</span>"
+    ]
+  },
+  {
+    "objectID": "34-variabili-aleatorie.html#varianza",
+    "href": "34-variabili-aleatorie.html#varianza",
+    "title": "34  Variabili aleatorie, valore atteso e varianza",
+    "section": "34.3 Varianza",
+    "text": "34.3 Varianza\n\nDefinizione. Con \\mu=E[X], la varianza è la media dei quadrati degli scarti: \n\\operatorname{Var}(X)=E\\big[(X-\\mu)^2\\big]=E[X^2]-\\mu^2 .\n La deviazione standard è \\sigma=\\sqrt{\\operatorname{Var}(X)}, e ha la stessa unità di misura di X.\n\n\nEsempio svolto. Per un dado E[X^2]=\\frac{1+4+9+16+25+36}6=\\frac{91}6. Quindi \\operatorname{Var}(X)=\\frac{91}6-\\frac{49}4=\\frac{35}{12}\\approx2{,}92 e \\sigma\\approx1{,}71.\n\nRegole.\n\n\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X): spostare non cambia la dispersione, scalare la cambia con il quadrato.\nSe X e Y sono indipendenti: \\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y). Qui l’indipendenza serve, a differenza del valore atteso (Capitolo 36).\n\nAnche nella differenza le varianze si sommano: \\operatorname{Var}(X-Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y) se indipendenti.\n\n34.3.1 Quanto si può essere lontani dalla media?\n\nDisuguaglianza di Chebyshev. Se X ha varianza finita e positiva, per ogni k&gt;0: \\ P(|X-\\mu|\\geq k\\sigma)\\leq\\dfrac1{k^2}.\n\nVale per ogni distribuzione con varianza finita. Oltre 3 deviazioni standard dalla media cade al massimo l’11% dei casi; per la distribuzione normale molto meno, lo 0,3%.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>Variabili aleatorie, valore atteso e varianza</span>"
+    ]
+  },
+  {
+    "objectID": "34-variabili-aleatorie.html#punti-chiave",
+    "href": "34-variabili-aleatorie.html#punti-chiave",
+    "title": "34  Variabili aleatorie, valore atteso e varianza",
+    "section": "34.4 Punti chiave",
+    "text": "34.4 Punti chiave\n\nDiscreta: somma di probabilità. Continua: area sotto la densità.\nE[X+Y]=E[X]+E[Y] sempre.\n\\operatorname{Var}(X)=E[X^2]-E[X]^2; \\sigma ha l’unità di X.\n\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X).\nLe varianze si sommano se le variabili sono indipendenti.\nPer contare in media: indicatori e linearità.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>Variabili aleatorie, valore atteso e varianza</span>"
+    ]
+  },
+  {
+    "objectID": "34-variabili-aleatorie.html#da-collegare",
+    "href": "34-variabili-aleatorie.html#da-collegare",
+    "title": "34  Variabili aleatorie, valore atteso e varianza",
+    "section": "34.5 Da collegare",
+    "text": "34.5 Da collegare\n\nIntegrali e densità: Capitolo 21.\nLe distribuzioni più comuni: Capitolo 35.\nFonte: Grinstead e Snell (2006).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>Variabili aleatorie, valore atteso e varianza</span>"
+    ]
+  },
+  {
+    "objectID": "34-variabili-aleatorie.html#esercizi",
+    "href": "34-variabili-aleatorie.html#esercizi",
+    "title": "34  Variabili aleatorie, valore atteso e varianza",
+    "section": "34.6 Esercizi",
+    "text": "34.6 Esercizi\nEsercizio 34.1. Un gioco costa 2 euro. Con probabilità 0{,}1 se ne vincono 15, altrimenti nulla. Calcolate valore atteso e deviazione standard del guadagno.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nVincita V: E[V]=1{,}5, quindi il guadagno medio è -0{,}5 euro. E[V^2]=22{,}5, \\operatorname{Var}=22{,}5-2{,}25=20{,}25, \\sigma=4{,}5. Sottrarre il costo non cambia la varianza.\n\n\n\nEsercizio 34.2. X ha densità f(x)=2x su [0,1]. Trovate E[X], \\operatorname{Var}(X) e P(X&gt;\\frac12).\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nE[X]=\\int_0^12x^2dx=\\frac23; E[X^2]=\\int_0^12x^3dx=\\frac12; \\operatorname{Var}=\\frac12-\\frac49=\\frac1{18}; P(X&gt;\\frac12)=1-\\frac14=\\frac34.\n\n\n\nEsercizio 34.3. In una lista casuale di n numeri distinti, quante volte in media un ciclo che cerca il massimo aggiorna il valore, contando anche il primo?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nL’elemento i provoca un aggiornamento se è il massimo dei primi i: probabilità \\frac1i. Per linearità la media è 1+\\frac12+\\dots+\\frac1n\\approx\\ln n+0{,}577. Con un milione di elementi, circa 14.\n\n\n\n\n\n\n\nGrinstead, Charles M., e J. Laurie Snell. 2006. Introduction to Probability. American Mathematical Society. https://math.dartmouth.edu/~prob/prob/prob.pdf.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>Variabili aleatorie, valore atteso e varianza</span>"
+    ]
+  },
+  {
+    "objectID": "35-distribuzioni.html",
+    "href": "35-distribuzioni.html",
+    "title": "35  Le distribuzioni più usate",
+    "section": "",
+    "text": "35.1 Quadro d’insieme\nIl simbolo X\\sim\\mathcal N(\\mu,\\sigma^2) si legge “X ha distribuzione normale di media \\mu e varianza \\sigma^2”.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>Le distribuzioni più usate</span>"
+    ]
+  },
+  {
+    "objectID": "35-distribuzioni.html#quadro-dinsieme",
+    "href": "35-distribuzioni.html#quadro-dinsieme",
+    "title": "35  Le distribuzioni più usate",
+    "section": "",
+    "text": "Distribuzione\nChe cosa descrive\nE[X]\n\\operatorname{Var}(X)\n\n\n\n\nBernoulli (p)\nun sì o no\np\np(1-p)\n\n\nbinomiale (n,p)\nsuccessi in n prove\nnp\nnp(1-p)\n\n\ngeometrica (p)\nprove fino al primo successo\n\\frac1p\n\\frac{1-p}{p^2}\n\n\nPoisson (\\lambda)\neventi in un intervallo\n\\lambda\n\\lambda\n\n\nuniforme [a,b]\nun punto a caso\n\\frac{a+b}2\n\\frac{(b-a)^2}{12}\n\n\nesponenziale (\\lambda)\nattesa del prossimo evento\n\\frac1\\lambda\n\\frac1{\\lambda^2}\n\n\nnormale (\\mu,\\sigma^2)\nsomma di molti effetti\n\\mu\n\\sigma^2",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>Le distribuzioni più usate</span>"
+    ]
+  },
+  {
+    "objectID": "35-distribuzioni.html#discrete",
+    "href": "35-distribuzioni.html#discrete",
+    "title": "35  Le distribuzioni più usate",
+    "section": "35.2 Discrete",
+    "text": "35.2 Discrete\n\n35.2.1 Bernoulli e binomiale\nUna prova di Bernoulli vale 1 (successo) con probabilità p e 0 altrimenti. Sommando n prove indipendenti con la stessa p si ottiene la binomiale: \nP(X=k)=\\binom nkp^k(1-p)^{n-k},\\qquad k=0,1,\\dots,n .\n \\binom nk conta in quali prove cadono i successi; il resto è la probabilità di ciascuna sequenza.\n\n\n\n\n                        \n                                            \n\n\nFigura 35.1: Numero di successi in 20 prove. Muovete il cursore per cambiare la probabilità p: il centro si sposta in 20p e la dispersione è massima per p = 0,5.\n\n\n\n\n\nEsempio svolto. Un sistema ha 10 dischi, ciascuno guasto in un anno con probabilità 0{,}02, in modo indipendente. Tollera un guasto. Probabilità che regga: \nP(X\\leq1)=0{,}98^{10}+10\\cdot0{,}02\\cdot0{,}98^9\\approx0{,}817+0{,}167=0{,}984 .\n\n\n\n\n35.2.2 Geometrica\nNumero di prove indipendenti fino al primo successo, compreso: \nP(X=k)=(1-p)^{k-1}p,\\qquad k=1,2,\\dots\n Se un tentativo riesce con probabilità \\frac14, in media ne servono 4. La geometrica è senza memoria: dopo 10 fallimenti l’attesa media è ancora 4. Una moneta non “deve” recuperare.\n\n\n35.2.3 Poisson\nEventi indipendenti che arrivano a ritmo medio costante, \\lambda per intervallo: \nP(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!},\\qquad k=0,1,2,\\dots\n Approssima bene la binomiale quando n è grande e p piccola, con \\lambda=np.\n\nEsempio svolto. Un servizio riceve in media 3 richieste al secondo. Probabilità di un secondo senza richieste: e^{-3}\\approx5\\%. Probabilità di più di 5: circa 8{,}4\\%. Dimensionare il servizio sulla media, quindi, non basta.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>Le distribuzioni più usate</span>"
+    ]
+  },
+  {
+    "objectID": "35-distribuzioni.html#continue",
+    "href": "35-distribuzioni.html#continue",
+    "title": "35  Le distribuzioni più usate",
+    "section": "35.3 Continue",
+    "text": "35.3 Continue\n\n35.3.1 Uniforme\nTutti gli intervalli della stessa lunghezza in [a,b] hanno la stessa probabilità: f(x)=\\frac1{b-a}. È ciò che produce random(), su [0,1), e da cui si costruiscono tutte le altre (Capitolo 42).\n\n\n35.3.2 Esponenziale\nSe gli eventi seguono Poisson con ritmo \\lambda, il tempo fino al prossimo è esponenziale: \nf(x)=\\lambda e^{-\\lambda x}\\ (x\\geq0),\\qquad P(X&gt;x)=e^{-\\lambda x} .\n È l’analogo continuo della geometrica, anch’essa senza memoria. Con 3 richieste al secondo l’attesa media è \\frac13 di secondo.\n\n\n35.3.3 Normale\n\nf(x)=\\frac1{\\sigma\\sqrt{2\\pi}}\\;e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}\n È la curva a campana, simmetrica attorno a \\mu. Compare quando si sommano molti piccoli effetti indipendenti, e il motivo è in Capitolo 37. L’area non ha una formula elementare: si usano tabelle o il computer.\n\n\n\n\n\n\n\n\nFigura 35.2: Entro 1, 2 e 3 deviazioni standard dalla media cadono circa il 68%, il 95% e il 99,7% dei valori.\n\n\n\n\n\nStandardizzare: se X\\sim\\mathcal N(\\mu,\\sigma^2), allora Z=\\frac{X-\\mu}\\sigma\\sim\\mathcal N(0,1). Z dice a quante deviazioni standard dalla media ci si trova, e permette di confrontare grandezze diverse.\n\nEsempio svolto. Un tempo di elaborazione è normale con \\mu=200 ms e \\sigma=20 ms. P(X&gt;240)=P(Z&gt;2)\\approx2{,}3\\%.\n\nLa somma di variabili normali indipendenti è ancora normale: medie e varianze si sommano.\n\n\n\n\n\n\nAvvisoNon tutto è normale\n\n\n\nTempi di risposta, dimensioni dei file, redditi e visite ai siti hanno spesso code lunghe: pochi valori enormi. Usare la normale porta a sottovalutarli. Prima di scegliere un modello si guardano i dati (Capitolo 38).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>Le distribuzioni più usate</span>"
+    ]
+  },
+  {
+    "objectID": "35-distribuzioni.html#nel-codice",
+    "href": "35-distribuzioni.html#nel-codice",
+    "title": "35  Le distribuzioni più usate",
+    "section": "35.4 Nel codice",
+    "text": "35.4 Nel codice\nfrom scipy import stats\nstats.binom.pmf(3, n=20, p=0.1)     # P(X = 3)\nstats.poisson.sf(5, mu=3)           # P(X &gt; 5)\nstats.norm.cdf(240, 200, 20)        # P(X &lt;= 240): attenzione, si passa sigma\nstats.expon.rvs(scale=1/3, size=5)  # 5 valori casuali: scale = 1/lambda",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>Le distribuzioni più usate</span>"
+    ]
+  },
+  {
+    "objectID": "35-distribuzioni.html#punti-chiave",
+    "href": "35-distribuzioni.html#punti-chiave",
+    "title": "35  Le distribuzioni più usate",
+    "section": "35.5 Punti chiave",
+    "text": "35.5 Punti chiave\n\nNumero fisso di prove: binomiale. Fino al primo successo: geometrica.\nConteggi nel tempo: Poisson. Attese: esponenziale.\nPoisson: media e varianza sono uguali.\nNormale: 68%, 95%, 99,7% entro 1, 2, 3 deviazioni standard.\nZ=\\frac{X-\\mu}\\sigma.\nCode lunghe: la normale non va bene.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>Le distribuzioni più usate</span>"
+    ]
+  },
+  {
+    "objectID": "35-distribuzioni.html#da-collegare",
+    "href": "35-distribuzioni.html#da-collegare",
+    "title": "35  Le distribuzioni più usate",
+    "section": "35.6 Da collegare",
+    "text": "35.6 Da collegare\n\nCoefficienti binomiali: Capitolo 7; integrale della campana: Capitolo 21.\nFonti: Grinstead e Snell (2006) e Illowsky e Dean (2023).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>Le distribuzioni più usate</span>"
+    ]
+  },
+  {
+    "objectID": "35-distribuzioni.html#esercizi",
+    "href": "35-distribuzioni.html#esercizi",
+    "title": "35  Le distribuzioni più usate",
+    "section": "35.7 Esercizi",
+    "text": "35.7 Esercizi\nEsercizio 35.1. Un test a crocette ha 8 domande con 4 risposte ciascuna. Rispondendo a caso, qual è la media delle risposte giuste? E la probabilità di indovinarne almeno una?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nBinomiale (8,\\frac14): media 2. 1-0{,}75^8\\approx0{,}90.\n\n\n\nEsercizio 35.2. Un programma ha in media 2 errori ogni 1000 righe. Con il modello di Poisson, qual è la probabilità che 500 righe siano senza errori?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nPer 500 righe \\lambda=1: e^{-1}\\approx37\\%.\n\n\n\nEsercizio 35.3. X\\sim\\mathcal N(50,100). Calcolate P(40&lt;X&lt;60) e il valore superato solo dal 2,5% dei casi.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\sigma=10: è l’intervallo \\mu\\pm\\sigma, circa 68\\%. Il valore è 50+1{,}96\\cdot10=69{,}6.\n\n\n\n\n\n\n\nGrinstead, Charles M., e J. Laurie Snell. 2006. Introduction to Probability. American Mathematical Society. https://math.dartmouth.edu/~prob/prob/prob.pdf.\n\n\nIllowsky, Barbara, e Susan Dean. 2023. Introductory Statistics 2e. OpenStax. https://openstax.org/books/introductory-statistics-2e/pages/preface.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>Le distribuzioni più usate</span>"
+    ]
+  },
+  {
+    "objectID": "36-due-variabili-aleatorie.html",
+    "href": "36-due-variabili-aleatorie.html",
+    "title": "36  Due variabili aleatorie",
+    "section": "",
+    "text": "36.1 Congiunta, marginali, condizionate\nCaso continuo. Al posto della tabella c’è una densità f(x,y)\\geq0, con integrale doppio 1 (Capitolo 21). Le probabilità sono volumi, e le marginali si ottengono integrando: f_X(x)=\\int_{-\\infty}^{+\\infty}f(x,y)\\,dy.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>Due variabili aleatorie</span>"
+    ]
+  },
+  {
+    "objectID": "36-due-variabili-aleatorie.html#congiunta-marginali-condizionate",
+    "href": "36-due-variabili-aleatorie.html#congiunta-marginali-condizionate",
+    "title": "36  Due variabili aleatorie",
+    "section": "",
+    "text": "Definizione. La distribuzione congiunta di X e Y discrete è p(x,y)=P(X=x,\\,Y=y).\n\nMarginale: \\ p_X(x)=\\sum_yp(x,y). Si somma sull’altra variabile.\nCondizionata: \\ P(Y=y\\mid X=x)=\\dfrac{p(x,y)}{p_X(x)}, se p_X(x)&gt;0.\n\n\n\nEsempio svolto. Visite a un negozio online: X indica il dispositivo (0 telefono, 1 computer), Y se c’è un acquisto.\n\n\n\n\nY=0\nY=1\ntotale\n\n\n\n\nX=0\n0,54\n0,06\n0,60\n\n\nX=1\n0,32\n0,08\n0,40\n\n\ntotale\n0,86\n0,14\n1\n\n\n\nLe marginali stanno, appunto, sul margine. P(Y=1\\mid X=1)=\\frac{0{,}08}{0{,}40}=20\\%, mentre P(Y=1\\mid X=0)=\\frac{0{,}06}{0{,}60}=10\\%: da computer si acquista il doppio delle volte.\n\n\n\nEsempio svolto. f(x,y)=x+y sul quadrato [0,1]\\times[0,1]. Marginale: f_X(x)=\\int_0^1(x+y)\\,dy=x+\\frac12. Inoltre \nP(X+Y\\leq1)=\\int_0^1\\left(\\int_0^{1-x}(x+y)\\,dy\\right)dx=\\int_0^1\\frac{1-x^2}2\\,dx=\\frac13 .",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>Due variabili aleatorie</span>"
+    ]
+  },
+  {
+    "objectID": "36-due-variabili-aleatorie.html#indipendenza",
+    "href": "36-due-variabili-aleatorie.html#indipendenza",
+    "title": "36  Due variabili aleatorie",
+    "section": "36.2 Indipendenza",
+    "text": "36.2 Indipendenza\n\nDefinizione. X e Y sono indipendenti se la congiunta è il prodotto delle marginali: p(x,y)=p_X(x)\\,p_Y(y) per tutti i valori. Nel caso continuo lo stesso vale per le densità.\n\nNella tabella: 0{,}40\\cdot0{,}14=0{,}056\\neq0{,}08, quindi dispositivo e acquisto sono dipendenti. Se le variabili sono indipendenti, E[XY]=E[X]\\,E[Y].",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>Due variabili aleatorie</span>"
+    ]
+  },
+  {
+    "objectID": "36-due-variabili-aleatorie.html#covarianza-e-correlazione",
+    "href": "36-due-variabili-aleatorie.html#covarianza-e-correlazione",
+    "title": "36  Due variabili aleatorie",
+    "section": "36.3 Covarianza e correlazione",
+    "text": "36.3 Covarianza e correlazione\n\nDefinizione. \n\\operatorname{Cov}(X,Y)=E\\big[(X-\\mu_X)(Y-\\mu_Y)\\big]=E[XY]-E[X]E[Y],\\qquad\n\\rho=\\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X\\,\\sigma_Y} .\n La correlazione \\rho (con \\sigma_X,\\sigma_Y&gt;0) è sempre tra -1 e 1.\n\nLa covarianza è positiva se le variabili tendono a crescere insieme, ma dipende dalle unità di misura. La correlazione no. Vale \\pm1 solo se i punti stanno su una retta.\nPer la tabella: E[XY]=0{,}08, quindi \\operatorname{Cov}=0{,}08-0{,}40\\cdot0{,}14=0{,}024 e \\rho\\approx0{,}14: legame positivo ma debole.\n\nVarianza di una somma. \\ \\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)+2\\operatorname{Cov}(X,Y).\n\nSe le variabili sono indipendenti la covarianza è zero e le varianze si sommano. Se sono correlate negativamente la somma oscilla meno: è il principio della diversificazione.\n\n\n\n\n\n\n\n\nFigura 36.1: Dati simulati. Nei primi tre casi la correlazione descrive bene il legame. Nell’ultimo le due variabili sono legatissime, ma la correlazione è quasi zero perché il legame non è lineare.\n\n\n\n\n\n\n\n\n\n\n\nAvvisoDue errori da evitare\n\n\n\nCorrelazione zero non significa indipendenza, come mostra l’ultimo grafico. Il viceversa è vero.\nCorrelazione non significa causa. Gelati venduti e annegamenti crescono insieme perché dipendono entrambi dal caldo. Per parlare di causa serve un esperimento in cui si assegna a caso il trattamento, come in un A/B test (Capitolo 40).\n\n\nCon molte variabili le covarianze formano la matrice di covarianza, simmetrica: è il punto di partenza della PCA (Capitolo 30).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>Due variabili aleatorie</span>"
+    ]
+  },
+  {
+    "objectID": "36-due-variabili-aleatorie.html#punti-chiave",
+    "href": "36-due-variabili-aleatorie.html#punti-chiave",
+    "title": "36  Due variabili aleatorie",
+    "section": "36.4 Punti chiave",
+    "text": "36.4 Punti chiave\n\nMarginale: si somma (o si integra) sull’altra variabile.\nIndipendenti: congiunta = prodotto delle marginali, ovunque.\n\\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]; -1\\leq\\rho\\leq1.\n\\operatorname{Var}(X+Y) contiene 2\\operatorname{Cov}(X,Y).\nCorrelazione: solo legame lineare, e nessuna causa.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>Due variabili aleatorie</span>"
+    ]
+  },
+  {
+    "objectID": "36-due-variabili-aleatorie.html#da-collegare",
+    "href": "36-due-variabili-aleatorie.html#da-collegare",
+    "title": "36  Due variabili aleatorie",
+    "section": "36.5 Da collegare",
+    "text": "36.5 Da collegare\n\nIntegrali doppi: Capitolo 21; condizionamento: Capitolo 33.\nCorrelazione calcolata sui dati: Capitolo 38.\nFonti: Grinstead e Snell (2006) e Deisenroth et al. (2020).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>Due variabili aleatorie</span>"
+    ]
+  },
+  {
+    "objectID": "36-due-variabili-aleatorie.html#esercizi",
+    "href": "36-due-variabili-aleatorie.html#esercizi",
+    "title": "36  Due variabili aleatorie",
+    "section": "36.6 Esercizi",
+    "text": "36.6 Esercizi\nEsercizio 36.1. p(0,0)=0{,}3, p(0,1)=0{,}2, p(1,0)=0{,}3, p(1,1)=0{,}2. X e Y sono indipendenti?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\np_X=(0{,}5;\\,0{,}5), p_Y=(0{,}6;\\,0{,}4). I quattro prodotti coincidono con la tabella: sì.\n\n\n\nEsercizio 36.2. \\operatorname{Var}(X)=4, \\operatorname{Var}(Y)=9, \\rho=-0{,}5. Quanto vale \\operatorname{Var}(X+Y)?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\operatorname{Cov}=-0{,}5\\cdot2\\cdot3=-3; 4+9-6=7.\n\n\n\nEsercizio 36.3. X vale -1, 0, 1 con probabilità \\frac13 ciascuno, e Y=X^2. Calcolate la covarianza. Sono indipendenti?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nE[X]=0 e E[XY]=E[X^3]=0: covarianza nulla. Ma Y è determinata da X: sono dipendenti. Infatti P(Y=0\\mid X=0)=1\\neq\\frac13.\n\n\n\n\n\n\n\nDeisenroth, Marc Peter, A. Aldo Faisal, e Cheng Soon Ong. 2020. Mathematics for Machine Learning. Cambridge University Press. https://mml-book.com.\n\n\nGrinstead, Charles M., e J. Laurie Snell. 2006. Introduction to Probability. American Mathematical Society. https://math.dartmouth.edu/~prob/prob/prob.pdf.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>Due variabili aleatorie</span>"
+    ]
+  },
+  {
+    "objectID": "37-grandi-numeri.html",
+    "href": "37-grandi-numeri.html",
+    "title": "37  Legge dei grandi numeri e limite centrale",
+    "section": "",
+    "text": "37.1 La media campionaria\nSiano X_1,\\dots,X_n osservazioni indipendenti e con la stessa distribuzione (in breve i.i.d.), di media \\mu e varianza \\sigma^2 finita. La loro media \\bar X=\\frac1n\\sum X_i è a sua volta una variabile aleatoria: con altri dati sarebbe diversa. Dalle regole di Capitolo 34:\nE[\\bar X]=\\mu,\\qquad\\operatorname{Var}(\\bar X)=\\frac{\\sigma^2}n,\\qquad\\sigma_{\\bar X}=\\frac\\sigma{\\sqrt n} .\nLa radice ha una conseguenza pratica: per dimezzare l’errore servono quattro volte più dati; per una cifra decimale in più, cento volte.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>Legge dei grandi numeri e limite centrale</span>"
+    ]
+  },
+  {
+    "objectID": "37-grandi-numeri.html#la-media-campionaria",
+    "href": "37-grandi-numeri.html#la-media-campionaria",
+    "title": "37  Legge dei grandi numeri e limite centrale",
+    "section": "",
+    "text": "Definizione. \\dfrac\\sigma{\\sqrt n} è l’errore standard della media: quanto la media di un campione si discosta tipicamente da \\mu.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>Legge dei grandi numeri e limite centrale</span>"
+    ]
+  },
+  {
+    "objectID": "37-grandi-numeri.html#legge-dei-grandi-numeri",
+    "href": "37-grandi-numeri.html#legge-dei-grandi-numeri",
+    "title": "37  Legge dei grandi numeri e limite centrale",
+    "section": "37.2 Legge dei grandi numeri",
+    "text": "37.2 Legge dei grandi numeri\n\nLegge (debole) dei grandi numeri. Per ogni \\varepsilon&gt;0: \\ \\displaystyle\\lim_{n\\to\\infty}P\\big(|\\bar X-\\mu|\\geq\\varepsilon\\big)=0.\n\nPerché. Per Chebyshev questa probabilità è al massimo \\frac{\\sigma^2}{n\\varepsilon^2}, che tende a zero.\nSe le X_i sono indicatori di un evento, \\bar X è la frequenza con cui accade: la frequenza si avvicina alla probabilità.\n\n\n\n\n\n\n\n\nFigura 37.1: Tre simulazioni della media di n lanci di un dado. All’inizio oscillano, poi si stringono attorno a 3,5. La scala orizzontale è logaritmica.\n\n\n\n\n\n\n\n\n\n\n\nAvvisoIl caso non recupera\n\n\n\nDopo 10 teste di fila la probabilità della prossima testa è ancora \\frac12. La frequenza torna vicina a \\frac12 perché quelle 10 teste pesano sempre meno tra migliaia di lanci, non perché escano più croci.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>Legge dei grandi numeri e limite centrale</span>"
+    ]
+  },
+  {
+    "objectID": "37-grandi-numeri.html#teorema-del-limite-centrale",
+    "href": "37-grandi-numeri.html#teorema-del-limite-centrale",
+    "title": "37  Legge dei grandi numeri e limite centrale",
+    "section": "37.3 Teorema del limite centrale",
+    "text": "37.3 Teorema del limite centrale\n\nTeorema. Se le X_i sono i.i.d. con media \\mu e varianza \\sigma^2 finita e positiva, la distribuzione di \n\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}\n si avvicina a \\mathcal N(0,1) quando n\\to\\infty. In pratica, per n abbastanza grande, \\bar X è circa \\mathcal N\\left(\\mu,\\frac{\\sigma^2}n\\right) e la somma è circa \\mathcal N(n\\mu,n\\sigma^2).\n\nLa cosa sorprendente è che non importa la forma di partenza: dadi, sì o no, tempi di attesa. Sommando, tutto diventa una campana.\n\n\n\n\n                        \n                                            \n\n\nFigura 37.2: Probabilità esatta della media di n lanci di un dado truccato, in cui 1 e 6 sono più frequenti. Muovete il cursore: per n = 1 la forma è a due punte, poi diventa una campana sempre più stretta attorno alla media.\n\n\n\n\n\nEsempio svolto. Le richieste a un servizio durano in media 200 ms con \\sigma=80 ms; la forma della distribuzione è ignota. Su 100 richieste indipendenti, qual è la probabilità che la durata media superi 216 ms?\nL’errore standard è \\frac{80}{\\sqrt{100}}=8 ms. Quindi P(\\bar X&gt;216)\\approx P\\left(Z&gt;\\frac{16}8\\right)=P(Z&gt;2)\\approx2{,}3\\%.\n\nQuanto grande dev’essere n? Spesso 30 è sufficiente. Con distribuzioni molto asimmetriche ne servono molte di più. Se la varianza è infinita, come in certe distribuzioni a coda lunga, il teorema non vale.\nIl teorema riguarda la media, non i singoli dati: raccogliere più tempi di risposta non li rende normali.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>Legge dei grandi numeri e limite centrale</span>"
+    ]
+  },
+  {
+    "objectID": "37-grandi-numeri.html#punti-chiave",
+    "href": "37-grandi-numeri.html#punti-chiave",
+    "title": "37  Legge dei grandi numeri e limite centrale",
+    "section": "37.4 Punti chiave",
+    "text": "37.4 Punti chiave\n\n\\bar X è una variabile aleatoria con media \\mu e deviazione standard \\frac\\sigma{\\sqrt n}.\nGrandi numeri: \\bar X\\to\\mu.\nLimite centrale: \\bar X è circa normale, qualunque sia la distribuzione di partenza con varianza finita.\nErrore dimezzato = quattro volte i dati.\nIl caso non ha memoria e non compensa.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>Legge dei grandi numeri e limite centrale</span>"
+    ]
+  },
+  {
+    "objectID": "37-grandi-numeri.html#da-collegare",
+    "href": "37-grandi-numeri.html#da-collegare",
+    "title": "37  Legge dei grandi numeri e limite centrale",
+    "section": "37.5 Da collegare",
+    "text": "37.5 Da collegare\n\nLimiti: Capitolo 14; Chebyshev: Capitolo 34.\nIntervalli e test usano il limite centrale: Capitolo 40.\nFonte: Grinstead e Snell (2006).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>Legge dei grandi numeri e limite centrale</span>"
+    ]
+  },
+  {
+    "objectID": "37-grandi-numeri.html#esercizi",
+    "href": "37-grandi-numeri.html#esercizi",
+    "title": "37  Legge dei grandi numeri e limite centrale",
+    "section": "37.6 Esercizi",
+    "text": "37.6 Esercizi\nEsercizio 37.1. Una misura ha \\sigma=6. Quante misure indipendenti servono perché l’errore standard della media sia 0{,}5?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\frac6{\\sqrt n}=0{,}5, quindi \\sqrt n=12 e n=144.\n\n\n\nEsercizio 37.2. Si lancia una moneta equilibrata 400 volte. Usando la normale, tra quali valori cade il numero di teste circa nel 95% dei casi?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nMedia 200, \\sigma=\\sqrt{400\\cdot\\frac14}=10: circa 200\\pm20, cioè tra 180 e 220.\n\n\n\nEsercizio 37.3. È più probabile avere almeno il 60% di teste in 10 lanci o in 1000?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nIn 10: la frequenza oscilla molto di più, e la probabilità è circa il 38%. In 1000 lanci, il 60% dista più di 6 deviazioni standard dal 50%: praticamente impossibile. I campioni piccoli danno facilmente risultati estremi.\n\n\n\n\n\n\n\nGrinstead, Charles M., e J. Laurie Snell. 2006. Introduction to Probability. American Mathematical Society. https://math.dartmouth.edu/~prob/prob/prob.pdf.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>Legge dei grandi numeri e limite centrale</span>"
+    ]
+  },
+  {
+    "objectID": "38-descrittiva.html",
+    "href": "38-descrittiva.html",
+    "title": "38  Statistica descrittiva",
+    "section": "",
+    "text": "38.1 I tipi di dati\nLa popolazione è l’insieme di tutto ciò che interessa, il campione la parte osservata. I valori calcolati sul campione si chiamano statistiche e servono a stimare i parametri della popolazione.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>Statistica descrittiva</span>"
+    ]
+  },
+  {
+    "objectID": "38-descrittiva.html#i-tipi-di-dati",
+    "href": "38-descrittiva.html#i-tipi-di-dati",
+    "title": "38  Statistica descrittiva",
+    "section": "",
+    "text": "Tipo\nEsempi\nChe cosa ha senso\n\n\n\n\nqualitativi\nbrowser, paese\nconteggi, moda\n\n\nordinali\nvoto da 1 a 5 stelle\nanche mediana\n\n\nquantitativi\ntempo, prezzo\nanche media e varianza",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>Statistica descrittiva</span>"
+    ]
+  },
+  {
+    "objectID": "38-descrittiva.html#il-centro",
+    "href": "38-descrittiva.html#il-centro",
+    "title": "38  Statistica descrittiva",
+    "section": "38.2 Il centro",
+    "text": "38.2 Il centro\n\nDefinizioni.\n\nMedia: \\bar x=\\frac1n\\sum_{i=1}^nx_i.\nMediana: il valore centrale dei dati ordinati; con n pari, la media dei due centrali.\nModa: il valore più frequente.\n\n\n\nEsempio svolto. Sette tempi di risposta in ms, già ordinati: 10,12,14,14,15,18,95.\nMedia \\frac{178}7\\approx25{,}4; mediana 14; moda 14. Sei richieste su sette sono più veloci della media: un solo valore l’ha trascinata in alto. Senza il 95 la media sarebbe 13{,}8, e la mediana ancora 14.\n\nLa media usa tutti i dati ed è legata al totale; la mediana descrive il caso tipico. Se sono molto diverse, la distribuzione è asimmetrica.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>Statistica descrittiva</span>"
+    ]
+  },
+  {
+    "objectID": "38-descrittiva.html#la-dispersione",
+    "href": "38-descrittiva.html#la-dispersione",
+    "title": "38  Statistica descrittiva",
+    "section": "38.3 La dispersione",
+    "text": "38.3 La dispersione\n\nDefinizione. La varianza campionaria e la deviazione standard campionaria sono \ns^2=\\frac1{n-1}\\sum_{i=1}^n(x_i-\\bar x)^2,\\qquad s=\\sqrt{s^2} .\n\n\nPerché n-1? Gli scarti si misurano da \\bar x, calcolata sugli stessi dati e quindi un po’ troppo vicina a essi. Dividere per n sottostimerebbe la varianza; n-1 corregge (Capitolo 39). In NumPy il default divide per n: per s si scrive np.std(x, ddof=1). Pandas invece usa già n-1.\nQuartili e percentili. Il percentile p è il valore sotto cui sta circa il p\\% dei dati. Il primo quartile Q_1 è il 25º, la mediana il 50º, il terzo quartile Q_3 il 75º. L’intervallo interquartile IQR=Q_3-Q_1 contiene la metà centrale dei dati e ignora gli estremi.\nLe prestazioni di un servizio si descrivono con i percentili alti: “p99 = 800 ms” significa che una richiesta su 100 supera 800 ms. La media nasconderebbe proprio gli utenti scontenti.\n\nEsempio svolto. Con i sette tempi (e la convenzione di NumPy) Q_1=13, Q_3=16{,}5, IQR=3{,}5. Una regola diffusa segnala i valori oltre Q_3+1{,}5\\,IQR=21{,}75 o sotto Q_1-1{,}5\\,IQR=7{,}75: il 95 è un valore anomalo. La deviazione standard, con quel dato, è 30{,}8; senza, 2{,}7.\n\nUn valore anomalo va capito, non cancellato in automatico: può essere un errore di misura oppure l’informazione più importante.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>Statistica descrittiva</span>"
+    ]
+  },
+  {
+    "objectID": "38-descrittiva.html#guardare-i-dati",
+    "href": "38-descrittiva.html#guardare-i-dati",
+    "title": "38  Statistica descrittiva",
+    "section": "38.4 Guardare i dati",
+    "text": "38.4 Guardare i dati\n\n\n\n\n\n\n\n\nFigura 38.1: Tempi di risposta simulati: istogramma e diagramma a scatola degli stessi dati. La scatola va dal primo al terzo quartile, la linea interna è la mediana, i punti sono i valori oltre 1,5 volte l’intervallo interquartile. La coda a destra trascina la media oltre la mediana.\n\n\n\n\n\n\n\n\nDomanda\nGrafico\n\n\n\n\ncom’è distribuita una grandezza?\nistogramma\n\n\ncome si confrontano più gruppi?\nscatole affiancate\n\n\ndue grandezze sono legate?\ndiagramma a dispersione\n\n\ncome cambia nel tempo?\nlinea\n\n\nquanto valgono le categorie?\nbarre, con asse che parte da zero",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>Statistica descrittiva</span>"
+    ]
+  },
+  {
+    "objectID": "38-descrittiva.html#due-variabili",
+    "href": "38-descrittiva.html#due-variabili",
+    "title": "38  Statistica descrittiva",
+    "section": "38.5 Due variabili",
+    "text": "38.5 Due variabili\nLa correlazione campionaria (di Pearson) è la versione sui dati di quella di Capitolo 36: \nr=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum(x_i-\\bar x)^2}\\,\\sqrt{\\sum(y_i-\\bar y)^2}} .\n È il coseno dell’angolo tra i due vettori di dati centrati (Capitolo 23). Se il legame è crescente ma non lineare, o ci sono valori anomali, è più adatta quella di Spearman, calcolata sulle posizioni in classifica.\n\nEsempio svolto. Per x=1,2,3,4,5 e y=2,4,5,4,5: medie 3 e 4. La somma dei prodotti degli scarti è 6, quelle dei quadrati 10 e 6. Quindi r=\\frac6{\\sqrt{60}}\\approx0{,}77.\n\n\n38.5.1 Il paradosso di Simpson\nDue algoritmi risolvono problemi facili e difficili:\n\n\n\n\nfacili\ndifficili\ntotale\n\n\n\n\nA\n18 su 20 (90%)\n48 su 80 (60%)\n66 su 100 (66%)\n\n\nB\n64 su 80 (80%)\n8 su 20 (40%)\n72 su 100 (72%)\n\n\n\nA è migliore in entrambe le categorie, eppure B vince nel totale: ha affrontato soprattutto problemi facili. Prima di confrontare due percentuali ci si chiede sempre se i gruppi sono comparabili.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>Statistica descrittiva</span>"
+    ]
+  },
+  {
+    "objectID": "38-descrittiva.html#punti-chiave",
+    "href": "38-descrittiva.html#punti-chiave",
+    "title": "38  Statistica descrittiva",
+    "section": "38.6 Punti chiave",
+    "text": "38.6 Punti chiave\n\nMedia: sensibile agli estremi. Mediana: robusta.\ns^2 si divide per n-1; controllate che cosa fa la vostra libreria.\nIQR=Q_3-Q_1: ampiezza della metà centrale.\nPer i tempi di risposta: percentili, non la media.\nPrima il grafico, poi i numeri.\nUn totale può invertire il risultato dei singoli gruppi.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>Statistica descrittiva</span>"
+    ]
+  },
+  {
+    "objectID": "38-descrittiva.html#da-collegare",
+    "href": "38-descrittiva.html#da-collegare",
+    "title": "38  Statistica descrittiva",
+    "section": "38.7 Da collegare",
+    "text": "38.7 Da collegare\n\nValore atteso e varianza teorici: Capitolo 34.\nDal campione alla popolazione: Capitolo 39 e Capitolo 40.\nFonte: Illowsky e Dean (2023).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>Statistica descrittiva</span>"
+    ]
+  },
+  {
+    "objectID": "38-descrittiva.html#esercizi",
+    "href": "38-descrittiva.html#esercizi",
+    "title": "38  Statistica descrittiva",
+    "section": "38.8 Esercizi",
+    "text": "38.8 Esercizi\nEsercizio 38.1. Per 3,5,7,8,10 calcolate media, mediana, varianza campionaria.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nMedia 6{,}6; mediana 7; quadrati degli scarti: 12{,}96+2{,}56+0{,}16+1{,}96+11{,}56=29{,}2; s^2=\\frac{29{,}2}4=7{,}3.\n\n\n\nEsercizio 38.2. Tutti gli stipendi aumentano di 100 euro. Come cambiano media, mediana e deviazione standard? E se aumentano del 10%?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nCon +100: media e mediana crescono di 100, s non cambia. Con +10\\%: tutte e tre si moltiplicano per 1{,}1.\n\n\n\nEsercizio 38.3. Un sito ha tempo medio di 120 ms e mediano di 60 ms. Che cosa se ne deduce?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nUna distribuzione con coda a destra: la maggior parte delle richieste è veloce, alcune sono molto lente. Conviene guardare i percentili 95 e 99.\n\n\n\n\n\n\n\nIllowsky, Barbara, e Susan Dean. 2023. Introductory Statistics 2e. OpenStax. https://openstax.org/books/introductory-statistics-2e/pages/preface.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>Statistica descrittiva</span>"
+    ]
+  },
+  {
+    "objectID": "39-verosimiglianza.html",
+    "href": "39-verosimiglianza.html",
+    "title": "39  Stima e verosimiglianza",
+    "section": "",
+    "text": "39.1 Stimatori\n\\bar X è uno stimatore corretto di \\mu, e s^2 lo è di \\sigma^2. Dividendo per n si otterrebbe in media \\frac{n-1}n\\sigma^2: troppo poco.\nL’ultima formula contiene un compromesso centrale nell’apprendimento automatico. Un modello troppo rigido sbaglia sempre nello stesso modo (distorsione); uno troppo flessibile cambia molto da un campione all’altro (varianza) e impara anche il rumore: è il sovradattamento.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>Stima e verosimiglianza</span>"
+    ]
+  },
+  {
+    "objectID": "39-verosimiglianza.html#stimatori",
+    "href": "39-verosimiglianza.html#stimatori",
+    "title": "39  Stima e verosimiglianza",
+    "section": "",
+    "text": "Definizione. Uno stimatore \\hat\\theta è una funzione dei dati che approssima un parametro ignoto \\theta. Dipende dal campione, quindi è una variabile aleatoria.\n\nDistorsione (bias): E[\\hat\\theta]-\\theta. Se è zero lo stimatore è corretto.\nErrore standard: la deviazione standard di \\hat\\theta.\nErrore quadratico medio: la media di (\\hat\\theta-\\theta)^2. Vale \nE\\big[(\\hat\\theta-\\theta)^2\\big]=\\text{distorsione}^2+\\operatorname{Var}(\\hat\\theta).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>Stima e verosimiglianza</span>"
+    ]
+  },
+  {
+    "objectID": "39-verosimiglianza.html#la-verosimiglianza",
+    "href": "39-verosimiglianza.html#la-verosimiglianza",
+    "title": "39  Stima e verosimiglianza",
+    "section": "39.2 La verosimiglianza",
+    "text": "39.2 La verosimiglianza\nUna moneta dà 7 teste su 10 lanci. Quale p spiega meglio questo risultato? Si fissa il dato e si fa variare il parametro: \nL(p)=p^7(1-p)^3 .\n\n\nDefinizione. Per dati indipendenti x_1,\\dots,x_n con probabilità (o densità) f(x\\mid\\theta), la verosimiglianza è \nL(\\theta)=\\prod_{i=1}^nf(x_i\\mid\\theta).\n La stima di massima verosimiglianza (MLE) è il valore \\hat\\theta che la rende massima.\n\nL(\\theta) è la probabilità dei dati dato il parametro, vista come funzione del parametro. Non è la probabilità del parametro.\nIl prodotto di molti numeri piccoli è scomodo. Poiché il logaritmo è crescente, il massimo resta nello stesso punto se si usa la log-verosimiglianza, che trasforma il prodotto in somma: \\ell(\\theta)=\\sum\\ln f(x_i\\mid\\theta).\n\nEsempio svolto: la moneta. \\ell(p)=7\\ln p+3\\ln(1-p). Si annulla la derivata (Capitolo 17): \n\\frac7p-\\frac3{1-p}=0\\ \\Rightarrow\\ 7(1-p)=3p\\ \\Rightarrow\\ \\hat p=\\frac7{10} .\n \\ell''(p)=-\\frac7{p^2}-\\frac3{(1-p)^2}&lt;0: è un massimo. In generale \\hat p=\\frac kn, la frequenza osservata.\n\n\n\n\nModello\nStima di massima verosimiglianza\n\n\n\n\nBernoulli (p)\nfrequenza \\frac kn\n\n\nPoisson (\\lambda)\n\\bar x\n\n\nesponenziale (\\lambda)\n\\frac1{\\bar x}\n\n\nnormale (\\mu,\\sigma^2)\n\\bar x e \\frac1n\\sum(x_i-\\bar x)^2\n\n\n\nL’ultima divide per n: la massima verosimiglianza può essere distorta. Con molti dati, sotto ipotesi generali, la distorsione scompare e lo stimatore è circa normale.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>Stima e verosimiglianza</span>"
+    ]
+  },
+  {
+    "objectID": "39-verosimiglianza.html#errore-quadratico-ed-entropia-incrociata",
+    "href": "39-verosimiglianza.html#errore-quadratico-ed-entropia-incrociata",
+    "title": "39  Stima e verosimiglianza",
+    "section": "39.3 Errore quadratico ed entropia incrociata",
+    "text": "39.3 Errore quadratico ed entropia incrociata\nRegressione. Se y_i=mx_i+q+ errore, con errori normali indipendenti di varianza \\sigma^2 costante: \n\\ell(m,q)=\\text{costante}-\\frac1{2\\sigma^2}\\sum_{i=1}^n(y_i-mx_i-q)^2 .\n Massimizzarla equivale a minimizzare la somma dei quadrati: i minimi quadrati di Capitolo 30 sono una stima di massima verosimiglianza.\nClassificazione. Se il modello assegna probabilità \\hat p_i alla risposta sì e la risposta vera è y_i (1 o 0), l’opposto della log-verosimiglianza media è \n-\\frac1n\\sum_{i=1}^n\\big[y_i\\ln\\hat p_i+(1-y_i)\\ln(1-\\hat p_i)\\big] .\n È l’entropia incrociata (cross-entropy), l’errore che si minimizza addestrando un classificatore, e con più classi un modello linguistico. Punisce molto chi è sicuro e sbaglia: se la risposta è sì, \\hat p=0{,}9 costa 0{,}11, \\hat p=0{,}01 costa 4{,}6.\n\n\n\n\n\n\nNotaEntropia e bit\n\n\n\nL’entropia di una distribuzione discreta è H=-\\sum_xp(x)\\log_2p(x), con 0\\log_20=0. Misura l’incertezza in bit: 1 per una moneta equilibrata, 0{,}47 per una che dà testa il 90% delle volte, 0 per un risultato certo. È anche il limite sotto cui non si può scendere, in media, comprimendo dati senza perdite.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>Stima e verosimiglianza</span>"
+    ]
+  },
+  {
+    "objectID": "39-verosimiglianza.html#la-stima-bayesiana",
+    "href": "39-verosimiglianza.html#la-stima-bayesiana",
+    "title": "39  Stima e verosimiglianza",
+    "section": "39.4 La stima bayesiana",
+    "text": "39.4 La stima bayesiana\nCon pochi dati la massima verosimiglianza può essere estrema: 3 teste su 3 danno \\hat p=1. L’approccio bayesiano tratta il parametro come incerto e applica Bayes (Capitolo 33): \n\\underbrace{f(\\theta\\mid\\text{dati})}_{\\text{a posteriori}}\\ \\propto\\ \\underbrace{L(\\theta)}_{\\text{verosimiglianza}}\\cdot\\underbrace{f(\\theta)}_{\\text{a priori}}\n Il simbolo \\propto significa “proporzionale a”: la costante si trova imponendo area 1.\n\nEsempio svolto. Se all’inizio tutti i p sono ugualmente plausibili e si osservano k successi su n, la distribuzione a posteriori è una Beta (k+1,\\,n-k+1), di media \\frac{k+1}{n+2}. Con 7 su 10: \\frac8{12}\\approx0{,}67. Con 3 su 3: \\frac45, e non 1.\n\n\n\n\n\n                        \n                                            \n\n\nFigura 39.1: Che cosa si crede di p dopo n lanci, partendo da nessuna preferenza. Muovete il cursore per aggiungere dati (simulati): la curva si stringe attorno al valore vero, 0,7.\n\n\n\n\nLa probabilità a priori pesa molto con pochi dati e quasi nulla con tanti. Nell’apprendimento automatico, penalizzare i pesi grandi (regolarizzazione) corrisponde a un a priori che li preferisce vicini a zero.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>Stima e verosimiglianza</span>"
+    ]
+  },
+  {
+    "objectID": "39-verosimiglianza.html#punti-chiave",
+    "href": "39-verosimiglianza.html#punti-chiave",
+    "title": "39  Stima e verosimiglianza",
+    "section": "39.5 Punti chiave",
+    "text": "39.5 Punti chiave\n\nUno stimatore è una variabile aleatoria: ha distorsione e varianza.\nErrore quadratico medio = distorsione² + varianza.\nMassima verosimiglianza: il parametro che rende i dati più probabili.\nSi massimizza il logaritmo: i prodotti diventano somme.\nErrori normali → minimi quadrati; sì o no → entropia incrociata.\nBayes: a posteriori ∝ verosimiglianza × a priori.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>Stima e verosimiglianza</span>"
+    ]
+  },
+  {
+    "objectID": "39-verosimiglianza.html#da-collegare",
+    "href": "39-verosimiglianza.html#da-collegare",
+    "title": "39  Stima e verosimiglianza",
+    "section": "39.6 Da collegare",
+    "text": "39.6 Da collegare\n\nMassimi con le derivate: Capitolo 17; discesa del gradiente: Capitolo 20.\nQuanto è precisa una stima: Capitolo 40 e Capitolo 42.\nFonti: Deisenroth et al. (2020) e Illowsky e Dean (2023).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>Stima e verosimiglianza</span>"
+    ]
+  },
+  {
+    "objectID": "39-verosimiglianza.html#esercizi",
+    "href": "39-verosimiglianza.html#esercizi",
+    "title": "39  Stima e verosimiglianza",
+    "section": "39.7 Esercizi",
+    "text": "39.7 Esercizi\nEsercizio 39.1. I tempi tra richieste, in secondi, sono 0{,}5, 1{,}2, 0{,}3, 2{,}0. Con il modello esponenziale, qual è la stima di massima verosimiglianza di \\lambda?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\bar x=1, quindi \\hat\\lambda=1 richiesta al secondo.\n\n\n\nEsercizio 39.2. Ricavate la formula di \\hat\\lambda per l’esponenziale.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\ell(\\lambda)=n\\ln\\lambda-\\lambda\\sum x_i; \\ell'=\\frac n\\lambda-\\sum x_i=0 dà \\hat\\lambda=\\frac n{\\sum x_i}=\\frac1{\\bar x}. \\ell''=-\\frac n{\\lambda^2}&lt;0: massimo.\n\n\n\nEsercizio 39.3. Un nuovo prodotto ha 2 recensioni, entrambe positive; un altro 90 positive su 100. Confrontateli con la media a posteriori \\frac{k+1}{n+2}.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\frac34=75\\% contro \\frac{91}{102}\\approx89\\%. Il secondo è preferibile, anche se il primo ha il 100% di recensioni positive.\n\n\n\n\n\n\n\nDeisenroth, Marc Peter, A. Aldo Faisal, e Cheng Soon Ong. 2020. Mathematics for Machine Learning. Cambridge University Press. https://mml-book.com.\n\n\nIllowsky, Barbara, e Susan Dean. 2023. Introductory Statistics 2e. OpenStax. https://openstax.org/books/introductory-statistics-2e/pages/preface.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>Stima e verosimiglianza</span>"
+    ]
+  },
+  {
+    "objectID": "40-intervalli-test.html",
+    "href": "40-intervalli-test.html",
+    "title": "40  Intervalli di confidenza e test",
+    "section": "",
+    "text": "40.1 Intervalli di confidenza\nPer il limite centrale \\bar X cade entro 1{,}96 errori standard da \\mu circa nel 95% dei casi. Se \\sigma è ignota la si sostituisce con s, e per compensare si usa la distribuzione t di Student, un po’ più larga della normale, con n-1 gradi di libertà.\nPer una proporzione \\hat p con molti dati: \\ \\hat p\\pm1{,}96\\sqrt{\\dfrac{\\hat p(1-\\hat p)}n}. Un sondaggio su 1000 persone con \\hat p vicino a 0{,}5 ha un margine di circa \\pm3 punti.\nFigura 40.1: Cinquanta campioni simulati dalla stessa popolazione di media 50 (linea tratteggiata), ognuno con il suo intervallo al 95%. In arancione quelli che non contengono la media vera.\nCome si legge. “95%” descrive il metodo: ripetendo l’esperimento, circa il 95% degli intervalli così costruiti contiene \\mu. Il singolo intervallo la contiene oppure no. Una frase come “la probabilità che \\mu sia qui dentro è il 95%” appartiene all’approccio bayesiano (intervallo di credibilità).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>Intervalli di confidenza e test</span>"
+    ]
+  },
+  {
+    "objectID": "40-intervalli-test.html#intervalli-di-confidenza",
+    "href": "40-intervalli-test.html#intervalli-di-confidenza",
+    "title": "40  Intervalli di confidenza e test",
+    "section": "",
+    "text": "Intervallo di confidenza al 95% per la media: \n\\bar x\\pm t^*\\cdot\\frac s{\\sqrt n},\n dove t^* lascia il 2,5% in ciascuna coda. Vale con dati indipendenti e circa normali, oppure con n grande; in quel caso t^*\\approx1{,}96.\n\n\nEsempio svolto. Otto misure in ms: 52,48,50,55,47,51,49,56. \\bar x=51; la somma dei quadrati degli scarti è 72, quindi s=\\sqrt{72/7}\\approx3{,}21. L’errore standard è \\frac{3{,}21}{\\sqrt8}\\approx1{,}13. Con 7 gradi di libertà t^*=2{,}365: \n51\\pm2{,}365\\cdot1{,}13\\approx51\\pm2{,}7\\quad\\to\\quad(48{,}3;\\ 53{,}7).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>Intervalli di confidenza e test</span>"
+    ]
+  },
+  {
+    "objectID": "40-intervalli-test.html#test-di-ipotesi",
+    "href": "40-intervalli-test.html#test-di-ipotesi",
+    "title": "40  Intervalli di confidenza e test",
+    "section": "40.2 Test di ipotesi",
+    "text": "40.2 Test di ipotesi\nLa logica somiglia a una dimostrazione per assurdo, ma con le probabilità.\n\nIpotesi nulla H_0: non c’è effetto. Alternativa H_1: c’è.\nSi sceglie prima una soglia \\alpha, spesso 0{,}05.\nSi calcola una statistica che misura quanto i dati si allontanano da H_0.\nSi calcola il p-value.\nSe il p-value è \\leq\\alpha si rifiuta H_0; altrimenti non la si rifiuta.\n\n\nDefinizione. Il p-value è la probabilità, supponendo vera H_0 (e il resto del modello), di ottenere dati almeno così lontani da H_0 quanto quelli osservati.\n\n\nEsempio svolto: test t su una media. Con le otto misure di prima: la media vera può essere 48? H_0:\\mu=48. \nt=\\frac{51-48}{1{,}13}\\approx2{,}65,\\qquad\\text{gradi di libertà }7,\\qquad p\\approx0{,}033 .\n Con \\alpha=0{,}05 si rifiuta H_0. È coerente con l’intervallo al 95%, che non contiene 48: i due metodi danno sempre la stessa risposta.\n\n\n40.2.1 Che cosa il p-value non dice\n\nNon è la probabilità che H_0 sia vera.\nNon misura quanto è grande l’effetto: con milioni di dati anche una differenza inutile diventa “significativa”. Si riporta sempre anche la stima, con il suo intervallo.\n“Non rifiuto H_0” non significa “H_0 è vera”: forse i dati sono pochi.\n\n\n\n40.2.2 Due modi di sbagliare\n\n\n\n\n\n\n\n\n\nH_0 vera\nH_0 falsa\n\n\n\n\nrifiuto\nerrore di I tipo (falso allarme), probabilità \\alpha\ncorretto: la probabilità è la potenza 1-\\beta\n\n\nnon rifiuto\ncorretto\nerrore di II tipo (effetto mancato), probabilità \\beta\n\n\n\nRiducendo \\alpha si riduce anche la potenza. Per diminuire entrambi gli errori servono più dati.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>Intervalli di confidenza e test</span>"
+    ]
+  },
+  {
+    "objectID": "40-intervalli-test.html#ab-test",
+    "href": "40-intervalli-test.html#ab-test",
+    "title": "40  Intervalli di confidenza e test",
+    "section": "40.3 A/B test",
+    "text": "40.3 A/B test\nSi mostrano due versioni di una pagina a utenti assegnati a caso, e si confrontano le percentuali di successo.\n\nEsempio svolto. A: 200 acquisti su 2000 (10%). B: 250 su 2000 (12,5%). H_0: le due probabilità sono uguali.\nSotto H_0 la stima comune è \\hat p=\\frac{450}{4000}=0{,}1125. L’errore standard della differenza è \n\\sqrt{0{,}1125\\cdot0{,}8875\\cdot\\left(\\tfrac1{2000}+\\tfrac1{2000}\\right)}\\approx0{,}0100,\n quindi z=\\frac{0{,}025}{0{,}0100}\\approx2{,}5 e p\\approx0{,}012: si rifiuta H_0. L’intervallo al 95% per la differenza è circa 2{,}5\\pm2{,}0 punti: l’effetto c’è, ma la sua dimensione resta incerta.\n\nQuanti dati servono? Va deciso prima. Per scoprire una differenza \\delta tra due proporzioni vicine a p, con \\alpha=0{,}05 e potenza 80%, servono circa \\frac{16\\,p(1-p)}{\\delta^2} utenti per gruppo. Passare dal 10% all’11%: circa 15 000 per gruppo.\n\n\n\n\n\n\nAvvisoCome ottenere risultati falsi senza accorgersene\n\n\n\nMolti test. Con 20 test su effetti inesistenti, indipendenti e con \\alpha=0{,}05, la probabilità di almeno un falso allarme è 1-0{,}95^{20}\\approx64\\%. Rimedio semplice (Bonferroni): usare \\frac\\alpha m con m test.\nSbirciare. Controllare ogni giorno e fermarsi appena p&lt;0{,}05 moltiplica i falsi allarmi. La durata si fissa prima.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>Intervalli di confidenza e test</span>"
+    ]
+  },
+  {
+    "objectID": "40-intervalli-test.html#quale-test",
+    "href": "40-intervalli-test.html#quale-test",
+    "title": "40  Intervalli di confidenza e test",
+    "section": "40.4 Quale test?",
+    "text": "40.4 Quale test?\n\n\n\n\n\n\n\n\nDomanda\nTest\nNel codice (scipy.stats)\n\n\n\n\nla media vale \\mu_0?\nt a un campione\nttest_1samp\n\n\ndue gruppi hanno la stessa media?\nt di Welch\nttest_ind(…, equal_var=False)\n\n\nprima e dopo, sugli stessi soggetti?\nt per dati appaiati\nttest_rel\n\n\ndue variabili qualitative sono indipendenti?\nchi quadrato\nchi2_contingency\n\n\npiù di due medie?\nANOVA (Capitolo 41)\nf_oneway\n\n\nnessuna ipotesi di normalità?\npermutazioni (Capitolo 42)\npermutation_test\n\n\n\nIl chi quadrato confronta i conteggi osservati O con quelli attesi E in caso di indipendenza: \n\\chi^2=\\sum\\frac{(O-E)^2}E,\\qquad E=\\frac{\\text{totale riga}\\cdot\\text{totale colonna}}{\\text{totale}} .\n I gradi di libertà sono (righe -1)(colonne -1). È affidabile se i valori attesi sono almeno 5.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>Intervalli di confidenza e test</span>"
+    ]
+  },
+  {
+    "objectID": "40-intervalli-test.html#punti-chiave",
+    "href": "40-intervalli-test.html#punti-chiave",
+    "title": "40  Intervalli di confidenza e test",
+    "section": "40.5 Punti chiave",
+    "text": "40.5 Punti chiave\n\nIntervallo: stima \\pm margine; il margine si riduce come \\frac1{\\sqrt n}.\nIl 95% riguarda il metodo, non il singolo intervallo.\np-value: probabilità di dati così estremi se H_0 è vera.\nSignificativo non vuol dire importante.\nSoglia, dimensione del campione e durata si decidono prima.\nMolti test: va corretta la soglia.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>Intervalli di confidenza e test</span>"
+    ]
+  },
+  {
+    "objectID": "40-intervalli-test.html#da-collegare",
+    "href": "40-intervalli-test.html#da-collegare",
+    "title": "40  Intervalli di confidenza e test",
+    "section": "40.6 Da collegare",
+    "text": "40.6 Da collegare\n\nLimite centrale: Capitolo 37; dimostrazioni per assurdo: Capitolo 6.\nCondizionare al contrario è lo stesso errore visto in Capitolo 33.\nFonti: Illowsky e Dean (2023) e NIST/SEMATECH (s.d.).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>Intervalli di confidenza e test</span>"
+    ]
+  },
+  {
+    "objectID": "40-intervalli-test.html#esercizi",
+    "href": "40-intervalli-test.html#esercizi",
+    "title": "40  Intervalli di confidenza e test",
+    "section": "40.7 Esercizi",
+    "text": "40.7 Esercizi\nEsercizio 40.1. 400 utenti, 80 convertiti. Calcolate l’intervallo al 95% per la proporzione.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\hat p=0{,}2; errore standard \\sqrt{\\frac{0{,}16}{400}}=0{,}02; intervallo 0{,}2\\pm0{,}039, cioè dal 16{,}1\\% al 23{,}9\\%.\n\n\n\nEsercizio 40.2. Vero o falso: “p=0{,}03 significa che l’effetto è reale con probabilità del 97%”.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nFalso. Significa che, se l’effetto non esistesse, dati così estremi comparirebbero nel 3% dei casi. La probabilità che l’effetto sia reale dipende anche da quanto era plausibile prima.\n\n\n\nEsercizio 40.3. Calcolate \\chi^2 per la tabella dell’A/B test. Che relazione ha con z?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nAttesi: 225 acquisti e 1775 mancati acquisti per gruppo. \\chi^2=2\\cdot\\frac{25^2}{225}+2\\cdot\\frac{25^2}{1775}\\approx6{,}26, con 1 grado di libertà. È z^2: per due proporzioni i due test coincidono.\n\n\n\n\n\n\n\nIllowsky, Barbara, e Susan Dean. 2023. Introductory Statistics 2e. OpenStax. https://openstax.org/books/introductory-statistics-2e/pages/preface.\n\n\nNIST/SEMATECH. s.d. e-Handbook of Statistical Methods. National Institute of Standards; Technology. https://www.itl.nist.gov/div898/handbook/.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>Intervalli di confidenza e test</span>"
+    ]
+  },
+  {
+    "objectID": "41-anova-regressione.html",
+    "href": "41-anova-regressione.html",
+    "title": "41  ANOVA e regressione",
+    "section": "",
+    "text": "41.1 ANOVA a un fattore\nPer confrontare tre gruppi si potrebbero fare tre test t, ma i falsi allarmi si accumulerebbero. L’ANOVA (analisi della varianza) fa una sola domanda, H_0:\\mu_1=\\mu_2=\\dots=\\mu_k.\nSe H_0 è vera, numeratore e denominatore stimano la stessa varianza e F è vicino a 1. Un valore molto più grande indica che le medie non sono tutte uguali. Il p-value si legge sulla distribuzione F con k-1 e N-k gradi di libertà.\nFigura 41.1: L’idea dell’ANOVA. Le medie dei tre gruppi (linee) sono le stesse nei due casi; a sinistra i dati sono compatti e le differenze evidenti, a destra la dispersione interna le rende compatibili con il caso.\nL’ANOVA dice che qualcosa differisce, non che cosa. Per scoprirlo si confrontano poi le coppie con una correzione per i test multipli, per esempio il metodo di Tukey (scipy.stats.tukey_hsd).\nIpotesi: dati indipendenti, circa normali in ogni gruppo, con varianze simili. Se non sono credibili si può usare un test di permutazione o quello di Kruskal–Wallis, basato sulle posizioni in classifica. Con due gruppi l’ANOVA equivale al test t a varianze uguali: F=t^2.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>ANOVA e regressione</span>"
+    ]
+  },
+  {
+    "objectID": "41-anova-regressione.html#anova-a-un-fattore",
+    "href": "41-anova-regressione.html#anova-a-un-fattore",
+    "title": "41  ANOVA e regressione",
+    "section": "",
+    "text": "Scomposizione. Con k gruppi, N dati in tutto, n_j dati e media \\bar x_j nel gruppo j, e media generale \\bar x: \n\\underbrace{\\sum_{j,i}(x_{ij}-\\bar x)^2}_{\\text{totale}}=\\underbrace{\\sum_jn_j(\\bar x_j-\\bar x)^2}_{SS_{\\text{tra}}}+\\underbrace{\\sum_{j,i}(x_{ij}-\\bar x_j)^2}_{SS_{\\text{dentro}}}\n La statistica del test è \nF=\\frac{SS_{\\text{tra}}/(k-1)}{SS_{\\text{dentro}}/(N-k)} .\n\n\n\n\nEsempio svolto. Tempi, in secondi, di tre algoritmi su tre prove ciascuno:\n\n\n\nAlgoritmo\nTempi\nMedia\n\n\n\n\nA\n10, 12, 11\n11\n\n\nB\n14, 15, 16\n15\n\n\nC\n11, 13, 12\n12\n\n\n\nMedia generale \\frac{38}3\\approx12{,}67.\n\nSS_{\\text{tra}}=3\\big[(11-12{,}67)^2+(15-12{,}67)^2+(12-12{,}67)^2\\big]=26, con 2 gradi di libertà.\nSS_{\\text{dentro}}=2+2+2=6, con 9-3=6 gradi di libertà.\n\nF=\\frac{26/2}{6/6}=13 e p\\approx0{,}007: almeno una media è diversa.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>ANOVA e regressione</span>"
+    ]
+  },
+  {
+    "objectID": "41-anova-regressione.html#regressione-lineare",
+    "href": "41-anova-regressione.html#regressione-lineare",
+    "title": "41  ANOVA e regressione",
+    "section": "41.2 Regressione lineare",
+    "text": "41.2 Regressione lineare\nIn Capitolo 30 la retta dei minimi quadrati era un calcolo. Qui diventa un modello: \nY=mx+q+\\varepsilon,\\qquad\\varepsilon\\sim\\mathcal N(0,\\sigma^2)\\ \\text{ indipendenti.}\n\n\nStime. \\displaystyle\\ \\hat m=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2},\\qquad\\hat q=\\bar y-\\hat m\\,\\bar x .\nCoefficiente di determinazione: \nR^2=1-\\frac{\\sum(y_i-\\hat y_i)^2}{\\sum(y_i-\\bar y)^2} .\n È la quota di variabilità di y spiegata dalla retta. Con una sola variabile R^2=r^2.\n\n\nEsempio svolto. Con x=1,2,3,4,5 e y=2,4,5,4,5 (Capitolo 38): \\hat m=\\frac6{10}=0{,}6, \\hat q=4-1{,}8=2{,}2, R^2=0{,}6.\nLa pendenza è diversa da zero? La somma dei quadrati dei residui è 2{,}4, con 5-2=3 gradi di libertà. L’errore standard di \\hat m è \\sqrt{\\frac{2{,}4/3}{10}}\\approx0{,}28, quindi t\\approx2{,}1 e p\\approx0{,}12: con cinque punti non si può escludere il caso.\n\nPiù variabili: Y=\\beta_0+\\beta_1x_1+\\dots+\\beta_px_p+\\varepsilon. \\beta_1 è l’effetto medio di x_1 a parità delle altre. È una lettura causale solo se i dati lo permettono, per esempio in un esperimento.\nTre controlli:\n\ni residui contro i valori previsti devono sembrare rumore: una curva indica un modello sbagliato, un ventaglio una varianza che cambia;\nprevedere fuori dall’intervallo dei dati è rischioso;\nR^2 sui dati usati per la stima non diminuisce mai aggiungendo variabili, nemmeno inutili: la qualità si misura su dati nuovi (Capitolo 42).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>ANOVA e regressione</span>"
+    ]
+  },
+  {
+    "objectID": "41-anova-regressione.html#regressione-logistica",
+    "href": "41-anova-regressione.html#regressione-logistica",
+    "title": "41  ANOVA e regressione",
+    "section": "41.3 Regressione logistica",
+    "text": "41.3 Regressione logistica\nPer una risposta sì o no una retta non va bene, perché uscirebbe da [0,1]. Si fa passare il punteggio nella sigmoide (Capitolo 13): \nP(Y=1\\mid x)=\\sigma(mx+q)=\\frac1{1+e^{-(mx+q)}} .\n I parametri si stimano con la massima verosimiglianza, cioè minimizzando l’entropia incrociata (Capitolo 39). Non c’è una formula chiusa: si usa un metodo iterativo, come la discesa del gradiente. È un solo neurone con uscita sigmoide.\nAumentando x di 1, il rapporto \\frac{P}{1-P} (odds) si moltiplica per e^m.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>ANOVA e regressione</span>"
+    ]
+  },
+  {
+    "objectID": "41-anova-regressione.html#punti-chiave",
+    "href": "41-anova-regressione.html#punti-chiave",
+    "title": "41  ANOVA e regressione",
+    "section": "41.4 Punti chiave",
+    "text": "41.4 Punti chiave\n\nANOVA: variabilità tra i gruppi contro variabilità dentro i gruppi.\nF vicino a 1: nessuna prova di differenze. F grande: almeno una media diversa.\nDopo l’ANOVA, confronti a coppie con correzione.\nR^2: quota di variabilità spiegata.\nI residui dicono se il modello è adatto.\nRisposta sì o no: regressione logistica.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>ANOVA e regressione</span>"
+    ]
+  },
+  {
+    "objectID": "41-anova-regressione.html#da-collegare",
+    "href": "41-anova-regressione.html#da-collegare",
+    "title": "41  ANOVA e regressione",
+    "section": "41.5 Da collegare",
+    "text": "41.5 Da collegare\n\nMinimi quadrati: Capitolo 30; test e p-value: Capitolo 40.\nFonti: NIST/SEMATECH (s.d.) per l’ANOVA, Illowsky e Dean (2023) e Deisenroth et al. (2020) per la regressione.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>ANOVA e regressione</span>"
+    ]
+  },
+  {
+    "objectID": "41-anova-regressione.html#esercizi",
+    "href": "41-anova-regressione.html#esercizi",
+    "title": "41  ANOVA e regressione",
+    "section": "41.6 Esercizi",
+    "text": "41.6 Esercizi\nEsercizio 41.1. Quattro gruppi di 6 dati ciascuno, SS_{\\text{tra}}=30, SS_{\\text{dentro}}=80. Calcolate F e i gradi di libertà.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nGradi di libertà 3 e 24-4=20. F=\\frac{30/3}{80/20}=\\frac{10}4=2{,}5. Il p-value è circa 0{,}09: non si rifiuta H_0 al 5%.\n\n\n\nEsercizio 41.2. Una regressione dà \\text{tempo}=0{,}2+0{,}05\\cdot\\text{MB} (in secondi), stimata su file da 1 a 100 MB. Prevedete il tempo per 40 MB. Vi fidereste della previsione per 10 000 MB?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n0{,}2+2=2{,}2 secondi. Per 10 000 MB no: è lontanissimo dai dati, e possono comparire altri effetti, come la memoria piena.\n\n\n\nEsercizio 41.3. In una regressione logistica m=0{,}7. Che cosa succede agli odds se x aumenta di 1? Se la probabilità era 50%, quanto diventa?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nSi moltiplicano per e^{0{,}7}\\approx2{,}01. Gli odds passano da 1 a 2{,}01, e la probabilità a \\frac{2{,}01}{3{,}01}\\approx67\\%.\n\n\n\n\n\n\n\nDeisenroth, Marc Peter, A. Aldo Faisal, e Cheng Soon Ong. 2020. Mathematics for Machine Learning. Cambridge University Press. https://mml-book.com.\n\n\nIllowsky, Barbara, e Susan Dean. 2023. Introductory Statistics 2e. OpenStax. https://openstax.org/books/introductory-statistics-2e/pages/preface.\n\n\nNIST/SEMATECH. s.d. e-Handbook of Statistical Methods. National Institute of Standards; Technology. https://www.itl.nist.gov/div898/handbook/.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>41</span>  <span class='chapter-title'>ANOVA e regressione</span>"
+    ]
+  },
+  {
+    "objectID": "42-monte-carlo-bootstrap.html",
+    "href": "42-monte-carlo-bootstrap.html",
+    "title": "42  Monte Carlo, bootstrap e altri metodi al computer",
+    "section": "",
+    "text": "42.1 Monte Carlo\nPer la legge dei grandi numeri una media di valori simulati si avvicina al valore atteso. Molte quantità si possono scrivere come valori attesi: probabilità, integrali, costi medi.\nFigura 42.1: A sinistra 1500 punti simulati. A destra la stima di π al crescere dei punti, con la fascia di due errori standard.\nL’errore si riduce lentamente, come \\frac1{\\sqrt n}, ma questa velocità non dipende dal numero di variabili. Per integrali in tante dimensioni, dove una griglia sarebbe impossibile, Monte Carlo è spesso l’unica strada.\nUn problema di probabilità dubbio si controlla in poche righe. Ecco le tre porte di Capitolo 33:\nGenerare altre distribuzioni. Se U è uniforme su (0,1) e F è una funzione di ripartizione continua e strettamente crescente, F^{-1}(U) ha distribuzione F. Per l’esponenziale: X=-\\frac{\\ln(1-U)}\\lambda.\nI numeri “casuali” del computer sono prodotti da un algoritmo: con lo stesso seme si ripete la stessa sequenza. È comodo per riprodurre un risultato, inaccettabile per password e chiavi, che richiedono generatori crittografici (secrets in Python).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>42</span>  <span class='chapter-title'>Monte Carlo, bootstrap e altri metodi al computer</span>"
+    ]
+  },
+  {
+    "objectID": "42-monte-carlo-bootstrap.html#monte-carlo",
+    "href": "42-monte-carlo-bootstrap.html#monte-carlo",
+    "title": "42  Monte Carlo, bootstrap e altri metodi al computer",
+    "section": "",
+    "text": "Metodo. Per stimare \\theta=E[g(X)] si generano x_1,\\dots,x_n indipendenti con la distribuzione di X, e si calcola \n\\hat\\theta=\\frac1n\\sum_{i=1}^ng(x_i),\\qquad\\text{errore standard}\\approx\\frac{s_g}{\\sqrt n},\n dove s_g è la deviazione standard dei valori g(x_i).\n\n\nEsempio svolto: stimare \\pi. Si lanciano punti a caso nel quadrato [0,1]\\times[0,1]. La probabilità di cadere nel quarto di cerchio x^2+y^2\\leq1 è la sua area, \\frac\\pi4. Quindi \\pi\\approx4\\cdot\\frac{\\text{punti dentro}}n. L’errore standard è circa \\frac{1{,}64}{\\sqrt n}: con un milione di punti, meno di due millesimi.\n\n\n\n\nimport numpy as np\nrng = np.random.default_rng(0)            # seme fisso: risultato riproducibile\npremio = rng.integers(3, size=100_000)\nscelta = rng.integers(3, size=100_000)\nprint((premio != scelta).mean())          # vince chi cambia: circa 0.667",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>42</span>  <span class='chapter-title'>Monte Carlo, bootstrap e altri metodi al computer</span>"
+    ]
+  },
+  {
+    "objectID": "42-monte-carlo-bootstrap.html#bootstrap",
+    "href": "42-monte-carlo-bootstrap.html#bootstrap",
+    "title": "42  Monte Carlo, bootstrap e altri metodi al computer",
+    "section": "42.2 Bootstrap",
+    "text": "42.2 Bootstrap\nQual è l’errore standard della mediana, o di un rapporto, o del punteggio di un modello? Spesso non c’è una formula semplice. L’ideale sarebbe raccogliere altri campioni; il bootstrap li ricava da quello che si ha.\n\nMetodo (bootstrap). Dato un campione di n dati e una statistica \\hat\\theta:\n\nsi estraggono n dati dal campione con ripetizione;\nsi ricalcola la statistica, ottenendo \\hat\\theta^*;\nsi ripete B volte, per esempio 5000.\n\nLa deviazione standard dei \\hat\\theta^* stima l’errore standard. I percentili 2,5 e 97,5 danno un intervallo di confidenza approssimato al 95%.\n\nIl campione fa le veci della popolazione. In ogni ricampionamento alcuni dati compaiono più volte e altri mancano: un dato è assente con probabilità \\left(1-\\frac1n\\right)^n\\approx\\frac1e\\approx37\\%.\n\n\n\n\n\n\n\n\nFigura 42.2: A sinistra 60 tempi di risposta simulati. A destra le mediane di 5000 ricampionamenti: la fascia azzurra è l’intervallo di confidenza al 95%.\n\n\n\n\n\nLimiti. Il bootstrap non crea informazione: se il campione è piccolo o non rappresentativo, lo è anche il risultato. Funziona male per massimo e minimo, e nella forma semplice richiede dati indipendenti (non serie temporali).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>42</span>  <span class='chapter-title'>Monte Carlo, bootstrap e altri metodi al computer</span>"
+    ]
+  },
+  {
+    "objectID": "42-monte-carlo-bootstrap.html#jackknife",
+    "href": "42-monte-carlo-bootstrap.html#jackknife",
+    "title": "42  Monte Carlo, bootstrap e altri metodi al computer",
+    "section": "42.3 Jackknife",
+    "text": "42.3 Jackknife\nÈ il predecessore del bootstrap, senza estrazioni casuali: si toglie un dato alla volta. Sia \\hat\\theta_{(i)} la stima senza il dato i e \\bar\\theta la media di queste n stime.\n\nMetodo (jackknife). \n\\text{distorsione}\\approx(n-1)\\left(\\bar\\theta-\\hat\\theta\\right),\\qquad\n\\text{errore standard}\\approx\\sqrt{\\frac{n-1}n\\sum_{i=1}^n\\left(\\hat\\theta_{(i)}-\\bar\\theta\\right)^2} .\n\n\n\nEsempio svolto. Dati 2,4,9, statistica: la varianza divisa per n (distorta). Su tutti i dati: \\hat\\theta=\\frac{26}3. Togliendo un dato alla volta si ottiene 6{,}25, 12{,}25, 1, di media 6{,}5.\nDistorsione stimata: 2\\left(6{,}5-\\frac{26}3\\right)=-\\frac{13}3. Stima corretta: \\frac{26}3+\\frac{13}3=13. È esattamente s^2, la varianza con n-1.\n\nApplicato alla media, il jackknife restituisce proprio la formula \\frac s{\\sqrt n}. Richiede solo n calcoli e dà sempre lo stesso risultato, ma non è adatto a statistiche irregolari come la mediana.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>42</span>  <span class='chapter-title'>Monte Carlo, bootstrap e altri metodi al computer</span>"
+    ]
+  },
+  {
+    "objectID": "42-monte-carlo-bootstrap.html#test-di-permutazione",
+    "href": "42-monte-carlo-bootstrap.html#test-di-permutazione",
+    "title": "42  Monte Carlo, bootstrap e altri metodi al computer",
+    "section": "42.4 Test di permutazione",
+    "text": "42.4 Test di permutazione\nDue gruppi sono davvero diversi? Se non lo fossero, le etichette dei gruppi sarebbero intercambiabili. Si mescolano molte volte e si guarda quanto spesso il caso produce una differenza almeno pari a quella osservata: quella frequenza è il p-value.\n\nEsempio svolto. A: 10,12,11. B: 14,15,16. Differenza delle medie: 4. I modi di dividere 6 valori in due gruppi da 3 sono \\binom63=20, e solo 2 danno una differenza di almeno 4 in valore assoluto: quella osservata e la sua opposta. p=\\frac2{20}=0{,}10.\nCon così pochi dati non si può scendere sotto 0{,}10, nemmeno con una separazione perfetta.\n\nNon serve la normalità e si può usare qualunque statistica. Con campioni grandi si prova un numero elevato di permutazioni casuali, invece di tutte.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>42</span>  <span class='chapter-title'>Monte Carlo, bootstrap e altri metodi al computer</span>"
+    ]
+  },
+  {
+    "objectID": "42-monte-carlo-bootstrap.html#validazione-incrociata",
+    "href": "42-monte-carlo-bootstrap.html#validazione-incrociata",
+    "title": "42  Monte Carlo, bootstrap e altri metodi al computer",
+    "section": "42.5 Validazione incrociata",
+    "text": "42.5 Validazione incrociata\nUn modello si giudica su dati che non ha visto, altrimenti si premia chi impara a memoria. Nella validazione incrociata a k parti (k-fold):\n\nsi dividono i dati in k gruppi, spesso 5 o 10;\na turno, un gruppo serve da prova e gli altri per l’addestramento;\nsi fa la media dei k punteggi.\n\nOgni dato serve una volta per la prova. Tutto ciò che si impara dai dati, comprese medie e scale per normalizzare, va calcolato solo sulla parte di addestramento. Altrimenti il punteggio è gonfiato (data leakage).",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>42</span>  <span class='chapter-title'>Monte Carlo, bootstrap e altri metodi al computer</span>"
+    ]
+  },
+  {
+    "objectID": "42-monte-carlo-bootstrap.html#quale-metodo",
+    "href": "42-monte-carlo-bootstrap.html#quale-metodo",
+    "title": "42  Monte Carlo, bootstrap e altri metodi al computer",
+    "section": "42.6 Quale metodo?",
+    "text": "42.6 Quale metodo?\n\n\n\n\n\n\n\nServe\nMetodo\n\n\n\n\nuna probabilità o un integrale difficile\nMonte Carlo\n\n\nl’incertezza di una stima\nbootstrap\n\n\ncorreggere la distorsione, con pochi calcoli\njackknife\n\n\nconfrontare gruppi senza ipotesi sulla forma\npermutazioni\n\n\nla qualità di un modello predittivo\nvalidazione incrociata\n\n\ncampioni da una distribuzione complicata\ncatene di Markov (Capitolo 43)",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>42</span>  <span class='chapter-title'>Monte Carlo, bootstrap e altri metodi al computer</span>"
+    ]
+  },
+  {
+    "objectID": "42-monte-carlo-bootstrap.html#punti-chiave",
+    "href": "42-monte-carlo-bootstrap.html#punti-chiave",
+    "title": "42  Monte Carlo, bootstrap e altri metodi al computer",
+    "section": "42.7 Punti chiave",
+    "text": "42.7 Punti chiave\n\nMonte Carlo: simulare e fare la media; errore \\frac{s}{\\sqrt n}.\nFissare il seme rende i risultati riproducibili.\nBootstrap: n estrazioni con ripetizione dal campione, molte volte.\nJackknife: si toglie un dato alla volta.\nPermutazioni: si mescolano le etichette.\nMai valutare un modello sui dati usati per addestrarlo.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>42</span>  <span class='chapter-title'>Monte Carlo, bootstrap e altri metodi al computer</span>"
+    ]
+  },
+  {
+    "objectID": "42-monte-carlo-bootstrap.html#da-collegare",
+    "href": "42-monte-carlo-bootstrap.html#da-collegare",
+    "title": "42  Monte Carlo, bootstrap e altri metodi al computer",
+    "section": "42.8 Da collegare",
+    "text": "42.8 Da collegare\n\nLegge dei grandi numeri: Capitolo 37; distorsione: Capitolo 39.\nFonti: Grinstead e Snell (2006) per Monte Carlo, NIST/SEMATECH (s.d.) per il bootstrap, Wikipedia (2026) per il jackknife.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>42</span>  <span class='chapter-title'>Monte Carlo, bootstrap e altri metodi al computer</span>"
+    ]
+  },
+  {
+    "objectID": "42-monte-carlo-bootstrap.html#esercizi",
+    "href": "42-monte-carlo-bootstrap.html#esercizi",
+    "title": "42  Monte Carlo, bootstrap e altri metodi al computer",
+    "section": "42.9 Esercizi",
+    "text": "42.9 Esercizi\nEsercizio 42.1. Una simulazione con 10 000 prove stima una probabilità in 0{,}2. Qual è l’errore standard? Quante prove servono per ridurlo a 0{,}001?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\sqrt{\\frac{0{,}2\\cdot0{,}8}{10\\,000}}=0{,}004. Per dividerlo per 4 servono 16 volte le prove: 160 000.\n\n\n\nEsercizio 42.2. Come stimereste \\int_0^1e^{-x^2}dx con Monte Carlo?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nÈ E\\left[e^{-U^2}\\right] con U uniforme su [0,1]: si fa la media di e^{-u_i^2} su molti u_i casuali. Il valore è circa 0{,}747.\n\n\n\nEsercizio 42.3. Applicate il jackknife alla media di 2,4,9 e confrontate con \\frac s{\\sqrt n}.\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nMedie senza un dato: 6{,}5, 5{,}5, 3; la loro media è 5. Errore standard: \\sqrt{\\frac23(2{,}25+0{,}25+4)}=\\sqrt{\\frac{13}3}\\approx2{,}08. Uguale a \\frac{\\sqrt{13}}{\\sqrt3}.\n\n\n\n\n\n\n\nGrinstead, Charles M., e J. Laurie Snell. 2006. Introduction to Probability. American Mathematical Society. https://math.dartmouth.edu/~prob/prob/prob.pdf.\n\n\nNIST/SEMATECH. s.d. e-Handbook of Statistical Methods. National Institute of Standards; Technology. https://www.itl.nist.gov/div898/handbook/.\n\n\nWikipedia. 2026. Jackknife resampling. https://en.wikipedia.org/wiki/Jackknife_resampling.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>42</span>  <span class='chapter-title'>Monte Carlo, bootstrap e altri metodi al computer</span>"
+    ]
+  },
+  {
+    "objectID": "43-catene-markov.html",
+    "href": "43-catene-markov.html",
+    "title": "43  Catene di Markov",
+    "section": "",
+    "text": "43.1 La proprietà di Markov\nCome in Capitolo 29, la colonna j contiene le probabilità di uscita dallo stato j, e ogni colonna somma a 1. Molti testi usano le righe: prima di applicare una formula conviene controllare.\nSe \\mathbf p_t è il vettore delle probabilità dei vari stati al tempo t: \n\\mathbf p_{t+1}=P\\,\\mathbf p_t,\\qquad\\mathbf p_t=P^t\\,\\mathbf p_0 .\nFigura 43.1: La catena del server e la probabilità che sia attivo, partendo da tre stati diversi. Dopo poche ore il punto di partenza è dimenticato: l’equilibrio è circa 84%.\nIl numero tra parentesi è la probabilità di restare nello stesso stato.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>43</span>  <span class='chapter-title'>Catene di Markov</span>"
+    ]
+  },
+  {
+    "objectID": "43-catene-markov.html#la-proprietà-di-markov",
+    "href": "43-catene-markov.html#la-proprietà-di-markov",
+    "title": "43  Catene di Markov",
+    "section": "",
+    "text": "Definizione. Una successione di variabili X_0,X_1,X_2,\\dots con valori in un insieme finito di stati è una catena di Markov se \nP(X_{t+1}=i\\mid X_t=j,\\ \\text{tutto il passato})=P(X_{t+1}=i\\mid X_t=j)=p_{ij},\n con probabilità che non cambiano nel tempo. La matrice P=(p_{ij}) è la matrice di transizione.\n\n\n\n\nEsempio svolto: lo stato di un server. Ogni ora un server è attivo, degradato o fermo. Le colonne sono lo stato attuale, le righe il successivo: \nP=\\begin{pmatrix}0{,}90&0{,}50&0{,}60\\\\0{,}08&0{,}30&0\\\\0{,}02&0{,}20&0{,}40\\end{pmatrix}.\n Partendo da attivo, dopo un’ora \\mathbf p_1=(0{,}90;\\ 0{,}08;\\ 0{,}02). Dopo due ore la probabilità di essere attivo è 0{,}9\\cdot0{,}9+0{,}5\\cdot0{,}08+0{,}6\\cdot0{,}02=0{,}862.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>43</span>  <span class='chapter-title'>Catene di Markov</span>"
+    ]
+  },
+  {
+    "objectID": "43-catene-markov.html#lequilibrio",
+    "href": "43-catene-markov.html#lequilibrio",
+    "title": "43  Catene di Markov",
+    "section": "43.2 L’equilibrio",
+    "text": "43.2 L’equilibrio\n\nDefinizione. Una distribuzione \\boldsymbol\\pi è stazionaria se P\\boldsymbol\\pi=\\boldsymbol\\pi: un autovettore di autovalore 1, con componenti non negative di somma 1.\nTeorema. Con un numero finito di stati, se da ogni stato si può arrivare a ogni altro (irriducibile) e i ritorni non avvengono a intervalli fissi (aperiodica), la distribuzione stazionaria è unica e \\mathbf p_t\\to\\boldsymbol\\pi da qualunque partenza. Inoltre \\pi_i è la frazione di tempo che la catena passa, alla lunga, nello stato i.\n\n\nEsempio svolto. Per il server si risolve P\\boldsymbol\\pi=\\boldsymbol\\pi con a+d+f=1. Dalla seconda riga 0{,}7d=0{,}08a; dalla terza 0{,}6f=0{,}02a+0{,}2d. Si trova \n\\boldsymbol\\pi=\\left(\\tfrac{70}{83},\\ \\tfrac8{83},\\ \\tfrac5{83}\\right)\\approx(0{,}843;\\ 0{,}096;\\ 0{,}060).\n Il server è fermo circa il 6% del tempo.\n\nLe condizioni servono. Una catena che alterna sempre A, B, A, B ha una distribuzione stazionaria \\left(\\frac12,\\frac12\\right), ma non vi converge: è periodica.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>43</span>  <span class='chapter-title'>Catene di Markov</span>"
+    ]
+  },
+  {
+    "objectID": "43-catene-markov.html#dove-si-usano",
+    "href": "43-catene-markov.html#dove-si-usano",
+    "title": "43  Catene di Markov",
+    "section": "43.3 Dove si usano",
+    "text": "43.3 Dove si usano\n\nPageRank: la catena è un navigatore che clicca a caso (Capitolo 29).\nTesto: contando quale parola segue quale, si ottiene un generatore di frasi elementare (bigrammi). I modelli linguistici moderni tengono conto di un contesto molto più lungo, ma generano allo stesso modo, una parola alla volta.\nCode e affidabilità: numero di richieste in attesa, stati di guasto.\nDecisioni: aggiungendo azioni e ricompense si ottengono i processi decisionali di Markov, base dell’apprendimento per rinforzo.\n\n\n43.3.1 Una passeggiata casuale\nIl caso più semplice: a ogni passo +1 o -1 con probabilità \\frac12. Dopo n passi la posizione media è 0 e la deviazione standard è \\sqrt n. In media quindi non ci si sposta, ma tipicamente ci si trova a distanza dell’ordine di \\sqrt n: dopo 10 000 passi, circa 100. (Qui gli stati sono infiniti, e un equilibrio non esiste.)",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>43</span>  <span class='chapter-title'>Catene di Markov</span>"
+    ]
+  },
+  {
+    "objectID": "43-catene-markov.html#mcmc-campionare-con-una-catena",
+    "href": "43-catene-markov.html#mcmc-campionare-con-una-catena",
+    "title": "43  Catene di Markov",
+    "section": "43.4 MCMC: campionare con una catena",
+    "text": "43.4 MCMC: campionare con una catena\nIn statistica bayesiana la distribuzione a posteriori è spesso nota solo a meno di una costante: f(\\theta)\\propto L(\\theta)\\cdot\\text{a priori}. Calcolare la costante richiederebbe un integrale intrattabile. L’idea di Markov chain Monte Carlo è costruire una catena la cui distribuzione stazionaria sia proprio quella cercata, farla correre e usare gli stati visitati come campione.\n\nAlgoritmo di Metropolis. Per campionare da una densità proporzionale a f, partendo da un x con f(x)&gt;0:\n\nsi propone x'=x+ un piccolo spostamento casuale simmetrico;\nsi accetta con probabilità \\min\\left(1,\\ \\dfrac{f(x')}{f(x)}\\right); altrimenti si resta in x, che viene contato di nuovo;\nsi ripete.\n\n\nSe la proposta porta dove la densità è maggiore si va sempre; altrimenti solo a volte. Nel rapporto la costante ignota si semplifica: è il trucco che fa funzionare tutto.\ndef metropolis(log_f, x, passi, ampiezza, rng):\n    campione = []\n    for _ in range(passi):\n        nuovo = x + rng.normal(0, ampiezza)\n        if np.log(1 - rng.random()) &lt; log_f(nuovo) - log_f(x):\n            x = nuovo\n        campione.append(x)        # anche se la proposta è stata rifiutata\n    return np.array(campione)\n\n\n\n\n\n\n\n\nFigura 43.2: Metropolis su una densità a due gobbe, partendo da x = 8, lontano da entrambe. A sinistra i primi 1000 passi: dopo un tratto iniziale, da scartare, la catena esplora le due zone. A destra l’istogramma di 60 000 passi e la densità vera.\n\n\n\n\n\nAttenzioni pratiche:\n\nsi scarta il tratto iniziale (burn-in), che dipende dalla partenza;\ni valori successivi sono correlati: 60 000 passi valgono molti meno campioni indipendenti;\ncon passi troppo piccoli si esplora lentamente, con passi troppo grandi quasi tutto viene rifiutato;\nsi lanciano più catene da punti diversi e si controlla che concordino.\n\nNella pratica si usano librerie come PyMC o Stan, con varianti più efficienti.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>43</span>  <span class='chapter-title'>Catene di Markov</span>"
+    ]
+  },
+  {
+    "objectID": "43-catene-markov.html#punti-chiave",
+    "href": "43-catene-markov.html#punti-chiave",
+    "title": "43  Catene di Markov",
+    "section": "43.5 Punti chiave",
+    "text": "43.5 Punti chiave\n\nIl futuro dipende solo dal presente.\n\\mathbf p_{t+1}=P\\mathbf p_t, con le colonne di P di somma 1.\nStazionaria: P\\boldsymbol\\pi=\\boldsymbol\\pi.\nIrriducibile e aperiodica (stati finiti): converge sempre allo stesso equilibrio.\nPasseggiata casuale: distanza tipica \\sqrt n.\nMCMC: una catena il cui equilibrio è la distribuzione voluta; bastano i rapporti \\frac{f(x')}{f(x)}.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>43</span>  <span class='chapter-title'>Catene di Markov</span>"
+    ]
+  },
+  {
+    "objectID": "43-catene-markov.html#da-collegare",
+    "href": "43-catene-markov.html#da-collegare",
+    "title": "43  Catene di Markov",
+    "section": "43.6 Da collegare",
+    "text": "43.6 Da collegare\n\nMatrici stocastiche e metodo delle potenze: Capitolo 29; cammini nei grafi: Capitolo 9.\nDistribuzione a posteriori: Capitolo 39; Monte Carlo: Capitolo 42.\nFonti: Grinstead e Snell (2006) per le catene di Markov, Wikipedia (2026) per Metropolis.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>43</span>  <span class='chapter-title'>Catene di Markov</span>"
+    ]
+  },
+  {
+    "objectID": "43-catene-markov.html#esercizi",
+    "href": "43-catene-markov.html#esercizi",
+    "title": "43  Catene di Markov",
+    "section": "43.7 Esercizi",
+    "text": "43.7 Esercizi\nEsercizio 43.1. Dopo un giorno di sole il successivo è di sole con probabilità 0{,}8; dopo la pioggia, con 0{,}4. Oggi c’è il sole: qual è la probabilità di sole dopodomani? E a lungo termine?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nDopodomani: 0{,}8\\cdot0{,}8+0{,}4\\cdot0{,}2=0{,}72. A lungo termine i flussi si compensano: 0{,}2s=0{,}4p con s+p=1, quindi s=\\frac23.\n\n\n\nEsercizio 43.2. Una catena ha uno stato da cui non si esce (assorbente) e che si può raggiungere da tutti gli altri. Qual è la distribuzione stazionaria?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\nTutta la probabilità finisce nello stato assorbente: vale 1 lì e 0 altrove. La catena non è irriducibile, ma con stati finiti la convergenza c’è lo stesso.\n\n\n\nEsercizio 43.3. In Metropolis f(x)=0{,}2 e f(x')=0{,}05. Con che probabilità si accetta? E se fosse f(x')=0{,}3? Cambia qualcosa se si moltiplica f per 10?\n\n\n\n\n\n\nConsiglioSoluzione\n\n\n\n\n\n\\frac{0{,}05}{0{,}2}=0{,}25. Con 0{,}3 si accetta sempre. Moltiplicare per 10 non cambia nulla: conta solo il rapporto.\n\n\n\n\n\n\n\nGrinstead, Charles M., e J. Laurie Snell. 2006. Introduction to Probability. American Mathematical Society. https://math.dartmouth.edu/~prob/prob/prob.pdf.\n\n\nWikipedia. 2026. Metropolis–Hastings algorithm. https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>43</span>  <span class='chapter-title'>Catene di Markov</span>"
+    ]
+  },
+  {
+    "objectID": "44-ripasso-probabilita.html",
+    "href": "44-ripasso-probabilita.html",
+    "title": "44  Ripasso: probabilità e statistica",
+    "section": "",
+    "text": "Probabilità\nFormule e concetti della quarta parte in una sola pagina. Le spiegazioni sono nei capitoli indicati.\n→ Capitolo 32, Capitolo 33\nP(A^c)=1-P(A)\\qquad P(A\\cup B)=P(A)+P(B)-P(A\\cap B)\n \nP(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}\\qquad P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B\\mid A)P(A)+P(B\\mid A^c)P(A^c)}",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>44</span>  <span class='chapter-title'>Ripasso: probabilità e statistica</span>"
+    ]
+  },
+  {
+    "objectID": "44-ripasso-probabilita.html#probabilità",
+    "href": "44-ripasso-probabilita.html#probabilità",
+    "title": "44  Ripasso: probabilità e statistica",
+    "section": "",
+    "text": "“Almeno uno” =1- “nessuno”.\nIndipendenti: P(A\\cap B)=P(A)P(B).\nPrecisione =\\frac{VP}{VP+FP}; richiamo =\\frac{VP}{VP+FN}.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>44</span>  <span class='chapter-title'>Ripasso: probabilità e statistica</span>"
+    ]
+  },
+  {
+    "objectID": "44-ripasso-probabilita.html#variabili-aleatorie",
+    "href": "44-ripasso-probabilita.html#variabili-aleatorie",
+    "title": "44  Ripasso: probabilità e statistica",
+    "section": "Variabili aleatorie",
+    "text": "Variabili aleatorie\n→ Capitolo 34, Capitolo 36\n\nE[X]=\\sum_xx\\,p(x)\\ \\text{ oppure }\\int x f(x)\\,dx\\qquad\\operatorname{Var}(X)=E[X^2]-E[X]^2\n \nE[aX+bY]=aE[X]+bE[Y]\\qquad\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X)\n \n\\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]\\qquad\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)+2\\operatorname{Cov}(X,Y)",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>44</span>  <span class='chapter-title'>Ripasso: probabilità e statistica</span>"
+    ]
+  },
+  {
+    "objectID": "44-ripasso-probabilita.html#distribuzioni",
+    "href": "44-ripasso-probabilita.html#distribuzioni",
+    "title": "44  Ripasso: probabilità e statistica",
+    "section": "Distribuzioni",
+    "text": "Distribuzioni\n→ Capitolo 35\n\n\n\n\n\n\n\n\n\n\nProbabilità o densità\nE[X]\n\\operatorname{Var}(X)\n\n\n\n\nbinomiale\n\\binom nkp^k(1-p)^{n-k}\nnp\nnp(1-p)\n\n\ngeometrica\n(1-p)^{k-1}p\n\\frac1p\n\\frac{1-p}{p^2}\n\n\nPoisson\ne^{-\\lambda}\\frac{\\lambda^k}{k!}\n\\lambda\n\\lambda\n\n\nesponenziale\n\\lambda e^{-\\lambda x}\n\\frac1\\lambda\n\\frac1{\\lambda^2}\n\n\nnormale\n\\frac1{\\sigma\\sqrt{2\\pi}}e^{-(x-\\mu)^2/2\\sigma^2}\n\\mu\n\\sigma^2\n\n\n\nNormale: 68%, 95%, 99,7% entro 1, 2, 3 deviazioni standard.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>44</span>  <span class='chapter-title'>Ripasso: probabilità e statistica</span>"
+    ]
+  },
+  {
+    "objectID": "44-ripasso-probabilita.html#medie-di-molti-dati",
+    "href": "44-ripasso-probabilita.html#medie-di-molti-dati",
+    "title": "44  Ripasso: probabilità e statistica",
+    "section": "Medie di molti dati",
+    "text": "Medie di molti dati\n→ Capitolo 37\n\n\\bar X\\to\\mu\\qquad\\text{errore standard}=\\frac\\sigma{\\sqrt n}\\qquad\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\approx\\mathcal N(0,1)",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>44</span>  <span class='chapter-title'>Ripasso: probabilità e statistica</span>"
+    ]
+  },
+  {
+    "objectID": "44-ripasso-probabilita.html#statistica-descrittiva",
+    "href": "44-ripasso-probabilita.html#statistica-descrittiva",
+    "title": "44  Ripasso: probabilità e statistica",
+    "section": "Statistica descrittiva",
+    "text": "Statistica descrittiva\n→ Capitolo 38\n\ns^2=\\frac1{n-1}\\sum(x_i-\\bar x)^2\\qquad IQR=Q_3-Q_1\\qquad r=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum(x_i-\\bar x)^2\\sum(y_i-\\bar y)^2}}",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>44</span>  <span class='chapter-title'>Ripasso: probabilità e statistica</span>"
+    ]
+  },
+  {
+    "objectID": "44-ripasso-probabilita.html#inferenza",
+    "href": "44-ripasso-probabilita.html#inferenza",
+    "title": "44  Ripasso: probabilità e statistica",
+    "section": "Inferenza",
+    "text": "Inferenza\n→ Capitolo 39, Capitolo 40, Capitolo 41\n\n\\ell(\\theta)=\\sum\\ln f(x_i\\mid\\theta)\\ \\text{ da massimizzare}\\qquad\\bar x\\pm t^*\\frac s{\\sqrt n}\\qquad\\hat p\\pm1{,}96\\sqrt{\\frac{\\hat p(1-\\hat p)}n}\n \nt=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}\\qquad\\chi^2=\\sum\\frac{(O-E)^2}E\\qquad F=\\frac{SS_{\\text{tra}}/(k-1)}{SS_{\\text{dentro}}/(N-k)}\n\n\nA posteriori ∝ verosimiglianza × a priori.\np-value: probabilità di dati così estremi se H_0 è vera.\nErrore quadratico medio = distorsione² + varianza.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>44</span>  <span class='chapter-title'>Ripasso: probabilità e statistica</span>"
+    ]
+  },
+  {
+    "objectID": "44-ripasso-probabilita.html#metodi-al-computer",
+    "href": "44-ripasso-probabilita.html#metodi-al-computer",
+    "title": "44  Ripasso: probabilità e statistica",
+    "section": "Metodi al computer",
+    "text": "Metodi al computer\n→ Capitolo 42, Capitolo 43\n\n\n\n\n\n\n\nMetodo\nIn una riga\n\n\n\n\nMonte Carlo\nsi simula molte volte e si fa la media\n\n\nbootstrap\nsi ricampiona con ripetizione\n\n\njackknife\nsi toglie un dato alla volta\n\n\npermutazioni\nsi mescolano le etichette dei gruppi\n\n\nvalidazione incrociata\na turno, una parte dei dati fa da prova\n\n\ncatena di Markov\n\\mathbf p_{t+1}=P\\mathbf p_t, equilibrio P\\boldsymbol\\pi=\\boldsymbol\\pi\n\n\nMetropolis\nsi accetta con probabilità \\min\\left(1,\\frac{f(x')}{f(x)}\\right)",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>44</span>  <span class='chapter-title'>Ripasso: probabilità e statistica</span>"
+    ]
+  },
+  {
+    "objectID": "44-ripasso-probabilita.html#mettetevi-alla-prova",
+    "href": "44-ripasso-probabilita.html#mettetevi-alla-prova",
+    "title": "44  Ripasso: probabilità e statistica",
+    "section": "Mettetevi alla prova",
+    "text": "Mettetevi alla prova\n\nChe differenza c’è tra eventi incompatibili e indipendenti?\nPerché un test accurato può dare quasi solo falsi allarmi?\nPer dimezzare l’errore di una media, quanti dati servono?\nChe cosa significa “intervallo di confidenza al 95%”?\nUn p-value di 0{,}4 dimostra che non c’è effetto?\nQuando si preferisce la mediana alla media?\nPerché nel bootstrap si estrae con ripetizione?\n\n\n\n\n\n\n\nConsiglioRisposte\n\n\n\n\n\n\nIncompatibili: non possono accadere insieme. Indipendenti: uno non dà informazione sull’altro.\nSe ciò che si cerca è raro, i pochi errori sui moltissimi casi negativi superano i veri positivi.\nQuattro volte tanti.\nChe il metodo, ripetuto su molti campioni, produce intervalli contenenti il valore vero circa nel 95% dei casi.\nNo: i dati sono compatibili con l’assenza di effetto, ma forse sono troppo pochi per vederlo.\nQuando ci sono valori estremi o la distribuzione è asimmetrica, e interessa il caso tipico.\nSenza ripetizione, estraendone n su n, si otterrebbe sempre lo stesso campione.",
+    "crumbs": [
+      "Parte IV. Probabilità e statistica",
+      "<span class='chapter-number'>44</span>  <span class='chapter-title'>Ripasso: probabilità e statistica</span>"
     ]
   },
   {
@@ -3119,7 +4263,7 @@
     "href": "fonti.html",
     "title": "Fonti",
     "section": "",
-    "text": "Testi usati per controllare definizioni, enunciati e convenzioni, e adatti per approfondire. Sono tutti consultabili gratuitamente in rete. Spiegazioni, esempi ed esercizi del libro sono rielaborati o scritti da zero.\n\n\nAbramson, Jay. 2021. College Algebra 2e. OpenStax. https://openstax.org/books/college-algebra-2e/pages/preface.\n\n\nBarker, Elaine. 2020. Recommendation for Key Management: Part 1 –\nGeneral. SP 800-57 Part 1 Rev. 5. National Institute of Standards;\nTechnology. https://doi.org/10.6028/NIST.SP.800-57pt1r5.\n\n\nDeisenroth, Marc Peter, A. Aldo Faisal, and Cheng Soon Ong. 2020.\nMathematics for Machine Learning. Cambridge University Press.\nhttps://mml-book.com.\n\n\nLehman, Eric, F. Thomson Leighton, and Albert R. Meyer. 2015.\nMathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction.\n4th ed. https://discrete.openmathbooks.org/dmoi4.html.\n\n\nMagnus, P. D., Tim Button, Robert Trueman, and Richard Zach. 2025.\nForall x: Calgary. An Introduction to Formal Logic. https://forallx.openlogicproject.org/.\n\n\nMargalit, Dan, and Joseph Rabinoff. 2019. Interactive Linear\nAlgebra. Georgia Institute of Technology. https://textbooks.math.gatech.edu/ila/.\n\n\nStrang, Gilbert, and Edwin Herman. 2016a. Calculus Volume 1.\nOpenStax. https://openstax.org/books/calculus-volume-1/pages/preface.\n\n\nStrang, Gilbert, and Edwin Herman. 2016b. Calculus Volume 2.\nOpenStax. https://openstax.org/books/calculus-volume-2/pages/preface.\n\n\nStrang, Gilbert, and Edwin Herman. 2016c. Calculus Volume 3.\nOpenStax. https://openstax.org/books/calculus-volume-3/pages/preface.",
+    "text": "Testi usati per controllare definizioni, enunciati e convenzioni, e adatti per approfondire. Sono tutti consultabili gratuitamente in rete. Spiegazioni, esempi ed esercizi del libro sono rielaborati o scritti da zero.\n\n\nAbramson, Jay. 2021. College Algebra 2e. OpenStax. https://openstax.org/books/college-algebra-2e/pages/preface.\n\n\nBarker, Elaine. 2020. Recommendation for Key Management: Part 1 –\nGeneral. SP 800-57 Part 1 Rev. 5. National Institute of Standards;\nTechnology. https://doi.org/10.6028/NIST.SP.800-57pt1r5.\n\n\nDeisenroth, Marc Peter, A. Aldo Faisal, and Cheng Soon Ong. 2020.\nMathematics for Machine Learning. Cambridge University Press.\nhttps://mml-book.com.\n\n\nGrinstead, Charles M., and J. Laurie Snell. 2006. Introduction to\nProbability. American Mathematical Society. https://math.dartmouth.edu/~prob/prob/prob.pdf.\n\n\nIllowsky, Barbara, and Susan Dean. 2023. Introductory Statistics\n2e. OpenStax. https://openstax.org/books/introductory-statistics-2e/pages/preface.\n\n\nLehman, Eric, F. Thomson Leighton, and Albert R. Meyer. 2015.\nMathematics for Computer Science. https://courses.csail.mit.edu/6.042/spring15/mcs.pdf.\n\n\nLevin, Oscar. 2024. Discrete Mathematics: An Open Introduction.\n4th ed. https://discrete.openmathbooks.org/dmoi4.html.\n\n\nMagnus, P. D., Tim Button, Robert Trueman, and Richard Zach. 2025.\nForall x: Calgary. An Introduction to Formal Logic. https://forallx.openlogicproject.org/.\n\n\nMargalit, Dan, and Joseph Rabinoff. 2019. Interactive Linear\nAlgebra. Georgia Institute of Technology. https://textbooks.math.gatech.edu/ila/.\n\n\nNIST/SEMATECH. n.d. E-Handbook of Statistical Methods. National\nInstitute of Standards; Technology. https://www.itl.nist.gov/div898/handbook/.\n\n\nStrang, Gilbert, and Edwin Herman. 2016a. Calculus Volume 1.\nOpenStax. https://openstax.org/books/calculus-volume-1/pages/preface.\n\n\nStrang, Gilbert, and Edwin Herman. 2016b. Calculus Volume 2.\nOpenStax. https://openstax.org/books/calculus-volume-2/pages/preface.\n\n\nStrang, Gilbert, and Edwin Herman. 2016c. Calculus Volume 3.\nOpenStax. https://openstax.org/books/calculus-volume-3/pages/preface.\n\n\nWikipedia. 2026a. Jackknife Resampling. https://en.wikipedia.org/wiki/Jackknife_resampling.\n\n\nWikipedia. 2026b. Metropolis–Hastings Algorithm. https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm.",
     "crumbs": [
       "Fonti"
     ]
