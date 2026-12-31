@@ -14,6 +14,48 @@
     "text": "Curriculum escursionistico\nTabella."
   },
   {
+    "objectID": "public/pkb/informatica-ia/index.html",
+    "href": "public/pkb/informatica-ia/index.html",
+    "title": "Informatica e IA",
+    "section": "",
+    "text": "Benvenuto nel dominio dell’Informatica e dell’Intelligenza Artificiale. 💻\nIn questa sezione raccolgo note, libri di studio e riflessioni su sistemi complessi, intelligenza artificiale, algoritmi e cybersicurezza, con un occhio sempre rivolto ai ponti con le scienze cognitive e le scienze naturali.\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nRappresentazione della conoscenza e logica computazionale\n\n\n\nlibri\n\nlogica\n\nintelligenza artificiale\n\nprogrammazione logica\n\n\n\n\nLibro di studio per l’esame: dalla risoluzione e Prolog ad ASP, logiche descrittive, ragionamento non monotono, planning e LTL, con esercizi svolti e programmi eseguibili.\n\n\n\n\n\n\nDec 11, 2026\n\n2 min\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "public/pkb/neuroscienze/index.html",
+    "href": "public/pkb/neuroscienze/index.html",
+    "title": "Neuroscienze",
+    "section": "",
+    "text": "Benvenuto nel dominio delle Neuroscienze. 🧠\nIn questa sezione raccolgo le note atomiche, le schede di lettura e le riflessioni sui meccanismi neurobiologici della mente, con un occhio sempre rivolto ai parallelismi con l’informatica, l’intelligenza artificiale e le scienze naturali.\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nLe dieci stanze del cervello\n\n\n\nlibri\n\nsaggi\n\nneuroscienze\n\n\n\n\nSintesi e riflessioni sui 10 sistemi funzionali del cervello umano, dal saggio di Marc Dingman.\n\n\n\n\n\n\nAug 11, 2026\n\n9 min\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Il mio giardino digitale",
+    "section": "",
+    "text": "Benvenuto nel mio spazio di pensiero. Questo Digital Garden è un ambiente dinamico in cui colleziono note atomiche, riflessioni e progetti in divenire.\nNon è un blog, non è un diario e tantomeno una testata giornalistica: è una rete ipertestuale di concetti che crescono e si interconnettono nel tempo.\nQuesto è semplicemente il mio spazio personale, uno strumento per riordinare le idee, rielaborare ciò che studio e assimilare davvero le informazioni mettendo le mani in pasta."
+  },
+  {
+    "objectID": "index.html#mappa-di-navigazione",
+    "href": "index.html#mappa-di-navigazione",
+    "title": "Il mio giardino digitale",
+    "section": "🧭 Mappa di navigazione",
+    "text": "🧭 Mappa di navigazione\n\nPersonal knowledge base (PKB)\nIl nucleo centrale: un’unica trama organica di contenuti tra informatica/IA, scienze cognitive, scienze naturali ed etologia.\nEscursionismo e montagna\nItinerari, tracce ed esperienze in alta quota."
+  },
+  {
+    "objectID": "public/pkb/index.html",
+    "href": "public/pkb/index.html",
+    "title": "Personal Knowledge Base",
+    "section": "",
+    "text": "Benvenuto nella mia Personal Knowledge Base (PKB). 📖\nA differenza di un archivio statico, questo spazio è concepito come una Map of Content (MOC) dinamica: un punto d’incontro ipertestuale in cui la teoria dell’informazione, la natura e le scienze della mente dialogano tra loro.\nTutte le note qui contenute seguono la filosofia delle note atomiche (un concetto chiave per singola pagina) e sono in continua evoluzione e contaminazione reciproca."
+  },
+  {
+    "objectID": "public/pkb/index.html#le-macro-aree-di-interesse",
+    "href": "public/pkb/index.html#le-macro-aree-di-interesse",
+    "title": "Personal Knowledge Base",
+    "section": "Le macro-aree di interesse",
+    "text": "Le macro-aree di interesse\n\n\nInformatica e IA\nSistemi complessi, intelligenza artificiale, algoritmi e cybersicurezza.\n\n\nScienze cognitive e della mente\nNeuroscienze, modelli della percezione, cognitive injection e filosofia della mente.\n\n\nScienze naturali ed etologia\nComportamento animale, intelligenza di sciame e dinamiche evolutive.\n\n\n\nIl vero valore che ricerco con la scrittura di questo giardino digitale risiede nel trovare punti di convergenza e ponti interdisciplinari.\n\n\n\n\n\n\nNote\n\n\n\nQuesto spazio è in continua evoluzione e riflette un processo di apprendimento costante. Trattandosi di un cantiere aperto, potresti imbatterti in alcune note ancora incomplete o in fase di prima stesura: sono idee in lavorazione che integrerò e consoliderò progressivamente nel tempo."
+  },
+  {
     "objectID": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html",
     "href": "public/pkb/neuroscienze/dieci-stanze-del-cervello.html",
     "title": "Le dieci stanze del cervello",
@@ -82,47 +124,5 @@
     "title": "Rappresentazione della conoscenza e logica computazionale",
     "section": "Indice",
     "text": "Indice\n\n\n\n\n\n\n\nParte\nArgomenti\n\n\n\n\nI. Logica proposizionale e ragionamento automatico\nconseguenza logica, risoluzione, forward e backward chaining, DPLL, WalkSAT\n\n\nII. Programmazione logica\nprimo ordine, risoluzione SLD e unificazione, Prolog, negazione per fallimento\n\n\nIII. Programmazione logica a vincoli\nvincoli e risolutori, semantica operazionale, CLP(R) e CLP(FD)\n\n\nIV. Answer Set Programming\nmodelli stabili, clingo, generate–define–test, grounding, Constraint ASP, Datalog\n\n\nV. Logiche descrittive e ontologie\nALC, TBox e ABox, servizi di ragionamento, OWL ed EL\n\n\nVI. Ragionamento non monotono\nreti di ereditarietà, logica dei default, tipicità\n\n\nVII. Azioni, tempo e verifica\nsituation calculus, planning e SATPlan, logiche modali, LTL e model checking\n\n\nAppendici\nesercizi d’esame per tipologia e due simulazioni, domande di ripasso, glossario, guida agli strumenti"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Il mio giardino digitale",
-    "section": "",
-    "text": "Benvenuto nel mio spazio di pensiero. Questo Digital Garden è un ambiente dinamico in cui colleziono note atomiche, riflessioni e progetti in divenire.\nNon è un blog, non è un diario e tantomeno una testata giornalistica: è una rete ipertestuale di concetti che crescono e si interconnettono nel tempo.\nQuesto è semplicemente il mio spazio personale, uno strumento per riordinare le idee, rielaborare ciò che studio e assimilare davvero le informazioni mettendo le mani in pasta."
-  },
-  {
-    "objectID": "index.html#mappa-di-navigazione",
-    "href": "index.html#mappa-di-navigazione",
-    "title": "Il mio giardino digitale",
-    "section": "🧭 Mappa di navigazione",
-    "text": "🧭 Mappa di navigazione\n\nPersonal knowledge base (PKB)\nIl nucleo centrale: un’unica trama organica di contenuti tra informatica/IA, scienze cognitive, scienze naturali ed etologia.\nEscursionismo e montagna\nItinerari, tracce ed esperienze in alta quota."
-  },
-  {
-    "objectID": "public/pkb/index.html",
-    "href": "public/pkb/index.html",
-    "title": "Personal Knowledge Base",
-    "section": "",
-    "text": "Benvenuto nella mia Personal Knowledge Base (PKB). 📖\nA differenza di un archivio statico, questo spazio è concepito come una Map of Content (MOC) dinamica: un punto d’incontro ipertestuale in cui la teoria dell’informazione, la natura e le scienze della mente dialogano tra loro.\nTutte le note qui contenute seguono la filosofia delle note atomiche (un concetto chiave per singola pagina) e sono in continua evoluzione e contaminazione reciproca."
-  },
-  {
-    "objectID": "public/pkb/index.html#le-macro-aree-di-interesse",
-    "href": "public/pkb/index.html#le-macro-aree-di-interesse",
-    "title": "Personal Knowledge Base",
-    "section": "Le macro-aree di interesse",
-    "text": "Le macro-aree di interesse\n\n\nInformatica e IA\nSistemi complessi, intelligenza artificiale, algoritmi e cybersicurezza.\n\n\nScienze cognitive e della mente\nNeuroscienze, modelli della percezione, cognitive injection e filosofia della mente.\n\n\nScienze naturali ed etologia\nComportamento animale, intelligenza di sciame e dinamiche evolutive.\n\n\n\nIl vero valore che ricerco con la scrittura di questo giardino digitale risiede nel trovare punti di convergenza e ponti interdisciplinari.\n\n\n\n\n\n\nNote\n\n\n\nQuesto spazio è in continua evoluzione e riflette un processo di apprendimento costante. Trattandosi di un cantiere aperto, potresti imbatterti in alcune note ancora incomplete o in fase di prima stesura: sono idee in lavorazione che integrerò e consoliderò progressivamente nel tempo."
-  },
-  {
-    "objectID": "public/pkb/informatica-ia/index.html",
-    "href": "public/pkb/informatica-ia/index.html",
-    "title": "Informatica e IA",
-    "section": "",
-    "text": "Benvenuto nel dominio dell’Informatica e dell’Intelligenza Artificiale. 💻\nIn questa sezione raccolgo note, libri di studio e riflessioni su sistemi complessi, intelligenza artificiale, algoritmi e cybersicurezza, con un occhio sempre rivolto ai ponti con le scienze cognitive e le scienze naturali.\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nRappresentazione della conoscenza e logica computazionale\n\n\n\nlibri\n\nlogica\n\nintelligenza artificiale\n\nprogrammazione logica\n\n\n\n\nLibro di studio per l’esame: dalla risoluzione e Prolog ad ASP, logiche descrittive, ragionamento non monotono, planning e LTL, con esercizi svolti e programmi eseguibili.\n\n\n\n\n\n\nDec 11, 2026\n\n2 min\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "public/pkb/neuroscienze/index.html",
-    "href": "public/pkb/neuroscienze/index.html",
-    "title": "Neuroscienze",
-    "section": "",
-    "text": "Benvenuto nel dominio delle Neuroscienze. 🧠\nIn questa sezione raccolgo le note atomiche, le schede di lettura e le riflessioni sui meccanismi neurobiologici della mente, con un occhio sempre rivolto ai parallelismi con l’informatica, l’intelligenza artificiale e le scienze naturali.\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nLe dieci stanze del cervello\n\n\n\nlibri\n\nsaggi\n\nneuroscienze\n\n\n\n\nSintesi e riflessioni sui 10 sistemi funzionali del cervello umano, dal saggio di Marc Dingman.\n\n\n\n\n\n\nAug 11, 2026\n\n9 min\n\n\n\n\nNo matching items"
   }
 ]
