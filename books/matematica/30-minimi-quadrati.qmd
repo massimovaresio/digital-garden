@@ -1,0 +1,186 @@
+# Proiezioni, minimi quadrati e SVD {#sec-proiezioni}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+import plotly.graph_objects as go
+```
+
+::: {.in-breve}
+**In breve.** I dati reali contengono errori, quindi un sistema con più equazioni che incognite di solito non ha soluzione. Si cerca allora quella che sbaglia di meno: si **proietta** il vettore dei dati sullo spazio dei risultati possibili. È il metodo dei **minimi quadrati**, cioè la regressione lineare. Con la stessa idea, PCA e SVD riassumono molti dati in
+poche direzioni importanti.
+:::
+
+## Basi ortonormali
+
+::: {.definizione}
+**Definizione.** Un insieme di vettori è **ortonormale** se sono a due a due ortogonali e di lunghezza 1. Se sono le colonne di una matrice $Q$: $\ Q^TQ=I$.
+:::
+
+In una base ortonormale le coordinate si trovano senza risolvere sistemi: $c_i=\mathbf q_i\cdot\mathbf v$. Se $Q$ è quadrata, è una matrice ortogonale: conserva lunghezze e angoli, e quindi non amplifica gli errori. Da vettori indipendenti qualsiasi si ottiene una base ortonormale togliendo a ciascuno le proiezioni sui precedenti e poi normalizzando (**Gram–Schmidt**).
+
+## Il sistema senza soluzione
+
+Vogliamo la retta $y=mx+q$ che descrive meglio i punti $(0,1)$, $(1,3)$, $(2,4)$. Imponendo il passaggio per tutti:
+$$
+\underbrace{\begin{pmatrix}0&1\\1&1\\2&1\end{pmatrix}}_{A}\begin{pmatrix}m\\q\end{pmatrix}=\underbrace{\begin{pmatrix}1\\3\\4\end{pmatrix}}_{\mathbf b} .
+$$
+Tre equazioni, due incognite: nessuna soluzione, perché i punti non sono allineati. I vettori $A\mathbf x$ formano solo un piano in $\mathbb{R}^3$, e $\mathbf b$ è fuori.
+
+::: {.definizione}
+**Definizione.** Una **soluzione ai minimi quadrati** di $A\mathbf x=\mathbf b$ è un vettore $\hat{\mathbf x}$ che rende minimo $\lVert A\mathbf x-\mathbf b\rVert^2$, la somma dei quadrati degli errori.
+
+**Teorema.** Sono esattamente le soluzioni delle **equazioni normali**
+$$
+A^TA\,\hat{\mathbf x}=A^T\mathbf b .
+$$
+Se le colonne di $A$ sono indipendenti, la soluzione è unica.
+:::
+
+**Perché.** Il punto del piano più vicino a $\mathbf b$ è la sua proiezione ortogonale. L'errore $\mathbf b-A\hat{\mathbf x}$ è quindi perpendicolare a tutte le colonne di $A$, cioè $A^T(\mathbf b-A\hat{\mathbf x})=\mathbf 0$. Lo stesso risultato si trova annullando il gradiente dell'errore (@sec-due-variabili).
+
+::: {.esempio-svolto}
+**Esempio svolto.**
+$$
+A^TA=\begin{pmatrix}5&3\\3&3\end{pmatrix},\qquad A^T\mathbf b=\begin{pmatrix}11\\8\end{pmatrix}.
+$$
+Da $5m+3q=11$ e $3m+3q=8$ si ottiene $m=\frac32$ e $q=\frac76$. La retta è $y=1{,}5x+1{,}17$ circa. Gli errori (retta meno dato) sono $\frac16,-\frac13,\frac16$: la loro somma è zero, e la somma dei quadrati è $\frac16$, la più piccola possibile.
+:::
+
+```{python}
+#| label: fig-minimi
+#| fig-cap: "Muovete il cursore per cambiare la pendenza m; per ogni m si usa la q migliore. I segmenti arancioni sono gli errori: la somma dei loro quadrati è minima per m = 1,5."
+X, Y = np.array([0, 1, 2.]), np.array([1, 3, 4.])
+fig = go.Figure(); mm = [0, .5, 1, 1.25, 1.5, 1.75, 2, 2.5, 3]; titoli = []
+n1 = lambda v, d: f"{v:.{d}f}".replace(".", ",")
+for m in mm:
+    q = Y.mean() - m*X.mean(); e = m*X + q - Y
+    ex, ey = [], []
+    for a, b, c in zip(X, Y, m*X + q): ex += [a, a, None]; ey += [b, c, None]
+    fig.add_scatter(x=ex, y=ey, mode="lines", line=dict(color=ARANCIO, width=4), hoverinfo="skip")
+    fig.add_scatter(x=[-.4, 2.4], y=[-.4*m + q, 2.4*m + q], mode="lines", line=dict(color=BLU, width=3), hoverinfo="skip")
+    titoli.append(f"m = {n1(m, 2)}   somma dei quadrati = {n1((e**2).sum(), 2)}")
+cursore(fig, [2]*len(mm), [f"{m:g}".replace(".", ",") for m in mm], titoli, attivo=1, prefisso="m = ")
+for p in fig.layout.sliders[0].steps: p.args[0]["visible"] = list(p.args[0]["visible"]) + [True]
+fig.add_scatter(x=X, y=Y, mode="markers", marker=dict(size=13, color=TESTO, line=dict(color="white", width=2)), hovertemplate="(%{x}, %{y})<extra></extra>")
+fig.update_xaxes(range=[-.4, 2.4], fixedrange=True, zerolinecolor=TENUE, tickvals=[0, 1, 2]); fig.update_yaxes(range=[-1, 6.5], fixedrange=True, zerolinecolor=TENUE)
+interattivo(fig, 440)
+```
+
+Il metodo vale con quante variabili si vuole: basta aggiungere colonne ad $A$. Con colonne $x^2$, $x$, $1$ si adatta una parabola: il modello è **lineare nei parametri**, anche se la curva non è una retta.
+
+Tre avvertenze:
+
+- elevando al quadrato, un solo dato molto sbagliato pesa moltissimo;
+- se le colonne sono quasi dipendenti, i coefficienti diventano instabili (@sec-determinante);
+- nel codice si usa `np.linalg.lstsq(A, b)`, più preciso che risolvere le equazioni normali.
+
+## PCA: le direzioni importanti
+
+Dati con molte caratteristiche spesso variano davvero solo in poche direzioni. L'**analisi delle componenti principali** (PCA) le trova così:
+
+1. si **centrano** i dati, sottraendo a ogni colonna la sua media: si ottiene $X$, con $n$ righe;
+2. si calcola la **matrice di covarianza** $C=\frac1{n-1}X^TX$, che è simmetrica;
+3. gli autovettori di $C$ sono le **componenti principali**, e ogni autovalore è la varianza dei dati lungo quella direzione.
+
+Tenendo solo le prime componenti si riduce il numero di colonne perdendo meno varianza possibile.
+
+```{python}
+#| label: fig-pca
+#| fig-cap: "Dati simulati con due caratteristiche legate tra loro. La prima componente principale (in arancione) segue la nuvola; la seconda (in verde) è perpendicolare e conta molto meno. Le frecce sono lunghe due deviazioni standard."
+rng = np.random.default_rng(3)
+a = rng.normal(0, 1.6, 130); D = np.c_[a, .6*a + rng.normal(0, .45, 130)]; D -= D.mean(0)
+val, vec = np.linalg.eigh(np.cov(D.T)); quota = val[1]/val.sum()
+fig, ax = plt.subplots(figsize=(6.6, 3.9))
+assi_centrati(ax, (-5, 5), (-3.2, 3.2), uguali=True)
+ax.plot(D[:, 0], D[:, 1], "o", color=BLU, ms=5, alpha=.45, mew=0)
+for k, col, t in ((1, ARANCIO, f"prima: {quota:.0%} della varianza"), (0, VERDE, "seconda")):
+    v = vec[:, k]*(1 if vec[1, k] > 0 else -1)*2*np.sqrt(val[k])
+    freccia(ax, (0, 0), v, col, t, (-190, 24) if k else (-52, 6))
+plt.show()
+```
+
+Se le caratteristiche hanno unità diverse (euro, anni, metri), prima si divide ogni colonna per la sua deviazione standard. Altrimenti domina quella con i numeri più grandi.
+
+## SVD: la scomposizione universale
+
+Gli autovalori esistono solo per matrici quadrate. La **decomposizione ai valori singolari** funziona con **qualunque** matrice reale.
+
+::: {.definizione}
+**Teorema (SVD).** Ogni matrice $A$, $m\times n$, si scrive $A=U\Sigma V^T$, con $U$ e $V$ ortogonali e $\Sigma$, $m\times n$, con soli elementi diagonali $\sigma_1\geq\sigma_2\geq\dots\geq0$, i **valori singolari**. Il numero di quelli non nulli è il rango $r$, e
+$$
+A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T+\dots+\sigma_r\mathbf u_r\mathbf v_r^T .
+$$
+:::
+
+In parole: ogni trasformazione è una rotazione (eventualmente con ribaltamento), seguita da una scala lungo gli assi e da un'altra rotazione. I $\sigma_i^2$ non nulli sono gli autovalori non nulli di $A^TA$.
+
+La somma ordina i "pezzi" di $A$ dal più al meno importante. **Fermandosi ai primi $k$ si ottiene la migliore approssimazione di rango $k$**, nel senso della somma dei quadrati delle differenze. È la compressione di @sec-basi, con la garanzia di scegliere bene.
+
+```{python}
+#| label: fig-svd
+#| fig-cap: "Un'immagine artificiale di 120 × 120 pixel ricostruita con i primi k valori singolari. Sotto, quanti numeri bisogna salvare."
+n = 120; yy, xx = np.mgrid[0:n, 0:n]/n
+I = .35 + .35*xx + .15*np.sin(9*yy)
+I[(xx - .35)**2 + (yy - .4)**2 < .05] = .95
+I[(abs(xx - .72) < .14) & (abs(yy - .68) < .2)] = .1
+I[abs(yy - .3*xx - .72) < .025] = 1
+U, S, Vt = np.linalg.svd(I)
+fig, assi = plt.subplots(1, 4, figsize=(8.4, 2.6))
+for ax, k in zip(assi, (2, 8, 25, None)):
+    J = I if k is None else (U[:, :k]*S[:k]) @ Vt[:k]
+    ax.imshow(J, cmap="gray", vmin=0, vmax=1); ax.set_xticks([]); ax.set_yticks([])
+    for s in ax.spines.values(): s.set_visible(False)
+    ax.set_title("originale" if k is None else f"k = {k}", fontsize=10)
+    ax.set_xlabel(f"{n*n if k is None else k*(2*n + 1)} numeri", fontsize=9)
+fig.tight_layout()
+plt.show()
+```
+
+La PCA si calcola proprio così: con la SVD dei dati centrati, le componenti principali sono le colonne di $V$ e le varianze sono $\frac{\sigma_i^2}{n-1}$, senza formare $X^TX$.
+
+## Punti chiave
+
+- Minimi quadrati: si proietta $\mathbf b$ sullo spazio delle colonne di $A$.
+- Equazioni normali: $A^TA\hat{\mathbf x}=A^T\mathbf b$; l'errore è ortogonale alle colonne.
+- La regressione lineare è un problema di minimi quadrati.
+- PCA: autovettori della covarianza dei dati centrati.
+- SVD: $A=U\Sigma V^T$ esiste sempre; troncandola si ottiene la migliore approssimazione di rango $k$.
+
+## Da collegare
+
+- Proiezione su un vettore: @sec-vettori; rango: @sec-basi; autovettori: @sec-autovalori.
+- La stessa retta cercata con il gradiente: @sec-due-variabili e @sec-hessiana.
+- Varianza e regressione saranno riprese nella parte di probabilità e statistica.
+- Fonti: @ila per i minimi quadrati, @mml per PCA e SVD.
+
+## Esercizi
+
+**Esercizio 30.1.** Trovate la retta dei minimi quadrati per $(-1,0)$, $(0,1)$, $(1,4)$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$A^TA=\begin{pmatrix}2&0\\0&3\end{pmatrix}$, $A^T\mathbf b=(4,5)$: $m=2$, $q=\frac53$. Con ascisse a somma zero la matrice è diagonale: conviene centrare i dati.
+:::
+
+**Esercizio 30.2.** Cinque misure della stessa grandezza: $x=b_1,\dots,x=b_5$. Qual è la soluzione ai minimi quadrati?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$A$ è una colonna di cinque 1, quindi $A^TA=5$ e $A^T\mathbf b=\sum b_i$: $\hat x$ è la **media**, come nell'esercizio 17.3.
+:::
+
+**Esercizio 30.3.** Un'immagine $1000\times800$ ha valori singolari che si riducono in fretta. Quanti numeri servono per salvarla con $k=50$? Quale percentuale dell'originale?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$50\,(1000+800+1)=90\,050$ numeri su $800\,000$: circa l'11%.
+:::
+
+**Esercizio 30.4.** Trovate i valori singolari di $\begin{pmatrix}3&0\\0&-2\end{pmatrix}$. Coincidono con gli autovalori?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$A^TA$ ha autovalori $9$ e $4$, quindi $\sigma_1=3$ e $\sigma_2=2$. Gli autovalori sono $3$ e $-2$: i valori singolari non sono mai negativi.
+:::

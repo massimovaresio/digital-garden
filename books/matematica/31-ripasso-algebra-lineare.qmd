@@ -1,0 +1,110 @@
+# Ripasso: algebra lineare {#sec-ripasso-algebra-lineare}
+
+Formule e concetti della terza parte in una sola pagina. Le spiegazioni sono nei capitoli indicati.
+
+## Vettori {.unnumbered}
+
+→ @sec-vettori
+
+$$
+\mathbf u\cdot\mathbf v=\sum_iu_iv_i=\lVert\mathbf u\rVert\lVert\mathbf v\rVert\cos\theta\qquad\lVert\mathbf v\rVert=\sqrt{\mathbf v\cdot\mathbf v}\qquad\operatorname{proj}_{\mathbf u}\mathbf v=\frac{\mathbf u\cdot\mathbf v}{\mathbf u\cdot\mathbf u}\mathbf u
+$$
+
+$\mathbf u\cdot\mathbf v=0$: ortogonali. Il coseno misura la somiglianza ignorando le lunghezze.
+
+## Matrici e trasformazioni {.unnumbered}
+
+→ @sec-matrici, @sec-trasformazioni
+
+$$
+(AB)_{ij}=\sum_ka_{ik}b_{kj}\qquad(AB)^T=B^TA^T\qquad R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}
+$$
+
+- Dimensioni: $(m\times n)(n\times p)\to m\times p$. In generale $AB\neq BA$.
+- $A\mathbf x$ combina le colonne di $A$; le colonne sono le immagini dei vettori della base.
+- $BA$ significa prima $A$, poi $B$.
+
+## Sistemi {.unnumbered}
+
+→ @sec-sistemi
+
+| Ranghi | Soluzioni |
+|---|---|
+| $\operatorname{rg}A<\operatorname{rg}(A\mid\mathbf b)$ | nessuna |
+| uguali tra loro e uguali al numero $n$ di incognite | una |
+| uguali tra loro e minori di $n$ | infinite, con $n-\operatorname{rg}A$ parametri |
+
+## Determinante e inversa {.unnumbered}
+
+→ @sec-determinante
+
+$$
+\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc\qquad\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}
+$$
+$$
+\det(AB)=\det A\det B\qquad\det(A^{-1})=\frac1{\det A}\qquad(AB)^{-1}=B^{-1}A^{-1}
+$$
+
+Per $A$ quadrata: invertibile $\iff\det A\neq0\iff$ rango massimo $\iff$ $0$ non è un autovalore.
+
+## Basi e rango {.unnumbered}
+
+→ @sec-basi
+
+- Base: vettori indipendenti che generano lo spazio. Dimensione: quanti sono.
+- Rango: numero di pivot, di colonne indipendenti, di righe indipendenti.
+- $\operatorname{rg}A+\dim(\text{nucleo})=$ numero di colonne.
+- Rango $k$: bastano $k(m+n)$ numeri.
+
+## Autovalori {.unnumbered}
+
+→ @sec-autovalori
+
+$$
+A\mathbf v=\lambda\mathbf v\qquad\det(A-\lambda I)=0\qquad A=PDP^{-1}\qquad A^k=PD^kP^{-1}
+$$
+
+- $2\times2$: $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$.
+- Simmetrica: autovalori reali, autovettori ortogonali, $A=QDQ^T$.
+- Hessiana con autovalori tutti positivi: minimo; tutti negativi: massimo; discordi: sella.
+
+## Minimi quadrati, PCA, SVD {.unnumbered}
+
+→ @sec-proiezioni
+
+$$
+A^TA\,\hat{\mathbf x}=A^T\mathbf b\qquad C=\frac1{n-1}X^TX\qquad A=U\Sigma V^T
+$$
+
+## Quale funzione usare {.unnumbered}
+
+| Serve | NumPy |
+|---|---|
+| prodotto | `A @ B` |
+| risolvere un sistema | `np.linalg.solve(A, b)` |
+| minimi quadrati | `np.linalg.lstsq(A, b)` |
+| rango | `np.linalg.matrix_rank(A)` |
+| autovalori, caso generale | `np.linalg.eig(A)` |
+| autovalori, matrice simmetrica | `np.linalg.eigh(A)` |
+| valori singolari | `np.linalg.svd(A)` |
+| affidabilità | `np.linalg.cond(A)` |
+
+## Mettetevi alla prova {.unnumbered}
+
+1. Perché $AB$ e $BA$ sono in genere diversi?
+2. Che cosa significa geometricamente $\det A=0$?
+3. Un sistema lineare può avere esattamente due soluzioni?
+4. Perché una traslazione non è una trasformazione lineare?
+5. Che cosa succede a $A^k\mathbf x$ se tutti gli autovalori sono minori di 1 in valore assoluto?
+6. Quando si usano i minimi quadrati al posto di `solve`?
+
+::: {.callout-tip collapse="true"}
+## Risposte
+
+1. Sono due trasformazioni eseguite in ordine diverso, come ruotare e poi stirare, o il contrario.
+2. Lo spazio viene schiacciato: si perde almeno una dimensione, e non si può tornare indietro.
+3. No: se ne ha due, ha anche tutti i punti della retta che le unisce.
+4. Perché sposta l'origine, mentre $A\mathbf 0=\mathbf 0$.
+5. Tende a $\mathbf 0$.
+6. Quando le equazioni sono più delle incognite e il sistema non ha una soluzione esatta, tipicamente con dati misurati.
+:::

@@ -1,0 +1,138 @@
+# Indipendenza, basi e rango {#sec-basi}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Alcuni vettori sono ridondanti: si ottengono combinando gli altri e non aggiungono nulla. Tolti quelli, resta una **base**, cioè il minimo indispensabile per descrivere tutto lo spazio; il numero dei suoi vettori è la **dimensione**. Il rango conta quante direzioni davvero diverse contiene una matrice: se sono poche, i dati si possono comprimere.
+:::
+
+## Spazio generato e sottospazi
+
+::: {.definizione}
+**Definizione.** Lo **spazio generato** (*span*) da $\mathbf v_1,\dots,\mathbf v_k$ è l'insieme di tutte le loro combinazioni lineari.
+
+Un **sottospazio** di $\mathbb{R}^n$ è un sottoinsieme che contiene $\mathbf 0$ ed è chiuso rispetto a somma e prodotto per scalari: combinando i suoi elementi non se ne esce.
+:::
+
+In $\mathbb{R}^3$ i sottospazi sono: la sola origine, le rette e i piani **passanti per l'origine**, tutto lo spazio. Lo spazio generato da un insieme di vettori è sempre un sottospazio.
+
+## Indipendenza lineare
+
+::: {.definizione}
+**Definizione.** I vettori $\mathbf v_1,\dots,\mathbf v_k$ sono **linearmente indipendenti** se
+$$
+c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0
+$$
+solo quando tutti i $c_i$ sono zero. Altrimenti sono **dipendenti**: almeno uno è combinazione degli altri.
+:::
+
+Due vettori sono dipendenti quando uno è multiplo dell'altro. Più di $n$ vettori in $\mathbb{R}^n$ sono **sempre** dipendenti. Per controllare si mettono i vettori come colonne di una matrice e si riduce a scala: sono indipendenti se ogni colonna ha un pivot.
+
+In una tabella di dati una colonna dipendente è ridondante: se ci sono già "prezzo in euro" e "sconto in euro", "prezzo scontato" non aggiunge informazione. Nella regressione una ridondanza di questo tipo rende i coefficienti indeterminati (@sec-proiezioni).
+
+## Basi e dimensione
+
+::: {.definizione}
+**Definizione.** Una **base** di uno spazio è un insieme di vettori indipendenti che lo genera. Tutte le basi di uno stesso spazio hanno lo stesso numero di elementi: è la **dimensione**.
+:::
+
+Data una base, ogni vettore si scrive in **un solo modo** come combinazione dei suoi elementi. I coefficienti sono le **coordinate** in quella base. La base più semplice di $\mathbb{R}^2$ è quella canonica, $\mathbf e_1=(1,0)$ ed $\mathbf e_2=(0,1)$, ma non è l'unica.
+
+::: {.esempio-svolto}
+**Esempio svolto: cambiare base.** Coordinate di $(4,1)$ nella base $\mathbf b_1=(1,1)$, $\mathbf b_2=(1,-1)$. Si risolve $a+b=4$, $a-b=1$: $a=2{,}5$ e $b=1{,}5$. Infatti $2{,}5\,(1,1)+1{,}5\,(1,-1)=(4,1)$.
+
+Il vettore è lo stesso, cambia il modo di descriverlo. Con le basi come colonne di $P$, le nuove coordinate sono $P^{-1}\mathbf v$.
+:::
+
+```{python}
+#| label: fig-base
+#| fig-cap: "Lo stesso punto (4, 1) descritto nella base canonica e nella base (1, 1), (1, −1), con la relativa griglia."
+fig, assi = plt.subplots(1, 2, figsize=(8, 3.5))
+for ax, B in zip(assi, (np.eye(2), np.array([[1, 1], [1, -1]]))):
+    assi_centrati(ax, (-1, 5), (-1.7, 3), uguali=True); ax.grid(False)
+    for k in range(-8, 9):
+        for d, o in ((B[:, 0], B[:, 1]), (B[:, 1], B[:, 0])):
+            p, q = k*o - 9*d, k*o + 9*d
+            ax.plot([p[0], q[0]], [p[1], q[1]], color=GRIGLIA, lw=1, zorder=0)
+    v = np.array([4, 1]); c = np.linalg.solve(B, v); m = c[0]*B[:, 0]
+    ax.plot([0, m[0], v[0]], [0, m[1], v[1]], color=TENUE, ls="--", lw=1.4)
+    freccia(ax, (0, 0), B[:, 0], BLU); freccia(ax, (0, 0), B[:, 1], ARANCIO)
+    ax.plot(*v, "o", color=TESTO, ms=8)
+    ax.annotate(f"({c[0]:g}; {c[1]:g})".replace(".", ","), v, xytext=(-8, 9) if B[1, 0] == 0 else (-26, -19), textcoords="offset points")
+fig.tight_layout()
+plt.show()
+```
+
+Scegliere una buona base semplifica i problemi. Il formato JPEG, per esempio, riscrive ogni blocchetto di pixel in una base di onde: molte coordinate diventano quasi nulle e si possono scartare.
+
+## Rango e nucleo
+
+Il rango, definito in @sec-sistemi come numero di pivot, è anche:
+
+- il numero massimo di **colonne** indipendenti;
+- il numero massimo di **righe** indipendenti, che è lo stesso;
+- la dimensione dello spazio dei risultati possibili $A\mathbf x$, detto **immagine**.
+
+::: {.definizione}
+**Definizione.** Il **nucleo** di $A$ è l'insieme dei vettori con $A\mathbf x=\mathbf 0$: ciò che la trasformazione cancella.
+
+**Teorema del rango.** Se $A$ ha $n$ colonne: $\ \operatorname{rg}A+\dim(\text{nucleo di }A)=n$.
+:::
+
+Le dimensioni in ingresso o sopravvivono (rango) o vengono schiacciate (nucleo).
+
+::: {.esempio-svolto}
+**Esempio svolto.** $A=\begin{pmatrix}1&2&3\\2&4&6\\1&0&1\end{pmatrix}$. La seconda riga è il doppio della prima, e la terza non è un multiplo della prima: rango $2$. Il nucleo ha dimensione $3-2=1$. Da $x+z=0$ e $x+2y+3z=0$ si ha $x=y=-z$: il nucleo è formato dai multipli di $(1,1,-1)$. Infatti la terza colonna è la somma delle prime due.
+:::
+
+### Rango basso, dati comprimibili
+
+Una matrice $m\times n$ di rango $k$ si può scrivere come prodotto di una $m\times k$ per una $k\times n$. Bastano quindi $k(m+n)$ numeri invece di $mn$.
+
+::: {.esempio-svolto}
+**Esempio svolto: sistemi di raccomandazione.** I voti di 10 000 utenti su 5000 film sono 50 milioni di numeri. Se i gusti dipendono da circa 20 fattori (azione, commedia, anno…), la matrice è vicina a una di rango 20: bastano $20\cdot15\,000=300\,000$ numeri. I voti mancanti si stimano con il prodotto scalare tra il vettore dell'utente e quello del film.
+:::
+
+La stessa idea si usa per adattare grandi modelli linguistici con pochi parametri: si aggiunge ai pesi una correzione di rango basso (*LoRA*).
+
+## Punti chiave
+
+- Indipendenti: nessuno è combinazione degli altri.
+- Base: indipendenti e sufficienti. Dimensione: quanti sono.
+- In una base fissata le coordinate sono uniche.
+- Rango per righe = rango per colonne.
+- Rango + dimensione del nucleo = numero di colonne.
+- Rango basso: dati ridondanti, quindi comprimibili.
+
+## Da collegare
+
+- Rango e numero di soluzioni: @sec-sistemi.
+- La base migliore per una trasformazione: @sec-autovalori; per dei dati: @sec-proiezioni.
+- Fonti: @ila e @mml.
+
+## Esercizi
+
+**Esercizio 28.1.** $(1,2,0)$, $(0,1,1)$, $(1,3,1)$ sono indipendenti?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+No: il terzo è la somma dei primi due. Generano un piano, di dimensione 2.
+:::
+
+**Esercizio 28.2.** Una matrice $4\times6$ ha rango 4. Che dimensione ha il nucleo? $A\mathbf x=\mathbf b$ ha sempre soluzione?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$6-4=2$. Sì: l'immagine ha dimensione 4, cioè è tutto $\mathbb{R}^4$. Le soluzioni sono sempre infinite, con due parametri liberi.
+:::
+
+**Esercizio 28.3.** L'insieme dei punti con $x+y=1$ è un sottospazio di $\mathbb{R}^2$? E quello con $x+y=0$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Il primo no: non contiene l'origine. Il secondo sì: è la retta dei multipli di $(1,-1)$.
+:::

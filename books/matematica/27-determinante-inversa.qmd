@@ -1,0 +1,139 @@
+# Determinante e matrice inversa {#sec-determinante}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Il determinante è un numero che riassume una matrice quadrata: dice di quanto la trasformazione ingrandisce le aree (o i volumi). Se è zero la figura viene schiacciata, l'informazione si perde e non si può tornare indietro. Se è diverso da zero esiste la **matrice inversa**, che annulla la trasformazione.
+:::
+
+## Il determinante
+
+::: {.definizione}
+**Caso $2\times2$.** $\ \det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$.
+
+Il suo valore assoluto è l'area del parallelogramma che ha per lati le colonne: il fattore per cui la trasformazione moltiplica **tutte** le aree. Il segno è negativo se il piano viene anche ribaltato.
+:::
+
+```{python}
+#| label: fig-area
+#| fig-cap: "A sinistra il quadrato unitario; al centro l'immagine con la matrice di colonne (2, 1) e (1, 3): area 5. A destra le colonne (2, 1) e (4, 2) sono allineate: tutto finisce su una retta e l'area è 0."
+fig, assi = plt.subplots(1, 3, figsize=(8, 3))
+for ax, M, t in zip(assi, ([[1, 0], [0, 1]], [[2, 1], [1, 3]], [[2, 4], [1, 2]]), ("area 1", "det = 5", "det = 0")):
+    M = np.array(M); assi_centrati(ax, (-.5, 6.3), (-.5, 4.5), uguali=True); ax.tick_params(labelsize=8)
+    P = M @ np.array([[0, 1, 1, 0], [0, 0, 1, 1]])
+    ax.fill(P[0], P[1], color=CHIARO, zorder=2)
+    freccia(ax, (0, 0), M[:, 1], ARANCIO); freccia(ax, (0, 0), M[:, 0], BLU)
+    ax.set_title(t, fontsize=10)
+fig.tight_layout()
+plt.show()
+```
+
+**Caso $3\times3$.** Si sviluppa lungo una riga o una colonna, meglio se contiene zeri. Ogni elemento si moltiplica per il determinante $2\times2$ che resta togliendo la sua riga e la sua colonna, con segni alterni $\begin{pmatrix}+&-&+\\-&+&-\\+&-&+\end{pmatrix}$.
+
+::: {.esempio-svolto}
+**Esempio svolto.** Lungo la prima riga:
+$$
+\det\begin{pmatrix}2&0&1\\1&3&2\\0&1&1\end{pmatrix}
+=2\det\begin{pmatrix}3&2\\1&1\end{pmatrix}-0+1\det\begin{pmatrix}1&3\\0&1\end{pmatrix}=2\cdot1+1\cdot1=3 .
+$$
+:::
+
+Per matrici grandi questo metodo è impraticabile: richiede un numero di operazioni dell'ordine di $n!$. Si usa Gauss, perché **il determinante di una matrice triangolare è il prodotto della diagonale**, tenendo conto dell'effetto delle operazioni:
+
+- scambiare due righe cambia il segno;
+- moltiplicare una riga per $k$ moltiplica il determinante per $k$;
+- aggiungere a una riga un multiplo di un'altra non lo cambia.
+
+**Proprietà.** $\det(AB)=\det A\cdot\det B$, perché gli ingrandimenti si moltiplicano; $\det A^T=\det A$; $\det I=1$; $\det(kA)=k^n\det A$ per una matrice $n\times n$. Invece $\det(A+B)$ **non** è in generale la somma.
+
+## La matrice inversa
+
+::: {.definizione}
+**Definizione.** L'**inversa** di una matrice quadrata $A$ è la matrice $A^{-1}$, se esiste, tale che $A^{-1}A=AA^{-1}=I$. Se esiste, $A$ si dice **invertibile**; altrimenti si dice **singolare**.
+
+Per una matrice $2\times2$ con $ad-bc\neq0$:
+$$
+\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+$$
+:::
+
+Per $A$ quadrata $n\times n$ queste affermazioni sono **equivalenti**, cioè vere tutte insieme o false tutte insieme:
+
+- $A$ è invertibile;
+- $\det A\neq0$;
+- $\operatorname{rg}A=n$;
+- $A\mathbf x=\mathbf b$ ha una e una sola soluzione per ogni $\mathbf b$;
+- $A\mathbf x=\mathbf 0$ solo per $\mathbf x=\mathbf 0$;
+- la trasformazione è biiettiva (@sec-relazioni).
+
+::: {.esempio-svolto}
+**Esempio svolto.** $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$ ha determinante $1$, quindi $A^{-1}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$. Per risolvere $A\mathbf x=(4,11)$:
+$$
+\mathbf x=A^{-1}\begin{pmatrix}4\\11\end{pmatrix}=\begin{pmatrix}12-11\\-20+22\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}.
+$$
+:::
+
+**Regole.** $(AB)^{-1}=B^{-1}A^{-1}$: per annullare due operazioni si parte dall'ultima, come con calze e scarpe. Inoltre $\det(A^{-1})=\frac1{\det A}$.
+
+Una matrice le cui colonne sono versori ortogonali tra loro, come una rotazione, si dice **ortogonale**. La sua inversa è gratis: $Q^{-1}=Q^T$.
+
+## Quando i numeri non sono esatti
+
+Per risolvere un sistema **non** conviene calcolare $A^{-1}$: l'eliminazione costa meno ed è più precisa. Nel codice si scrive `np.linalg.solve(A, b)`, non `np.linalg.inv(A) @ b`.
+
+C'è poi un problema più insidioso.
+
+::: {.esempio-svolto}
+**Esempio svolto: un sistema fragile.** Con $A=\begin{pmatrix}1&1\\1&1{,}0001\end{pmatrix}$:
+
+- se $\mathbf b=(2;\ 2{,}0001)$ la soluzione è $(1,1)$;
+- se $\mathbf b=(2;\ 2{,}0002)$ la soluzione è $(0,2)$.
+
+Un cambiamento di un decimillesimo stravolge il risultato: le due rette sono quasi parallele.
+:::
+
+Un sistema così si dice **mal condizionato**. Lo misura il **numero di condizionamento** (`np.linalg.cond`), circa $40\,000$ in questo esempio: più è grande, più gli errori nei dati possono essere amplificati. Il determinante piccolo da solo non basta come segnale: $\begin{pmatrix}0{,}01&0\\0&0{,}01\end{pmatrix}$ ha determinante $0{,}0001$, ma è
+innocua, con condizionamento $1$.
+
+## Punti chiave
+
+- $\det$ = fattore di scala delle aree; il segno indica un ribaltamento.
+- $\det A=0$: si perde una dimensione, niente inversa.
+- $\det(AB)=\det A\det B$; $(AB)^{-1}=B^{-1}A^{-1}$.
+- $2\times2$: scambio la diagonale, cambio segno agli altri due, divido per $ad-bc$.
+- Per risolvere un sistema si usa `solve`, non l'inversa.
+- Mal condizionato: piccoli errori nei dati, grandi errori nel risultato.
+
+## Da collegare
+
+- Trasformazioni e composizione: @sec-trasformazioni; sistemi: @sec-sistemi.
+- Il determinante dell'hessiana: @sec-hessiana.
+- L'inversa modulo $n$ in crittografia segue la stessa idea: @sec-numeri.
+- Fonti: @ila e @mml.
+
+## Esercizi
+
+**Esercizio 27.1.** Calcolate il determinante di $\begin{pmatrix}3&-2\\4&1\end{pmatrix}$ e di $\begin{pmatrix}1&2&3\\0&4&5\\0&0&6\end{pmatrix}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$3+8=11$. La seconda è triangolare: $1\cdot4\cdot6=24$.
+:::
+
+**Esercizio 27.2.** Per quali $k$ la matrice $\begin{pmatrix}k&2\\8&k\end{pmatrix}$ è invertibile? Scrivete l'inversa per $k=5$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$k^2-16\neq0$, cioè $k\neq\pm4$. Per $k=5$ il determinante è $9$ e l'inversa è $\frac19\begin{pmatrix}5&-2\\-8&5\end{pmatrix}$.
+:::
+
+**Esercizio 27.3.** $A$ e $B$ sono $3\times3$, con $\det A=2$ e $\det B=-3$. Quanto valgono $\det(AB)$, $\det(A^{-1})$, $\det(2A)$?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$-6$; $\frac12$; $2^3\cdot2=16$.
+:::

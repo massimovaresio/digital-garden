@@ -1,0 +1,177 @@
+# Vettori {#sec-vettori}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import numpy as np
+```
+
+::: {.in-breve}
+**In breve.** Un vettore è un elenco ordinato di numeri, che si può vedere come una freccia o come un punto. Si sommano e si moltiplicano per un numero, componente per componente. L'operazione più importante è il **prodotto scalare**: misura quanto due vettori puntano nella
+stessa direzione, ed è il modo più comune per dire a un programma che due oggetti "si somigliano".
+:::
+
+## Che cos'è un vettore
+
+::: {.definizione}
+**Definizione.** Un **vettore** di $\mathbb{R}^n$ è un elenco ordinato di $n$ numeri reali, le sue **componenti**. Si scrive in grassetto e, nei calcoli, in colonna:
+$$
+\mathbf v=\begin{pmatrix}v_1\\v_2\\\vdots\\v_n\end{pmatrix}.
+$$
+Per risparmiare spazio nel testo si scrive anche $\mathbf v=(v_1,\dots,v_n)$. Un numero semplice si chiama **scalare**.
+:::
+
+Lo stesso vettore si può leggere in due modi:
+
+- come **freccia**: uno spostamento, con una direzione e una lunghezza;
+- come **dato**: una riga di una tabella. Un appartamento può essere $(80, 3, 2)$: metri quadri, stanze, piano.
+
+Con due componenti lo si disegna; con mille no, ma le regole sono identiche.
+
+## Somma e prodotto per uno scalare
+
+Si opera componente per componente, tra vettori della stessa dimensione:
+$$
+\begin{pmatrix}3\\1\end{pmatrix}+\begin{pmatrix}1\\2\end{pmatrix}=\begin{pmatrix}4\\3\end{pmatrix},\qquad
+2\begin{pmatrix}3\\1\end{pmatrix}=\begin{pmatrix}6\\2\end{pmatrix}.
+$$
+
+La somma mette le frecce una dopo l'altra. Moltiplicare per uno scalare allunga o accorcia; se è negativo, inverte il verso. La differenza $\mathbf v-\mathbf u$ è la freccia che va dalla punta di $\mathbf u$ a quella di $\mathbf v$.
+
+::: {.definizione}
+**Combinazione lineare.** È una somma di vettori moltiplicati per dei numeri: $c_1\mathbf v_1+c_2\mathbf v_2+\dots+c_k\mathbf v_k$.
+:::
+
+Tutta l'algebra lineare parla di combinazioni lineari: quali vettori si possono ottenere, e in quanti modi.
+
+```{python}
+#| label: fig-somma
+#| fig-cap: "A sinistra la somma: si percorre u e poi v. A destra la differenza v − u, dalla punta di u a quella di v."
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 3.6))
+for ax in (a1, a2):
+    assi_centrati(ax, (-.5, 5), (-.5, 4), uguali=True)
+O = (0, 0)
+freccia(a1, O, (3, 1), BLU); freccia(a1, (3, 1), (4, 3), ARANCIO); freccia(a1, O, (4, 3), VERDE)
+a1.text(1.8, .2, "u"); a1.text(3.75, 1.8, "v"); a1.text(1.3, 1.5, "u + v")
+freccia(a2, O, (3, 1), BLU); freccia(a2, O, (1, 2), ARANCIO); freccia(a2, (3, 1), (1, 2), VERDE)
+a2.text(1.8, .2, "u"); a2.text(.2, 1.3, "v"); a2.text(2.1, 1.7, "v − u")
+fig.tight_layout()
+plt.show()
+```
+
+## Lunghezza e distanza
+
+::: {.definizione}
+**Definizione.** La **norma** (lunghezza) di $\mathbf v$ è $\lVert\mathbf v\rVert=\sqrt{v_1^2+v_2^2+\dots+v_n^2}$. La **distanza** tra $\mathbf u$ e $\mathbf v$ è $\lVert\mathbf u-\mathbf v\rVert$.
+:::
+
+È il teorema di Pitagora di @sec-geometria con più componenti. Dividendo un vettore non nullo per la sua norma si ottiene un **versore**, cioè un vettore di lunghezza 1 con la stessa direzione: per $(3,4)$ la norma è $5$ e il versore è $(0{,}6;\ 0{,}8)$. Questa operazione si chiama *normalizzare*.
+
+## Il prodotto scalare
+
+::: {.definizione}
+**Definizione.** Il **prodotto scalare** di due vettori di $\mathbb{R}^n$ è il **numero**
+$$
+\mathbf u\cdot\mathbf v=u_1v_1+u_2v_2+\dots+u_nv_n .
+$$
+Se nessuno dei due è nullo e $\theta$ è l'angolo compreso, vale anche $\mathbf u\cdot\mathbf v=\lVert\mathbf u\rVert\,\lVert\mathbf v\rVert\cos\theta$.
+:::
+
+La seconda formula viene dal teorema del coseno (@sec-trigonometria) e spiega il significato:
+
+| $\mathbf u\cdot\mathbf v$ | Angolo | Significato |
+|:-:|---|---|
+| $>0$ | acuto | direzioni simili |
+| $=0$ | retto | **ortogonali**: nulla in comune |
+| $<0$ | ottuso | direzioni opposte |
+
+Inoltre $\mathbf v\cdot\mathbf v=\lVert\mathbf v\rVert^2$, e l'ordine non conta: $\mathbf u\cdot\mathbf v=\mathbf v\cdot\mathbf u$.
+
+Il prodotto scalare è anche una **somma pesata**. Se $\mathbf x$ sono i dati e $\mathbf w$ i pesi, $\mathbf w\cdot\mathbf x$ è il punteggio: un neurone calcola $\sigma(\mathbf w\cdot\mathbf x+b)$, la stessa formula di @sec-derivate con più ingressi.
+
+### Somiglianza del coseno
+
+Isolando il coseno si ottiene una misura di somiglianza che ignora la lunghezza:
+$$
+\cos\theta=\frac{\mathbf u\cdot\mathbf v}{\lVert\mathbf u\rVert\,\lVert\mathbf v\rVert},\qquad-1\leq\cos\theta\leq1 .
+$$
+
+::: {.esempio-svolto}
+**Esempio svolto: documenti simili.** Si contano le parole "rete", "nodo", "ricetta" in tre testi: $\mathbf a=(2,1,0)$, $\mathbf b=(4,2,0)$, $\mathbf c=(0,1,3)$.
+
+- $\mathbf a$ e $\mathbf b$: $\frac{8+2}{\sqrt5\cdot\sqrt{20}}=\frac{10}{10}=1$. Stesso argomento, anche se $\mathbf b$ è lungo il doppio.
+- $\mathbf a$ e $\mathbf c$: $\frac1{\sqrt5\cdot\sqrt{10}}\approx0{,}14$. Argomenti quasi estranei.
+
+La distanza ordinaria direbbe che $\mathbf a$ e $\mathbf b$ sono lontani $\sqrt5\approx2{,}24$: qui il coseno descrive meglio la somiglianza.
+:::
+
+I motori di ricerca semantici fanno proprio questo, con vettori di centinaia o migliaia di componenti (*embedding*) calcolati da un modello.
+
+### Proiezione
+
+La **proiezione** di $\mathbf v$ su $\mathbf u\neq\mathbf 0$ è la parte di $\mathbf v$ che va nella direzione di $\mathbf u$, come un'ombra:
+$$
+\operatorname{proj}_{\mathbf u}\mathbf v=\frac{\mathbf u\cdot\mathbf v}{\mathbf u\cdot\mathbf u}\,\mathbf u .
+$$
+Ciò che resta, $\mathbf v-\operatorname{proj}_{\mathbf u}\mathbf v$, è ortogonale a $\mathbf u$.
+
+```{python}
+#| label: fig-proiezione
+#| fig-cap: "Con u = (2, 1) e v = (1, 3) la proiezione di v coincide proprio con u. Il resto, tratteggiato, è (−1, 2) ed è perpendicolare a u."
+fig, ax = plt.subplots(figsize=(4.6, 3.8))
+assi_centrati(ax, (-1, 4), (-.5, 3.5), uguali=True)
+ax.plot([-1, 4], [-.5, 2], color=TENUE, lw=1)
+ax.plot([1, 2], [3, 1], color=TENUE, ls="--", lw=1.6)
+freccia(ax, (0, 0), (1, 3), BLU, "v"); freccia(ax, (0, 0), (2, 1), ARANCIO, "proiezione", (6, -12))
+plt.show()
+```
+
+## Nel codice
+
+```python
+import numpy as np
+u, v = np.array([2, 1]), np.array([1, 3])
+u + v                 # somma
+np.linalg.norm(v)     # lunghezza
+u @ v                 # prodotto scalare: 5
+u * v                 # ATTENZIONE: prodotto componente per componente, [2, 3]
+```
+
+## Punti chiave
+
+- Un vettore è un elenco ordinato di numeri: freccia oppure dato.
+- Il prodotto scalare è un numero: somma dei prodotti delle componenti.
+- $\mathbf u\cdot\mathbf v=0$ significa ortogonali.
+- $\lVert\mathbf v\rVert=\sqrt{\mathbf v\cdot\mathbf v}$.
+- Il coseno confronta le direzioni ignorando le lunghezze.
+- Proiezione: la parte di un vettore lungo un altro.
+
+## Da collegare
+
+- Distanza e rette nel piano: @sec-geometria; coseno: @sec-trigonometria.
+- Il gradiente è un vettore: @sec-due-variabili.
+- Molti prodotti scalari insieme formano un prodotto di matrici: @sec-matrici.
+- Fonti: @ila e @mml.
+
+## Esercizi
+
+**Esercizio 23.1.** Con $\mathbf u=(1,-2,2)$ e $\mathbf v=(4,0,3)$ calcolate $2\mathbf u-\mathbf v$, le due norme e il prodotto scalare.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$2\mathbf u-\mathbf v=(-2,-4,1)$; $\lVert\mathbf u\rVert=3$, $\lVert\mathbf v\rVert=5$; $\mathbf u\cdot\mathbf v=4+0+6=10$. Quindi $\cos\theta=\frac{10}{15}=\frac23$.
+:::
+
+**Esercizio 23.2.** Per quale $k$ i vettori $(k,3)$ e $(2,-4)$ sono ortogonali?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$2k-12=0$, quindi $k=6$.
+:::
+
+**Esercizio 23.3.** Un utente ha dato i voti $(5,1,4)$ a tre film. Due altri utenti hanno votato $(4,1,5)$ e $(1,5,2)$. Chi gli somiglia di più secondo il coseno?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Il primo: $\frac{20+1+20}{\sqrt{42}\sqrt{42}}=\frac{41}{42}\approx0{,}98$. Il secondo: $\frac{5+5+8}{\sqrt{42}\sqrt{30}}\approx0{,}51$.
+:::

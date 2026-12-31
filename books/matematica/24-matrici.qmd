@@ -1,0 +1,181 @@
+# Matrici {#sec-matrici}
+
+```{python}
+#| include: false
+from mat_helpers import *
+import networkx as nx
+```
+
+::: {.in-breve}
+**In breve.** Una matrice è una tabella di numeri. Il prodotto matrice per vettore combina le colonne della matrice, quello tra matrici applica due operazioni una dopo l'altra: per questo **l'ordine conta**. Con le matrici si descrivono tabelle di dati, immagini, grafi e gli strati delle reti neurali.
+:::
+
+## Che cos'è una matrice
+
+::: {.definizione}
+**Definizione.** Una **matrice** $m\times n$ è una tabella di numeri con $m$ righe e $n$ colonne. L'elemento nella riga $i$ e nella colonna $j$ si indica $a_{ij}$.
+$$
+A=\begin{pmatrix}1&2&0\\3&-1&4\end{pmatrix}\quad\text{è }2\times3,\qquad a_{21}=3 .
+$$
+:::
+
+Prima le righe, poi le colonne. In molti linguaggi gli indici partono da zero: $a_{21}$ è `A[1, 0]`.
+
+| Matrice | Righe | Colonne | Elemento |
+|---|---|---|---|
+| tabella di dati | esempi | caratteristiche | un valore |
+| immagine in grigio | posizione verticale | posizione orizzontale | luminosità |
+| grafo (adiacenza) | nodi | nodi | 1 se c'è un arco |
+| voti | utenti | film | il voto |
+
+**Somma** e **prodotto per uno scalare** si fanno elemento per elemento, tra matrici delle stesse dimensioni.
+
+La **trasposta** $A^T$ scambia righe e colonne: $(A^T)_{ij}=a_{ji}$. Una matrice $m\times n$ diventa $n\times m$.
+
+## Matrice per vettore
+
+::: {.definizione}
+**Definizione.** Se $A$ è $m\times n$ e $\mathbf x$ ha $n$ componenti, $A\mathbf x$ ha $m$ componenti. La numero $i$ è il prodotto scalare tra la riga $i$ di $A$ e $\mathbf x$.
+:::
+
+$$
+\begin{pmatrix}1&2&0\\3&-1&4\end{pmatrix}\begin{pmatrix}2\\1\\1\end{pmatrix}
+=\begin{pmatrix}1\cdot2+2\cdot1+0\cdot1\\3\cdot2-1\cdot1+4\cdot1\end{pmatrix}=\begin{pmatrix}4\\9\end{pmatrix}.
+$$
+
+Lo stesso risultato si può leggere **per colonne**, come combinazione lineare delle colonne di $A$ con pesi $\mathbf x$:
+$$
+2\begin{pmatrix}1\\3\end{pmatrix}+1\begin{pmatrix}2\\-1\end{pmatrix}+1\begin{pmatrix}0\\4\end{pmatrix}=\begin{pmatrix}4\\9\end{pmatrix}.
+$$
+La lettura per righe serve a calcolare, quella per colonne a capire. Torneremo spesso sulla seconda.
+
+## Matrice per matrice
+
+::: {.definizione}
+**Definizione.** Se $A$ è $m\times n$ e $B$ è $n\times p$, il prodotto $AB$ è $m\times p$. L'elemento di posto $(i,j)$ è il prodotto scalare tra la **riga** $i$ di $A$ e la **colonna** $j$ di $B$:
+$$
+(AB)_{ij}=\sum_{k=1}^na_{ik}b_{kj} .
+$$
+:::
+
+Le dimensioni interne devono coincidere, e scompaiono: $(m\times\mathbf n)(\mathbf n\times p)\to m\times p$. Controllarle è il primo rimedio agli errori di programmazione.
+
+::: {.esempio-svolto}
+**Esempio svolto: l'ordine conta.** Con $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ e $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$:
+$$
+AB=\begin{pmatrix}2&1\\4&3\end{pmatrix},\qquad BA=\begin{pmatrix}3&4\\1&2\end{pmatrix}.
+$$
+Moltiplicare per $B$ a destra scambia le colonne, a sinistra scambia le righe.
+:::
+
+**Regole**, quando le dimensioni lo permettono:
+
+- $(AB)C=A(BC)$ e $A(B+C)=AB+AC$;
+- $(AB)^T=B^TA^T$: l'ordine si inverte;
+- in generale $AB\neq BA$;
+- da $AB=0$ **non** segue che $A=0$ o $B=0$.
+
+Il prodotto scalare è un caso particolare: $\mathbf u\cdot\mathbf v=\mathbf u^T\mathbf v$.
+
+### Quanto costa
+
+Il metodo diretto usa $mnp$ moltiplicazioni: per matrici quadrate $n\times n$ sono $n^3$. Il risultato di $ABC$ non dipende dalle parentesi, il costo sì.
+
+::: {.esempio-svolto}
+**Esempio svolto.** $A$ è $10\times1000$, $B$ è $1000\times10$, $C$ è $10\times1000$.
+
+- $(AB)C$: $10\cdot1000\cdot10+10\cdot10\cdot1000=200\,000$ moltiplicazioni.
+- $A(BC)$: $1000\cdot10\cdot1000+10\cdot1000\cdot1000=20\,000\,000$.
+
+Stesso risultato, 100 volte più lavoro.
+:::
+
+## Matrici speciali
+
+| Nome | Com'è fatta | Proprietà |
+|---|---|---|
+| **quadrata** | $n\times n$ | si può moltiplicare per se stessa |
+| **identità** $I$ | 1 sulla diagonale, 0 altrove | $AI=IA=A$ |
+| **diagonale** | 0 fuori dalla diagonale | moltiplica ogni componente per un numero |
+| **triangolare** | 0 sotto (o sopra) la diagonale | sistemi facili da risolvere |
+| **simmetrica** | $A^T=A$ | autovalori reali (@sec-autovalori) |
+| **sparsa** | quasi tutti zeri | si salvano solo i valori non nulli |
+
+## Due esempi dall'informatica
+
+### Contare i percorsi in un grafo
+
+La **matrice di adiacenza** $A$ di un grafo ha $a_{ij}=1$ se c'è un arco tra $i$ e $j$ (@sec-grafi). Le sue potenze contano i percorsi: **l'elemento $(i,j)$ di $A^k$ è il numero di cammini di $k$ passi da $i$ a $j$**, anche ripassando dagli stessi nodi.
+
+```{python}
+#| label: fig-adiacenza
+#| fig-cap: "Un grafo con quattro nodi, la sua matrice di adiacenza A e il quadrato A². Sulla diagonale di A² si leggono i gradi dei nodi."
+G = nx.Graph([(1, 2), (2, 3), (1, 3), (3, 4)])
+A = nx.to_numpy_array(G, nodelist=[1, 2, 3, 4]).astype(int)
+fig, assi = plt.subplots(1, 3, figsize=(8, 2.8))
+grafo(assi[0], G, {1: (0, 1), 2: (0, 0), 3: (1, .5), 4: (2, .5)})
+for ax, M, t in ((assi[1], A, "$A$"), (assi[2], A @ A, "$A^2$")):
+    ax.imshow(M, cmap=__import__("matplotlib.colors", fromlist=["x"]).LinearSegmentedColormap.from_list("b", ["#ffffff", "#9dc8f7"]), vmax=3)
+    for i in range(4):
+        for j in range(4):
+            ax.text(j, i, M[i, j], ha="center", va="center", fontsize=12)
+    ax.set_xticks(range(4), [1, 2, 3, 4]); ax.set_yticks(range(4), [1, 2, 3, 4]); ax.xaxis.tick_top(); ax.tick_params(length=0)
+    ax.set_xlabel(t, fontsize=12)
+fig.tight_layout()
+plt.show()
+```
+
+Per esempio $(A^2)_{14}=1$: da 1 a 4 in due passi c'è un solo modo, passando per 3.
+
+### Uno strato di una rete neurale
+
+Uno strato con $n$ ingressi e $m$ neuroni calcola $\mathbf y=\sigma(W\mathbf x+\mathbf b)$, dove $W$ è $m\times n$: ogni riga contiene i pesi di un neurone, e $\sigma$ si applica a ogni componente. Con molti esempi insieme il vettore $\mathbf x$ diventa una matrice, e un solo prodotto li elabora tutti. Le schede
+grafiche sono veloci con l'intelligenza artificiale perché eseguono in parallelo questi prodotti.
+
+Senza la funzione $\sigma$ più strati non servirebbero a nulla: $W_2(W_1\mathbf x)=(W_2W_1)\mathbf x$ è ancora un solo strato.
+
+## Punti chiave
+
+- $m\times n$: prima le righe, poi le colonne.
+- $A\mathbf x$ è una combinazione delle colonne di $A$.
+- $AB$: riga per colonna, e le dimensioni interne coincidono.
+- $AB\neq BA$ in generale, ma $(AB)C=A(BC)$.
+- $(AB)^T=B^TA^T$.
+- $A^k$ conta i cammini di $k$ passi in un grafo.
+
+## Da collegare
+
+- Prodotto scalare: @sec-vettori; grafi: @sec-grafi.
+- Il significato geometrico del prodotto: @sec-trasformazioni.
+- La matrice hessiana è un esempio di matrice simmetrica: @sec-hessiana.
+- Fonti: @ila e @mml.
+
+## Esercizi
+
+**Esercizio 24.1.** $A$ è $2\times3$, $B$ è $3\times4$, $C$ è $4\times2$. Quali prodotti esistono tra $AB$, $BA$, $BC$, $CA$, $ABC$? Che dimensioni hanno?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$AB$: $2\times4$. $BA$ non esiste. $BC$: $3\times2$. $CA$: $4\times3$. $ABC$: $2\times2$.
+:::
+
+**Esercizio 24.2.** Calcolate $\begin{pmatrix}1&0&2\\-1&3&1\end{pmatrix}\begin{pmatrix}3&1\\2&1\\1&0\end{pmatrix}$.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$\begin{pmatrix}3+0+2&1+0+0\\-3+6+1&-1+3+0\end{pmatrix}=\begin{pmatrix}5&1\\4&2\end{pmatrix}$.
+:::
+
+**Esercizio 24.3.** Trovate due matrici $2\times2$ non nulle con prodotto nullo.
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+Per esempio $\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}$: la prima tiene solo la prima componente, che la seconda ha già azzerato.
+:::
+
+**Esercizio 24.4.** Perché $A^TA$ è sempre simmetrica?
+
+::: {.callout-tip collapse="true"}
+## Soluzione
+$(A^TA)^T=A^T(A^T)^T=A^TA$. Il suo elemento $(i,j)$ è il prodotto scalare tra le colonne $i$ e $j$ di $A$.
+:::

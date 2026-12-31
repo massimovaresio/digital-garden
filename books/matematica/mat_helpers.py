@@ -79,3 +79,11 @@ def cursore(fig, gruppi, etichette, titoli, attivo=0, prefisso="", fissi=0):
     fig.update_layout(title=dict(text=titoli[attivo], font_size=15),
                       sliders=[dict(active=attivo, steps=passi, pad=dict(t=35),
                                     currentvalue=dict(prefix=prefisso))])
+
+
+def freccia(ax, a, b, colore=BLU, nome=None, dove=(6, 6), **k):
+    """Vettore da ``a`` a ``b``, con il nome scritto vicino alla punta."""
+    ax.annotate("", b, a, arrowprops=dict(arrowstyle="-|>", color=colore, lw=2.2,
+                                          mutation_scale=15, shrinkA=0, shrinkB=0, **k), zorder=3)
+    if nome:
+        ax.annotate(nome, b, xytext=dove, textcoords="offset points", fontsize=11)
