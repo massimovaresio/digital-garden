@@ -9,6 +9,11 @@
           "permissions": {
             "contents": "write"
           }
+        },
+        "massimovaresio/materiali-matematica-per-informatica": {
+          "permissions": {
+            "contents": "write"
+          }
         }
       }
     },
